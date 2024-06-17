@@ -13,6 +13,7 @@ b = int(input())
 c = int(input())
 
 start = time.time()
+neg_time = 0
 
 # return mapped variable (integer from [1, r * n])
 # col = colour of variable, pos = position of variable
@@ -57,27 +58,86 @@ def optional_clause(col, pos):
     clause = [-i for i in clause]
     return clause
 
+# extended Euclidean algorithm
+def eea(a, b):
+    r1, r2 = a, b
+    x1, x2 = 1, 0
+    y1, y2 = 0, 1
+
+    while r2 != 0:
+        q = r1 // r2
+        r1, r2 = r2, r1 - q * r2
+        x1, x2 = x2, x1 - q * x2
+        y1, y2 = y2, y1 - q * y2
+
+    return x1, y1, r1
+
+# return list of x, y, z values that satisfy ax + by = c
+def diophantine_solutions(a, b, c):
+    x0, y0, gcd = eea(abs(a), abs(b))
+    sols = []
+
+    if c % gcd != 0:
+        return sols
+
+    x0 *= c // gcd
+    y0 *= c // gcd
+
+    if a < 0:
+        x0 *= -1
+    if b < 0:
+        y0 *= -1
+
+    if a > 0 and b > 0:
+        start = max((1 - x0) * gcd / b, (y0 - n) * gcd / a)
+        end = min((n - x0) * gcd / b, (y0 - 1) * gcd / a)
+    elif a > 0 and b < 0:
+        start = max((n - x0) * gcd / b, (y0 - n) * gcd / a)
+        end = min((1 - x0) * gcd / b, (y0 - 1) * gcd / a)
+    elif a < 0 and b > 0:
+        start = max((1 - x0) * gcd / b, (y0 - 1) * gcd / a)
+        end = min((n - x0) * gcd / b, (y0 - n) * gcd / a)
+    elif a < 0 and b < 0:
+        start = max((n - x0) * gcd / b, (y0 - 1) * gcd / a)
+        end = min((1 - x0) * gcd / b, (y0 - n) * gcd / a)
+
+    start = math.ceil(start)
+    end = math.floor(end)
+
+    for k in range(start, end + 1):
+        x = x0 + k * (b // gcd)
+        y = y0 - k * (a // gcd)
+        sols.append((x, y))
+
+    return sols
+
 # return list of x, y, z values that satisfy ax + by = cz
 def solve_equation(n):
     solutions = []
- 
+    
     x = n
-    for y in range(1, n + 1):
-        z = (a*x + b*y) // c
-        if a*x + b*y == c*z and 1 <= z and z <= n:
+    sols = diophantine_solutions(-b, c, a*n)
+    for sol in sols:
+        y = sol[0]
+        z = sol[1]
+        if a*x + b*y == c*z and 1 <= y and y <= n and 1 <= z and z <= n:
             solutions.append((x, y, z))
 
     if a != b:
         y = n
-        for x in range(1, n + 1):
-            z = (a*x + b*y) // c
-            if a*x + b*y == c*z and 1 <= z and z <= n:
+        sols = diophantine_solutions(-a, c, b*n)
+        for sol in sols:
+            x = sol[0]
+            z = sol[1]
+            if a*x + b*y == c*z and 1 <= x and x <= n and 1 <= z and z <= n:
                 solutions.append((x, y, z))
 
     z = n
-    for x in range(1, n + 1):
-        y = (c*z - a*x) // b
-        if a*x + b*y == c*z and 1 <= y and y <= n:
+    sols = diophantine_solutions(a, b, c*n)
+    for sol in sols:
+        x = sol[0]
+        y = sol[1]
+        if a*x + b*y == c*z and 1 <= x and x <= n and 1 <= y and y <= n:
             solutions.append((x, y, z))
 
     return solutions
@@ -135,6 +195,8 @@ with Solver(use_timer = True) as s:
     s.add_clause(positive_clause(1))
     s.add_clause(positive_clause(2)) 
 
+    neg_start = time.time()
+
     # generate negative clauses for n = 1, 2
     sol1 = solve_equation(1)
 
@@ -158,6 +220,9 @@ with Solver(use_timer = True) as s:
         s.add_clause(negative_clause(2, x, y, z)) 
         s.add_clause(negative_clause(3, x, y, z))
 
+    neg_end = time.time()
+    neg_time += (neg_end - neg_start)
+
     # generate optional clauses for n = 1, 2
     s.add_clause(optional_clause(1, 1)) 
     s.add_clause(optional_clause(2, 1))
@@ -172,6 +237,8 @@ with Solver(use_timer = True) as s:
         # generate positive clauses
         s.add_clause(positive_clause(n))
 
+        neg_start = time.time()
+
         # list of x, y, z values that satisfy ax + by = cz
         equation_solutions = solve_equation(n)
 
@@ -184,6 +251,9 @@ with Solver(use_timer = True) as s:
             s.add_clause(negative_clause(1, x, y, z))
             s.add_clause(negative_clause(2, x, y, z)) 
             s.add_clause(negative_clause(3, x, y, z)) 
+
+        neg_end = time.time()
+        neg_time += (neg_end - neg_start)
 
         # generate optional clauses
         s.add_clause(optional_clause(1, n)) 
@@ -203,6 +273,7 @@ with Solver(use_timer = True) as s:
             print("R = %d" % (n))
             print("SAT Time: %.2f seconds" % s.time_accum())
             print("Program Time: %.2f seconds" % (end - start))
+            print("Negative Clause Time: %.2f seconds" % neg_time)
             break
 
         n += 1
