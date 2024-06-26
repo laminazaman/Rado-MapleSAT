@@ -1,1 +1,1 @@
-Generate 3-colour Rado numbers using PySAT solvers.
+Generate Rado numbers using PySAT solvers.
