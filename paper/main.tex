@@ -1,0 +1,146 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{hyperref}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{verbatim}
+\usepackage{longtable}
+\usepackage{mathrsfs}
+
+
+\title{On some values and bounds of Rado numbers}
+\author{}
+\date{June 2024}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\set}[1]{\left\{#1\right\}}
+
+\newcommand{\todo}[1]{\vspace{2mm} \noindent\textbf{TODO}\\ \hline \vspace{2mm} #1 \hline\vspace{2mm}}
+
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newtheorem{theorem}{Theorem}[section] 
+\newtheorem{lemma}[theorem]{Lemma}     
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{observation}[theorem]{Observation}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+For integers $a,b$, let $[a,b]$ denote the interval $x: a\leq x\leq b$. 
+Given an integer $k\geq 2$, a system of linear equations ${\cal L}$ is \emph{$k$-regular}
+if and only if there exists a positive integer $n$ such that for every $k$-coloring of 
+$[1,n]$, there exists a monochromatic solution to the system ${\cal L}$.
+A system ${\cal L}$ is \emph{regular} if and only if it is $k$-regular for every integer $k\geq 2$.
+Rado \cite{rado1933} proved the following:
+
+\begin{theorem}[Rado \cite{rado1933}]\label{th-rado}
+Given $a_1, a_2, \ldots, a_m \in {\mathbb Z}-\set{0}$ and $c \in {\mathbb Z}$, let ${\cal E}(c)$
+represent the equation $\sum_{i=1}^ma_ix_i=c,$
+and let $s=\sum_{i=1}^ma_i$. Then,
+\begin{itemize}
+\item [$(i)$] ${\cal E}(0)$ is regular if and only if there 
+exists a nonempty set $D\subseteq [1,m]$ such that
+$\sum_{d\in D}a_d=0$.
+\item [$(ii)$] ${\cal E}(c)$ is regular if and only if one 
+of the following two conditions holds:
+\begin{itemize}
+\item [$(a)$] ${c\over s}\in {\mathbb Z}^+$;
+$(b)$ ${c\over s}\in {\mathbb Z}^-$ and ${\cal E}(0)$ is regular.
+\end{itemize}
+\end{itemize}
+\end{theorem}
+
+The least positive integer, if exists, satisfying Rado's theorem is referred to as the 
+\emph{Rado number} for the system of equations.
+For a single linear equation ${\cal E}(c)$, the $k$-color Rado number is represented by $R_k({\cal E}(c))$. Theorem \ref{th-rado} ($(i)$) generalizes Schur's theorem \cite{schur} that concerns the linear equation 
+$\sum_{i=1}^{m-1}x_i=x_m$ which is regular. The least positive integer satisfying generalized Schur theorem is
+referred to as \emph{generalized Schur number} (for some recent results, see \cite{as2015}). 
+The Rado number for the equation
+ $x_1+x_2+\cdots+x_{m-1}+c=x_m$ with $c\geq 0$ is 
+ denoted by $R_k(m,c)$.   
+
+\todo{
+
+\noindent
+\textbf{Complete the following old and very-incomplete lists:}
+
+\noindent
+The following results are known for $R_k({\cal E}(0))$:
+
+\begin{itemize}
+    \item Collect results from Myers (from his intro as well as from his own results) 
+    \item Results from ISAAC paper (from their intro as well as from their own results) for $a_1x_1+a_2x_2=a_3x_3$
+\end{itemize}
+
+}
+
+\todo{
+
+\noindent
+\textbf{Complete the following old and very-incomplete lists:}
+
+\noindent
+The following results are known for $R_k(m, c)$:
+\begin{itemize}
+\item Schaal \cite{schaal1993} showed:
+\begin{eqnarray*}
+R_2(m,c) &=& \left\{
+\begin{array}{ll}
+\infty & \text{$m$ is even and $c$ is odd};\\
+m^2+(c-1)(m+1) & \text{otherwise}.
+\end{array}
+\right.
+\end{eqnarray*}
+
+\item Schaal \cite{schaal1995} showed:  $R_3(3,c)=13c+14$.
+
+\end{itemize}
+
+    
+}
+
+
+In this paper, we have done the following:
+
+\todo{
+
+\noindent
+We have computed the following values of
+$R_k(m,c)$... 
+
+To be done... (A table) for $m\geq 3$, $k\geq 4$, and $c = 1, 2, 3, \cdots$
+
+Later we make some conjectures from the computed values...
+
+}
+
+\begin{thebibliography}{9}
+\bibitem{as2015} T. Ahmed, D. J. Schaal, On Generalized Schur Numbers,
+\emph{Experimental Mathematics}, \textbf{25 (2)} (2016), 213--218.
+
+\bibitem{schaal1993} \textrm{D. Schaal}, On generalized Schur numbers, \emph{Congr. Numer.}, \textbf{98} (1993), 178--187.
+
+\bibitem{schaal1995} \textrm{D. Schaal}, A Family of 3-Color Rado Numbers,, \emph{Congr. Numer.}, \textbf{111} (1995), 150--160.
+
+
+\bibitem{rado1933} R. Rado, Studien zur Kombinatorik, 
+\emph{Math Zeit}, \textbf{36} (1933), 242--280.
+
+\bibitem{schur} I. Schur. Uber die Kongruenz $x^m + y^m \equiv z^m \pmod{p}$. \emph{Jahresber. Deutsch. Math.-Verin.}, \textrm{25} (1916), 114--116.
+
+
+\end{thebibliography}
+
+\end{document}
