@@ -2,8 +2,8 @@ from pysat.solvers import Solver
 import math
 import time
 
-r = 3 # number of colours
-n = 3 # minimum value of n
+k = 4 # number of colours
+n = 1
 
 # equation: ax + by = cz
 
@@ -18,25 +18,25 @@ neg_time = 0
 # return mapped variable (integer from [1, r * n])
 # col = colour of variable, pos = position of variable
 def mapped_variable(col, pos):
-    return (pos - 1) * r + col
+    return (pos - 1) * k + col
 
 # return colour of variable (integer from [1, r])
 # var = mapped variable
 def variable_colour(var):
-    if var % r == 0:
-        return r
+    if var % k == 0:
+        return k
     else:
-        return var % r
+        return var % k
 
 # return position of variable (integer from [1, n])
 # var = mapped variable
 def variable_position(var):
-    return math.ceil(var / 3)
+    return math.ceil(var / k)
 
 # one position can be any of the given colours
 def positive_clause(pos):
     clause = []
-    for i in range(1, r + 1):
+    for i in range(1, k + 1):
         clause.append(mapped_variable(i, pos))
     return clause
 
@@ -52,7 +52,7 @@ def negative_clause(col, x, y, z):
 # one position can't be a specified colour
 def optional_clause(col, pos):
     clause = []
-    for i in range(1, r + 1):
+    for i in range(1, k + 1):
         if i != col:
             clause.append(mapped_variable(i, pos))
     clause = [-i for i in clause]
@@ -161,12 +161,7 @@ def toWord(model):
     cols = ""
     for m in model:
         if m > 0:
-            if m % 3 == 1:
-                cols += "R"
-            elif m % 3 == 2:
-                cols += "G"
-            elif m % 3 == 0:
-                cols += "B"
+            cols += str(m % k)
     return cols
 
 # implement exact formulas for families of 3-colour Rado numbers
@@ -181,56 +176,17 @@ def theorems():
         return a**3
     else:
         return 0
-
+    
+"""
 # check that a theorem can be applied, output results
 if theorems():
     end = time.time() #end timer
     print("R = %d" % (theorems()))
     print("Program Time: %.2f seconds" % (end - start))
     exit(1)
+"""
 
 with Solver(use_timer = True) as s:
-
-    # generate positive clauses for n = 1, 2
-    s.add_clause(positive_clause(1))
-    s.add_clause(positive_clause(2)) 
-
-    neg_start = time.time()
-
-    # generate negative clauses for n = 1, 2
-    sol1 = solve_equation(1)
-
-    for i in range(len(sol1)):
-        x = sol1[i][0]
-        y = sol1[i][1]
-        z = sol1[i][2]
-
-        s.add_clause(negative_clause(1, x, y, z))
-        s.add_clause(negative_clause(2, x, y, z)) 
-        s.add_clause(negative_clause(3, x, y, z)) 
-
-    sol2 = solve_equation(2)
-
-    for i in range(len(sol2)):
-        x = sol2[i][0]
-        y = sol2[i][1]
-        z = sol2[i][2]
-
-        s.add_clause(negative_clause(1, x, y, z))
-        s.add_clause(negative_clause(2, x, y, z)) 
-        s.add_clause(negative_clause(3, x, y, z))
-
-    neg_end = time.time()
-    neg_time += (neg_end - neg_start)
-
-    # generate optional clauses for n = 1, 2
-    s.add_clause(optional_clause(1, 1)) 
-    s.add_clause(optional_clause(2, 1))
-    s.add_clause(optional_clause(3, 1)) 
-
-    s.add_clause(optional_clause(1, 2))
-    s.add_clause(optional_clause(2, 2))
-    s.add_clause(optional_clause(3, 2)) 
 
     while True:
 
@@ -248,17 +204,15 @@ with Solver(use_timer = True) as s:
             y = equation_solutions[i][1]
             z = equation_solutions[i][2]
 
-            s.add_clause(negative_clause(1, x, y, z))
-            s.add_clause(negative_clause(2, x, y, z)) 
-            s.add_clause(negative_clause(3, x, y, z)) 
+            for j in range(1, k + 1):
+                s.add_clause(negative_clause(j, x, y, z))
 
         neg_end = time.time()
         neg_time += (neg_end - neg_start)
 
         # generate optional clauses
-        s.add_clause(optional_clause(1, n)) 
-        s.add_clause(optional_clause(2, n))
-        s.add_clause(optional_clause(3, n)) 
+        for i in range(1, k + 1):
+            s.add_clause(optional_clause(i, n))
 
         result = s.solve()
         end = time.time()
@@ -271,8 +225,8 @@ with Solver(use_timer = True) as s:
         # monochromatic solution found    
         else:
             print("R = %d" % (n))
-            print("SAT Time: %.2f seconds" % s.time_accum())
             print("Program Time: %.2f seconds" % (end - start))
+            print("SAT Time: %.2f seconds" % s.time_accum())
             print("Negative Clause Time: %.2f seconds" % neg_time)
             break
 
