@@ -1,4 +1,4 @@
-# original runtimes (table 1)
+# old runtimes (table 1)
 
 a	b	c	R	SAT (s)	Program (s)
 ---------------------------------------------------
@@ -228,7 +228,7 @@ a	b	c	R	SAT (s)	Program (s)
 15	-15	14	3571	1.33	6.16
 15	-15	15	14	0	0
 
-# original runtimes (table 9)
+# old runtimes (table 9)
 
 a	b	c	R	SAT (s)	Program (s) NegClause (s)
 -------------------------------------------------
