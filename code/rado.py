@@ -1,10 +1,10 @@
-# print
+# multiple colours, three terms
 
 from pysat.solvers import Solver
 import math
 import time
 
-k = 5 # number of colours
+k = 4 # number of colours
 n = 1 # counter
 
 # equation: ax + by = cz
@@ -116,6 +116,15 @@ def diophantine_solutions(a, b, c):
 # return list of x, y, z values that satisfy ax + by = cz
 def solve_equation(n):
     solutions = []
+
+    """
+    old:
+    x = n
+    for y in range(1, n + 1):
+        z = (a*x + b*y) // c
+        if a*x + b*y == c*z and 1 <= z and z <= n:
+            solutions.append((x, y, z))
+    """
     
     x = n
     sols = diophantine_solutions(-b, c, a*n)
@@ -219,6 +228,8 @@ with Solver(use_timer = True) as s:
         result = s.solve()
         end = time.time()
 
+        f = open("runtimes.txt", "a")
+
         # no monochromatic solution found
         if result:
             cols = toWord(s.get_model())
@@ -226,10 +237,14 @@ with Solver(use_timer = True) as s:
 
         # monochromatic solution found    
         else:
+            f.write("%d\t%d\t%d\t%d\t%.2f\t%.2f\t%.2f\n" % (a, b, c, n, s.time_accum(), end - start, neg_time))
+            f.close()
+
             print("R = %d" % (n))
             print("Program Time: %.2f seconds" % (end - start))
             print("SAT Time: %.2f seconds" % s.time_accum())
             print("Negative Clause Time: %.2f seconds" % neg_time)
+
             break
 
         n += 1
