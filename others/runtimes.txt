@@ -294,6 +294,8 @@ a	b	c	R	SAT (s)	Program (s) NegClauses (s)
 6	6	19	6726	12.41	19.37	3.61
 6	6	20	1125	0.18	0.49	0.20 * (mistake)
 
+* Table 6 Mistake (6, 6, 4)
+
 # new runtimes (table 10)
 
 a	b	c	R	SAT (s)	Program (s) NegClauses (s)
