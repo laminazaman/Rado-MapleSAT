@@ -1,3 +1,5 @@
+# two colours
+
 from pysat.solvers import Solver
 
 k = 2 # colours
