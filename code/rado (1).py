@@ -1,18 +1,20 @@
-# file
+# multiple colours and terms
 
 from pysat.solvers import Solver
 import math
 import time
 
-k = 4 # number of colours
+k = 3 # number of colours
+m = 3 # number of terms
 n = 1 # counter
 
-# equation: ax + by = cz
+# equation: a_0 x_0 + ... + a_n x_n = 0
+a = [] # coefficients
+x = [0, 0, 0] # terms
 
 # take constants a, b, and c as input
-a = int(input())
-b = int(input())
-c = int(input())
+for i in range(m):
+    a.append(int(input()))
 
 start = time.time()
 neg_time = 0
@@ -43,12 +45,10 @@ def positive_clause(pos):
     return clause
 
 # three specified positions don't form a monochromatic solution
-def negative_clause(col, x, y, z):
+def negative_clause(col, x):
     clause = []
-    clause.append(mapped_variable(col, x))
-    clause.append(mapped_variable(col, y))
-    clause.append(mapped_variable(col, z))
-    clause = [-i for i in clause]
+    for i in range(m):
+        clause.append(-1 * mapped_variable(col, x[i]))
     return clause
 
 # one position can't be a specified colour
@@ -56,13 +56,12 @@ def optional_clause(col, pos):
     clause = []
     for i in range(1, k + 1):
         if i != col:
-            clause.append(mapped_variable(i, pos))
-    clause = [-i for i in clause]
+            clause.append(-1 * mapped_variable(i, pos))
     return clause
 
 # extended Euclidean algorithm
-def eea(a, b):
-    r1, r2 = a, b
+def eea(a0, a1):
+    r1, r2 = a0, a1
     x1, x2 = 1, 0
     y1, y2 = 0, 1
 
@@ -74,7 +73,7 @@ def eea(a, b):
 
     return x1, y1, r1
 
-# return list of x, y, z values that satisfy ax + by = c
+# return list of x, y values that satisfy ax + by = c
 def diophantine_solutions(a, b, c):
     x0, y0, gcd = eea(abs(a), abs(b))
     sols = []
@@ -113,34 +112,34 @@ def diophantine_solutions(a, b, c):
 
     return sols
 
-# return list of x, y, z values that satisfy ax + by = cz
+# return list of values that satisfy equation
 def solve_equation(n):
     solutions = []
     
-    x = n
-    sols = diophantine_solutions(-b, c, a*n)
+    x[0] = n
+    sols = diophantine_solutions(-a[1], -a[2], a[0] * n)
     for sol in sols:
-        y = sol[0]
-        z = sol[1]
-        if a*x + b*y == c*z and 1 <= y and y <= n and 1 <= z and z <= n:
-            solutions.append((x, y, z))
+        x[1] = sol[0]
+        x[2] = sol[1]
+        if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] == 0 and 1 <= x[1] and x[1] <= n and 1 <= x[2] and x[2] <= n:
+            solutions.append((x[0], x[1], x[2]))
 
-    if a != b:
-        y = n
-        sols = diophantine_solutions(-a, c, b*n)
+    if a[0] != a[1]:
+        x[1] = n
+        sols = diophantine_solutions(-a[0], -a[2], a[1] * n)
         for sol in sols:
-            x = sol[0]
-            z = sol[1]
-            if a*x + b*y == c*z and 1 <= x and x <= n and 1 <= z and z <= n:
-                solutions.append((x, y, z))
+            x[0] = sol[0]
+            x[2] = sol[1]
+            if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] == 0 and 1 <= x[0] and x[0] <= n and 1 <= x[2] and x[2] <= n:
+                solutions.append((x[0], x[1], x[2]))
 
-    z = n
-    sols = diophantine_solutions(a, b, c*n)
+    x[2] = n
+    sols = diophantine_solutions(a[0], a[1], -a[2] * n)
     for sol in sols:
-        x = sol[0]
-        y = sol[1]
-        if a*x + b*y == c*z and 1 <= x and x <= n and 1 <= y and y <= n:
-            solutions.append((x, y, z))
+        x[0] = sol[0]
+        x[1] = sol[1]
+        if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] == 0 and 1 <= x[0] and x[0] <= n and 1 <= x[1] and x[1] <= n:
+            solutions.append((x[0], x[1], x[2]))
 
     return solutions
 
@@ -149,11 +148,10 @@ def check(cols, n):
     equation_solutions = solve_equation(n)
 
     for i in range(len(equation_solutions)):
-        x = equation_solutions[i][0]
-        y = equation_solutions[i][1]
-        z = equation_solutions[i][2]
+        for j in range(m):
+            x[j] = equation_solutions[i][j]
 
-        if cols[x - 1] == cols[y - 1] and cols[y - 1] == cols[z - 1]:
+        if cols[x[0] - 1] == cols[x[1] - 1] and cols[x[1] - 1] == cols[x[2] - 1]:
             return "Monochromatic Solution Found"
     
     return ""
@@ -169,13 +167,13 @@ def toWord(model):
 # implement exact formulas for families of 3-colour Rado numbers
 # Theorem 1.2 from ISAAC paper
 def theorems():
-    if a == 1 and b == -1 and c >= 1: # eqn: x - y = (m - 2)z
-        m = c + 2
-        return m**3 - m**2 - m - 1
-    elif a == -b and c == a - 1 and a >= 3: # eqn: a(x - y) = (a - 1)z
-        return a**3 + (a - 1)**2
-    elif a == -b and c >= 1 and a >= c + 2 and math.gcd(a, c) == 1: # eqn: a(x - y) = bz
-        return a**3
+    if a[0] == 1 and a[1] == -1 and -a[2] >= 1: # eqn: x - y = (m - 2)z
+        m = -a[2] + 2
+        return m ** 3 - m ** 2 - m - 1
+    elif a[0] == -a[1] and -a[2] == a[0] - 1 and a[0] >= 3: # eqn: a(x - y) = (a - 1)z
+        return a[0] ** 3 + (a[0] - 1) ** 2
+    elif a[0] == -a[1] and -a[2] >= 1 and a[0] >= -a[2] + 2 and math.gcd(a[0], -a[2]) == 1: # eqn: a(x - y) = bz
+        return a[0] ** 3
     else:
         return 0
     
@@ -197,17 +195,16 @@ with Solver(use_timer = True) as s:
 
         neg_start = time.time()
 
-        # list of x, y, z values that satisfy ax + by = cz
+        # list of values that satisfy equation
         equation_solutions = solve_equation(n)
 
         # generate negative clauses
         for i in range(len(equation_solutions)):
-            x = equation_solutions[i][0]
-            y = equation_solutions[i][1]
-            z = equation_solutions[i][2]
+            for j in range(m):
+                x[j] = equation_solutions[i][j]
 
             for j in range(1, k + 1):
-                s.add_clause(negative_clause(j, x, y, z))
+                s.add_clause(negative_clause(j, x))
 
         neg_end = time.time()
         neg_time += (neg_end - neg_start)
@@ -219,16 +216,17 @@ with Solver(use_timer = True) as s:
         result = s.solve()
         end = time.time()
 
-        f = open("runtimes.txt", "a")
-
         # no monochromatic solution found
         if result:
             cols = toWord(s.get_model())
+            print("R > %d" % (n), cols)
 
         # monochromatic solution found    
         else:
-            f.write("%d\t%d\t%d\t%d\t%.2f\t%.2f\t%.2f\n" % (a, b, c, n, s.time_accum(), end - start, neg_time))
-            f.close()
+            print("R = %d" % (n))
+            print("Program Time: %.2f seconds" % (end - start))
+            print("SAT Time: %.2f seconds" % s.time_accum())
+            print("Negative Clause Time: %.2f seconds" % neg_time)
             break
 
         n += 1
