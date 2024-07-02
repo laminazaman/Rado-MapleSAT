@@ -1,0 +1,10 @@
+To-Do:
+
+Exponents
+Check()
+Table 10
+Coefficient Validation
+Terms
+Theorems
+Parallelize
+ISAAC Paper Mistakes
