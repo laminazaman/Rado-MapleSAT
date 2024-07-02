@@ -1,4 +1,4 @@
-# original code (print)
+# old code (print)
 
 from pysat.solvers import Solver
 import math
