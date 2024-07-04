@@ -96,26 +96,39 @@ m_1m_2-m_2-1, & \text{if $4 \leq m_1 \leq m_2$.}
 \item [-] Ahmed and Schaal \cite{as2015} computed several exact values and showed the general lower bound, for $4 \leq m_1 \leq m_2 \leq m_3$, $$S(3; m_1, m_2, m_3) \geq m_3m_2m_1 - m_3m_2 - m_3 - 1,$$
 and conjectured for exactness.
 
-\item [-] Boza et al. \cite{boza2019} showed, for $m \geq 4$, $$S(3, m) = m^3-m^2-m-1.$$
+\item [-] Boza et al. \cite{boza2019} proved Ahmed and Schaal's conjecture, for the case $m_1=m_2=m_3=m$ with $m \geq 4$, $$S(3, m) = m^3-m^2-m-1.$$
 
 \item [-] For different variations, results,
-and references, see Bialostocki and Schaal \cite{bs2000}, Fredricksen and Sweet \cite{fs2000}, Landman and Robertson \cite{lr2010}, Martinelli and Schaal \cite{ms2007}, Schaal and Snevily \cite{ss2008}, K\'ezdy et. al \cite{kezdy2009}, and Ahmed et al.
+and references, see Bialostocki and Schaal \cite{bs2000}, Fredricksen and Sweet \cite{fs2000}, Landman and Robertson \cite{lr2010}, Schaal and Snevily \cite{ss2008}, K\'ezdy et. al \cite{kezdy2009}, and Ahmed et al.
 \cite{aems2013, abrs2023a, abrs2023b}.
 \end{itemize}
 
 \noindent
-For the equation $\sum_{i=1}^{m-1}x_i+c=x_m$ with $c\geq 0$, the $k$-color Rado numbers are often denoted by $R_k(m,c)$. The following results are known:
+For the non-homogeneous equation $\sum_{i=1}^{m-1}x_i+c=x_m$ with $c\geq 0$, the $k$-color Rado numbers are often denoted by $R_k(m,c)$. The following results are known:
 \begin{itemize}
+\item [-] In Schaal \cite{schaal1993} and Martinelli and Schaal \cite{ms2007}), the authors credited the following result to Burr and Loo:
+\begin{eqnarray*}
+R_2(3,c) &=& \left\{
+\begin{array}{ll}
+4c+5, & \text{if $c \geq 0$};\\
+c-\lceil{c\over 5}\rceil+1, & \text{otherwise}.
+\end{array}
+\right.
+\end{eqnarray*}
+
 \item [-] Schaal \cite{schaal1993} showed, for $c\geq 0$:
 \begin{eqnarray*}
 R_2(m,c) &=& \left\{
 \begin{array}{ll}
-\infty & \text{$m$ is even and $c$ is odd};\\
-m^2+(c-1)(m+1) & \text{otherwise}.
+\infty, & \text{if $m$ is even and $c$ is odd};\\
+m^2+(c-1)(m+1), & \text{otherwise}.
 \end{array}
 \right.
 \end{eqnarray*}
 \item [-] Schaal \cite{schaal1995} showed, for $c\geq 0$, $R_3(3, c) = 13c+14.$
+\item [-] Myers \cite{myers2015} showed (also providing credits to Schaal \cite{schaal1995}), for $c\geq 2$,
+$$R_4(3, c) \geq 40c+41.$$
+The known exact values of $R_4(3, c)$ for $c\geq 0$ are: $45$, $83$, $121$, $161$, $201$, $241$, $281$, and $321$. Myers also conjectured for $c\geq 2$, $R_4(3, c) = 40c+41.$
 \end{itemize} 
 
 \todo{
@@ -208,6 +221,9 @@ Later we make some conjectures from the computed values...
 
 \bibitem{boza2019} L. Boza, J. M. Mar´ın, M. P. Revuelta, and M. I. Sanz. 3-color Schur numbers. \emph{Discrete Appl. Math.}, \textbf{263} (2019) 59--68.
 
+\bibitem{chang2022} Y. Chang, J. A. De Loera, W. J. Wesley, \emph{ISAAC},  (2022), Villeneuve-d'Ascq, France.
+
+
 \bibitem{fs2000} H. Fredricksen and M. M. Sweet, Symmetric Sum-Free Partitions and Lower Bounds for Schur Numbers, \emph{Electron. J. Combin.}, \textbf{7} (2000), R32, 9 pp.
 
 \bibitem{heules5} M. J. H. Heule, Schur number five. \emph{Proceedings of AAAI-18},  (2018) 6598--6606.
@@ -218,6 +234,9 @@ Later we make some conjectures from the computed values...
 American Mathematical Society, Providence, Second Ed., 2010.
 
 \bibitem{ms2007}  B. Martinelli, D. Schaal, On generalized Schur numbers for $x_1 + x_2 + c = kx_3$, \emph{Ars Combin.}, \textbf{85} (2007), 33–42.
+
+\bibitem{myers2015} Kellen Myers. 2015. Computational advances in Rado numbers. ProQuest LLC, Ann Arbor, MI. 133 pages. Thesis (Ph.D.)–Rutgers The State University of New
+Jersey - New Brunswick.
 
 \bibitem{rado1933} R. Rado, Studien zur Kombinatorik, 
 \emph{Math Zeit}, \textbf{36} (1933), 242--280.
@@ -233,7 +252,6 @@ American Mathematical Society, Providence, Second Ed., 2010.
 
 \bibitem{schur} I. Schur. Uber die Kongruenz $x^m + y^m \equiv z^m \pmod{p}$. \emph{Jahresber. Deutsch. Math.-Verin.}, \textrm{25} (1916), 114--116.
 
-\bibitem{chang2022} Y. Chang, J. A. De Loera, W. J. Wesley, \emph{ISAAC}, \textbf{?} (2022), 3--6.
 
 \end{thebibliography}
 
