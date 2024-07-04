@@ -1,4 +1,4 @@
-# two colours
+# two colours, three terms
 
 from pysat.solvers import Solver
 
