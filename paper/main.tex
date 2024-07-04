@@ -44,32 +44,50 @@
 Given $a,b \in {\mathbb Z}$, let $[a,b]$ denote the interval $\set{x: a\leq x\leq b}$. 
 Given a positive integer $k\geq 2$, a system of linear equations ${\cal L}$ is \emph{$k$-regular} if and only if there exists a positive integer $n$ such that for every $k$-coloring of 
 $[1,n]$, there exists a monochromatic solution to the system ${\cal L}$.
-A system ${\cal L}$ is \emph{regular} if and only if it is $k$-regular for every integer $k\geq 2$. Rado \cite{rado1933} proved the following:
+A system ${\cal L}$ is \emph{regular} if and only if it is $k$-regular for every integer $k\geq 2$. The following theorem by Rado \cite{rado1933} gives necessary and sufficient conditions for when a linear equation is regular:
 
 \begin{theorem}[Rado \cite{rado1933}]\label{th-rado}
-Given $a_1, a_2, \ldots, a_m \in {\mathbb Z}-\set{0}$ and $c \in {\mathbb Z}$, let ${\cal E}(c)$
+Given $a_1, a_2, \ldots, a_m \in {\mathbb Z}-\set{0}$ and $c \in {\mathbb Z}$, let ${\cal E}(m,c)$
 represent the equation $\sum_{i=1}^ma_ix_i=c,$
 and let $s=\sum_{i=1}^ma_i$. Then,
 \begin{itemize}
-\item [$(i)$] ${\cal E}(0)$ is regular if and only if there 
+\item [$(i)$] ${\cal E}(m,0)$ is regular if and only if there 
 exists a nonempty set $D\subseteq [1,m]$ such that
 $\sum_{d\in D}a_d=0$.
-\item [$(ii)$] ${\cal E}(c)$ is regular if and only if one 
+\item [$(ii)$] ${\cal E}(m,c)$ is regular if and only if one 
 of the following two conditions holds:
 \begin{itemize}
 \item [$(a)$] ${c\over s}\in {\mathbb Z}^+$;
-$(b)$ ${c\over s}\in {\mathbb Z}^-$ and ${\cal E}(0)$ is regular.
+$(b)$ ${c\over s}\in {\mathbb Z}^-$ and ${\cal E}(m,0)$ is regular.
 \end{itemize}
 \end{itemize}
 \end{theorem}
 
-The least positive integer, if exists, satisfying Rado's theorem is referred to as the 
-\emph{Rado number} for a given system of equations.
-For a single linear equation ${\cal E}(c)$, the $k$-color Rado number is represented by $R_k({\cal E}(c))$. Theorem \ref{th-rado} ($(i)$) generalizes Schur's theorem \cite{schur} that concerns the regular linear equation 
-$\sum_{i=1}^{m-1}x_i=x_m$. The least positive integer satisfying the generalized Schur theorem is referred to as \emph{the generalized Schur number} (for some recent results, see \cite{as2015}). 
-The Rado number for the equation
- $x_1+x_2+\cdots+x_{m-1}+c=x_m$ with $c\geq 0$ is 
- denoted by $R_k(m,c)$. 
+The largest positive integer $k$ for which a linear equation ${\cal E}(m,c)$ is $k$-regular,  
+is called \emph{the degree of regularity} of ${\cal E}(m,c)$, denoted $dor({\cal E}(m,c))$.
+We set $dor({\cal E}(m,c)) := \infty$ if ${\cal E}(m,c)$ is regular.
+For a given linear equation ${\cal E}(m,c)$ and a positive integer $k$, the $k$-color
+\emph{Rado number} $R_k({\cal E}(m,c))$ is defined as the smallest positive integer
+$N$ such that the equation ${\cal E}(m,c)$ is $k$-regular. Also,
+$R_k({\cal E}(m,c))=\infty$ if there is a $k$-coloring of ${\mathbb N}$ with no monochromatic solution to ${\cal E}(m,c)$. Note that non-regular equations may have finite Rado numbers for small $k$. 
+
+Rado's work is a generalization of a well-known earlier result provided by Schur \cite{schur} known as
+\emph{Schur's theorem}, which states that for $k\geq 1$, there is a positive integer $n$
+such that every $k$-coloring of $[1,n]$ induces a monochromatic solution to the regular linear equation $x+y=z$. The \emph{Schur number} $S(k)$ is the smallest positive integer with this property. It is immensely difficult to compute the exact values of $S(k)$ and only recently (in 2018) $S(5)$ was computed by Heule \cite{heules5} with a major computational effort. Theorem \ref{th-rado} ($(i)$) generalizes Schur's theorem \cite{schur} that concerns the regular linear equation 
+$\sum_{i=1}^{m-1}x_i=x_m$ with $m\geq 3$. 
+For $k\geq 3$, $1\leq i\leq k$, and $m_i \geq 3$, the \emph{generalized Schur number} 
+$S(k; m_1, m_2, \ldots, m_k)$ is the least positive integer $n$ such that for every 
+$k$-coloring of $[1,m]$, there is an $i\in [1,k]$ such that there exists a solution to 
+${\cal E}(m_i, 0)$ that is monochromatic in color $i$. The \emph{generalized diagonal Schur numbers} $S(k,m)$ equals $S(k; m_1, m_2, \ldots, m_k)$ with $m_1=m_2=\cdots=m_k=m$. Otherwise, $S(k; m_1, m_2, \ldots, m_k)$ is called
+\emph{generalized off-diagonal Schur numbers}. For some recent results, see Ahmed and Schaal \cite{as2015}.  TDB: Many more refs to be added...
+
+\todo{
+Start talking about results on various equations...
+
+}
+
+
+
 
 More Introductory materials \todo{To be added}
 
@@ -164,13 +182,15 @@ Later we make some conjectures from the computed values...
 \bibitem{as2015} T. Ahmed, D. J. Schaal, On Generalized Schur Numbers,
 \emph{Experimental Mathematics}, \textbf{25 (2)} (2016), 213--218.
 
+\bibitem{heules5} M. J. H. Heule, Schur number five. \emph{Proceedings of AAAI-18},  (2018) 6598--6606.
+
+\bibitem{rado1933} R. Rado, Studien zur Kombinatorik, 
+\emph{Math Zeit}, \textbf{36} (1933), 242--280.
+
 \bibitem{schaal1993} \textrm{D. Schaal}, On generalized Schur numbers, \emph{Congr. Numer.}, \textbf{98} (1993), 178--187.
 
 \bibitem{schaal1995} \textrm{D. Schaal}, A Family of 3-Color Rado Numbers, \emph{Congr. Numer.}, \textbf{111} (1995), 150--160.
 
-
-\bibitem{rado1933} R. Rado, Studien zur Kombinatorik, 
-\emph{Math Zeit}, \textbf{36} (1933), 242--280.
 
 \bibitem{schur} I. Schur. Uber die Kongruenz $x^m + y^m \equiv z^m \pmod{p}$. \emph{Jahresber. Deutsch. Math.-Verin.}, \textrm{25} (1916), 114--116.
 
