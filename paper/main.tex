@@ -71,6 +71,7 @@ For a given linear equation ${\cal E}(m,c)$ and a positive integer $k$, the $k$-
 $N$ such that the equation ${\cal E}(m,c)$ is $k$-regular. Also,
 $R_k({\cal E}(m,c))=\infty$ if there is a $k$-coloring of ${\mathbb N}$ with no monochromatic solution to ${\cal E}(m,c)$. Note that non-regular equations may have finite Rado numbers for small $k$. 
 
+\subsection{Schur's theorem and Schur numbers}
 Rado's work is a generalization of a well-known earlier result provided by Schur \cite{schur} known as
 \emph{Schur's theorem}, which states that for $k\geq 1$, there is a positive integer $n$
 such that every $k$-coloring of $[1,n]$ induces a monochromatic solution to the regular linear equation $x+y=z$. The \emph{Schur number} $S(k)$ is the smallest positive integer with this property. It is immensely difficult to compute the exact values of $S(k)$ and only recently (in 2018) Heule \cite{heules5} computed the exact value of $S(5)$ with a major computational effort. Theorem \ref{th-rado} ($(i)$) generalizes Schur's theorem \cite{schur} that concerns the regular linear equation 
@@ -103,6 +104,7 @@ and references, see Bialostocki and Schaal \cite{bs2000}, Fredricksen and Sweet 
 \cite{aems2013, abrs2023a, abrs2023b}.
 \end{itemize}
 
+\subsection{Generalizations for linear homogeneous equations}
 \noindent
 The following two results are considered as some of the strongest generalizations of 
 Beutelspacher and Brestovansky \cite{bb1982}:
@@ -115,8 +117,10 @@ $$R_2\left(\sum_{i=1}^{m-1}a_ix_i=x_m\right)=a_1b^2+(2a_1^2+1)b+a_1^3.$$
 $$R_2\left(\sum_{i=1}^{m-1}x_i=ax_m\right)=\left\lceil{m-1\over a}\left\lceil{m-1 \over a}\right\rceil\right\rceil.$$
 \end{itemize}
 
+\todo{More to add...}
 
 
+\subsection{Known results for linear non-homogeneous equations}
 \noindent
 For the non-homogeneous equation $\sum_{i=1}^{m-1}x_i+c=x_m$ with $c\geq 0$, the $k$-color Rado numbers are often denoted by $R_k(m,c)$. The following results are known:
 \begin{itemize}
@@ -142,11 +146,10 @@ m^2+(c-1)(m+1), & \text{otherwise}.
 \item [-] Schaal \cite{schaal1995} showed, for $c\geq 0$, $R_3(3, c) = 13c+14.$
 \item [-] Myers \cite{myers2015} showed (providing credits to Schaal \cite{schaal1995}) for $k\geq 1$: $$R_k(3, c) \geq (3^k-1)(c+1)/2 + 1.$$
  
-\item [-] Aligning to results for $k=2,3$, Myers \cite{myers2015} showed (also providing credits to Schaal \cite{schaal1995}), for $c\geq 2$,
+\item [-] Aligning with results for $k=2,3$, Myers \cite{myers2015} showed (also providing credits to Schaal \cite{schaal1995}), for $c\geq 2$,
 $$R_4(3, c) \geq 40c+41.$$
 The known exact values of $R_4(3, c)$ for $c\geq 0$ are: $45$, $83$, $121$, $161$, $201$, $241$, $281$, and $321$. Myers also conjectured for $c\geq 2$, $R_4(3, c) = 40c+41.$
 \end{itemize} 
-
 
 More Introductory materials \todo{To be added}
 
