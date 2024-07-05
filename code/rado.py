@@ -4,7 +4,7 @@ from pysat.solvers import Solver
 import math
 import time
 
-k = 4 # number of colours
+k = 3 # number of colours
 n = 1 # counter
 
 # equation: ax + by = cz
