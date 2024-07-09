@@ -3,6 +3,7 @@
 from pysat.solvers import Solver
 import math
 import time
+import itertools
 
 k = 3 # number of colours
 n = 1 # counter
@@ -153,6 +154,47 @@ def solve_equation(n):
 
     return solutions
 
+# an equation is regular iff there exists a nonempty subset of the coefficients that sums to 0
+# Theorem 1.1 (i)
+def regular(coeffs):
+    for i in range(1, len(coeffs) + 1):
+        for subset in itertools.combinations(coeffs, i):
+            if sum(subset) == 0:
+                return True
+    return False
+
+# implement exact formulas for families of 3-colour Rado numbers
+# Theorem 1.2 from ISAAC paper
+def theorems():
+    if a == 1 and b == -1 and c >= 1: # eqn: x - y = (m - 2)z
+        m = c + 2
+        return m**3 - m**2 - m - 1
+    elif a == -b and c == a - 1 and a >= 3: # eqn: a(x - y) = (a - 1)z
+        return a**3 + (a - 1)**2
+    elif a == -b and c >= 1 and a >= c + 2 and math.gcd(a, c) == 1: # eqn: a(x - y) = bz
+        return a**3
+    else:
+        return 0
+
+# converts model to RGB string
+def toWord(model):
+    model = [m for m in model if m > 0]
+    cols = []
+    
+    current = model[0] % k
+    count = 1
+
+    for i in range (1, len(model)):
+        if model[i] % k == current:
+            count += 1
+        else:
+            cols.append(str(current) + "^" + str(count))
+            current = model[i] % k
+            count = 1
+
+    cols.append(str(current) + "^" + str(count))
+    return " + ".join(cols)
+
 # consistency checking
 def check(cols, n):
     equation_solutions = solve_equation(n)
@@ -167,35 +209,17 @@ def check(cols, n):
     
     return ""
 
-# converts model to RGB string
-def toWord(model):
-    cols = ""
-    for m in model:
-        if m > 0:
-            cols += str(m % k)
-    return cols
+# check regularity of equation
+if regular(a) == False:
+    print("Not Regular")
+    exit(1)
 
-# implement exact formulas for families of 3-colour Rado numbers
-# Theorem 1.2 from ISAAC paper
-def theorems():
-    if a == 1 and b == -1 and c >= 1: # eqn: x - y = (m - 2)z
-        m = c + 2
-        return m**3 - m**2 - m - 1
-    elif a == -b and c == a - 1 and a >= 3: # eqn: a(x - y) = (a - 1)z
-        return a**3 + (a - 1)**2
-    elif a == -b and c >= 1 and a >= c + 2 and math.gcd(a, c) == 1: # eqn: a(x - y) = bz
-        return a**3
-    else:
-        return 0
-    
-"""
 # check that a theorem can be applied, output results
 if theorems():
     end = time.time() #end timer
     print("R = %d" % (theorems()))
     print("Program Time: %.2f seconds" % (end - start))
     exit(1)
-"""
 
 with Solver(use_timer = True) as s:
 

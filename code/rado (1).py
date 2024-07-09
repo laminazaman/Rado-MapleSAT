@@ -1,20 +1,18 @@
-# multiple colours and terms
+# multiple colours, multiple terms
 
 from pysat.solvers import Solver
 import math
 import time
+import itertools
 
 k = 3 # number of colours
-m = 3 # number of terms
+m = 4 # number of terms
 n = 1 # counter
 
-# equation: a_0 x_0 + ... + a_n x_n = 0
-a = [] # coefficients
-x = [0, 0, 0] # terms
-
-# take constants a, b, and c as input
-for i in range(m):
-    a.append(int(input()))
+# equation: a_0 x_0 + ... + a_m x_m + c = 0
+a = [1, 1, 1, -1] # coefficients
+x = [0, 0, 0, 0] # terms
+c = 0 # constant
 
 start = time.time()
 neg_time = 0
@@ -115,33 +113,77 @@ def diophantine_solutions(a, b, c):
 # return list of values that satisfy equation
 def solve_equation(n):
     solutions = []
-    
-    x[0] = n
-    sols = diophantine_solutions(-a[1], -a[2], a[0] * n)
-    for sol in sols:
-        x[1] = sol[0]
-        x[2] = sol[1]
-        if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] == 0 and 1 <= x[1] and x[1] <= n and 1 <= x[2] and x[2] <= n:
-            solutions.append((x[0], x[1], x[2]))
 
-    if a[0] != a[1]:
-        x[1] = n
-        sols = diophantine_solutions(-a[0], -a[2], a[1] * n)
-        for sol in sols:
-            x[0] = sol[0]
-            x[2] = sol[1]
-            if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] == 0 and 1 <= x[0] and x[0] <= n and 1 <= x[2] and x[2] <= n:
-                solutions.append((x[0], x[1], x[2]))
+    x[0] = n
+    for x[1] in range(1, n + 1):
+        for x[2] in range(1, n + 1):
+            x[3] = (a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c) // -a[3]
+            if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + a[3] * x[3] + c == 0 and 1 <= x[3] and x[3] <= n:
+                solutions.append((x[0], x[1], x[2], x[3]))
+
+    x[1] = n
+    for x[0] in range(1, n + 1):
+        for x[2] in range(1, n + 1):
+            x[3] = (a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c) // -a[3]
+            if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + a[3] * x[3] + c == 0 and 1 <= x[3] and x[3] <= n:
+                solutions.append((x[0], x[1], x[2], x[3]))
 
     x[2] = n
-    sols = diophantine_solutions(a[0], a[1], -a[2] * n)
-    for sol in sols:
-        x[0] = sol[0]
-        x[1] = sol[1]
-        if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] == 0 and 1 <= x[0] and x[0] <= n and 1 <= x[1] and x[1] <= n:
-            solutions.append((x[0], x[1], x[2]))
+    for x[0] in range(1, n + 1):
+        for x[1] in range(1, n + 1):
+            x[3] = (a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c) // -a[3]
+            if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + a[3] * x[3] + c == 0 and 1 <= x[3] and x[3] <= n:
+                solutions.append((x[0], x[1], x[2], x[3]))
+
+    x[3] = n
+    for x[0] in range(1, n + 1):
+        for x[1] in range(1, n + 1):
+            x[2] = (a[0] * x[0] + a[1] * x[1] + a[3] * x[3] + c) // -a[2]
+            if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + a[3] * x[3] + c == 0 and 1 <= x[2] and x[2] <= n:
+                solutions.append((x[0], x[1], x[2], x[3]))
 
     return solutions
+
+# an equation is regular iff there exists a nonempty subset of the coefficients that sums to 0
+# Theorem 1.1 (i)
+def regular(coeffs):
+    for i in range(1, len(coeffs) + 1):
+        for subset in itertools.combinations(coeffs, i):
+            if sum(subset) == 0:
+                return True
+    return False
+
+# implement exact formulas for families of 3-colour Rado numbers
+# Theorem 1.2 from ISAAC paper
+def theorems():
+    if a[0] == 1 and a[1] == -1 and -a[2] >= 1: # eqn: x - y = (m - 2)z
+        m = -a[2] + 2
+        return m ** 3 - m ** 2 - m - 1
+    elif a[0] == -a[1] and -a[2] == a[0] - 1 and a[0] >= 3: # eqn: a(x - y) = (a - 1)z
+        return a[0] ** 3 + (a[0] - 1) ** 2
+    elif a[0] == -a[1] and -a[2] >= 1 and a[0] >= -a[2] + 2 and math.gcd(a[0], -a[2]) == 1: # eqn: a(x - y) = bz
+        return a[0] ** 3
+    else:
+        return 0
+
+# converts model to RGB string
+def toWord(model):
+    model = [m for m in model if m > 0]
+    cols = []
+    
+    current = model[0] % k
+    count = 1
+
+    for i in range (1, len(model)):
+        if model[i] % k == current:
+            count += 1
+        else:
+            cols.append(str(current) + "^" + str(count))
+            current = model[i] % k
+            count = 1
+
+    cols.append(str(current) + "^" + str(count))
+    return " + ".join(cols)
 
 # consistency checking
 def check(cols, n):
@@ -156,35 +198,17 @@ def check(cols, n):
     
     return ""
 
-# converts model to RGB string
-def toWord(model):
-    cols = ""
-    for m in model:
-        if m > 0:
-            cols += str(m % k)
-    return cols
-
-# implement exact formulas for families of 3-colour Rado numbers
-# Theorem 1.2 from ISAAC paper
-def theorems():
-    if a[0] == 1 and a[1] == -1 and -a[2] >= 1: # eqn: x - y = (m - 2)z
-        m = -a[2] + 2
-        return m ** 3 - m ** 2 - m - 1
-    elif a[0] == -a[1] and -a[2] == a[0] - 1 and a[0] >= 3: # eqn: a(x - y) = (a - 1)z
-        return a[0] ** 3 + (a[0] - 1) ** 2
-    elif a[0] == -a[1] and -a[2] >= 1 and a[0] >= -a[2] + 2 and math.gcd(a[0], -a[2]) == 1: # eqn: a(x - y) = bz
-        return a[0] ** 3
-    else:
-        return 0
+# check regularity of equation
+if regular(a) == False:
+    print("Not Regular")
+    exit(1)
     
-"""
 # check that a theorem can be applied, output results
 if theorems():
     end = time.time() #end timer
     print("R = %d" % (theorems()))
     print("Program Time: %.2f seconds" % (end - start))
     exit(1)
-"""
 
 with Solver(use_timer = True) as s:
 

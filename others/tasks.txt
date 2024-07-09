@@ -1,11 +1,6 @@
 To-Do:
 
 check()
-theorems()
 solve_equation()
-
-Exponents
-Table 10
-Coefficient Validation
 Parallelize
-Paper
+CPU Time
