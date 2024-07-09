@@ -144,7 +144,7 @@ def solve_equation(n):
 
     return solutions
 
-# an equation is regular iff there exists a nonempty subset of the coefficients that sums to 0
+# validate coefficients by checking regularity
 # Theorem 1.1 (i)
 def regular(coeffs):
     for i in range(1, len(coeffs) + 1):
@@ -198,7 +198,7 @@ def check(cols, n):
     
     return ""
 
-# check regularity of equation
+# validate coefficients by checking regularity
 if regular(a) == False:
     print("Not Regular")
     exit(1)
