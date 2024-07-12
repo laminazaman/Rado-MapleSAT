@@ -1,4 +1,4 @@
-# multiple colours, multiple terms
+# multiple colours, four terms
 
 from pysat.solvers import Solver
 import math
@@ -10,7 +10,7 @@ m = 4 # number of terms
 n = 1 # counter
 
 # equation: a_0 x_0 + ... + a_m x_m + c = 0
-a = [1, 1, 1, -1] # coefficients
+a = [1, 3, 6, -1] # coefficients
 x = [0, 0, 0, 0] # terms
 c = 0 # constant
 
@@ -201,14 +201,16 @@ def check(cols, n):
 # validate coefficients by checking regularity
 if regular(a) == False:
     print("Not Regular")
-    exit(1)
-    
+    # exit(1)
+
+"""
 # check that a theorem can be applied, output results
 if theorems():
     end = time.time() #end timer
     print("R = %d" % (theorems()))
     print("Program Time: %.2f seconds" % (end - start))
     exit(1)
+"""
 
 with Solver(use_timer = True) as s:
 
@@ -240,6 +242,8 @@ with Solver(use_timer = True) as s:
         result = s.solve()
         end = time.time()
 
+        f = open("runtimes.txt", "a")
+
         # no monochromatic solution found
         if result:
             cols = toWord(s.get_model())
@@ -247,10 +251,14 @@ with Solver(use_timer = True) as s:
 
         # monochromatic solution found    
         else:
+            f.write("%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%.2f\t%.2f\t%.2f\n" % (k, m, c, a[0], a[1], a[2], a[3], n, s.time_accum(), end - start, neg_time))
+            f.close()
+
             print("R = %d" % (n))
             print("Program Time: %.2f seconds" % (end - start))
             print("SAT Time: %.2f seconds" % s.time_accum())
             print("Negative Clause Time: %.2f seconds" % neg_time)
+
             break
 
         n += 1
