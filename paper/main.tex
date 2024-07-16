@@ -14,7 +14,7 @@
 
 
 \title{On some values and bounds of Rado numbers}
-\author{}
+\author{Tanbir Ahmed \and Curtis Bright \and Lamina Zaman}
 \date{July 2024}
 
 
@@ -122,8 +122,8 @@ $$R_2\left({\cal E}(m, 0; a_1, a_2,\ldots,a_{m-1},1)\right)=a_1b^2+(2a_1^2+1)b+a
 $$R_2\left({\cal E}(m,0; 1, 1, \ldots, 1, a)\right)=\left\lceil{m-1\over a}\left\lceil{m-1 \over a}\right\rceil\right\rceil.$$
 \end{itemize}
 
-\noindent
-%Let the linear equation $ax+by=cz$ be represented by ${\cal E}(a,b,c)$.
+
+\subsubsection{Known results for $k=3$ and $m=3$}
 Chang et al. \cite{chang2022} recently showed the following general results:
 \begin{itemize}
 \item [-] For $m\geq 3$, $$R_3({\cal E}(3, 0; 1, -1, m-2)) = m^3-m^2-m-1,$$
@@ -138,6 +138,13 @@ Chang et al. \cite{chang2022} also computed the following numerical results:
     \item \( R_3({\cal E}(3, 0;a, -a, b)) \) for \( 1 \leq a, b \leq 15 \).
     \item \( R_3({\cal E}(3, 0;a, a, b)) \) for \( 1 \leq a, b \leq 10 \).
     \item \( R_3({\cal E}(3, 0;a, b, c)) \) for \( 1 \leq a, b, c \leq 6 \).
+\end{enumerate}
+
+\subsubsection{Known results for $4=3$ and $m=3$}
+
+\noindent
+Chang et al. \cite{chang2022} also computed the following numerical results:
+\begin{enumerate}
     \item \( R_4({\cal E}(3, 0;1, -1, a)) \) for \( 1 \leq a \leq 4 \).
     \item \( R_4({\cal E}(3,0;a, -a, 1)) \) for \( 1 \leq a \leq 5 \).
 \end{enumerate}
@@ -167,8 +174,34 @@ m^2+(c-1)(m+1), & \text{otherwise}.
 \right.
 \end{eqnarray*}
 \item [-] Schaal \cite{schaal1995} showed, for $c\geq 0$, $R_3(3, c) = 13c+14.$
-\item [-] Myers \cite{myers2015} showed (providing credits to Schaal \cite{schaal1995}) for $k\geq 1$: $$R_k(3, c) \geq (3^k-1)(c+1)/2 + 1.$$
+
+\item [-] Adhikari et al. \cite{adhikari2015} showed the following two exact formulas for $c\geq 0$,
+\begin{eqnarray*}
+R_3(4,c) &=& \left\{
+\begin{array}{ll}
+\infty, & \text{if $c$ is odd};\\
+21c+43, & \text{otherwise}.
+\end{array}
+\right.
+\end{eqnarray*}
+and
+\begin{eqnarray*}
+R_3(5,c) &=& \left\{
+\begin{array}{ll}
+\infty, & \text{if $c\not\in 3{\mathbb N}$};\\
+31c+94, & \text{otherwise}.
+\end{array}
+\right.
+\end{eqnarray*}
+They also provided the following two general bounds, for $c\geq 1$,
+$$40c+41 \leq R_4(3,c) \leq 44c+45,$$ 
+and
+$$121c+122 \leq R_5(3,c) \leq 305c+306.$$
+
+\item [-] Malo \cite{malo2000} and later Myers \cite{myers2015} showed (providing credits to Schaal \cite{schaal1995}) for $k\geq 1$: $$R_k(3, c) \geq (3^k-1)(c+1)/2 + 1.$$
  
+
+
 \item [-] Aligning with results for $k=2,3$, Myers \cite{myers2015} showed (also providing credits to Schaal \cite{schaal1995}), for $c\geq 2$,
 $$R_4(3, c) \geq 40c+41.$$
 The known exact values of $R_4(3, c)$ for $c\geq 0$ are: $45$, $83$, $121$, $161$, $201$, $241$, $281$, and $321$. Myers also conjectured for $c\geq 2$, $R_4(3, c) = 40c+41.$
@@ -184,6 +217,9 @@ The known exact values of $R_4(3, c)$ for $c\geq 0$ are: $45$, $83$, $121$, $161
 \newpage
 
 \begin{thebibliography}{9}
+\bibitem{adhikari2015} S. D. Adhikari, L. Boza, S. Eliahou, J. M. Marin, M. P. Revuelta, and M. I. Sanz, On the $n$-color Rado Number for the equation $x_1+x_2+\cdots+x_k+c=x_{k+1}$, \emph{Mathematics of Computation}, \textbf{85 (300)} (2015), 2047--2064.
+
+
 \bibitem{aems2013} T. Ahmed, M. G. Eldredge, J. J. Marler, and H. Snevily, Strict Schur Numbers, \emph{Integers}, \textbf{13} (2013), \#A22.
 
 \bibitem{as2015} T. Ahmed, D. J. Schaal, On Generalized Schur Numbers,
