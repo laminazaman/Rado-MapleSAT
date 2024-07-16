@@ -10,7 +10,7 @@ m = 4 # number of terms
 n = 1 # counter
 
 # equation: a_0 x_0 + ... + a_m x_m + c = 0
-a = [1, 3, 6, -1] # coefficients
+a = [4, 5, 15, -4] # coefficients
 x = [0, 0, 0, 0] # terms
 c = 0 # constant
 

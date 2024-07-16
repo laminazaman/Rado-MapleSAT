@@ -3,5 +3,4 @@ To-Do:
 check()
 solve_equation()
 Parallelize
-CPU Time
 Compute Canada
