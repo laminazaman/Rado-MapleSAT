@@ -117,15 +117,6 @@ def diophantine_solutions(a, b, c):
 # return list of x, y, z values that satisfy ax + by = cz
 def solve_equation(n):
     solutions = []
-
-    """
-    old:
-    x = n
-    for y in range(1, n + 1):
-        z = (a*x + b*y) // c
-        if a*x + b*y == c*z and 1 <= z and z <= n:
-            solutions.append((x, y, z))
-    """
     
     x = n
     sols = diophantine_solutions(-b, c, a*n)
@@ -154,15 +145,6 @@ def solve_equation(n):
 
     return solutions
 
-# validate coefficients by checking regularity
-# Theorem 1.1 (i)
-def regular(coeffs):
-    for i in range(1, len(coeffs) + 1):
-        for subset in itertools.combinations(coeffs, i):
-            if sum(subset) == 0:
-                return True
-    return False
-
 # implement exact formulas for families of 3-colour Rado numbers
 # Theorem 1.2 from ISAAC paper
 def theorems():
@@ -178,25 +160,26 @@ def theorems():
 
 # converts model to RGB string
 def toWord(model):
-    model = [m for m in model if m > 0]
+    model = [m % k for m in model if m > 0]
     cols = []
     
-    current = model[0] % k
+    current = model[0]
     count = 1
 
     for i in range (1, len(model)):
-        if model[i] % k == current:
+        if model[i] == current:
             count += 1
         else:
             cols.append(str(current) + "^" + str(count))
-            current = model[i] % k
+            current = model[i]
             count = 1
 
     cols.append(str(current) + "^" + str(count))
     return " + ".join(cols)
 
 # consistency checking
-def check(cols, n):
+def check(model, n):
+    model = [m % k for m in model if m > 0]
     equation_solutions = solve_equation(n)
 
     for i in range(len(equation_solutions)):
@@ -204,15 +187,10 @@ def check(cols, n):
         y = equation_solutions[i][1]
         z = equation_solutions[i][2]
 
-        if cols[x - 1] == cols[y - 1] and cols[y - 1] == cols[z - 1]:
+        if model[x - 1] == model[y - 1] and model[y - 1] == model[z - 1]:
             return "Monochromatic Solution Found"
     
     return ""
-
-# validate coefficients by checking regularity
-if regular(a) == False:
-    print("Not Regular")
-    exit(1)
 
 # check that a theorem can be applied, output results
 if theorems():
@@ -256,8 +234,8 @@ with Solver(use_timer = True) as s:
 
         # no monochromatic solution found
         if result:
-            cols = toWord(s.get_model())
-            print("R > %d" % (n), cols, check(cols, n))
+            model = s.get_model()
+            print("R > %d" % (n), toWord(model), check(model, n))
 
         # monochromatic solution found    
         else:

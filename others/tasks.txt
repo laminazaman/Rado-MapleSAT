@@ -1,6 +1,6 @@
 To-Do:
 
-check()
 solve_equation()
 Parallelize
 Compute Canada
+Extend

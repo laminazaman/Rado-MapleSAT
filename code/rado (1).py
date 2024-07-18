@@ -9,8 +9,8 @@ k = 3 # number of colours
 m = 4 # number of terms
 n = 1 # counter
 
-# equation: a_0 x_0 + ... + a_m x_m + c = 0
-a = [4, 5, 15, -4] # coefficients
+# equation: a_0 x_0 + ... + a_{m-1} x_{m-1} + c = 0
+a = [1, 1, 1, -1] # coefficients
 x = [0, 0, 0, 0] # terms
 c = 0 # constant
 
@@ -168,32 +168,33 @@ def theorems():
 
 # converts model to RGB string
 def toWord(model):
-    model = [m for m in model if m > 0]
+    model = [m % k for m in model if m > 0]
     cols = []
     
-    current = model[0] % k
+    current = model[0]
     count = 1
 
     for i in range (1, len(model)):
-        if model[i] % k == current:
+        if model[i] == current:
             count += 1
         else:
             cols.append(str(current) + "^" + str(count))
-            current = model[i] % k
+            current = model[i]
             count = 1
 
     cols.append(str(current) + "^" + str(count))
     return " + ".join(cols)
 
 # consistency checking
-def check(cols, n):
+def check(model, n):
+    model = [m % k for m in model if m > 0]
     equation_solutions = solve_equation(n)
 
     for i in range(len(equation_solutions)):
         for j in range(m):
             x[j] = equation_solutions[i][j]
 
-        if cols[x[0] - 1] == cols[x[1] - 1] and cols[x[1] - 1] == cols[x[2] - 1]:
+        if model[x[0] - 1] == model[x[1] - 1] and model[x[1] - 1] == model[x[2] - 1] and model[x[2] - 1] == model[x[3] - 1]:
             return "Monochromatic Solution Found"
     
     return ""
@@ -246,8 +247,8 @@ with Solver(use_timer = True) as s:
 
         # no monochromatic solution found
         if result:
-            cols = toWord(s.get_model())
-            print("R > %d" % (n), cols)
+            model = s.get_model()
+            print("R > %d" % (n), toWord(model), check(model, n))
 
         # monochromatic solution found    
         else:
