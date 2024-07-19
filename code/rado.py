@@ -235,7 +235,8 @@ with Solver(use_timer = True) as s:
         # no monochromatic solution found
         if result:
             model = s.get_model()
-            print("R > %d" % (n), toWord(model), check(model, n))
+            # print("R > %d" % (n), toWord(model), check(model, n))
+            print("R > %d" % (n))
 
         # monochromatic solution found    
         else:
