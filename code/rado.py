@@ -230,23 +230,29 @@ with Solver(use_timer = True) as s:
         result = s.solve()
         end = time.time()
 
-        f = open("runtimes.txt", "a")
-
         # no monochromatic solution found
         if result:
             model = s.get_model()
             # print("R > %d" % (n), toWord(model), check(model, n))
             print("R > %d" % (n))
 
+            # timeout
+            if n == 30000:
+                f = open("runtimes.txt", "a")
+                f.write("%d\t%d\t%d\ttimeout\n" % (a, b, c))
+                f.close()
+                break
+
         # monochromatic solution found    
         else:
-            f.write("%d\t%d\t%d\t%d\t%.2f\t%.2f\t%.2f\n" % (a, b, c, n, s.time_accum(), end - start, neg_time))
-            f.close()
-
             print("R = %d" % (n))
             print("Program Time: %.2f seconds" % (end - start))
             print("SAT Time: %.2f seconds" % s.time_accum())
             print("Negative Clause Time: %.2f seconds" % neg_time)
+
+            f = open("runtimes.txt", "a")
+            f.write("%d\t%d\t%d\t%d\t%.2f\t%.2f\t%.2f\n" % (a, b, c, n, s.time_accum(), end - start, neg_time))
+            f.close()
 
             break
 
