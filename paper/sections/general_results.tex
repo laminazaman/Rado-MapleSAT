@@ -1,0 +1,28 @@
+\subsection{Some new lower bounds}
+\begin{theorem}
+For $a\geq 1$, 
+$$R_3({\cal E}(3, 0; a, 1, 1)) \geq a^3+5a^2+7a+1.$$
+\begin{proof}
+Consider the partition of $[1, a^3+5a^2+7a]$ using the following intervals:
+\begin{eqnarray*}
+P_0 &=& [1,a] \\
+P_1 &=& [a+1, a^2+2a] \\
+P_2 &=& [a^2+2a+1, a^2+3a] \\
+P_3 &=& [a^2+3a+1, a^3+4a^2+4a]\\
+P_4 &=& [a^3+4a^2+4a+1, a^3+4a^2+5a]\\
+P_5 &=& [a^3+4a^2+5a+1, a^3+5a^2+6a]\\
+P_6 &=& [a^3+5a^2+6a+1, a^3+5a^2+7a]
+\end{eqnarray*}
+and consider the colouring $\delta: [1, a^3+5a^2+7a] \rightarrow [0,1,2]$ defined as:
+$$
+\delta = 
+\left\{
+	\begin{array}{ll}
+		0, & \text{if $a\in P_0 \cup P_2 \cup P_4$} \\
+		1, & \text{if $a\in P_1 \cup P_5$} \\
+		2, & \text{if $a\in P_3 \cup P_6$} \\
+	\end{array}
+\right.
+$$
+\end{proof}
+\end{theorem}
