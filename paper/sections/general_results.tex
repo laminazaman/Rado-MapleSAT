@@ -1,5 +1,5 @@
 \subsection{Some new lower bounds}
-\begin{theorem}
+\begin{lemma}\label{lemma:a11:lb}
 For $a\geq 1$, 
 $$R_3({\cal E}(3, 0; a, 1, 1)) \geq a^3+5a^2+7a+1.$$
 \begin{proof}
@@ -15,14 +15,34 @@ P_6 &=& [a^3+5a^2+6a+1, a^3+5a^2+7a]
 \end{eqnarray*}
 and consider the colouring $\delta: [1, a^3+5a^2+7a] \rightarrow [0,1,2]$ defined as:
 $$
-\delta = 
+\delta(x) = 
 \left\{
 	\begin{array}{ll}
-		0, & \text{if $a\in P_0 \cup P_2 \cup P_4$} \\
-		1, & \text{if $a\in P_1 \cup P_5$} \\
-		2, & \text{if $a\in P_3 \cup P_6$} \\
+		0, & \text{if $a\in P_0 \cup P_2 \cup P_4 \cup P_6$;} \\
+		1, & \text{if $a\in P_1 \cup P_5$;} \\
+		2, & \text{if $a\in P_3$.} \\
 	\end{array}
 \right.
 $$
+
+Assume that there exists a solution to $ax+y=z$ monochromatic in colour 0. 
+If $x, y\in P_0$, then $a+1 \leq z \leq a^2+a$ which implies $\delta(z)=1$, a contradiction. 
+If $x\in P_0$ and $y\in P_2$, then $a^2+3a+1\leq z\leq 2a^2+3a$ which implies $\delta(z)=2$, a contradiction. 
+If $x\in P_0$ and $y\in P_4$, then $a^3+4a^2+5a+1\leq z\leq a^3+5a^2+5a$ which implies $\delta(z)=1$, a contradiction.
+If $x\in P_0$ and $y\in P_6$, then $z \geq a^3+5a^2+7a+1$ which implies a contradiction.
+If $x,y\in P_2$, then $a^3+3a^2+3a+1 \leq z \leq a^3+4a^2+3a$ which implies $\delta(z)=2$, a contradiction. 
+If $x\in P_2$ and $y\in P_4$, then $z \geq 2a^3+6a^2+5a+1>a^3+5a^2+7a$ which implies a contradiction. Similarly, for the cases $x\in P_2, y\in P_6$;  
+$x, y \in P_4$; $x\in P_4, y\in P_6$; and $x, y\in P_6$; we get contradictions.
+
+Assume that there exists a solution to $ax+y=z$ monochromatic in colour 1. If $x, y\in P_1$, then $a^2+2a+1 \leq z \leq a^3+3a^2+2a$, i. e., $z\in P_2\cup P_3\cup P4$ which implies $\delta(z)\in \set{0,2}$, a contradiction. If $x\in P_1$ and $y\in P_5$, then $z \geq a^3+5a^2+6a+1 > \max(P_5)$ which implies either $z\in P_6$ (that is $\delta(z)= 0$) or $z > a^3+5a^2+7a$, each of which cases lead to a contradiction.
+If $x, y\in P_5$, then $z > a^3+5a^2+7a$, a contradiction.
+
+Assume that there exists a solution to $ax+y=z$ monochromatic in colour 2. If $x, y\in P_3$, then $z \geq a^3+4a^2+4a+1 > \max(P_3)$ which implies either $z\in P_4\cup P_5\cup P_6$ (that is $\delta(z)\in\set{0,1}$) or $z > a^3+5a^2+7a$, each of which cases lead to a contradiction., a contradiction.
 \end{proof}
-\end{theorem}
+\end{lemma}
+
+\begin{observation}
+The lower bound in Lemma \ref{lemma:a11:lb} is tight for the known values of $R_3({\cal E}(3, 0; a, 1, 1))$ for $a\geq 1$.
+
+[14, 43, 94, 173, 286, 439, \text{\bf 638}, \text{\bf 889}, \text{\bf 1198}, \text{\bf 1571}, ... more values needed...] 
+\end{observation}
