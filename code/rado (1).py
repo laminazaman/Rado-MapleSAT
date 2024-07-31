@@ -57,59 +57,6 @@ def optional_clause(col, pos):
             clause.append(-1 * mapped_variable(i, pos))
     return clause
 
-# extended Euclidean algorithm
-def eea(a0, a1):
-    r1, r2 = a0, a1
-    x1, x2 = 1, 0
-    y1, y2 = 0, 1
-
-    while r2 != 0:
-        q = r1 // r2
-        r1, r2 = r2, r1 - q * r2
-        x1, x2 = x2, x1 - q * x2
-        y1, y2 = y2, y1 - q * y2
-
-    return x1, y1, r1
-
-# return list of x, y values that satisfy ax + by = c
-def diophantine_solutions(a, b, c):
-    x0, y0, gcd = eea(abs(a), abs(b))
-    sols = []
-
-    if c % gcd != 0:
-        return sols
-
-    x0 *= c // gcd
-    y0 *= c // gcd
-
-    if a < 0:
-        x0 *= -1
-    if b < 0:
-        y0 *= -1
-
-    if a > 0 and b > 0:
-        start = max((1 - x0) * gcd / b, (y0 - n) * gcd / a)
-        end = min((n - x0) * gcd / b, (y0 - 1) * gcd / a)
-    elif a > 0 and b < 0:
-        start = max((n - x0) * gcd / b, (y0 - n) * gcd / a)
-        end = min((1 - x0) * gcd / b, (y0 - 1) * gcd / a)
-    elif a < 0 and b > 0:
-        start = max((1 - x0) * gcd / b, (y0 - 1) * gcd / a)
-        end = min((n - x0) * gcd / b, (y0 - n) * gcd / a)
-    elif a < 0 and b < 0:
-        start = max((n - x0) * gcd / b, (y0 - 1) * gcd / a)
-        end = min((1 - x0) * gcd / b, (y0 - n) * gcd / a)
-
-    start = math.ceil(start)
-    end = math.floor(end)
-
-    for k in range(start, end + 1):
-        x = x0 + k * (b // gcd)
-        y = y0 - k * (a // gcd)
-        sols.append((x, y))
-
-    return sols
-
 # return list of values that satisfy equation
 def solve_equation(n):
     solutions = []

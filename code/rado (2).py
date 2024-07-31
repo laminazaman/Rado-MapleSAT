@@ -1,0 +1,223 @@
+# multiple colours, three terms, loop
+
+from pysat.solvers import Solver
+import math
+
+k = 3 # number of colours
+
+# equation: ax + by = cz
+coeffs = [(11, 1, 1), (12, 1, 1), (13, 1, 1), (14, 1, 1), (15, 1, 1), 
+          (16, 1, 1), (17, 1, 1), (18, 1, 1), (19, 1, 1), (20, 1, 1)]
+
+# return mapped variable (integer from [1, r * n])
+# col = colour of variable, pos = position of variable
+def mapped_variable(col, pos):
+    return (pos - 1) * k + col
+
+# return colour of variable (integer from [1, r])
+# var = mapped variable
+def variable_colour(var):
+    if var % k == 0:
+        return k
+    else:
+        return var % k
+
+# return position of variable (integer from [1, n])
+# var = mapped variable
+def variable_position(var):
+    return math.ceil(var / k)
+
+# one position can be any of the given colours
+def positive_clause(pos):
+    clause = []
+    for i in range(1, k + 1):
+        clause.append(mapped_variable(i, pos))
+    return clause
+
+# three specified positions don't form a monochromatic solution
+def negative_clause(col, x, y, z):
+    clause = []
+    clause.append(mapped_variable(col, x))
+    clause.append(mapped_variable(col, y))
+    clause.append(mapped_variable(col, z))
+    clause = [-i for i in clause]
+    return clause
+
+# one position can't be a specified colour
+def optional_clause(col, pos):
+    clause = []
+    for i in range(1, k + 1):
+        if i != col:
+            clause.append(mapped_variable(i, pos))
+    clause = [-i for i in clause]
+    return clause
+
+# extended Euclidean algorithm
+def eea(a, b):
+    r1, r2 = a, b
+    x1, x2 = 1, 0
+    y1, y2 = 0, 1
+
+    while r2 != 0:
+        q = r1 // r2
+        r1, r2 = r2, r1 - q * r2
+        x1, x2 = x2, x1 - q * x2
+        y1, y2 = y2, y1 - q * y2
+
+    return x1, y1, r1
+
+# return list of x, y, z values that satisfy ax + by = c
+def diophantine_solutions(a, b, c):
+    x0, y0, gcd = eea(abs(a), abs(b))
+    sols = []
+
+    if c % gcd != 0:
+        return sols
+
+    x0 *= c // gcd
+    y0 *= c // gcd
+
+    if a < 0:
+        x0 *= -1
+    if b < 0:
+        y0 *= -1
+
+    if a > 0 and b > 0:
+        start = max((1 - x0) * gcd / b, (y0 - n) * gcd / a)
+        end = min((n - x0) * gcd / b, (y0 - 1) * gcd / a)
+    elif a > 0 and b < 0:
+        start = max((n - x0) * gcd / b, (y0 - n) * gcd / a)
+        end = min((1 - x0) * gcd / b, (y0 - 1) * gcd / a)
+    elif a < 0 and b > 0:
+        start = max((1 - x0) * gcd / b, (y0 - 1) * gcd / a)
+        end = min((n - x0) * gcd / b, (y0 - n) * gcd / a)
+    elif a < 0 and b < 0:
+        start = max((n - x0) * gcd / b, (y0 - 1) * gcd / a)
+        end = min((1 - x0) * gcd / b, (y0 - n) * gcd / a)
+
+    start = math.ceil(start)
+    end = math.floor(end)
+
+    for k in range(start, end + 1):
+        x = x0 + k * (b // gcd)
+        y = y0 - k * (a // gcd)
+        sols.append((x, y))
+
+    return sols
+
+# return list of x, y, z values that satisfy ax + by = cz
+def solve_equation(n):
+    solutions = []
+    
+    x = n
+    sols = diophantine_solutions(-b, c, a*n)
+    for sol in sols:
+        y = sol[0]
+        z = sol[1]
+        if a*x + b*y == c*z and 1 <= y and y <= n and 1 <= z and z <= n:
+            solutions.append((x, y, z))
+
+    if a != b:
+        y = n
+        sols = diophantine_solutions(-a, c, b*n)
+        for sol in sols:
+            x = sol[0]
+            z = sol[1]
+            if a*x + b*y == c*z and 1 <= x and x <= n and 1 <= z and z <= n:
+                solutions.append((x, y, z))
+
+    z = n
+    sols = diophantine_solutions(a, b, c*n)
+    for sol in sols:
+        x = sol[0]
+        y = sol[1]
+        if a*x + b*y == c*z and 1 <= x and x <= n and 1 <= y and y <= n:
+            solutions.append((x, y, z))
+
+    return solutions
+
+# converts model to RGB string
+def toWord(model):
+    model = [m % k for m in model if m > 0]
+    cols = []
+    
+    current = model[0]
+    count = 1
+
+    for i in range (1, len(model)):
+        if model[i] == current:
+            count += 1
+        else:
+            cols.append(str(current) + "^" + str(count))
+            current = model[i]
+            count = 1
+
+    cols.append(str(current) + "^" + str(count))
+    return " + ".join(cols)
+
+# consistency checking
+def check(model, n):
+    model = [m % k for m in model if m > 0]
+    equation_solutions = solve_equation(n)
+
+    for i in range(len(equation_solutions)):
+        x = equation_solutions[i][0]
+        y = equation_solutions[i][1]
+        z = equation_solutions[i][2]
+
+        if model[x - 1] == model[y - 1] and model[y - 1] == model[z - 1]:
+            return True # monochromatic solution found
+    
+    return False # no monochromatic solution found
+
+for coeff in coeffs:
+
+    n = 1 # counter
+
+    # coefficients
+    a = coeff[0]
+    b = coeff[1]
+    c = coeff[2]
+
+    with Solver(use_timer = True) as s:
+
+        while True:
+
+            # generate positive clauses
+            s.add_clause(positive_clause(n))
+
+            # list of x, y, z values that satisfy ax + by = cz
+            equation_solutions = solve_equation(n)
+
+            # generate negative clauses
+            for i in range(len(equation_solutions)):
+                x = equation_solutions[i][0]
+                y = equation_solutions[i][1]
+                z = equation_solutions[i][2]
+
+                for j in range(1, k + 1):
+                    s.add_clause(negative_clause(j, x, y, z))
+
+            # generate optional clauses
+            for i in range(1, k + 1):
+                s.add_clause(optional_clause(i, n))
+
+            result = s.solve()
+
+            # no monochromatic solution found
+            if result:
+                # monochromatic solution found
+                if check(s.get_model(), n):
+                    print("%d\t%d\t%d\tTrue\n" % (a, b, c))
+
+                # timeout
+                if n == 30000:
+                    print("%d\t%d\t%d\ttimeout\n" % (a, b, c))
+                    break
+
+            # monochromatic solution found    
+            else:
+                print("%d\t%d\t%d\t%d\n" % (a, b, c, n))
+                break
+
+            n += 1
