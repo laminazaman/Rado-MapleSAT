@@ -6,7 +6,7 @@ import math
 k = 3 # number of colours
 
 # equation: ax + by = cz
-coeffs = [(7, 6, 2), (8, 6, 2), (9, 6, 2), (10, 6, 2)]
+coeffs = [(9, 7, 5)]
 
 # return mapped variable (integer from [1, r * n])
 # col = colour of variable, pos = position of variable
@@ -134,25 +134,6 @@ def solve_equation(n):
             solutions.append((x, y, z))
 
     return solutions
-
-# converts model to RGB string
-def toWord(model):
-    model = [m % k for m in model if m > 0]
-    cols = []
-    
-    current = model[0]
-    count = 1
-
-    for i in range (1, len(model)):
-        if model[i] == current:
-            count += 1
-        else:
-            cols.append(str(current) + "^" + str(count))
-            current = model[i]
-            count = 1
-
-    cols.append(str(current) + "^" + str(count))
-    return " + ".join(cols)
 
 # consistency checking
 def check(model, n):

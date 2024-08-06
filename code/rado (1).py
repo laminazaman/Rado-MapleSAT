@@ -100,19 +100,6 @@ def regular(coeffs):
                 return True
     return False
 
-# implement exact formulas for families of 3-colour Rado numbers
-# Theorem 1.2 from ISAAC paper
-def theorems():
-    if a[0] == 1 and a[1] == -1 and -a[2] >= 1: # eqn: x - y = (m - 2)z
-        m = -a[2] + 2
-        return m ** 3 - m ** 2 - m - 1
-    elif a[0] == -a[1] and -a[2] == a[0] - 1 and a[0] >= 3: # eqn: a(x - y) = (a - 1)z
-        return a[0] ** 3 + (a[0] - 1) ** 2
-    elif a[0] == -a[1] and -a[2] >= 1 and a[0] >= -a[2] + 2 and math.gcd(a[0], -a[2]) == 1: # eqn: a(x - y) = bz
-        return a[0] ** 3
-    else:
-        return 0
-
 # converts model to RGB string
 def toWord(model):
     model = [m % k for m in model if m > 0]
@@ -149,16 +136,6 @@ def check(model, n):
 # validate coefficients by checking regularity
 if regular(a) == False:
     print("Not Regular")
-    # exit(1)
-
-"""
-# check that a theorem can be applied, output results
-if theorems():
-    end = time.time() #end timer
-    print("R = %d" % (theorems()))
-    print("Program Time: %.2f seconds" % (end - start))
-    exit(1)
-"""
 
 with Solver(use_timer = True) as s:
 

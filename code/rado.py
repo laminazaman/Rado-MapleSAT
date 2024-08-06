@@ -15,6 +15,8 @@ a = int(input())
 b = int(input())
 c = int(input())
 
+coeffs = [a, b, -c]
+
 start = time.time()
 neg_time = 0
 
@@ -145,6 +147,15 @@ def solve_equation(n):
 
     return solutions
 
+# validate coefficients by checking regularity
+# Theorem 1.1 (i)
+def regular(coeffs):
+    for i in range(1, len(coeffs) + 1):
+        for subset in itertools.combinations(coeffs, i):
+            if sum(subset) == 0:
+                return True
+    return False
+
 # implement exact formulas for families of 3-colour Rado numbers
 # Theorem 1.2 from ISAAC paper
 def theorems():
@@ -192,11 +203,13 @@ def check(model, n):
     
     return ""
 
+# validate coefficients by checking regularity
+if regular(coeffs) == False:
+    print("Not Regular")
+
 # check that a theorem can be applied, output results
 if theorems():
-    end = time.time() #end timer
     print("R = %d" % (theorems()))
-    print("Program Time: %.2f seconds" % (end - start))
     exit(1)
 
 with Solver(use_timer = True) as s:
@@ -232,9 +245,8 @@ with Solver(use_timer = True) as s:
 
         # no monochromatic solution found
         if result:
-            model = s.get_model()
-            # print("R > %d" % (n), toWord(model), check(model, n))
-            print("R > %d" % (n))
+            msf = check(s.get_model(), n)
+            print("R > %d %s" % (n, msf))
 
             # timeout
             if n == 30000:
