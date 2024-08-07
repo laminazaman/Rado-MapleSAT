@@ -44,11 +44,10 @@ Therefore, $$R_3({\cal E}(3, 0; a, 1, 1)) \geq a^3+5a^2+7a+1.$$
 \end{lemma}
 
 \begin{observation}
-The lower bound in Lemma \ref{lemma:a11:lb} is tight for the known values of $R_3({\cal E}(3, 0; a, 1, 1))$ for $a\geq 1$.
-
+The lower bound in Lemma \ref{lemma:a11:lb} is tight for the known values of $R_3({\cal E}(3, 0; a, 1, 1))$ for $a\geq 1$: 
 [14, 43, 94, 173, 286, 439, \text{\bf 638}, \text{\bf 889}, \text{\bf 1198}, \text{\bf 1571}, 
 \text{\bf 2014}, \text{\bf 2533}, \text{\bf 3134}, \text{\bf 3823}, \text{\bf 4606}, 
-\text{\bf 5489}, \text{\bf 6478}, \text{\bf 7579}, \text{\bf 8798}, \text{\bf 10141}] 
+\text{\bf 5489}, \text{\bf 6478}, \text{\bf 7579}, \text{\bf 8798}, \text{\bf 10141}]. 
 \end{observation}
 
 \begin{lemma}\label{lemma:a22:lb}
@@ -62,7 +61,16 @@ R_3({\cal E}(3, 0; a/2, 1, 1)), & \text{if $a \equiv 0 \pmod{2}$;} \\
 \right.$$
 
 \begin{proof}
-Ongoing...
+Since $a \equiv 1 \pmod{2}$, let $a=2b+1$ for $b\geq 1$. Then 
+$(9a^3-8a^2+103a+8)/8 = 9b^3+(19/2)b(b+3)+14$. 
+Consider the partition of $[1, 9b^3+9.5b^2+28.5b+13]$ using the following intervals:
+
+TBD
+
+and consider the colouring $\delta: [1, 9b^3+9.5b^2+28.5b+13] \rightarrow [0,1,2]$ defined as: 
+
+TBD
+
 \end{proof}
 \end{lemma}
 
@@ -83,13 +91,13 @@ Will be done...
 \end{lemma}
 
 \begin{lemma}\label{lemma:a44:lb}
-For $a\geq 3$, 
+For $a\geq 4$, 
 $$R_3({\cal E}(3, 0; a, 4, 4)) \geq 
 \left\{
 \begin{array}{ll}
 R_3({\cal E}(3, 0; a/4, 1, 1)), & \text{if $a \equiv 0 \pmod{4}$;} \\
 ?, & \text{if $a \equiv 1 \pmod{4}$.} \\
-?, & \text{if $a \equiv 2 \pmod{4}$.} \\
+R_3({\cal E}(3, 0; a/2, 2, 2)), & \text{if $a \equiv 2 \pmod{4}$.} \\
 ?, & \text{if $a \equiv 3 \pmod{4}$.}
 \end{array}
 \right.$$
