@@ -50,6 +50,17 @@ The lower bound in Lemma \ref{lemma:a11:lb} is tight for the known values of $R_
 \text{\bf 5489}, \text{\bf 6478}, \text{\bf 7579}, \text{\bf 8798}, \text{\bf 10141}]. 
 \end{observation}
 
+\begin{observation}\label{obs:t-divides-a}
+Given positive integers $a$ and $t$ such that $a \geq t\geq 2$, if $a\equiv 0\pmod{t}$, then
+$$R_3({\cal E}(3, 0; a, t, t)) \geq R_3({\cal E}(3, 0; a/t, 1, 1)).$$
+\end{observation}
+
+\begin{observation}\label{obs:t-coprime-a}
+Given positive integers $a$ and $t$ such that $a \geq t\geq 2$ and g=gcd(a,t), if $2 \leq g < t$, then
+$$R_3({\cal E}(3, 0; a, t, t)) \geq R_3({\cal E}(3, 0; a/g, g, g)).$$
+\end{observation}
+
+
 \begin{lemma}\label{lemma:a22:lb}
 For $a\geq 2$, 
 $$R_3({\cal E}(3, 0; a, 2, 2)) \geq 
@@ -61,7 +72,8 @@ R_3({\cal E}(3, 0; a/2, 1, 1)), & \text{if $a \equiv 0 \pmod{2}$;} \\
 \right.$$
 
 \begin{proof}
-Since $a \equiv 1 \pmod{2}$, let $a=2b+1$ for $b\geq 1$. Then 
+The case $a \equiv 0 \pmod{2}$ holds by Observation \ref{obs:t-divides-a}.
+For the case $a \equiv 1 \pmod{2}$, let $a=2b+1$ for $b\geq 1$. Then 
 $(9a^3-8a^2+103a+8)/8 = 9b^3+(19/2)b(b+3)+14$. 
 Consider the partition of $[1, 9b^3+9.5b^2+28.5b+13]$ using the following intervals:
 
@@ -80,8 +92,8 @@ $$R_3({\cal E}(3, 0; a, 3, 3)) \geq
 \left\{
 \begin{array}{ll}
 R_3({\cal E}(3, 0; a/3, 1, 1)), & \text{if $a \equiv 0 \pmod{3}$;} \\
-?, & \text{if $a \equiv 1 \pmod{3}$.} \\
-?, & \text{if $a \equiv 2 \pmod{3}$.}
+a^3+a^2+7a+1, & \text{if $a \equiv 1,2 \pmod{3}$;} \\
+%?, & \text{if $a \equiv 2 \pmod{3}$.}
 \end{array}
 \right.$$
 
@@ -96,8 +108,8 @@ $$R_3({\cal E}(3, 0; a, 4, 4)) \geq
 \left\{
 \begin{array}{ll}
 R_3({\cal E}(3, 0; a/4, 1, 1)), & \text{if $a \equiv 0 \pmod{4}$;} \\
-?, & \text{if $a \equiv 1 \pmod{4}$.} \\
-R_3({\cal E}(3, 0; a/2, 2, 2)), & \text{if $a \equiv 2 \pmod{4}$.} \\
+?, & \text{if $a \equiv 1 \pmod{4}$;} \\
+R_3({\cal E}(3, 0; a/2, 2, 2)), & \text{if $a \equiv 2 \pmod{4}$;} \\
 ?, & \text{if $a \equiv 3 \pmod{4}$.}
 \end{array}
 \right.$$
