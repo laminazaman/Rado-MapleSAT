@@ -4,9 +4,8 @@ solve_equation()
 Parallelize
 Cube and Conquer
 (Not) Incremental
-
-Formulas
-- Lemma 4.5
+Lemma 4.5
+TikZ
 
 Extend
 - 2.2.3

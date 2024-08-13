@@ -6,7 +6,7 @@ import math
 k = 3 # number of colours
 
 # equation: ax + by = cz
-coeffs = [(25, 4, 4), (29, 4, 4)]
+coeffs = [(1, 3, 3), (2, 3, 3), (4, 3, 3), (5, 3, 3), (7, 3, 3), (8, 3, 3), (10, 3, 3)]
 
 # return mapped variable (integer from [1, r * n])
 # col = colour of variable, pos = position of variable
