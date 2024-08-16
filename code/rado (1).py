@@ -2,7 +2,6 @@
 
 from pysat.solvers import Solver
 import math
-import time
 import itertools
 
 k = 3 # number of colours
@@ -13,9 +12,6 @@ n = 1 # counter
 a = [1, 1, 1, -1] # coefficients
 x = [0, 0, 0, 0] # terms
 c = 0 # constant
-
-start = time.time()
-neg_time = 0
 
 # return mapped variable (integer from [1, r * n])
 # col = colour of variable, pos = position of variable
@@ -144,8 +140,6 @@ with Solver(use_timer = True) as s:
         # generate positive clauses
         s.add_clause(positive_clause(n))
 
-        neg_start = time.time()
-
         # list of values that satisfy equation
         equation_solutions = solve_equation(n)
 
@@ -157,15 +151,11 @@ with Solver(use_timer = True) as s:
             for j in range(1, k + 1):
                 s.add_clause(negative_clause(j, x))
 
-        neg_end = time.time()
-        neg_time += (neg_end - neg_start)
-
         # generate optional clauses
         for i in range(1, k + 1):
             s.add_clause(optional_clause(i, n))
 
         result = s.solve()
-        end = time.time()
 
         # no monochromatic solution found
         if result:
@@ -174,15 +164,7 @@ with Solver(use_timer = True) as s:
 
         # monochromatic solution found    
         else:
-            print("R = %d" % (n))
-            print("Program Time: %.2f seconds" % (end - start))
-            print("SAT Time: %.2f seconds" % s.time_accum())
-            print("Negative Clause Time: %.2f seconds" % neg_time)
-
-            f = open("runtimes.txt", "a")
-            f.write("%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%.2f\t%.2f\t%.2f\n" % (k, m, c, a[0], a[1], a[2], a[3], n, s.time_accum(), end - start, neg_time))
-            f.close()
-
+            print("Result: %d\t%d\t%d\t%d" % (a[0], a[1], a[2], a[3], n))
             break
 
         n += 1
