@@ -5,8 +5,10 @@ Parallelize
 Cube and Conquer
 (Not) Incremental
 Paper
+Symmetry Breaking
 
 Extend
 - Table 1 (ISAAC)
 - 3.1.1
 - 3.1.2
+- 4 colours

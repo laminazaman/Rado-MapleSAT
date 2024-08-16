@@ -6,10 +6,10 @@ from pysat.solvers import Solver
 import math
 
 k = 3 # number of colours
-n = 94 # check sat or unsat
+n = 15 # check sat or unsat
 
 # equation: ax + by = cz
-a = 3
+a = 1
 b = 1
 c = 1
 
@@ -56,6 +56,7 @@ def optional_clause(col, pos):
     clause = [-i for i in clause]
     return clause
 
+"""
 # return list of x, y, z values that satisfy ax + by = cz
 def solve_equation(n):
     solutions = []
@@ -65,6 +66,90 @@ def solve_equation(n):
             z = (a*x + b*y) // c
             if a*x + b*y == c*z and 1 <= z and z <= n:
                 solutions.append((x, y, z))
+
+    return solutions
+"""
+
+# extended Euclidean algorithm
+def eea(a, b):
+    r1, r2 = a, b
+    x1, x2 = 1, 0
+    y1, y2 = 0, 1
+
+    while r2 != 0:
+        q = r1 // r2
+        r1, r2 = r2, r1 - q * r2
+        x1, x2 = x2, x1 - q * x2
+        y1, y2 = y2, y1 - q * y2
+
+    return x1, y1, r1
+
+# return list of x, y, z values that satisfy ax + by = c
+def diophantine_solutions(a, b, c):
+    x0, y0, gcd = eea(abs(a), abs(b))
+    sols = []
+
+    if c % gcd != 0:
+        return sols
+
+    x0 *= c // gcd
+    y0 *= c // gcd
+
+    if a < 0:
+        x0 *= -1
+    if b < 0:
+        y0 *= -1
+
+    if a > 0 and b > 0:
+        start = max((1 - x0) * gcd / b, (y0 - n) * gcd / a)
+        end = min((n - x0) * gcd / b, (y0 - 1) * gcd / a)
+    elif a > 0 and b < 0:
+        start = max((n - x0) * gcd / b, (y0 - n) * gcd / a)
+        end = min((1 - x0) * gcd / b, (y0 - 1) * gcd / a)
+    elif a < 0 and b > 0:
+        start = max((1 - x0) * gcd / b, (y0 - 1) * gcd / a)
+        end = min((n - x0) * gcd / b, (y0 - n) * gcd / a)
+    elif a < 0 and b < 0:
+        start = max((n - x0) * gcd / b, (y0 - 1) * gcd / a)
+        end = min((1 - x0) * gcd / b, (y0 - n) * gcd / a)
+
+    start = math.ceil(start)
+    end = math.floor(end)
+
+    for k in range(start, end + 1):
+        x = x0 + k * (b // gcd)
+        y = y0 - k * (a // gcd)
+        sols.append((x, y))
+
+    return sols
+
+def solve_equation(n):
+    solutions = []
+    
+    x = n
+    sols = diophantine_solutions(-b, c, a*n)
+    for sol in sols:
+        y = sol[0]
+        z = sol[1]
+        if a*x + b*y == c*z and 1 <= y and y <= n and 1 <= z and z <= n:
+            solutions.append((x, y, z))
+
+    if a != b:
+        y = n
+        sols = diophantine_solutions(-a, c, b*n)
+        for sol in sols:
+            x = sol[0]
+            z = sol[1]
+            if a*x + b*y == c*z and 1 <= x and x <= n and 1 <= z and z <= n:
+                solutions.append((x, y, z))
+
+    z = n
+    sols = diophantine_solutions(a, b, c*n)
+    for sol in sols:
+        x = sol[0]
+        y = sol[1]
+        if a*x + b*y == c*z and 1 <= x and x <= n and 1 <= y and y <= n:
+            solutions.append((x, y, z))
 
     return solutions
 
