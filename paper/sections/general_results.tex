@@ -1,4 +1,4 @@
-\subsection{Some new lower bounds}
+\subsection{Some new lower bounds of $R_3({\cal E}(3, 0; a, b, b))$}
 \begin{lemma}\label{lemma:a11:lb}
 For $a\geq 1$, 
 $$R_3({\cal E}(3, 0; a, 1, 1)) \geq a^3+5a^2+7a+1.$$
@@ -43,11 +43,12 @@ Therefore, $$R_3({\cal E}(3, 0; a, 1, 1)) \geq a^3+5a^2+7a+1.$$
 \end{proof}
 \end{lemma}
 
-\begin{observation}
-The lower bound in Lemma \ref{lemma:a11:lb} is tight for the known values of $R_3({\cal E}(3, 0; a, 1, 1))$ for $a\geq 1$: 
-[14, 43, 94, 173, 286, 439, \text{\bf 638}, \text{\bf 889}, \text{\bf 1198}, \text{\bf 1571}, 
-\text{\bf 2014}, \text{\bf 2533}, \text{\bf 3134}, \text{\bf 3823}, \text{\bf 4606}, 
-\text{\bf 5489}, \text{\bf 6478}, \text{\bf 7579}, \text{\bf 8798}, \text{\bf 10141}]. 
+\begin{observation}\label{obs:a11}
+The lower bound in Lemma \ref{lemma:a11:lb} is tight for the known values of $R_3({\cal E}(3, 0; a, 1, 1))$ for $1\leq a\leq 25$: 
+[14, 43, 94, 173, 286, 439, \rb{638}, \rb{889}, \rb{1198}, \rb{1571}, 
+\rb{2014}, \rb{2533}, \rb{3134}, \rb{3823}, \rb{4606}, 
+\rb{5489}, \rb{6478}, \rb{7579}, \rb{8798}, \rb{10141},
+\rb{11614}, \rb{13223}, \rb{14974}, \rb{16873}, \rb{18926}]. 
 \end{observation}
 
 \begin{observation}\label{obs:t-divides-a}
@@ -86,6 +87,16 @@ TBD
 \end{proof}
 \end{lemma}
 
+\begin{observation}\label{obs:a22}
+The lower bound in Lemma \ref{lemma:a22:lb} is tight for the known values of $R_3({\cal E}(3, 0; a, 2, 2))$ for $2 \leq a\leq 25$ with underlined numbers matching $R_3({\cal E}(3, 0; a/2, 1, 1))$ (see Observation \ref{obs:a11}) for even values of $a$: 
+[\ur{14}, 61, \ur{43}, 181, \ur{94}, \text{\bf 428}, \ur{173}, \text{\bf 856}, \ur{286}, 
+\text{\bf 1508}, \ur{439}, \text{\bf 2432}, \ub{638}, \text{\bf 3676}, 
+\ub{889}, \text{\bf 5288}, \ub{1198}, \text{\bf 7316}, \ub{1571}, 
+\text{\bf 9808}, \ub{2014}, 
+\text{\bf 12812}, \ub{2533}, \text{\bf 16376}]. 
+\end{observation}
+
+
 \begin{lemma}\label{lemma:a33:lb}
 For $a\geq 3$, 
 $$R_3({\cal E}(3, 0; a, 3, 3)) \geq 
@@ -102,15 +113,24 @@ Will be done...
 \end{proof}
 \end{lemma}
 
+\begin{observation}\label{obs:a33}
+The lower bound in Lemma \ref{lemma:a33:lb} is tight for the known values of $R_3({\cal E}(3, 0; a, 3, 3))$ for $3 \leq a\leq 25$ with underlined numbers matching $R_3({\cal E}(3, 0; a/3, 1, 1))$ (see Observation \ref{obs:a11}) for values of $a$ with $a\equiv 0\pmod{3}$: 
+[\ur{14}, 109, 186, \ur{43}, 442, \rb{633}, \ur{94}, \rb{1171}, \rb{1530}, 
+\ur{173}, \rb{2458}, \rb{3039}, \ur{286}, \rb{4465}, 
+\rb{5322}, \ur{439}, \rb{7354}, \rb{8541}, \ub{638}, 
+\rb{11287}, \rb{12858}, 
+\ub{889}, \rb{16426}]. 
+\end{observation}
+
+
 \begin{lemma}\label{lemma:a44:lb}
 For $a\geq 4$, 
 $$R_3({\cal E}(3, 0; a, 4, 4)) \geq 
 \left\{
 \begin{array}{ll}
 R_3({\cal E}(3, 0; a/4, 1, 1)), & \text{if $a \equiv 0 \pmod{4}$;} \\
-?, & \text{if $a \equiv 1 \pmod{4}$;} \\
 R_3({\cal E}(3, 0; a/2, 2, 2)), & \text{if $a \equiv 2 \pmod{4}$;} \\
-?, & \text{if $a \equiv 3 \pmod{4}$.}
+a^3+a^2+9a+1, &  \text{if $a \equiv 1,3 \pmod{4}$.}
 \end{array}
 \right.$$
 
@@ -118,3 +138,44 @@ R_3({\cal E}(3, 0; a/2, 2, 2)), & \text{if $a \equiv 2 \pmod{4}$;} \\
 Will be done...
 \end{proof}
 \end{lemma}
+
+\begin{lemma}\label{lemma:a55:lb}
+For $a\geq 5$, 
+$$R_3({\cal E}(3, 0; a, 5, 5)) \geq 
+\left\{
+\begin{array}{ll}
+300, & \text{if $a=6$;} \\
+R_3({\cal E}(3, 0; a/5, 1, 1)), & \text{if $a \equiv 0 \pmod{5}$;} \\
+a^3+a^2+11a+1, &  \text{if $a \not\equiv 0 \pmod{5}$.}
+\end{array}
+\right.$$
+
+\begin{proof}
+Will be done...
+\end{proof}
+\end{lemma}
+
+\begin{lemma}\label{lemma:a66:lb}
+For $a\geq 6$, 
+$$R_3({\cal E}(3, 0; a, 6, 6)) \geq 
+\left\{
+\begin{array}{ll}
+R_3({\cal E}(3, 0; a/6, 1, 1)), & \text{if $a \equiv 0 \pmod{6}$;} \\
+R_3({\cal E}(3, 0; a/2, 3, 3)), & \text{if $a \equiv 2, 4 \pmod{6}$;} \\
+R_3({\cal E}(3, 0; a/3, 2, 2)), & \text{if $a \equiv 3 \pmod{6}$;} \\
+a^3+a^2+13a+1, &  \text{if $a \equiv 1,5 \pmod{6}$.}
+\end{array}
+\right.$$
+
+\begin{proof}
+Will be done...
+\end{proof}
+\end{lemma}
+
+\begin{observation}
+The lower bound in Lemma \ref{lemma:a66:lb} is tight for the known values of $R_3({\cal E}(3, 0; a, 6, 6))$ for $6 \leq a\leq 30$ with single, double, and triple underlined numbers matching respectively $R_3({\cal E}(3, 0; a/6, 1, 1))$, $R_3({\cal E}(3, 0; a/3, 2, 2))$, and
+$R_3({\cal E}(3, 0; a/2, 3, 3))$: 
+[\ur{14}, \rb{462}, \tur{109}, \dur{61}, \tur{186}, 
+\rb{1596}, \ur{43}, \rb{2536}, \tur{442}, \dur{181}, 
+\tub{633}, \text{\bf 5424}, \ur{94}, \text{\bf 7468}, \tub{1171}, \dub{428}, \tub{1530}, \text{\bf 12996}, \ur{173}, \rb{16576}, \tub{2458}, \dub{856}, \tub{3039}, \rb{25608}, \ur{286}]. 
+\end{observation}
