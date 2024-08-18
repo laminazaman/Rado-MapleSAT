@@ -247,7 +247,7 @@ if __name__ == "__main__":
                 print("R > %d %s" % (n, check(model, n)))
 
                 # timeout
-                if n == 30000:
+                if n == 60000:
                     print("Result: %d\t%d\t%d\ttimeout" % (a, b, c))
                     break
 
