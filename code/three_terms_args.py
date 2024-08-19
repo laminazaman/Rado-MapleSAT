@@ -241,17 +241,18 @@ if __name__ == "__main__":
 
             result = s.solve()
 
-            # no monochromatic solution found
+            # monochromatic solution found
             if result:
                 model = s.get_model()
-                print("R > %d %s" % (n, check(model, n)))
+                # print("R > %d %s" % (n, check(model, n)))
+                print("R > %d" % (n))
 
                 # timeout
                 if n == 60000:
                     print("Result: %d\t%d\t%d\ttimeout" % (a, b, c))
                     break
 
-            # monochromatic solution found    
+            # no monochromatic solution found    
             else:
                 print("Result: %d\t%d\t%d\t%d" % (a, b, c, n))
                 break

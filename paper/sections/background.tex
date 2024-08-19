@@ -63,14 +63,23 @@ $$dor({\cal E}(3,0; p^\alpha a_1, p^\beta a_2, -p^\gamma a_3)) \leq 7.$$
 
 According to Guy \cite{guy1994} (1994), ${\cal E}(3,0; 1,2,5)$ is 3-regular implying $k(1,3)\geq 4$. Fox and Kleitman \cite{fox2006} (2006) further reduced the conjecture to the case of linear homogeneous equation. They showed that given $a_1,a_2,a_3 \in {\mathbb Z}$, if there exists a monochromatic solution to $a_1x_1+a_2x_2+a_3x_3=0$ for every 24-colouring of the positive integers, then for every finite colouring of the positive integers, there is a monochromatic solution to $a_1x_1+a_2x_2+a_3x_3=0$. The best known bounds for $k(1,3)$ are $4 \leq k(1,3) \leq 36$. 
 
-\begin{theorem}[Chang et al. \cite{chang2022}]
-The following are true for a 3-term homogeneous linear equation:
+\begin{theorem}[Chang et al. \cite{chang2022}]\label{th:chang2022}
+The following results are true for a 3-term homogeneous linear equation:
 \begin{itemize}
 \item [-] $R_3({\cal E}(3, 0; 1, 1, a)) = \infty$ for $a\geq 4$.
 \item [-] $R_3({\cal E}(3, 0; a, a, 1)) = \infty$ for $a\geq 2$.
-\item [-] $dor({\cal E}(3, 0; a, a, b)) = \infty$ for $a\geq 2, b\geq 3$.
+\item [-] $dor({\cal E}(3, 0; a, a, b)) \leq 3$ unless $a=1, b=2$.
 \end{itemize}
 \end{theorem}
+
+\begin{lemma}[Chang et al. \cite{chang2022}]\label{lemma:chang2022}
+Consider ${\cal E}(m,0; a_1, a_2, \ldots, a_m)$ with $a_1 \leq a_2 \leq \cdots \leq a_{m-1}$ and $a_i>0$ for all $i$. Let $S=\sum_{i=1}^{m-1}a_i$. Then ${\cal E}(m,0; a_1, a_2, \ldots, a_m)$ is not $k$-regular if one of the following conditions hold:
+
+$(i) S \leq a_1^{k-1} / a_m^{k-2}$
+
+$(ii) S \leq a_1^{1\over k-1}a_m^{1 - {1\over k-1}}$
+
+\end{lemma}
 
 
 \subsubsection{Known results for $k=2$}
