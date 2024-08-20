@@ -248,7 +248,7 @@ if __name__ == "__main__":
                 print("R > %d" % (n))
 
                 # timeout
-                if n == 90000:
+                if n == 120000:
                     print("Result: %d\t%d\t%d\ttimeout" % (a, b, c))
                     break
 
