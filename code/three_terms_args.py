@@ -9,7 +9,7 @@ k = 3 # number of colours
 n = 1 # counter
 
 # equation: ax + by = cz
-global a, b, c
+global a, b, c, start
 
 a = 2
 b = 2
@@ -214,7 +214,8 @@ if __name__ == "__main__":
     a = int(sys.argv[1])
     b = int(sys.argv[2])
     c = int(sys.argv[3])
-    print(a, b, c)
+    start = int(sys.argv[4])
+    print(a, b, c, start)
 
     with Solver(use_timer = True) as s:
 
@@ -239,22 +240,23 @@ if __name__ == "__main__":
             for i in range(1, k + 1):
                 s.add_clause(optional_clause(i, n))
 
-            result = s.solve()
+            if n >= start:
+                result = s.solve()
 
-            # monochromatic solution found
-            if result:
-                model = s.get_model()
-                # print("R > %d %s" % (n, check(model, n)))
-                print("R > %d" % (n))
+                # monochromatic solution found
+                if result:
+                    model = s.get_model()
+                    # print("R > %d %s" % (n, check(model, n)))
+                    print("R > %d" % (n))
 
-                # timeout
-                if n == 120000:
-                    print("Result: %d\t%d\t%d\ttimeout" % (a, b, c))
+                    # timeout
+                    if n == 120000:
+                        print("Result: %d\t%d\t%d\ttimeout" % (a, b, c))
+                        break
+
+                # no monochromatic solution found    
+                else:
+                    print("Result: %d\t%d\t%d\t%d" % (a, b, c, n))
                     break
-
-            # no monochromatic solution found    
-            else:
-                print("Result: %d\t%d\t%d\t%d" % (a, b, c, n))
-                break
 
             n += 1
