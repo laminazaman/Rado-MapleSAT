@@ -1,12 +1,12 @@
 # multiple colours, three terms, not incremental
-
 # goal: find multiple colourings
 
 from pysat.solvers import Solver
 import math
 
 k = 3 # number of colours
-n = 15 # check sat or unsat
+n = 1 # counter
+check = 13 # check sat or unsat
 
 # equation: ax + by = cz
 a = 1
@@ -55,20 +55,6 @@ def optional_clause(col, pos):
             clause.append(mapped_variable(i, pos))
     clause = [-i for i in clause]
     return clause
-
-"""
-# return list of x, y, z values that satisfy ax + by = cz
-def solve_equation(n):
-    solutions = []
-
-    for x in range(1, n + 1):
-        for y in range(1, n + 1):
-            z = (a*x + b*y) // c
-            if a*x + b*y == c*z and 1 <= z and z <= n:
-                solutions.append((x, y, z))
-
-    return solutions
-"""
 
 # extended Euclidean algorithm
 def eea(a, b):
@@ -123,6 +109,7 @@ def diophantine_solutions(a, b, c):
 
     return sols
 
+# return list of x, y, z values that satisfy ax + by = cz
 def solve_equation(n):
     solutions = []
     
@@ -155,28 +142,33 @@ def solve_equation(n):
 
 with Solver(use_timer = True) as s:
 
-    # generate positive clauses
-    s.add_clause(positive_clause(n))
+    while True:
 
-    # list of x, y, z values that satisfy ax + by = cz
-    equation_solutions = solve_equation(n)
+        # generate positive clauses
+        s.add_clause(positive_clause(n))
 
-    # generate negative clauses
-    for i in range(len(equation_solutions)):
-        x = equation_solutions[i][0]
-        y = equation_solutions[i][1]
-        z = equation_solutions[i][2]
+        # list of x, y, z values that satisfy ax + by = cz
+        equation_solutions = solve_equation(n)
 
-        for j in range(1, k + 1):
-            s.add_clause(negative_clause(j, x, y, z))
+        # generate negative clauses
+        for i in range(len(equation_solutions)):
+            x = equation_solutions[i][0]
+            y = equation_solutions[i][1]
+            z = equation_solutions[i][2]
 
-    # generate optional clauses
-    for i in range(1, k + 1):
-        s.add_clause(optional_clause(i, n))
+            for j in range(1, k + 1):
+                s.add_clause(negative_clause(j, x, y, z))
 
-    # output results
-    result = s.solve()
-    if result:
-        print("No Monochromatic Solution Found")
-    else:
-        print("Monochromatic Solution Found")
+        # generate optional clauses
+        for i in range(1, k + 1):
+            s.add_clause(optional_clause(i, n))
+
+        if n == check:
+            result = s.solve()
+            if result:
+                print("Satisfiable")
+            else:
+                print("Unsatisfiable")
+            break
+
+        n += 1
