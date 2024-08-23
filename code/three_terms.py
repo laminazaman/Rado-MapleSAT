@@ -8,9 +8,9 @@ k = 3 # number of colours
 n = 1 # counter
 
 # equation: ax + by = cz
-a = 11
-b = 6
-c = 2
+a = 15
+b = -15
+c = 18
 
 coeffs = [a, b, -c]
 
@@ -237,7 +237,7 @@ with Solver(use_timer = True) as s:
             print("R > %d %s" % (n, check(model, n)))
 
             # timeout
-            if n == 30000:
+            if n == 60000:
                 print("Result: %d\t%d\t%d\ttimeout" % (a, b, c))
                 break
 
