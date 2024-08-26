@@ -247,7 +247,7 @@ if __name__ == "__main__":
                 if result:
                     model = s.get_model()
                     # print("R > %d %s" % (n, check(model, n)))
-                    print("R > %d" % (n))
+                    print("R(%d %d %d) > %d" % (a, b, c, n))
 
                     # timeout
                     if n == 120000:
