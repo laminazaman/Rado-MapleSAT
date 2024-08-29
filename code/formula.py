@@ -1,147 +1,131 @@
 # ax + y = z
-for a in range(1, 21):
+b = 1
+for a in range(1, 31):
     rado = a**3 + 5 * a**2 + 7 * a + 1
-    print(rado)
+    print(a, b, rado)
 
 print("")
 
 # ax + 2y = 2z
-for a in range(1, 11, 2):
-    rado = 9 * a**3 - 8 * a**2 + 103 * a + 8
-    print(rado // 8)
+b = 2
+for a in range(1, 31):
+    if a % 2 != 0:
+        rado = 9 * a**3 - 8 * a**2 + 103 * a + 8
+        print(a, b, rado // 8)
 
 print("")
 
 # ax + 3y = 3z
-for a in range(4, 11):
+b = 3
+for a in range(4, 31):
     if a % 3 != 0:
         rado = a**3 + a**2 + 7 * a + 1
-        print(rado)
-
-"""
-4       3       3       109
-
-5       3       3       186
-
-7       3       3       442
-
-8       3       3       633
-
-10      3       3       1171
-"""
+        print(a, b, rado)
 
 print("")
 
 # ax + 4y = 4z
-for a in range(7, 30):
+b = 4
+for a in range(7, 31):
     if a % 2 != 0:
         rado = a**3 + a**2 + 9 * a + 1
-        print(rado)
-
-"""
-7       4       4       456
-
-9       4       4       892
-
-11      4       4       1552
-
-13      4       4       2484
-
-15      4       4       3736
-
-17      4       4       5356
-
-19      4       4       7392
-
-21      4       4       9892
-
-23      4       4       12904
-
-25      4       4       16476
-
-27      4       4       20656
-
-29      4       4       25492
-"""
+        print(a, b, rado)
 
 print("")
 
 # ax + 5y = 5z
-for a in range(7, 20):
+b = 5
+for a in range(7, 31):
     if a % 5 != 0:
         rado = a**3 + a**2 + 11 * a + 1
-        print(rado)
-
-"""
-7       5       5       470
-
-8       5       5       665
-
-9       5       5       910
-
-11      5       5       1574
-
-12      5       5       2005
-
-13      5       5       2510
-
-14      5       5       3095
-
-16      5       5       4529
-
-17      5       5       5390
-
-18      5       5       6355
-
-19      5       5       7430
-"""
+        print(a, b, rado)
 
 print("")
 
 # ax + 6y = 6z
-for a in range(11, 26):
-    if a % 2 != 0 or a % 3 != 0:
+b = 6
+for a in range(11, 31):
+    if a % 2 != 0 and a % 3 != 0:
         rado = a**3 + a**2 + 13 * a + 1
-        print(rado)
-
-"""
-11      6       6       1596
-
-13      6       6       2536
-
-17      6       6       5424
-
-19      6       6       7468
-
-23      6       6       12996
-
-25      6       6       16576
-"""
+        print(a, b, rado)
 
 print("")
 
 # ax + 7y = 7z
-for a in range(11, 21):
+b = 7
+for a in range(11, 31):
     if a % 7 != 0:
         rado = a**3 + a**2 + 15 * a + 1
-        print(a, rado)
+        print(a, b, rado)
 
-"""
-11      7       7       1618
+print("")
 
-12      7       7       2053
+# ax + 8y = 8z
+b = 8
+for a in range(13, 31):
+    if a % 2 != 0:
+        rado = a**3 + a**2 + 17 * a + 1
+        print(a, b, rado)
 
-13      7       7       2562
+print("")
 
-15      7       7       3826
+# ax + 9y = 9z
+b = 9
+for a in range(14, 31):
+    if a % 3 != 0:
+        rado = a**3 + a**2 + 19 * a + 1
+        print(a, b, rado)
 
-16      7       7       4593
+print("")
 
-17      7       7       5458
+# ax + 10y = 10z
+b = 10
+for a in range(17, 31):
+    if a % 2 != 0 and a % 5 != 0:
+        rado = a**3 + a**2 + 21 * a + 1
+        print(a, b, rado)
 
-18      7       7       6427
+print("")
 
-19      7       7       7506
+# ax + 11y = 11z
+b = 11
+for a in range(17, 31):
+    if a % 11 != 0:
+        rado = a**3 + a**2 + 23 * a + 1
+        print(a, b, rado)
 
-20      7       7       8701
-"""
+print("")
+
+# ax + 12y = 12z
+b = 12
+for a in range(19, 31):
+    if a % 2 != 0 and a % 3 != 0:
+        rado = a**3 + a**2 + 25 * a + 1
+        print(a, b, rado)
+
+print("")
+
+# ax + 13y = 13z
+b = 13
+for a in range(20, 31):
+    if a % 13 != 0:
+        rado = a**3 + a**2 + 27 * a + 1
+        print(a, b, rado)
+
+print("")
+
+# ax + 14y = 14z
+b = 14
+for a in range(23, 31):
+    if a % 2 != 0 and a % 7 != 0:
+        rado = a**3 + a**2 + 29 * a + 1
+        print(a, b, rado)
+
+print("")
+
+# ax + 15y = 15z
+b = 15
+for a in range(26, 31):
+    if a % 3 != 0 and a % 5 != 0:
+        rado = a**3 + a**2 + 31 * a + 1
+        print(a, b, rado)
