@@ -8,9 +8,9 @@ k = 3 # number of colours
 n = 1 # counter
 
 # equation: ax + by = cz
-a = 15
-b = -15
-c = 18
+a = 1
+b = -1
+c = 30
 
 coeffs = [a, b, -c]
 
