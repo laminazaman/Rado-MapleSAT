@@ -9,10 +9,8 @@ Symmetry Breaking
 Runtimes
 Table Script
 
-R = ab^3
-
 Extend + Patterns + Verify
 - 2.2.4
-- Table 1 (ISAAC)
-- 3.1.1
-- 3.1.2
+- 4.1
+- 4.2
+- 4.3
