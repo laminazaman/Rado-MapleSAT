@@ -6,6 +6,10 @@ Cube and Conquer
 (Not) Incremental
 Paper
 Symmetry Breaking
+Runtimes
+Table Script
+
+R = ab^3
 
 Extend + Patterns + Verify
 - 2.2.4
