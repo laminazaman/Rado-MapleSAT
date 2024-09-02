@@ -1,3 +1,14 @@
+# 4.3: R = a^3 * b
+# Conditions: a is odd, a >= 3, a < b < 2a
+# Note: R = 13^3 * 25 = 54925
+
+for a in range(3, 16, 2):
+    for b in range(a + 1, 2 * a):
+        rado = a**3 * b
+        print(a, b, rado)
+    print("")
+
+"""
 # ax + y = z
 b = 1
 for a in range(1, 31):
@@ -129,3 +140,4 @@ for a in range(26, 31):
     if a % 3 != 0 and a % 5 != 0:
         rado = a**3 + a**2 + 31 * a + 1
         print(a, b, rado)
+"""
