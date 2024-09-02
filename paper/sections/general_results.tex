@@ -2,9 +2,41 @@ In Section \ref{sec:computational-results}, we have extended the known numerical
 values of Rado numbers corresponding to the equations ${\cal E}(3, 0; a, -a, b)$, 
 ${\cal E}(3, 0; a, b, c)$, and ${\cal E}(3, 0; a, b, b)$. We have observed several
 previously unknown bounds for these numbers. In this section, we discuss and prove
-some of those bounds. 
+some of those bounds.
 
-\subsection{Some new lower bounds of $R_3({\cal E}(3, 0; a, b, b))$}
+
+\begin{fact}\label{fact:equiv}
+Equations ${\cal E}(3, 0; a, b, b)$ and ${\cal E}(3, 0; a, -a, b)$ are equivalent.
+\end{fact} 
+
+\begin{theorem}[Chang et al. \cite{chang2022}] \label{th:chang.a-ab}
+Given positive integers $a$ and $b$,
+\begin{eqnarray*}
+R_3({\cal E}(3, 0; a, -a, b))
+&=&
+\left\{
+\begin{array}{ll}
+m^3-m^2-m-1, & \text{if $a=1$ \& $b=m-2$};\\
+a^3+(a-1)^2, & \text{if $b=a-1\geq 2$};\\
+a^3, & \text{if $a\geq b+2 \geq 3$ \& $gcd(a,b)=1$}.\\
+\end{array}
+\right.
+\end{eqnarray*}
+\end{theorem}
+
+\begin{corollary}
+For $a\geq 1$, 
+$$R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1.$$
+\begin{proof}
+By Fact \ref{fact:equiv}, we have $R_3({\cal E}(3, 0; a, 1, 1)) = R_3({\cal E}(3, 0; 1, -1, a))$. By Theorem \ref{th:chang.a-ab}, 
+$R_3({\cal E}(3, 0; 1, -1, m-2)) = m^3-m^2-m-1$. Replacing $a$ with $m-2$, we get
+$$R_3({\cal E}(3, 0; a, 1, 1)) = R_3({\cal E}(3, 0; 1, -1, a)) = a^3+5a^2+7a+1.$$
+\end{proof}
+\end{corollary}
+
+\noindent
+We intend to formulate general properties of $R_3({\cal E}(3, 0; a, b, b))$ for $a\geq b\geq 3$. As an example, Lemma \ref{lemma:a11:lb} provides a construction of lower bound for $R_3({\cal E}(3, 0; a, 1, 1))$.
+
 \begin{lemma}\label{lemma:a11:lb}
 For $a\geq 1$, 
 $$R_3({\cal E}(3, 0; a, 1, 1)) \geq a^3+5a^2+7a+1.$$
@@ -48,6 +80,8 @@ Assume that there exists a solution to $ax+y=z$ monochromatic in colour 2. If $x
 Therefore, $$R_3({\cal E}(3, 0; a, 1, 1)) \geq a^3+5a^2+7a+1.$$
 \end{proof}
 \end{lemma}
+
+\subsection{Some new lower bounds of $R_3({\cal E}(3, 0; a, b, b))$}
 
 \begin{observation}\label{obs:a11}
 The lower bound in Lemma \ref{lemma:a11:lb} is tight for the known values of $R_3({\cal E}(3, 0; a, 1, 1))$ for $1\leq a\leq 25$: 
