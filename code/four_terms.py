@@ -2,16 +2,19 @@
 
 from pysat.solvers import Solver
 import math
+import time
 import itertools
 
 k = 3 # number of colours
 m = 4 # number of terms
 n = 1 # counter
 
-# equation: a_0 x_0 + ... + a_{m-1} x_{m-1} + c = 0
-a = [1, 1, 1, -1] # coefficients
+# equation: a_1 x_1 + ... + a_{m-1} x_{m-1} + c = a_m x_m
+a = [1, 1, 1, 1] # coefficients
 x = [0, 0, 0, 0] # terms
 c = 0 # constant
+
+start = time.time()
 
 # return mapped variable (integer from [1, k * n])
 # col = colour of variable, pos = position of variable
@@ -60,29 +63,29 @@ def solve_equation(n):
     x[0] = n
     for x[1] in range(1, n + 1):
         for x[2] in range(1, n + 1):
-            x[3] = (a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c) // -a[3]
-            if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + a[3] * x[3] + c == 0 and 1 <= x[3] and x[3] <= n:
+            x[3] = (a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c) // a[3]
+            if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c == a[3] * x[3] and 1 <= x[3] and x[3] <= n:
                 solutions.append((x[0], x[1], x[2], x[3]))
 
     x[1] = n
     for x[0] in range(1, n + 1):
         for x[2] in range(1, n + 1):
-            x[3] = (a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c) // -a[3]
-            if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + a[3] * x[3] + c == 0 and 1 <= x[3] and x[3] <= n:
+            x[3] = (a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c) // a[3]
+            if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c == a[3] * x[3] and 1 <= x[3] and x[3] <= n:
                 solutions.append((x[0], x[1], x[2], x[3]))
 
     x[2] = n
     for x[0] in range(1, n + 1):
         for x[1] in range(1, n + 1):
-            x[3] = (a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c) // -a[3]
-            if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + a[3] * x[3] + c == 0 and 1 <= x[3] and x[3] <= n:
+            x[3] = (a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c) // a[3]
+            if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c == a[3] * x[3] and 1 <= x[3] and x[3] <= n:
                 solutions.append((x[0], x[1], x[2], x[3]))
 
     x[3] = n
     for x[0] in range(1, n + 1):
         for x[1] in range(1, n + 1):
-            x[2] = (a[0] * x[0] + a[1] * x[1] + a[3] * x[3] + c) // -a[2]
-            if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + a[3] * x[3] + c == 0 and 1 <= x[2] and x[2] <= n:
+            x[2] = (a[0] * x[0] + a[1] * x[1] - a[3] * x[3] + c) // -a[2]
+            if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c == a[3] * x[3] and 1 <= x[2] and x[2] <= n:
                 solutions.append((x[0], x[1], x[2], x[3]))
 
     return solutions
@@ -90,6 +93,7 @@ def solve_equation(n):
 # validate coefficients by checking regularity
 # Theorem 1.1 (i)
 def regular(coeffs):
+    coeffs[3] = -coeffs[3]
     for i in range(1, len(coeffs) + 1):
         for subset in itertools.combinations(coeffs, i):
             if sum(subset) == 0:
