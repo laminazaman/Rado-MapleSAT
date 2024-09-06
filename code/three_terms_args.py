@@ -60,6 +60,12 @@ def optional_clause(col, pos):
     clause = [-i for i in clause]
     return clause
 
+def symmetry_breaking_clause():
+    clause = []
+    clause.append(mapped_variable(1, 1))
+    clause.append(mapped_variable(2, 2))
+    return clause
+
 # extended Euclidean algorithm
 def eea(a, b):
     r1, r2 = a, b
@@ -239,6 +245,9 @@ if __name__ == "__main__":
             # generate optional clauses
             for i in range(1, k + 1):
                 s.add_clause(optional_clause(i, n))
+
+            s.add_clause(symmetry_breaking_clause())
+
 
             if n >= start:
                 result = s.solve()
