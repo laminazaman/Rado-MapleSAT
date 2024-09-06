@@ -6,8 +6,8 @@ Cube and Conquer
 (Not) Incremental
 Paper
 Symmetry Breaking
-Runtimes
-Table Script
+Memory
+Log
 
 Extend + Patterns + Verify
 - 2.2.4

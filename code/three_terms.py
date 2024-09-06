@@ -2,24 +2,27 @@
 
 from pysat.solvers import Solver
 import math
+import time
 import itertools
 
 k = 3 # number of colours
 n = 1 # counter
 
 # equation: ax + by = cz
-a = 1
-b = -1
-c = 30
+coeffs = [5, 5, 17]
+a = coeffs[0]
+b = coeffs[1]
+c = coeffs[2]
 
-coeffs = [a, b, -c]
+start = time.time()
+fname = ".".join(map(str, coeffs)) + ".txt"
 
-# return mapped variable (integer from [1, r * n])
+# return mapped variable (integer from [1, k * n])
 # col = colour of variable, pos = position of variable
 def mapped_variable(col, pos):
     return (pos - 1) * k + col
 
-# return colour of variable (integer from [1, r])
+# return colour of variable (integer from [1, k])
 # var = mapped variable
 def variable_colour(var):
     if var % k == 0:
@@ -55,6 +58,12 @@ def optional_clause(col, pos):
         if i != col:
             clause.append(mapped_variable(i, pos))
     clause = [-i for i in clause]
+    return clause
+
+def symmetry_breaking_clause():
+    clause = []
+    clause.append(mapped_variable(1, 1))
+    clause.append(mapped_variable(2, 2))
     return clause
 
 # extended Euclidean algorithm
@@ -144,6 +153,7 @@ def solve_equation(n):
 # validate coefficients by checking regularity
 # Theorem 1.1 (i)
 def regular(coeffs):
+    coeffs[2] = -coeffs[2]
     for i in range(1, len(coeffs) + 1):
         for subset in itertools.combinations(coeffs, i):
             if sum(subset) == 0:
@@ -203,7 +213,9 @@ if regular(coeffs) == False:
 
 # check that a theorem can be applied, output results
 if theorems():
-    print("R = %d" % (theorems()))
+    f = open(fname, "w")
+    f.write("%d\t%d\t%d\t%d\n" % (a, b, c, theorems()))
+    f.close()
     exit(1)
 
 with Solver(use_timer = True) as s:
@@ -230,20 +242,29 @@ with Solver(use_timer = True) as s:
             s.add_clause(optional_clause(i, n))
 
         result = s.solve()
+        end = time.time()
 
-        # no monochromatic solution found
+        # log results
         if result:
-            model = s.get_model()
-            print("R > %d %s" % (n, check(model, n)))
+            f = open(fname, "w")
+            f.write("%d\n" % (n))
+            f.write("Satisfiable\n")
+            f.write("%s\n" % (toWord(s.get_model())))
+            f.close()
 
-            # timeout
             if n == 60000:
-                print("Result: %d\t%d\t%d\ttimeout" % (a, b, c))
+                f = open(fname, "w")
+                f.write("Timeout\n")
+                f.write("Satisfiable\n")
+                f.close()
                 break
 
-        # monochromatic solution found    
         else:
-            print("Result: %d\t%d\t%d\t%d" % (a, b, c, n))
+            f = open(fname, "w")
+            f.write("%d\n" % (n))
+            f.write("Unsatisfiable\n")
+            f.write("%.2f\n" % (end - start))
+            f.close()
             break
 
         n += 1

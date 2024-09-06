@@ -13,12 +13,12 @@ a = [1, 1, 1, -1] # coefficients
 x = [0, 0, 0, 0] # terms
 c = 0 # constant
 
-# return mapped variable (integer from [1, r * n])
+# return mapped variable (integer from [1, k * n])
 # col = colour of variable, pos = position of variable
 def mapped_variable(col, pos):
     return (pos - 1) * k + col
 
-# return colour of variable (integer from [1, r])
+# return colour of variable (integer from [1, k])
 # var = mapped variable
 def variable_colour(var):
     if var % k == 0:
