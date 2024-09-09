@@ -65,6 +65,7 @@ def optional_clause(col, pos):
     clause = [-i for i in clause]
     return clause
 
+# avoid different permutations of the same colouring
 def symmetry_breaking_clause():
     clause = []
     clause.append(mapped_variable(1, 1))
@@ -246,6 +247,7 @@ with Solver(use_timer = True) as s:
         for i in range(1, k + 1):
             s.add_clause(optional_clause(i, n))
 
+        # generate symmetry breaking clauses
         s.add_clause(symmetry_breaking_clause())
 
         result = s.solve()
