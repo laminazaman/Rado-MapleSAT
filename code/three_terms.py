@@ -246,6 +246,8 @@ with Solver(use_timer = True) as s:
         for i in range(1, k + 1):
             s.add_clause(optional_clause(i, n))
 
+        s.add_clause(symmetry_breaking_clause())
+
         result = s.solve()
         end = time.time()
 
