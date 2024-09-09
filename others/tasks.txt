@@ -1,15 +1,15 @@
 To-Do:
 
-solve_equation()
-Parallelize
-Cube and Conquer
 (Not) Incremental
-Paper
 Symmetry Breaking
 Memory
-Log
+Seminar Reports
 
-Extend + Patterns + Verify
+Extend
+- colours
+- terms
+
+Complete
 - 2.2.4
 - 4.1
 - 4.2

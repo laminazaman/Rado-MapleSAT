@@ -14,8 +14,13 @@ a = coeffs[0]
 b = coeffs[1]
 c = coeffs[2]
 
-start = time.time()
+# (n - 1) results
+satisfiable = False
+runtime = 0
+colouring = "None"
+
 fname = ".".join(map(str, coeffs)) + ".txt"
+start = time.time()
 
 # return mapped variable (integer from [1, k * n])
 # col = colour of variable, pos = position of variable
@@ -244,26 +249,36 @@ with Solver(use_timer = True) as s:
         result = s.solve()
         end = time.time()
 
-        # log results
         if result:
+            # load results
+            satisfiable = True
+            runtime = end - start
+            colouring = toWord(s.get_model())
+
+            # log results
             f = open(fname, "w")
             f.write("%d\n" % (n))
-            f.write("Satisfiable\n")
-            f.write("%s\n" % (toWord(s.get_model())))
+            f.write("Satisfiable: %s\n" % (str(satisfiable)))
+            f.write("Runtime: %.2f\n" % (runtime))
+            f.write("Colouring: %s\n" % (colouring))
             f.close()
 
+            # timeout
             if n == 60000:
-                f = open(fname, "w")
-                f.write("Timeout\n")
-                f.write("Satisfiable\n")
-                f.close()
                 break
 
         else:
+            # log (n - 1) results
             f = open(fname, "w")
+            f.write("%d\n" % (n - 1))
+            f.write("Satisfiable: %s\n" % (str(satisfiable)))
+            f.write("Runtime: %.2f\n" % (runtime))
+            f.write("Colouring: %s\n\n" % (colouring))
+
+            # log (n) results
             f.write("%d\n" % (n))
-            f.write("Unsatisfiable\n")
-            f.write("%.2f\n" % (end - start))
+            f.write("Satisfiable: False\n")
+            f.write("Runtime: %.2f\n" % (end - start))
             f.close()
             break
 
