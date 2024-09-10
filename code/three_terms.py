@@ -9,7 +9,7 @@ k = 3 # number of colours
 n = 1 # counter
 
 # equation: ax + by = cz
-coeffs = [5, 5, 17]
+coeffs = [1, 1, 1]
 a = coeffs[0]
 b = coeffs[1]
 c = coeffs[2]
@@ -17,7 +17,8 @@ c = coeffs[2]
 # (n - 1) results
 satisfiable = False
 runtime = 0
-colouring = "None"
+number_colouring = "None"
+exponent_colouring = "None"
 
 fname = ".".join(map(str, coeffs)) + ".txt"
 start = time.time()
@@ -178,9 +179,17 @@ def theorems():
         return a**3
     else:
         return 0
+    
+# converts model to numbers (0, 1, 2)
+def toNumbers(model):
+    cols = ""
+    for m in model:
+        if m > 0:
+            cols += str(m % k)
+    return cols
 
-# converts model to RGB string
-def toWord(model):
+# converts model to exponents (form: k^{n})
+def toExponents(model):
     model = [m % k for m in model if m > 0]
     cols = []
     
@@ -191,11 +200,11 @@ def toWord(model):
         if model[i] == current:
             count += 1
         else:
-            cols.append(str(current) + "^" + str(count))
+            cols.append(str(current) + "^{" + str(count) + "}")
             current = model[i]
             count = 1
 
-    cols.append(str(current) + "^" + str(count))
+    cols.append(str(current) + "^{" + str(count) + "}")
     return " + ".join(cols)
 
 # consistency checking
@@ -257,14 +266,16 @@ with Solver(use_timer = True) as s:
             # load results
             satisfiable = True
             runtime = end - start
-            colouring = toWord(s.get_model())
+            number_colouring = toNumbers(s.get_model())
+            exponent_colouring = toExponents(s.get_model())
 
             # log results
             f = open(fname, "w")
             f.write("%d\n" % (n))
             f.write("Satisfiable: %s\n" % (str(satisfiable)))
             f.write("Runtime: %.2f\n" % (runtime))
-            f.write("Colouring: %s\n" % (colouring))
+            f.write("Number Colouring: %s\n" % (number_colouring))
+            f.write("Exponent Colouring: %s\n" % (exponent_colouring))
             f.close()
 
             # timeout
@@ -277,7 +288,8 @@ with Solver(use_timer = True) as s:
             f.write("%d\n" % (n - 1))
             f.write("Satisfiable: %s\n" % (str(satisfiable)))
             f.write("Runtime: %.2f\n" % (runtime))
-            f.write("Colouring: %s\n\n" % (colouring))
+            f.write("Number Colouring: %s\n" % (number_colouring))
+            f.write("Exponent Colouring: %s\n\n" % (exponent_colouring))
 
             # log (n) results
             f.write("%d\n" % (n))
