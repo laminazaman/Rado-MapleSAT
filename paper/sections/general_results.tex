@@ -92,7 +92,7 @@ The clauses are formed as follows:
 
 - Clauses to ensure at least one colour is assigned to each polynomial: $$\bigwedge_{s\in S}\parens{\bigvee_{i=1}^k{v_{s}^{(i)}}}.$$
 
-- Clauses to ensure at most one colour is assigned to each polynomial: $$\bigwedge_{s\in S}\parens{\bigwedge_{1\leq i_1\leq i_2\leq k}\parens{\bar{v}_{s}^{(i_1)}, \bar{v}_{s}^{(i_2)}}}.$$
+- Clauses to ensure at most one colour is assigned to each polynomial: $$\bigwedge_{s\in S}\parens{\bigwedge_{1\leq i_1\leq i_2\leq k}\parens{\bar{v}_{s}^{(i_1)} \vee \bar{v}_{s}^{(i_2)}}}.$$
 
 - Clauses to prevent monochromatic solutions: $$\bigwedge_{(s_1,s_2,\ldots,s_m) \in C}\parens{\bigwedge_{i=1}^k\parens{\bigvee_{j=1}^m{\bar{v}_{s_j}^{(i)}}}}.$$
 
