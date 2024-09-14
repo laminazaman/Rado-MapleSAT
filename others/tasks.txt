@@ -1,9 +1,13 @@
 To-Do:
 
-(Not) Incremental
-Symmetry Breaking
-Memory
-Seminar Reports
+Seminar Reports (9)
+Symbolic Computation
+
+Unit Clause
+- ex. (1, 200), (1, -200)
+- number of clauses
+- the variable
+- heuristic
 
 Extend
 - colours

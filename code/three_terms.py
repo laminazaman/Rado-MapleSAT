@@ -9,7 +9,7 @@ k = 3 # number of colours
 n = 1 # counter
 
 # equation: ax + by = cz
-coeffs = [1, 1, 1]
+coeffs = [5, 5, 17]
 a = coeffs[0]
 b = coeffs[1]
 c = coeffs[2]
@@ -205,7 +205,7 @@ def toExponents(model):
             count = 1
 
     cols.append(str(current) + "^{" + str(count) + "}")
-    return " + ".join(cols)
+    return " ".join(cols)
 
 # consistency checking
 def check(model, n):
