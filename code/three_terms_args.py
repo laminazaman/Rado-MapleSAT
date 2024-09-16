@@ -60,11 +60,11 @@ def optional_clause(col, pos):
     clause = [-i for i in clause]
     return clause
 
-def symmetry_breaking_clause():
-    clause = []
-    clause.append(mapped_variable(1, 1))
-    clause.append(mapped_variable(2, 2))
-    return clause
+def symmetry_breaking_clauses():
+    clauses = []
+    clauses.append([mapped_variable(1, 1)])
+    clauses.append([mapped_variable(2, 2)])
+    return clauses
 
 # extended Euclidean algorithm
 def eea(a, b):
@@ -221,6 +221,7 @@ if __name__ == "__main__":
     b = int(sys.argv[2])
     c = int(sys.argv[3])
     start = int(sys.argv[4])
+    
     print(a, b, c, start)
 
     with Solver(use_timer = True) as s:
@@ -246,8 +247,9 @@ if __name__ == "__main__":
             for i in range(1, k + 1):
                 s.add_clause(optional_clause(i, n))
 
-            s.add_clause(symmetry_breaking_clause())
-
+            sb_clauses = symmetry_breaking_clauses()
+            for sb_clause in sb_clauses:
+                s.add_clause(sb_clause)
 
             if n >= start:
                 result = s.solve()
