@@ -67,11 +67,11 @@ def optional_clause(col, pos):
     return clause
 
 # avoid different permutations of the same colouring
-def symmetry_breaking_clause():
-    clause = []
-    clause.append(mapped_variable(1, 1))
-    clause.append(mapped_variable(2, 2))
-    return clause
+def symmetry_breaking_clauses():
+    clauses = []
+    clauses.append([mapped_variable(1, 1)])
+    clauses.append([mapped_variable(2, 2)])
+    return clauses
 
 # extended Euclidean algorithm
 def eea(a, b):
@@ -257,7 +257,9 @@ with Solver(use_timer = True) as s:
             s.add_clause(optional_clause(i, n))
 
         # generate symmetry breaking clauses
-        s.add_clause(symmetry_breaking_clause())
+        sb_clauses = symmetry_breaking_clauses()
+        for sb_clause in sb_clauses:
+            s.add_clause(sb_clause)
 
         result = s.solve()
         end = time.time()
