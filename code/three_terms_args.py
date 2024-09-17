@@ -4,6 +4,7 @@ from pysat.solvers import Solver
 import math
 import itertools
 import sys
+import time
 
 k = 3 # number of colours
 n = 1 # counter
@@ -217,15 +218,45 @@ if theorems():
 
 
 if __name__ == "__main__":
+    # parameters: a, b, c
     a = int(sys.argv[1])
     b = int(sys.argv[2])
     c = int(sys.argv[3])
+
+    # Start value for n
     start = int(sys.argv[4])
     
-    print(a, b, c, start)
+    # Fixed colors for integers 3, 4, 5, ...
+    ########################################
+    n_fixed = int(sys.argv[5])
+    fixed = []
+    for i in range(n_fixed):
+        fixed.append(int(sys.argv[6+i]))
+    
+    # Run:
+    # python three_terms_args.py a b c start n_fixed col1, col2, col3, ...coln
+    # Example
+    # python three_terms_args.py 13 18 18 1 4 1 1 1 1
+    # python three_terms_args.py 13 18 18 1 4 1 1 1 2
+    # python three_terms_args.py 13 18 18 1 4 1 1 1 3
+    # python three_terms_args.py 13 18 18 1 4 1 1 2 1
+    # ...
+    # python three_terms_args.py 13 18 18 1 4 3 3 3 3
+    ########################################
+    
+    print(a, b, c, start, n_fixed, fixed)
 
+    start_time = time.time()
     with Solver(use_timer = True) as s:
+        # Generate symmetry breaking clauses        
+        sb_clauses = symmetry_breaking_clauses()
+        for sb_clause in sb_clauses:
+            s.add_clause(sb_clause)        
 
+        # Generate fixed color for variables constraints
+        for i in range(n_fixed):
+            s.add_clause([mapped_variable(fixed[i], 3+i)])    
+        
         while True:
 
             # generate positive clauses
@@ -243,13 +274,9 @@ if __name__ == "__main__":
                 for j in range(1, k + 1):
                     s.add_clause(negative_clause(j, x, y, z))
 
-            # generate optional clauses
+            # Generate optional clauses
             for i in range(1, k + 1):
                 s.add_clause(optional_clause(i, n))
-
-            sb_clauses = symmetry_breaking_clauses()
-            for sb_clause in sb_clauses:
-                s.add_clause(sb_clause)
 
             if n >= start:
                 result = s.solve()
@@ -271,3 +298,28 @@ if __name__ == "__main__":
                     break
 
             n += 1
+    end_time = time.time()
+
+    print(f"{a} {b} {c}")
+    print(f"S {start}")
+    print(f"F {n_fixed}")
+    s = ""
+    for i in range(n_fixed):
+        print(fixed[i])
+        s += str(fixed[i])+ "."
+    if s == "":
+        s = ".txt"
+    else:
+        s = f"_{s}txt"
+    print(f"U {n}")
+    print(f"T {end_time-start_time}")
+    filename = f"log_{a}.{b}.{c}_{n_fixed}{s}"
+    f = open(f"logs/{filename}", "w")
+    f.write(f"{a} {b} {c}\n")
+    f.write(f"S {start}\n")
+    f.write(f"F {n_fixed}\n")
+    for i in range(n_fixed):
+        f.write(f"{fixed[i]}\n")
+    f.write(f"U {n}\n")
+    f.write(f"T {end_time-start_time}")
+    f.close()
