@@ -3,6 +3,8 @@ To-Do:
 Seminar Reports (9)
 Symbolic Computation
 (13, 13, 20) 43939
+Error
+Memory
 
 Extend
 - colours
