@@ -1,27 +1,35 @@
 # multiple colours, three terms
 
 from pysat.solvers import Solver
+import itertools
 import math
 import time
-import itertools
 
 k = 3 # number of colours
 n = 1 # counter
+start = 13 # starting point
 
 # equation: ax + by = cz
-coeffs = [1, 1, 1]
-a = coeffs[0]
-b = coeffs[1]
-c = coeffs[2]
+a = 4
+b = 3
+c = 4
 
-# (n - 1) results
-satisfiable = False
-runtime = 0
+# fix colours for 3, 4, 5, ...
+fixed = []
+n_fixed = len(fixed)
+s = ".".join(map(str, fixed))
+
+# filenames
+if n_fixed == 0:
+    log_name = f"log_{a}.{b}.{c}_{n_fixed}.txt"
+    sat_name = f"sat_{a}.{b}.{c}_{n_fixed}.txt"
+else:
+    log_name = f"log_{a}.{b}.{c}_{n_fixed}_{s}.txt"
+    sat_name = f"sat_{a}.{b}.{c}_{n_fixed}_{s}.txt"
+
+start_time = time.time()
 number_colouring = "None"
 exponent_colouring = "None"
-
-fname = ".".join(map(str, coeffs)) + ".txt"
-start = time.time()
 
 # return mapped variable (integer from [1, k * n])
 # col = colour of variable, pos = position of variable
@@ -70,7 +78,6 @@ def optional_clause(col, pos):
 def symmetry_breaking_clauses():
     clauses = []
     clauses.append([mapped_variable(1, 1)])
-    clauses.append([mapped_variable(2, 2)])
     return clauses
 
 # extended Euclidean algorithm
@@ -160,7 +167,6 @@ def solve_equation(n):
 # validate coefficients by checking regularity
 # Theorem 1.1 (i)
 def regular(coeffs):
-    coeffs[2] = -coeffs[2]
     for i in range(1, len(coeffs) + 1):
         for subset in itertools.combinations(coeffs, i):
             if sum(subset) == 0:
@@ -223,17 +229,26 @@ def check(model, n):
     return ""
 
 # validate coefficients by checking regularity
-if regular(coeffs) == False:
+if regular([a, b, -c]) == False:
     print("Not Regular")
 
 # check that a theorem can be applied, output results
 if theorems():
-    f = open(fname, "w")
+    f = open(log_name, "w")
     f.write("%d\t%d\t%d\t%d\n" % (a, b, c, theorems()))
     f.close()
     exit(1)
 
 with Solver(use_timer = True) as s:
+    
+    # generate symmetry breaking clauses
+    sb_clauses = symmetry_breaking_clauses()
+    for sb_clause in sb_clauses:
+        s.add_clause(sb_clause)
+
+    # generate fixed colours for variable constraints
+    for i in range(n_fixed):
+        s.add_clause([mapped_variable(fixed[i], i + 3)])
 
     while True:
 
@@ -256,48 +271,45 @@ with Solver(use_timer = True) as s:
         for i in range(1, k + 1):
             s.add_clause(optional_clause(i, n))
 
-        # generate symmetry breaking clauses
-        sb_clauses = symmetry_breaking_clauses()
-        for sb_clause in sb_clauses:
-            s.add_clause(sb_clause)
+        # track results
+        if n >= start:
+            result = s.solve()
+            end_time = time.time()
 
-        result = s.solve()
-        end = time.time()
+            if result:
+                f = open(log_name, "w")
+                f.write("S %d\n" % (n))
+                f.close()
 
-        if result:
-            # load results
-            satisfiable = True
-            runtime = end - start
-            number_colouring = toNumbers(s.get_model())
-            exponent_colouring = toExponents(s.get_model())
+                number_colouring = toNumbers(s.get_model())
+                exponent_colouring = toExponents(s.get_model())
 
-            # log results
-            f = open(fname, "w")
-            f.write("%d\n" % (n))
-            f.write("Satisfiable: %s\n" % (str(satisfiable)))
-            f.write("Runtime: %.2f\n" % (runtime))
-            f.write("Number Colouring: %s\n" % (number_colouring))
-            f.write("Exponent Colouring: %s\n" % (exponent_colouring))
-            f.close()
+                # timeout
+                if n == 60000:
+                    break
 
-            # timeout
-            if n == 60000:
+            else:
+                print("%d %d %d %d" % (a, b, c, n))
                 break
 
-        else:
-            # log (n - 1) results
-            f = open(fname, "w")
-            f.write("%d\n" % (n - 1))
-            f.write("Satisfiable: %s\n" % (str(satisfiable)))
-            f.write("Runtime: %.2f\n" % (runtime))
-            f.write("Number Colouring: %s\n" % (number_colouring))
-            f.write("Exponent Colouring: %s\n\n" % (exponent_colouring))
-
-            # log (n) results
-            f.write("%d\n" % (n))
-            f.write("Satisfiable: False\n")
-            f.write("Runtime: %.2f\n" % (end - start))
-            f.close()
-            break
-
         n += 1
+
+# log (n - 1) results
+f = open(sat_name, "w")
+f.write("S %d\n" % (n - 1))
+f.write("Number Colouring: %s\n" % (number_colouring))
+f.write("Exponent Colouring: %s\n" % (exponent_colouring))
+f.close()
+
+# log (n) results
+f = open(log_name, "w")
+f.write("%d %d %d\n" % (a, b, c))
+f.write("S %d\n" % (start))
+f.write("F %d\n" % (n_fixed))
+
+for i in range(n_fixed):
+    f.write("%d\n" % (fixed[i]))
+
+f.write("U %d\n" % (n))
+f.write("T %.2f\n" % (end_time - start_time))
+f.close()

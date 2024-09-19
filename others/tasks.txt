@@ -5,6 +5,9 @@ Symbolic Computation
 (13, 13, 20) 43939
 Error
 Memory
+Symmetry Breaking
+Splitting
+State Saving
 
 Extend
 - colours
