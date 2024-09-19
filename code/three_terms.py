@@ -70,7 +70,6 @@ def optional_clause(col, pos):
 def symmetry_breaking_clauses():
     clauses = []
     clauses.append([mapped_variable(1, 1)])
-    clauses.append([mapped_variable(2, 2)])
     return clauses
 
 # extended Euclidean algorithm
