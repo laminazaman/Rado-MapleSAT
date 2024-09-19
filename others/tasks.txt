@@ -4,12 +4,6 @@ Seminar Reports (9)
 Symbolic Computation
 (13, 13, 20) 43939
 
-Unit Clause
-- ex. (1, 200), (1, -200)
-- number of clauses
-- the variable
-- heuristic
-
 Extend
 - colours
 - terms

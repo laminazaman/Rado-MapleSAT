@@ -9,7 +9,7 @@ k = 3 # number of colours
 n = 1 # counter
 
 # equation: ax + by = cz
-coeffs = [5, 5, 17]
+coeffs = [1, 1, 1]
 a = coeffs[0]
 b = coeffs[1]
 c = coeffs[2]
