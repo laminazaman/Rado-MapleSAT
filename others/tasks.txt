@@ -8,8 +8,8 @@ State Saving
 Check Code (Again)
 
 Extend
-- colours
-- terms
+- Colours
+- Terms
 
 Complete
 - 2.2.4
