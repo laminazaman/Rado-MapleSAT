@@ -14,7 +14,7 @@ a = 13
 b = 13
 c = 20
 
-# fix colours for 3, 4, 5, ...
+# fix colours for 2, 3, 4, ...
 fixed = []
 n_fixed = len(fixed)
 s = ".".join(map(str, fixed))
@@ -248,7 +248,7 @@ with Solver(use_timer = True) as s:
 
     # generate fixed colours for variable constraints
     for i in range(n_fixed):
-        s.add_clause([mapped_variable(fixed[i], i + 3)])
+        s.add_clause([mapped_variable(fixed[i], i + 2)])
 
     while True:
 
