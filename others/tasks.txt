@@ -3,8 +3,9 @@ To-Do:
 Seminar Reports (9)
 Symbolic Computation
 Memory
-Splitting
+Cube and Conquer
 State Saving
+Check Code (Again)
 
 Extend
 - colours

@@ -1,6 +1,5 @@
 # 4.3: R = a^3 * b
-# Conditions: a is odd, a >= 3, a < b < 2a
-# Note: R = 13^3 * 25 = 54925
+# Conditions: a is odd, 1 < a < b < 2a
 
 for a in range(3, 16, 2):
     for b in range(a + 1, 2 * a):
