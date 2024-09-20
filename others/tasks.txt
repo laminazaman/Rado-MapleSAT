@@ -7,8 +7,8 @@ Splitting
 State Saving
 
 Extend
-- colours
-- terms
+- Colours
+- Terms
 
 Complete
 - 2.2.4
