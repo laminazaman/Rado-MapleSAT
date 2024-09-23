@@ -41,7 +41,7 @@ def positive_clause(pos):
         clause.append(mapped_variable(i, pos))
     return clause
 
-# three specified positions don't form a monochromatic solution
+# specified positions don't form a monochromatic solution
 def negative_clause(col, x):
     clause = []
     for i in range(m):
@@ -84,7 +84,7 @@ def solve_equation(n):
     x[3] = n
     for x[0] in range(1, n + 1):
         for x[1] in range(1, n + 1):
-            x[2] = (a[0] * x[0] + a[1] * x[1] - a[3] * x[3] + c) // -a[2]
+            x[2] = (-a[0] * x[0] - a[1] * x[1] + a[3] * x[3] - c) // a[2]
             if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c == a[3] * x[3] and 1 <= x[2] and x[2] <= n:
                 solutions.append((x[0], x[1], x[2], x[3]))
 
@@ -93,31 +93,20 @@ def solve_equation(n):
 # validate coefficients by checking regularity
 # Theorem 1.1 (i)
 def regular(coeffs):
-    coeffs[3] = -coeffs[3]
+    coeffs[-1] = -coeffs[-1]
     for i in range(1, len(coeffs) + 1):
         for subset in itertools.combinations(coeffs, i):
             if sum(subset) == 0:
                 return True
     return False
 
-# converts model to RGB string
-def toWord(model):
-    model = [m % k for m in model if m > 0]
-    cols = []
-    
-    current = model[0]
-    count = 1
-
-    for i in range (1, len(model)):
-        if model[i] == current:
-            count += 1
-        else:
-            cols.append(str(current) + "^" + str(count))
-            current = model[i]
-            count = 1
-
-    cols.append(str(current) + "^" + str(count))
-    return " + ".join(cols)
+# converts model to numbers (mod k)
+def toNumbers(model):
+    cols = ""
+    for m in model:
+        if m > 0:
+            cols += str(m % k)
+    return cols
 
 # consistency checking
 def check(model, n):
@@ -164,11 +153,11 @@ with Solver(use_timer = True) as s:
         # no monochromatic solution found
         if result:
             model = s.get_model()
-            print("R > %d" % (n), toWord(model), check(model, n))
+            print("R > %d" % (n), toNumbers(model), check(model, n))
 
         # monochromatic solution found    
         else:
-            print("Result: %d\t%d\t%d\t%d" % (a[0], a[1], a[2], a[3], n))
+            print("Result: %d\t%d\t%d\t%d\t%d" % (a[0], a[1], a[2], a[3], n))
             break
 
         n += 1

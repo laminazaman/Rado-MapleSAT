@@ -1,11 +1,12 @@
 To-Do:
 
 Seminar Reports (9)
-Symbolic Computation
-Memory
 Cube and Conquer
 State Saving
-Check Code (Again)
+
+Memory
+- Compare Clauses
+- Kissat
 
 Extend
 - Colours

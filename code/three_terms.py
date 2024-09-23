@@ -285,7 +285,7 @@ with Solver(use_timer = True) as s:
                 exponent_colouring = toExponents(s.get_model())
 
                 # timeout
-                if n == 60000:
+                if n == 120000:
                     break
 
             else:
