@@ -1,0 +1,165 @@
+\documentclass{beamer}
+
+\usepackage{amsmath}
+
+\title{Rado Numbers}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+    \frametitle{Definition of Rado Numbers}
+
+    \textbf{Rado Numbers} are defined for a system of linear equations and the smallest number \( N \) such that for any \( k \)-coloring of \( [1, N] \), there exists a monochromatic solution to the system.
+
+    \medskip
+    
+    \textbf{General Linear Equation:}
+    \[
+    E(m, c; a_1, a_2, \dots, a_m) = a_1x_1 + a_2x_2 + \cdots + a_{m-1}x_{m-1}+c = a_mx_m
+    \]
+
+    \textbf{Rado Number:}
+    \[
+    R_k(m, c; a_1, a_2, \dots, a_m) 
+    \]
+    is the smallest integer \( N \) such that every \( k \)-coloring of \( [1, N] \) contains a monochromatic solution to the equation \( E(m, c; a_1, a_2, \dots, a_m) \).
+
+    \medskip
+    
+    \textbf{Simplified Case:}
+    If \( a_1 = a_2 = \cdots = a_m \), we write:
+    \[
+    R_k(m, c) = R_k(m, c; 1, 1, \dots, 1)
+    \]
+    
+\end{frame}
+
+\begin{frame}
+    \frametitle{Example of Rado Number \( R_2(3, 0) \)}
+    
+    Consider the equation \( x + y = z \), which is of the form:
+    \[
+    E(3, 0) = x + y = z
+    \]
+    
+    The Rado number \( R_2(3, 0) \) is the smallest integer \( N \) such that every 2-coloring of \( [1, N] \) has a monochromatic solution to \( x + y = z \).
+
+    \medskip
+    
+    \textbf{Example:} 
+    \[
+    R_2(3, 0) = 5
+    \]
+    This means that for any 2-coloring of the set \( [1, 5] \), there exists a monochromatic solution to the equation \( x + y = z \).
+    
+\end{frame}
+
+\begin{frame}
+    \frametitle{Known Results for \( k = 2 \)}
+
+    Here are some known results for Rado numbers when \( k = 2 \):
+
+    \medskip
+    
+    \textbf{1. \( R_2(3, c) \):}
+    \[
+    R_2(3, c) = 4c + 5 \quad \text{for} \, c \geq 0
+    \]
+    \textit{Example:} \( R_2(3, 1) = 9 \), \( R_2(3, 2) = 13 \)
+    
+    \medskip
+    
+    \textbf{2. General Formula for \( R_2(m, c) \):}
+    \[
+    R_2(m, c) = \begin{cases} 
+    \infty & \text{if } m \text{ is even and } c \text{ is odd}, \\
+    m^2 + (c-1)(m+1) & \text{otherwise}.
+    \end{cases}
+    \]
+    
+    \textit{Example:} For \( m = 4 \) and \( c = 1 \), \( R_2(4, 1) = \infty \).
+
+\end{frame}
+
+\begin{frame}
+    \frametitle{Examples of \( R_2(m, c) \) Values}
+    
+    \textbf{1. For \( m = 4 \) and \( c = 0 \):}
+    \[
+    R_2(4, 0) = 16
+    \]
+    
+    \textbf{2. For \( m = 5 \) and \( c = 2 \):}
+    \[
+    R_2(5, 2) = 24
+    \]
+    
+    \textbf{3. For \( m = 3 \) and \( c = 3 \):}
+    \[
+    R_2(3, 3) = 17
+    \]
+    
+    These examples highlight different Rado numbers for \( k = 2 \) with varying values of \( m \) and \( c \).
+    
+\end{frame}
+
+\begin{frame}
+    \frametitle{Beyond \( R_2(m, c) \)}
+    
+    The study of Rado numbers provides a bridge between \textbf{combinatorics} and \textbf{number theory}, helping us understand the interplay between colorings and linear equations.
+    
+    \medskip
+    
+    - Exact formulas are known for \( R_2(m, c) \) in some cases, 
+
+    - Some results are known for \( R_3(m, c) \) for some equations,
+ 	
+    - Determining general formulas for higher values of \( k \) and \( m \) remains an open question, particularly for \( k \geq 4 \).
+    
+    \medskip
+    
+    At the moment, we are investigating the \( k = 3 \) case for some equations.
+    
+\end{frame}
+
+\begin{frame}
+    \frametitle{We investigate \( R_3(3, 0; a, b, c) \)}
+
+We are computing exact values and proving bounds for k=3 considering the following special cases:
+
+1) \( ax + by = bz \)
+
+2) \( ax + ay = bz \)
+
+\medskip
+
+We use SAT to encode the Rado numbers \(R_k(3, 0; a, b, c)\) so that the SAT instance with N variables is \textbf{satisfiable} if and only if there exists a \(k\)-colouring of \([1, N]\) with no monochromatic solution to \(ax+by=cz\).  
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Encoding \( R_3(3, 0; a, b, c) \)}
+
+\end{frame}
+
+\begin{frame}
+    \frametitle{Computing \( R_3(3, 0; a, b, c) \)}
+
+\end{frame}
+
+\begin{frame}
+    \frametitle{General formulas \( R_3(3, 0; a, b, c) \)}
+
+\end{frame}
+
+\begin{frame}
+    \frametitle{Proving general formulas \( R_3(3, 0; a, b, c) \)}
+
+\end{frame}
+
+
+
+
+\end{document}
