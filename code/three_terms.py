@@ -1,18 +1,18 @@
 # multiple colours, three terms
 
-from pysat.solvers import Solver
+from pysat.solvers import Solver, Cadical153
 import itertools
 import math
 import time
 
 k = 3 # number of colours
 n = 1 # counter
-start = 43939 # starting point
+start = 1 # starting point
 
 # equation: ax + by = cz
-a = 13
-b = 13
-c = 20
+a = 5
+b = 5
+c = 14
 
 # fix colours for 2, 3, 4, ...
 fixed = []
@@ -239,7 +239,7 @@ if theorems():
     f.close()
     exit(1)
 
-with Solver(use_timer = True) as s:
+with Cadical153(use_timer = True) as s:
     
     # generate symmetry breaking clauses
     sb_clauses = symmetry_breaking_clauses()

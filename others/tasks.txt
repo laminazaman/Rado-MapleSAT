@@ -4,9 +4,9 @@ Seminar Reports (9)
 Cube and Conquer
 State Saving
 
-Memory
-- Compare Clauses
-- Kissat
+Presentation
+- Encoding
+- Formulas
 
 Extend
 - Colours
