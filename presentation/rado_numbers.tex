@@ -2,6 +2,7 @@
 
 \usepackage{amsmath}
 \usepackage{graphicx}
+\usepackage{xcolor}
 
 \title{Rado Numbers}
 \author{Your Name}
@@ -18,7 +19,7 @@
     
     \textbf{General Linear Equation:}
     \[
-    E(m, c; a_1, a_2, \dots, a_m) = a_1x_1 + a_2x_2 + \cdots + a_{m-1}x_{m-1}+c = a_mx_m
+    E(m, c; a_1, a_2, \dots, a_m): a_1x_1 + a_2x_2 + \cdots + a_{m-1}x_{m-1}+c = a_mx_m
     \]
 
     \textbf{Rado Number:}
@@ -203,7 +204,7 @@ We use SAT to encode the Rado numbers \(R_k(3, 0; a, b, c)\) so that the SAT ins
 {R_3}({\cal E}(3, 0; a, b, b)) = a^3 + a^2 + (2b+1)a + 1.
 \]	
 
-    \textbf{Conjecture 2:} Given positive integers $a$ and $b$ with $a\geq 3$ odd and $b\geq a+1$, then
+    \textbf{Conjecture 2:} Given positive integers $a$ and $b$ with $a\geq 3$ odd and $b\geq a+1$. Then
 \[
 {R_3}({\cal E}(3, 0; a, a, b)) = a^3b.
 \]	 
@@ -218,11 +219,95 @@ We use SAT to encode the Rado numbers \(R_k(3, 0; a, b, c)\) so that the SAT ins
 \end{frame}
 
 \begin{frame}
+    \frametitle{Colour partitioning of the integers for the equation $4x+3y=3z$ using a maximal SAT assignment}
+
+$N = 108$
+
+\medskip
+
+$P_0 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]$
+
+\medskip
+
+$P_1 = [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28,$
+$ 29, 30, 31, 32, 33, 34, 35, 36]$
+
+\medskip
+
+$P_2 = [37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52,$
+$ 53, 54, 55, 56, 57, 58, 59, 60]$
+
+\medskip
+
+$P_3 = [61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76,$
+$ 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96]$
+
+\medskip
+
+$P_4 = [97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108]$
+\end{frame}
+
+\begin{frame}
     \frametitle{Filtering a general colour-partition}
 
 	\begin{center}
 	    \includegraphics[width=\textwidth]{filtering.png}
 	\end{center}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Filtering example}
+
+$A_1: [1, 2, 4, 5, 7, 8, 10, 11]$
+
+\medskip
+
+$A_2: [9, 18, 27, 36]$
+
+\medskip
+
+$A_3: [97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108]$
+
+\medskip
+
+$B_1: [13, 14, 16, 17, 19, 20, 22, 23, 25, 26, 28, 29, 31, 32, 34,$
+$ 35, 37, 38, 40, 41, 43, 44, 46, 47, 49, 50, 52, 53, 55, 56, 58, 59]$
+
+\medskip
+
+$B_2: [61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76,$
+$ 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96]$
+
+\medskip
+
+$C_1: [3, 6, 12, 15, 21, 24, 30, 33]$
+
+\medskip
+
+$C_2: [39, 42, 45, 48, 51, 54, 57, 60]$
+\end{frame}
+
+
+\begin{frame}
+
+    \frametitle{Summary and conclusion}
+
+\medskip
+
+We are
+
+\medskip
+
+- Computing Rado numbers using SAT solvers
+
+- Observing patterns for making conjectures
+
+- Proving bounds for the formulated conjectures
+
+- Trying to answer existence questions
+
+
+
 \end{frame}
 
 \end{document}
