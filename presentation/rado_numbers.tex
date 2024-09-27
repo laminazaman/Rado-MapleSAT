@@ -192,11 +192,37 @@ We use SAT to encode the Rado numbers \(R_k(3, 0; a, b, c)\) so that the SAT ins
 \end{frame}
 
 \begin{frame}
-    \frametitle{Proving general formulas \( R_3(3, 0; a, b, c) \)}
+    \frametitle{Conjectures for \( R_3(3, 0; a, b, b) \) and \( R_3(3, 0; a, a, b) \)}
 
+	\textbf{Note:} The data-driven formulas need to be proven in the context of the Rado number problem.
+
+	\medskip
+
+    \textbf{Conjecture 1:} Given positive integers $a$ and $b$ with $a\geq 2b-1$ and $a\geq b\geq 2$, if $gcd(a, b)=1$, then
+\[
+{R_3}({\cal E}(3, 0; a, b, b)) = a^3 + a^2 + (2b+1)a + 1.
+\]	
+
+    \textbf{Conjecture 2:} Given positive integers $a$ and $b$ with $a\geq 3$ odd and $b\geq a+1$, then
+\[
+{R_3}({\cal E}(3, 0; a, a, b)) = a^3b.
+\]	 
 \end{frame}
 
+\begin{frame}
+    \frametitle{Finding a general colour-partition}
 
+	\begin{center}
+	    \includegraphics[width=\textwidth]{partitioning.png}
+	\end{center}
+\end{frame}
 
+\begin{frame}
+    \frametitle{Filtering a general colour-partition}
+
+	\begin{center}
+	    \includegraphics[width=\textwidth]{filtering.png}
+	\end{center}
+\end{frame}
 
 \end{document}
