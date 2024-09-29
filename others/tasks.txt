@@ -1,12 +1,8 @@
 To-Do:
 
-Seminar Reports (9)
+Seminar Reports (8)
 Cube and Conquer
-State Saving
-
-Presentation
-- Encoding
-- Formulas
+Memory (Clauses)
 
 Extend
 - Colours
