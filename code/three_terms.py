@@ -11,8 +11,8 @@ start = 1 # starting point
 
 # equation: ax + by = cz
 a = 5
-b = 5
-c = 14
+b = 1
+c = 6
 
 # fix colours for 2, 3, 4, ...
 fixed = []
@@ -290,6 +290,7 @@ with Cadical153(use_timer = True) as s:
 
             else:
                 print("%d %d %d %d" % (a, b, c, n))
+                print("Number of Clauses: %d" % (s.nof_clauses()))
                 break
 
         n += 1

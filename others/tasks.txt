@@ -2,7 +2,10 @@ To-Do:
 
 Seminar Reports (8)
 Cube and Conquer
-Memory (Clauses)
+
+Memory
+- Count Clauses
+- DIMACS File
 
 Extend
 - Colours
