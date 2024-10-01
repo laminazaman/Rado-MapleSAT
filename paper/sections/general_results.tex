@@ -6,7 +6,7 @@ some of those bounds.
 
 
 \begin{fact}\label{fact:equiv}
-Equations ${\cal E}(3, 0; a, b, b)$ and ${\cal E}(3, 0; a, -a, b)$ are equivalent.
+Equations ${\cal E}(3, 0; a, -a, b)$ and ${\cal E}(3, 0; b, a, a)$ are equivalent.
 \end{fact} 
 
 \begin{theorem}[Chang et al. \cite{chang2022}] \label{th:chang.a-ab}
@@ -116,8 +116,9 @@ TBD
 \end{proof}
 \end{lemma}
 
-\subsection{Some new lower bounds of $R_3({\cal E}(3, 0; a, b, b))$}
+\subsection{Some new lower bounds for $R_3({\cal E}(3, 0; a, b, b))$}
 
+\begin{comment}
 \begin{observation}\label{obs:a11}
 The lower bound in Lemma \ref{lemma:a11:lb} is tight for the known values of $R_3({\cal E}(3, 0; a, 1, 1))$ for $1\leq a\leq 25$: 
 [14, 43, 94, 173, 286, 439, 638, 889, 1198, 1571, 
@@ -125,53 +126,166 @@ The lower bound in Lemma \ref{lemma:a11:lb} is tight for the known values of $R_
 5489, 6478, 7579, 8798, 10141,
 11614, 13223, 14974, 16873, 18926]. 
 \end{observation}
+\end{comment}
 
-\begin{observation}\label{obs:t-divides-a}
-Given positive integers $a$ and $t$ such that $a \geq t\geq 2$, if $a\equiv 0\pmod{t}$, then
-$$R_3({\cal E}(3, 0; a, t, t)) \geq R_3({\cal E}(3, 0; a/t, 1, 1)).$$
-\end{observation}
-
-\begin{observation}\label{obs:t-coprime-a}
-Given positive integers $a$ and $t$ such that $a \geq t\geq 2$ and g=gcd(a,t), if $2 \leq g < t$, then
-$$R_3({\cal E}(3, 0; a, t, t)) \geq R_3({\cal E}(3, 0; a/g, g, g)).$$
-\end{observation}
-
-
-\begin{lemma}\label{lemma:a22:lb}
-For $a\geq 2$, 
-$$R_3({\cal E}(3, 0; a, 2, 2)) \geq 
-\left\{
+\begin{fact}\label{obs:t-divides-a}
+Given positive integers $a$ and $b$ such that $a \geq b\geq 2$ and $g=gcd(a,b)$, 
+we have 
+\begin{eqnarray*}
+R_3({\cal E}(3, 0; a, b, b)) & = & \left\{
 \begin{array}{ll}
-R_3({\cal E}(3, 0; a/2, 1, 1)), & \text{if $a \equiv 0 \pmod{2}$;} \\
-(9a^3-8a^2+103a+8)/8, & \text{if $a \equiv 1 \pmod{2}$.}
+R_3({\cal E}(3, 0; a/b, 1, 1)), & \text{if $a\equiv 0\pmod{b}$;}\\
+R_3({\cal E}(3, 0; a/g, g, g)), & \text{if $2 \leq g \leq b-1$.}
 \end{array}
-\right.$$
+\right.
+\end{eqnarray*}
+\end{fact}
 
-\begin{proof}
-The case $a \equiv 0 \pmod{2}$ holds by Observation \ref{obs:t-divides-a}.
-For the case $a \equiv 1 \pmod{2}$, let $a=2b+1$ for $b\geq 1$. Then 
-$(9a^3-8a^2+103a+8)/8 = 9b^3+(19/2)b(b+3)+14$. 
-Consider the partition of $[1, 9b^3+9.5b^2+28.5b+13]$ using the following intervals:
+\newpage
 
-TBD
+\begin{observation}\label{obs:abb-lb}
+Given positive integers $a$ and $b$ such that $a\geq b$, if $gcd(a,b)=1$, then
+based on computed data (Table \ref{tab:a-ab}),
+\begin{itemize} 
+\item [(01)] For $7\leq a\leq 30$, we have
+$R_3({\cal E}(3, 0; a, 2, 2)) = a^3+a^2+5a+1.$
 
-and consider the colouring $\delta: [1, 9b^3+9.5b^2+28.5b+13] \rightarrow [0,1,2]$ defined as: 
+\item [(02)] For $4\leq a\leq 30$, we have
+$R_3({\cal E}(3, 0; a, 3, 3)) = a^3+a^2+7a+1.$
 
-TBD
+\item [(03)] For $7 \leq a\leq 30$, we have
+$R_3({\cal E}(3, 0; a, 4, 4)) = a^3+a^2+9a+1.$
 
-\end{proof}
-\end{lemma}
+\item [(04)] For $7 \leq a\leq 30$, we have 
+$R_3({\cal E}(3, 0; a, 5, 5)) = a^3+a^2+11a+1.$ 
 
-\begin{observation}\label{obs:a22}
-The lower bound in Lemma \ref{lemma:a22:lb} is tight for the known values of $R_3({\cal E}(3, 0; a, 2, 2))$ for $2 \leq a\leq 25$ with underlined numbers matching $R_3({\cal E}(3, 0; a/2, 1, 1))$ (see Observation \ref{obs:a11}) for even values of $a$: 
-[\ur{14}, 61, \ur{43}, 181, \ur{94}, \text{\bf 428}, \ur{173}, \text{\bf 856}, \ur{286}, 
-\text{\bf 1508}, \ur{439}, \text{\bf 2432}, \ub{638}, \text{\bf 3676}, 
-\ub{889}, \text{\bf 5288}, \ub{1198}, \text{\bf 7316}, \ub{1571}, 
-\text{\bf 9808}, \ub{2014}, 
-\text{\bf 12812}, \ub{2533}, \text{\bf 16376}]. 
+\item [(05)] For $11 \leq a \leq 30$, we have
+$R_3({\cal E}(3, 0; a, 6, 6)) = a^3+a^2+13a+1.$
+
+\item [(06)] For $11 \leq a \leq 30$, we have 
+$R_3({\cal E}(3, 0; a, 7, 7)) = a^3+a^2+15a+1.$
+
+\item [(07)] For $13 \leq a \leq 30$, we have 
+$R_3({\cal E}(3, 0; a, 8, 8)) = a^3+a^2+17a+1.$
+
+\item [(08)] For $14 \leq a \leq 30$, we have 
+$R_3({\cal E}(3, 0; a, 9, 9)) = a^3+a^2+19a+1.$
+
+\item [(09)] For $17 \leq a \leq 30$, we have 
+$R_3({\cal E}(3, 0; a, 10, 10)) = a^3+a^2+21a+1.$
+
+\item [(10)] For $17 \leq a \leq 30$, we have 
+$R_3({\cal E}(3, 0; a, 11, 11)) = a^3+a^2+23a+1.$
+
+\item [(11)] For $19 \leq a \leq 30$, we have 
+$R_3({\cal E}(3, 0; a, 12, 12)) = a^3+a^2+25a+1.$
+
+\item [(12)] For $20 \leq a \leq 30$, we have 
+$R_3({\cal E}(3, 0; a, 13, 13)) = a^3+a^2+27a+1.$
+
+\item [(13)] For $23 \leq a \leq 30$, we have 
+$R_3({\cal E}(3, 0; a, 14, 14)) = a^3+a^2+29a+1.$
+
+\item [(14)] For $26 \leq a \leq 30$, we have 
+$R_3({\cal E}(3, 0; a, 15, 15)) = a^3+a^2+31a+1.$
+\end{itemize}
+
 \end{observation}
 
 
+\begin{conjecture}
+Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\geq b\geq 3$, if $gcd(a, b)=1$, then
+\[
+{R_3}({\cal E}(3, 0; a, b, b)) = a^3 + a^2 + (2b+1)a + 1.
+\]
+\end{conjecture}
+
+\begin{theorem}
+Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\geq b\geq 3$, if $gcd(a, b)=1$, then
+\[
+{R_3}({\cal E}(3, 0; a, b, b)) \geq a^3 + a^2 + (2b+1)a + 1.
+\]
+\begin{proof}
+Since $gcd(a,b)=1$, the variable $z$ to be an integer in the equation $ax+by=bz$, the variable $x$ must be a multiple of $b$. Consider the partition of $[1, a^3+a^2+(2b+1)a]$ using the following intervals:
+\begin{eqnarray*}
+P_0 &=& [1,ba] \\
+P_1 &=& [ba+1, b^2a], \\
+P_2 &=& [b^2a+1, ba^2+ba], \\
+P_3 &=& [ba^2+ba+1, a^3+a^2+(b+1)a], \\
+P_4 &=& [a^3+a^2+(b+1)a+1, a^3+a^2+(2b+1)a].
+\end{eqnarray*}
+and consider the colouring $\delta: [1, a^3+a^2+(2b+1)a] \rightarrow [0,1,2]$ defined as:
+$$
+\delta(i) = 
+\left\{
+	\begin{array}{ll}
+	0, & \text{if $i\in \set{v \in P_0: v\equiv{1,2,\ldots,b-1}\pmod{b}} = A_1$ (say);} \\
+	0, & \text{if $i\in \set{v \in P_0 \cup P_1: v\equiv{0}\pmod{b^2}} = A_2$ (say);}\\ 
+	0, & \text{if $i\in P_4 = A_3$ (say);} \\
+	1, & \text{if $i\in \set{v \in P_1 \cup P_2 : v\equiv{1,2,\ldots,b-1}\pmod{b}} = B_1$ (say);} \\
+	1, & \text{if $i\in P_3 = B_2$ (say);} \\
+	2, & \text{if $i\in \set{v \in P_0 \cup P_1: v\equiv{b,2b,\ldots,b(b-1)}\pmod{b^2}} = C_1$ (say);} \\ 
+	2, & \text{if $i\in \set{v \in P_2: v\equiv{0}\pmod{b}} = C_2$; (say).}\\
+	\end{array}
+\right.
+$$
+
+Suppose there is a solution to $ax+by=bz$ monochromatic in colour $1$.
+Since there is no multiple of $b$ in $B_1$, the variable $x$ must be in $B_2$. Taking $x=ba^2+ba+b$ and $y=\min(B_1)=ba+1$ as smallest possible values, we get $z = a^3+a^2+(b+1)a+1$, but $\delta(z)=0$ for $z \geq a^3+a^2+(b+1)a+1$, a contradiction.
+
+Suppose there is a solution to $ax+by=bz$ monochromatic in colour $2$. Then we have the following cases:
+\begin{itemize}
+\item [(i)] If $x, y \in C_2$, then 
+\[
+z={ax\over b}+y\geq {a(b^2a+b)\over b}+(b^2a+b) = ba^2+b^2a+a+b > \max(C_2),
+\]
+which results a contradiction since integers beyond $\max(C_2)$ are coloured in either colour $0$ or in colour $1$.
+
+\item [(ii)] If $x, y \in C_1$, then in the equation $z={ax\over b}+y$, we have ${x\over b} \equiv 1,2,\ldots,b-1\pmod{b}$. Since $gcd(a,b)=1$, we have ${ax\over b}\not\equiv{0}\pmod{b}$. Hence, $z={ax\over b}+y\not\equiv{b,2b,\ldots,b(b-1)}\pmod{b^2}$ and $z\not\equiv{0}\pmod{b}$ implying $\delta(z)\neq 2$, a contradiction.
+
+\item [(iii)] If $x\in C_1$ and $y\in C_2$, then as in the previous case, we have ${ax\over b}\not\equiv{0}\pmod{b}$. Since $y\equiv{0}\pmod{b}$, we have ${ax\over b}+y\not\equiv{0}\pmod{b}$, that is, $z\not\in C_2$. 
+Hence, $\delta(z)\neq 2$, a contradiction.
+
+\item [(iv)] If $x\in C_2$ and $y\in C_1$, then
+$z = {ax\over b}+y \geq {a(b^2a+b)/b+b} = a^2b+a+b > \max(C_1)$.
+Also, since $z\not\equiv{0}\pmod{b}$, we have $z\not\in C_2$. Hence, $\delta(z)\neq 2$, a contradiction.
+\end{itemize}
+
+Suppose there is a solution to $ax+by=bz$ monochromatic in colour $0$. 
+Since $A_1$ does not contain a multiple of $b$, variable $x$ cannot be in $A_1$.  
+Also, if $x, y \in A_3$, then clearly $z > a^3+a^2+(2b+1)a$. So, $x$ and $y$ both cannot be in $A_3$. Now we consider the following cases:
+\begin{itemize}
+	\item [(a)] $x\in A_2$ and $y\in A_1$:  
+We have $z={ax\over b}+y = baw+y$ for $1\leq w\leq a$. 
+Since, $y \not\equiv{0}\pmod{b}$, we have $baw+y \not\equiv{0}\pmod{b}$ which implies
+$baw+y \not\equiv{0}\pmod{b^2}$. Hence $baw+y \not\in A_2$. If $baw+y \in A_1$, then 
+since $w\geq 1$ and $y\geq 1$, we have $baw+y > ba = \max{(A_1)}$, a contradiction.
+
+	\item [(b)] $x\in A_2$ and $y\in A_2$:  We have $$z\leq a(b^2a)/b+b^2a = ba^2+b^2a \leq a^3+a^2+(b+1)a < \min(A_3)$$ when $a^2+a+b > b^2 + ba$. Hence, $\delta(z)\neq 0$, a contradiction.
+	\item [(c)] $x\in A_3$ and $y\in A_1$:  
+Consider the condition, with $a^3+a^2+(b+1)a + c$ being the smallest integer in $A_3$ which is divisible by $b$,
+\begin{eqnarray*}
+	& a^2+a+b > ba+b^2, \\
+	\implies & a^3+a^2+ba > ba^2 + ab^2, \\
+	\implies & a^3+a^2+(b+1)a + c > ba^2 + ab^2 + a + c, \\
+	\implies & {a\over b}(a^3+a^2+(b+1)a + c)+1 > {a\over b}(ba^2 + ab^2 + a + c)+1, \\
+	\implies & z > (a^3 + a^2b+a^2/b + ac/b) > \max(A_3).
+\end{eqnarray*}
+Hence, $\delta(z)\neq 0$, a contradiction.
+	\item [(d)] $x\in A_3$ and $y\in A_2$:
+As in the previous case, considering the condition as in the previous case, with $a^3+a^2+(b+1)a + c$ being the smallest integer in $A_3$ which is divisible by $b$, and $b^2$ being the smallest integer in $A_2$, we get $z > \max(A_3)$ implying 
+$\delta(z)\neq 0$, a contradiction. 
+ 
+
+\end{itemize}
+
+Hence, $$R_3({\cal E}(3, 0; a, b, b)) \geq a^3+a^2+(2b+1)a+1$$
+if $a^2+a+b > b^2 + ba$. 
+\end{proof}
+\end{theorem}
+
+
+\begin{comment}
 \begin{lemma}\label{lemma:a33:lb}
 For $a\geq 3$, 
 $$R_3({\cal E}(3, 0; a, 3, 3)) \geq 
@@ -224,78 +338,6 @@ $3aw+y > 3a = \max{P_0}$. In either case, we get a contradiction.
 Hence, $R_3({\cal E}(3, 0; a, 3, 3)) \geq a^3+a^2+7a+1$.
 \end{proof}
 \end{lemma}
+\end{comment}
 
-\begin{observation}\label{obs:a33}
-The lower bound in Lemma \ref{lemma:a33:lb} is tight for the known values of $R_3({\cal E}(3, 0; a, 3, 3))$ for $3 \leq a\leq 25$ with underlined numbers matching $R_3({\cal E}(3, 0; a/3, 1, 1))$ (see Observation \ref{obs:a11}) for values of $a$ with $a\equiv 0\pmod{3}$: 
-[\ur{14}, 109, 186, \ur{43}, 442, \rb{633}, \ur{94}, \rb{1171}, \rb{1530}, 
-\ur{173}, \rb{2458}, \rb{3039}, \ur{286}, \rb{4465}, 
-\rb{5322}, \ur{439}, \rb{7354}, \rb{8541}, \ub{638}, 
-\rb{11287}, \rb{12858}, 
-\ub{889}, \rb{16426}]. 
-\end{observation}
-
-
-\begin{lemma}\label{lemma:a44:lb}
-For $a\geq 4$, 
-$$R_3({\cal E}(3, 0; a, 4, 4)) \geq 
-\left\{
-\begin{array}{ll}
-R_3({\cal E}(3, 0; a/4, 1, 1)), & \text{if $a \equiv 0 \pmod{4}$;} \\
-R_3({\cal E}(3, 0; a/2, 2, 2)), & \text{if $a \equiv 2 \pmod{4}$;} \\
-a^3+a^2+9a+1, &  \text{if $a \equiv 1,3 \pmod{4}$.}
-\end{array}
-\right.$$
-
-\begin{proof}
-Will be done...
-\end{proof}
-\end{lemma}
-
-\begin{lemma}\label{lemma:a55:lb}
-For $a\geq 5$, 
-$$R_3({\cal E}(3, 0; a, 5, 5)) \geq 
-\left\{
-\begin{array}{ll}
-300, & \text{if $a=6$;} \\
-R_3({\cal E}(3, 0; a/5, 1, 1)), & \text{if $a \equiv 0 \pmod{5}$;} \\
-a^3+a^2+11a+1, &  \text{if $a \not\equiv 0 \pmod{5}$.}
-\end{array}
-\right.$$
-
-\begin{proof}
-Will be done...
-\end{proof}
-\end{lemma}
-
-\begin{lemma}\label{lemma:a66:lb}
-For $a\geq 6$, 
-$$R_3({\cal E}(3, 0; a, 6, 6)) \geq 
-\left\{
-\begin{array}{ll}
-R_3({\cal E}(3, 0; a/6, 1, 1)), & \text{if $a \equiv 0 \pmod{6}$;} \\
-R_3({\cal E}(3, 0; a/2, 3, 3)), & \text{if $a \equiv 2, 4 \pmod{6}$;} \\
-R_3({\cal E}(3, 0; a/3, 2, 2)), & \text{if $a \equiv 3 \pmod{6}$;} \\
-a^3+a^2+13a+1, &  \text{if $a \equiv 1,5 \pmod{6}$.}
-\end{array}
-\right.$$
-
-\begin{proof}
-Will be done...
-\end{proof}
-\end{lemma}
-
-\begin{observation}
-The lower bound in Lemma \ref{lemma:a66:lb} is tight for the known values of $R_3({\cal E}(3, 0; a, 6, 6))$ for $6 \leq a\leq 30$ with single, double, and triple underlined numbers matching respectively $R_3({\cal E}(3, 0; a/6, 1, 1))$, $R_3({\cal E}(3, 0; a/3, 2, 2))$, and
-$R_3({\cal E}(3, 0; a/2, 3, 3))$: 
-[\ur{14}, \rb{462}, \tur{109}, \dur{61}, \tur{186}, 
-\rb{1596}, \ur{43}, \rb{2536}, \tur{442}, \dur{181}, 
-\tub{633}, \text{\bf 5424}, \ur{94}, \text{\bf 7468}, \tub{1171}, \dub{428}, \tub{1530}, \text{\bf 12996}, \ur{173}, \rb{16576}, \tub{2458}, \dub{856}, \tub{3039}, \rb{25608}, \ur{286}]. 
-\end{observation}
-
-
-\begin{theorem}
-Given positive integers $a$ and $b$ with $a\geq b\geq 3$, if $a$ and $b$ are coprime, then
-\[
-{R_3}({\cal E}(3, 0; a, b, b)) \geq a^3 + a^2 + (2b+1)a + 1.
-\]
-\end{theorem}
+\end{document}
