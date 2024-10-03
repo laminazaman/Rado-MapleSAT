@@ -3,6 +3,10 @@ To-Do:
 Seminar Reports (8)
 Cube and Conquer
 
+Patterns
+- Repeats
+- Even Columns
+
 Memory
 - Count Clauses
 - DIMACS File
