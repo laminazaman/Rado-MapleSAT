@@ -1,3 +1,29 @@
+# 10x + 10y = bz
+a = 10
+for b in range(11, 21):
+    if b % 2 != 0 and b % 5 != 0:
+        rado = a**3 * b // 2
+        print(a, b, rado)
+
+print("")
+
+# 12x + 12y = bz
+a = 12
+for b in range(13, 21):
+    if b % 2 != 0 and b % 3 != 0:
+        rado = a**3 * b // 4
+        print(a, b, rado)
+
+print("")
+
+# 14x + 14y = bz
+a = 14
+for b in range(15, 21):
+    if b % 2 != 0 and b % 7 != 0:
+        rado = a**3 * b // 2
+        print(a, b, rado)
+
+"""
 # 4.3: R = a^3 * b
 # Conditions: a is odd, 1 < a < b < 2a
 
@@ -6,6 +32,7 @@ for a in range(3, 16, 2):
         rado = a**3 * b
         print(a, b, rado)
     print("")
+"""
 
 """
 # ax + y = z
