@@ -7,12 +7,12 @@ import time
 
 k = 3 # number of colours
 n = 1 # counter
-start = 1 # starting point
+start = 20 # starting point
 
 # equation: ax + by = cz
-a = 5
+a = 1
 b = 1
-c = 6
+c = 1
 
 # fix colours for 2, 3, 4, ...
 fixed = []
@@ -279,6 +279,7 @@ with Cadical153(use_timer = True) as s:
             if result:
                 f = open(log_name, "w")
                 f.write("S %d\n" % (n))
+                f.write("C %d\n" % (s.nof_clauses()))
                 f.close()
 
                 number_colouring = toNumbers(s.get_model())
@@ -290,7 +291,6 @@ with Cadical153(use_timer = True) as s:
 
             else:
                 print("%d %d %d %d" % (a, b, c, n))
-                print("Number of Clauses: %d" % (s.nof_clauses()))
                 break
 
         n += 1
@@ -313,4 +313,5 @@ for i in range(n_fixed):
 
 f.write("U %d\n" % (n))
 f.write("T %.2f\n" % (end_time - start_time))
+f.write("C %d\n" % (s.nof_clauses()))
 f.close()
