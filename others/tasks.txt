@@ -17,6 +17,7 @@ Patterns
 Memory
 - Count Clauses
 - DIMACS File
+- Leak
 
 Extend
 - Colours
