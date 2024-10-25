@@ -1,12 +1,6 @@
 To-Do:
 
-Pending
-- (15, 15, 16) 53999
-- (15, 15, 17) 20489
-- (15, 15, 19) 21584
-- (15, 15, 13) 25379
-
-Seminar Reports (8)
+Seminar Reports (6)
 Cube and Conquer
 
 Patterns
