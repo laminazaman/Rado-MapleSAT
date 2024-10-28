@@ -2,16 +2,8 @@ To-Do:
 
 Seminar Reports (6)
 Cube and Conquer
-
-Patterns
-- Check Ranges
-- Repeats
-- Even Columns
-
-Memory
-- Count Clauses
-- DIMACS File
-- Leak
+DIMACS
+Repeats
 
 Extend
 - Colours
