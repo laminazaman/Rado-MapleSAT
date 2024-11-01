@@ -2,8 +2,9 @@ To-Do:
 
 4.3 Table
 DIMACS
+Fixed
 Repeats
-Seminar Reports (6)
+Seminar (6)
 
 Extend
 - Colours
