@@ -1,18 +1,17 @@
 # multiple colours, three terms
 
 from pysat.solvers import Solver, Cadical153
-import itertools
 import math
 import time
 
 k = 3 # number of colours
 n = 1 # counter
-start = 20 # starting point
+start = 1 # starting point
 
 # equation: ax + by = cz
-a = 1
-b = 1
-c = 1
+a = 6
+b = 6
+c = 7
 
 # fix colours for 2, 3, 4, ...
 fixed = []
@@ -78,6 +77,7 @@ def optional_clause(col, pos):
 def symmetry_breaking_clauses():
     clauses = []
     clauses.append([mapped_variable(1, 1)])
+    clauses.append([mapped_variable(1, 2), mapped_variable(2, 2)])
     return clauses
 
 # extended Euclidean algorithm
@@ -163,28 +163,6 @@ def solve_equation(n):
             solutions.append((x, y, z))
 
     return solutions
-
-# validate coefficients by checking regularity
-# Theorem 1.1 (i)
-def regular(coeffs):
-    for i in range(1, len(coeffs) + 1):
-        for subset in itertools.combinations(coeffs, i):
-            if sum(subset) == 0:
-                return True
-    return False
-
-# implement exact formulas for families of 3-colour Rado numbers
-# Theorem 1.2 from ISAAC paper
-def theorems():
-    if a == 1 and b == -1 and c >= 1: # eqn: x - y = (m - 2)z
-        m = c + 2
-        return m**3 - m**2 - m - 1
-    elif a == -b and c == a - 1 and a >= 3: # eqn: a(x - y) = (a - 1)z
-        return a**3 + (a - 1)**2
-    elif a == -b and c >= 1 and a >= c + 2 and math.gcd(a, c) == 1: # eqn: a(x - y) = bz
-        return a**3
-    else:
-        return 0
     
 # converts model to numbers (0, 1, 2)
 def toNumbers(model):
@@ -213,24 +191,18 @@ def toExponents(model):
     cols.append(str(current) + "^{" + str(count) + "}")
     return " ".join(cols)
 
-# consistency checking
-def check(model, n):
-    model = [m % k for m in model if m > 0]
-    equation_solutions = solve_equation(n)
-
-    for i in range(len(equation_solutions)):
-        x = equation_solutions[i][0]
-        y = equation_solutions[i][1]
-        z = equation_solutions[i][2]
-
-        if model[x - 1] == model[y - 1] and model[y - 1] == model[z - 1]:
-            return "Monochromatic Solution Found"
-    
-    return ""
-
-# validate coefficients by checking regularity
-if regular([a, b, -c]) == False:
-    print("Not Regular")
+# implement exact formulas for families of 3-colour Rado numbers
+# Theorem 1.2 from ISAAC paper
+def theorems():
+    if a == 1 and b == -1 and c >= 1: # eqn: x - y = (m - 2)z
+        m = c + 2
+        return m**3 - m**2 - m - 1
+    elif a == -b and c == a - 1 and a >= 3: # eqn: a(x - y) = (a - 1)z
+        return a**3 + (a - 1)**2
+    elif a == -b and c >= 1 and a >= c + 2 and math.gcd(a, c) == 1: # eqn: a(x - y) = bz
+        return a**3
+    else:
+        return 0
 
 # check that a theorem can be applied, output results
 if theorems():
@@ -279,7 +251,6 @@ with Cadical153(use_timer = True) as s:
             if result:
                 f = open(log_name, "w")
                 f.write("S %d\n" % (n))
-                f.write("C %d\n" % (s.nof_clauses()))
                 f.close()
 
                 number_colouring = toNumbers(s.get_model())
@@ -313,5 +284,4 @@ for i in range(n_fixed):
 
 f.write("U %d\n" % (n))
 f.write("T %.2f\n" % (end_time - start_time))
-f.write("C %d\n" % (s.nof_clauses()))
 f.close()

@@ -1,14 +1,10 @@
 To-Do:
 
-Seminar Reports (6)
-Cube and Conquer
+4.3 Table
 DIMACS
 Repeats
+Seminar Reports (6)
 
 Extend
 - Colours
 - Terms
-
-Complete
-- 4.2
-- 4.3
