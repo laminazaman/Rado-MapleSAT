@@ -1,15 +1,15 @@
-# multiple colours, three terms
+# ax + ay = bz, multiple colours
 
 from pysat.solvers import Solver, Cadical153
 import math
 
 k = 3 # number of colours
 n = 1 # counter
-result = 13 # expected result
+result = 14 # expected result
 
 # equation: ax + by = cz
 a = 1
-b = 1
+b = a
 c = 1
 
 # return mapped variable (integer from [1, k * n])
@@ -55,85 +55,21 @@ def optional_clause(col, pos):
     clause = [-i for i in clause]
     return clause
 
-# extended Euclidean algorithm
-def eea(a, b):
-    r1, r2 = a, b
-    x1, x2 = 1, 0
-    y1, y2 = 0, 1
-
-    while r2 != 0:
-        q = r1 // r2
-        r1, r2 = r2, r1 - q * r2
-        x1, x2 = x2, x1 - q * x2
-        y1, y2 = y2, y1 - q * y2
-
-    return x1, y1, r1
-
-# return list of x, y, z values that satisfy ax + by = c
-def diophantine_solutions(a, b, c):
-    x0, y0, gcd = eea(abs(a), abs(b))
-    sols = []
-
-    if c % gcd != 0:
-        return sols
-
-    x0 *= c // gcd
-    y0 *= c // gcd
-
-    if a < 0:
-        x0 *= -1
-    if b < 0:
-        y0 *= -1
-
-    if a > 0 and b > 0:
-        start = max((1 - x0) * gcd / b, (y0 - n) * gcd / a)
-        end = min((n - x0) * gcd / b, (y0 - 1) * gcd / a)
-    elif a > 0 and b < 0:
-        start = max((n - x0) * gcd / b, (y0 - n) * gcd / a)
-        end = min((1 - x0) * gcd / b, (y0 - 1) * gcd / a)
-    elif a < 0 and b > 0:
-        start = max((1 - x0) * gcd / b, (y0 - 1) * gcd / a)
-        end = min((n - x0) * gcd / b, (y0 - n) * gcd / a)
-    elif a < 0 and b < 0:
-        start = max((n - x0) * gcd / b, (y0 - 1) * gcd / a)
-        end = min((1 - x0) * gcd / b, (y0 - n) * gcd / a)
-
-    start = math.ceil(start)
-    end = math.floor(end)
-
-    for k in range(start, end + 1):
-        x = x0 + k * (b // gcd)
-        y = y0 - k * (a // gcd)
-        sols.append((x, y))
-
-    return sols
-
 # return list of x, y, z values that satisfy ax + by = cz
 def solve_equation(n):
     solutions = []
+
+    end = (n * c) // (2 * a)
     
     x = n
-    sols = diophantine_solutions(-b, c, a*n)
-    for sol in sols:
-        y = sol[0]
-        z = sol[1]
+    for y in range(1, end + 1):
+        z = (a * x + b * y) // c
         if a*x + b*y == c*z and 1 <= y and y <= n and 1 <= z and z <= n:
             solutions.append((x, y, z))
 
-    if a != b:
-        y = n
-        sols = diophantine_solutions(-a, c, b*n)
-        for sol in sols:
-            x = sol[0]
-            z = sol[1]
-            if a*x + b*y == c*z and 1 <= x and x <= n and 1 <= z and z <= n:
-                solutions.append((x, y, z))
-
     z = n
-    sols = diophantine_solutions(a, b, c*n)
-    for sol in sols:
-        x = sol[0]
-        y = sol[1]
+    for x in range(1, end + 1):
+        y = (c * z - a * x) // b
         if a*x + b*y == c*z and 1 <= x and x <= n and 1 <= y and y <= n:
             solutions.append((x, y, z))
 
@@ -180,6 +116,8 @@ with Cadical153(use_timer = True) as s:
             icnf_file.write("a 0")
             print("%d %d %d %d" % (a, b, c, n))
             break
+        else:
+            print("%d\n" % (n))
 
         n += 1
 
