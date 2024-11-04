@@ -12,10 +12,6 @@ a = 1
 b = 1
 c = 1
 
-# fix colours for 2, 3, 4, ...
-fixed = []
-n_fixed = len(fixed)
-
 # return mapped variable (integer from [1, k * n])
 # col = colour of variable, pos = position of variable
 def mapped_variable(col, pos):
@@ -58,13 +54,6 @@ def optional_clause(col, pos):
             clause.append(mapped_variable(i, pos))
     clause = [-i for i in clause]
     return clause
-
-# avoid different permutations of the same colouring
-def symmetry_breaking_clauses():
-    clauses = []
-    clauses.append([mapped_variable(1, 1)])
-    clauses.append([mapped_variable(1, 2), mapped_variable(2, 2)])
-    return clauses
 
 # extended Euclidean algorithm
 def eea(a, b):
@@ -158,17 +147,14 @@ icnf_file = open("clauses.icnf", "w")
 with Cadical153(use_timer = True) as s:
 
     icnf_file.write("p inccnf\n")
-    
-    # generate symmetry breaking clauses
-    sb_clauses = symmetry_breaking_clauses()
-    for sb_clause in sb_clauses:
-        write_clause(sb_clause, icnf_file)
-
-    # generate fixed colours for variable constraints
-    for i in range(n_fixed):
-        write_clause([mapped_variable(fixed[i], i + 2)], icnf_file)
 
     while True:
+
+        # generate symmetry breaking clauses
+        if n == 1:
+            write_clause([mapped_variable(1, n)], icnf_file)
+        elif n == 2:
+            write_clause([mapped_variable(1, n), mapped_variable(2, n)], icnf_file)
 
         # generate positive clauses
         write_clause(positive_clause(n), icnf_file)
