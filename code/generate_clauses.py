@@ -5,7 +5,7 @@ import math
 
 k = 3 # number of colours
 n = 1 # counter
-result = 14 # expected result
+result = 13 # expected result
 
 # equation: ax + by = cz
 a = 1
@@ -175,10 +175,9 @@ with Cadical153(use_timer = True) as s:
         for i in range(1, k + 1):
             write_clause(optional_clause(i, n), icnf_file)
 
-        icnf_file.write("a 0\n")
-
-        # track results
+        # print results
         if n == result:
+            icnf_file.write("a 0")
             print("%d %d %d %d" % (a, b, c, n))
             break
 
