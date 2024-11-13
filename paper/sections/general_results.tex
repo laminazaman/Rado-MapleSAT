@@ -331,13 +331,44 @@ Here is an example of the colouring used in Theorem \ref{th:lb-abb} to prove tha
 \color{red} 100 & \color{red} 101 & \color{red} 102 \\ \hline
 \color{red} 103 & \color{red} 104 & \color{red} 105 \\ \hline
 \color{red} 106 & \color{red} 107 & \color{red} 108 \\ \hline
-\multicolumn{3}{|c|}{$P_4$} \\ \hline
+\multicolumn{3}{|c|}{$P_4$} \\ \hline\hline
 \end{tabular}
 \end{tabular}
 \end{example}
 
 \subsection{A new lower bound for $R_3({\cal E}(3, 0; a, a, b))$}
 
+\begin{conjecture}
+Given positive integers $a$ and $b$, if $gcd(a,b)=1$, then
+\[
+{R_3}({\cal E}(3, 0; a, a, b)) = 
+\left\{
+\begin{array}{ll}
+a^3b, & \text{if $a\equiv{1}\pmod{2}$ and $1<a<b<2a$} \\
+a^3b/2, & \text{if $a\equiv{0}\pmod{2}$ and $?$} \\
+a^3b/4, & \text{if $a\equiv{0}\pmod{2}$ and $?$} \\
+\end{array}
+\right.
+\]
+\end{conjecture}
 
 
-\end{document}
+
+\begin{conjecture}
+Given positive integers $a$ and $b$ with $a$ odd and $1 < a < b < 2a$, we have
+\[
+{R_3}({\cal E}(3, 0; a, a, b)) = a^3b.
+\]
+\end{conjecture}
+
+\begin{lemma}\label{th:lb-aab}
+Given an odd positive integer $a$ with $a \geq 3$, we have
+\[
+{R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1).
+\]
+\begin{proof}
+
+\end{proof}
+
+\end{lemma}
+
