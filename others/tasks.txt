@@ -1,8 +1,6 @@
 To-Do:
 
 4.3 Table
-DIMACS
-Fixed
 Repeats
 Seminar (6)
 
