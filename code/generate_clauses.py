@@ -5,12 +5,12 @@ import math
 
 k = 3 # number of colours
 n = 1 # counter
-result = 14 # expected result
+result = 54925 # expected result
 
 # equation: ax + by = cz
-a = 1
+a = 13
 b = a
-c = 1
+c = 7
 
 # return mapped variable (integer from [1, k * n])
 # col = colour of variable, pos = position of variable

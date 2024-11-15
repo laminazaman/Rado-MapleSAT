@@ -6,12 +6,12 @@ import time
 
 k = 3 # number of colours
 n = 1 # counter
-start = 53999 # starting point
+start = 1 # starting point
 
 # equation: ax + by = cz
-a = 15
+a = 6
 b = a
-c = 16
+c = 21
 
 # fix colours for 2, 3, 4, ...
 fixed = []

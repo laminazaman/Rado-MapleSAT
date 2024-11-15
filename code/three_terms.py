@@ -9,9 +9,9 @@ n = 1 # counter
 start = 1 # starting point
 
 # equation: ax + by = cz
-a = 6
-b = 6
-c = 7
+a = 10
+b = 10
+c = 22
 
 # fix colours for 2, 3, 4, ...
 fixed = []
