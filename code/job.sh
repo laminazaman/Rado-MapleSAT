@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=rado
-#SBATCH --output=output_%j.txt
+#SBATCH --output=output.txt
 #SBATCH --account=def-cbright
 #SBATCH --time=24:00:00
 #SBATCH --mem=4G

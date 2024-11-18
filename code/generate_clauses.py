@@ -2,15 +2,16 @@
 
 from pysat.solvers import Solver, Cadical153
 import math
+import sys
 
 k = 3 # number of colours
 n = 1 # counter
-result = 54925 # expected result
+result = 14 # expected result
 
-# equation: ax + by = cz
-a = 13
+# equation: ax + ay = cz
+a = int(sys.argv[1])
 b = a
-c = 7
+c = int(sys.argv[2])
 
 # return mapped variable (integer from [1, k * n])
 # col = colour of variable, pos = position of variable
