@@ -6,12 +6,12 @@ import sys
 
 k = 3 # number of colours
 n = 1 # counter
-result = 14 # expected result
+result = int(sys.argv[1]) # expected result
 
 # equation: ax + ay = cz
-a = int(sys.argv[1])
+a = int(sys.argv[2])
 b = a
-c = int(sys.argv[2])
+c = int(sys.argv[3])
 
 # return mapped variable (integer from [1, k * n])
 # col = colour of variable, pos = position of variable
