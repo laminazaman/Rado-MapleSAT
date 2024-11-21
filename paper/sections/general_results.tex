@@ -485,7 +485,7 @@ For each of these Rado numbers, these patterns can be repeated by exactly copyin
 
 \begin{proof}[Proof of Lemma \ref{lem:lb-aaap1}]
 Let $N = a^3(a+1)-1$.
-Let the sets $P_0$, $P_1$, $A$, $B$, $X$ and $Y$ are defined as follows:
+Let the sets $P_0$, $P_1$, $A$, $B$, $X$, $Y$, $Z_0$, and $Z_1$ are defined as follows:
 \begin{eqnarray*}
 P_0 &=& \set{x : x\equiv{0}\pmod{a}} \cap [1,N] \\
 P_1 &=& \set{x : x\not\equiv{0}\pmod{a} } \cap [1,N], \\
@@ -504,8 +504,8 @@ $$
 \delta(x) = 
 \left\{
 	\begin{array}{ll}
-	0, & \text{if $x\in \set{v \in P_0: v\equiv{0}\pmod{a^2}} = A_1$ (say);} \\
-	1, & \text{if $x\in \set{v \in P_0: v\not\equiv{0}\pmod{a^2}} = A_2$ (say);} \\
+	0, & \text{if $x\in \set{v \in P_0: v\not\equiv{0}\pmod{a^2}} = A_1$ (say);} \\
+	1, & \text{if $x\in \set{v \in P_0: v\equiv{0}\pmod{a^2}} = A_2$ (say);} \\
 	1, & \text{if $x\in \set{v \in P_1:  v\equiv X(a,b)\pmod{ab}} = A_3$ (say);} \\	
 	1, & \text{if $x\in \set{v :  v\equiv A(a,b)\pmod{ab}} = A_4$ (say);} \\	
 	1, & \text{if $x\in \set{v :  v\equiv Z_0(a,b)\pmod{ab}} = A_5$ (say);} \\	
@@ -516,6 +516,11 @@ $$
 	\end{array}
 \right.
 $$
+
+Suppose there is a solution to $R_3({\cal E}(3, 0; a,a,a+1))$ monochromatic in colour 0.
+Let $x, y, z \in A_1$ such that $ax+ay=(a+1)z$. Let $x=a\cdot i$ and $y=a\cdot j$ with $i\neq a$ and $j\neq a$. Then $ax+ay = a^2(i+j)$. Suppose $(i+j)\equiv{0}\pmod{a+1}$, but then $z= (ax+ay) / (a+1)\equiv{0}\pmod{a^2}$. Hence, $z\not\in A_1$, a contradiction.   
+
+
 
 \end{proof}
 
