@@ -2,6 +2,7 @@
 
 from pysat.solvers import Solver, Cadical153
 import math
+import sys
 import time
 
 k = 3 # number of colours
@@ -9,9 +10,9 @@ n = 1 # counter
 start = 1 # starting point
 
 # equation: ax + by = cz
-a = 6
+a = int(sys.argv[1])
 b = a
-c = 21
+c = int(sys.argv[2])
 
 # fix colours for 2, 3, 4, ...
 fixed = []

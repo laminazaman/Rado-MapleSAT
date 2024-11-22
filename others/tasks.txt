@@ -1,7 +1,10 @@
 To-Do:
 
+Pending: 13 13 21 34840
+
+kissat -q --relaxed clauses.cnf
+
 4.3 Table
-Kissat
 Repeats
 Seminar (6)
 
