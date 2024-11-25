@@ -123,7 +123,7 @@ with Cadical153(use_timer = True) as s:
             print("%d %d %d %d %d" % (a, b, c, n, clause_count))
             break
         else:
-            print("%d\n" % (n))
+            print("%d" % (n))
 
         n += 1
 

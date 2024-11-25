@@ -2,8 +2,6 @@
 
 from pysat.solvers import Solver
 import math
-import time
-import itertools
 
 k = 3 # number of colours
 m = 4 # number of terms
@@ -12,9 +10,7 @@ n = 1 # counter
 # equation: a_1 x_1 + ... + a_{m-1} x_{m-1} + c = a_m x_m
 a = [1, 1, 1, 1] # coefficients
 x = [0, 0, 0, 0] # terms
-c = 0 # constant
-
-start = time.time()
+c = 4 # constant
 
 # return mapped variable (integer from [1, k * n])
 # col = colour of variable, pos = position of variable
@@ -45,7 +41,8 @@ def positive_clause(pos):
 def negative_clause(col, x):
     clause = []
     for i in range(m):
-        clause.append(-1 * mapped_variable(col, x[i]))
+        clause.append(mapped_variable(col, x[i]))
+    clause = [-i for i in clause]
     return clause
 
 # one position can't be a specified colour
@@ -53,7 +50,8 @@ def optional_clause(col, pos):
     clause = []
     for i in range(1, k + 1):
         if i != col:
-            clause.append(-1 * mapped_variable(i, pos))
+            clause.append(mapped_variable(i, pos))
+    clause = [-i for i in clause]
     return clause
 
 # return list of values that satisfy equation
@@ -66,7 +64,7 @@ def solve_equation(n):
             x[3] = (a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c) // a[3]
             if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c == a[3] * x[3] and 1 <= x[3] and x[3] <= n:
                 solutions.append((x[0], x[1], x[2], x[3]))
-
+    """
     x[1] = n
     for x[0] in range(1, n + 1):
         for x[2] in range(1, n + 1):
@@ -80,6 +78,7 @@ def solve_equation(n):
             x[3] = (a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c) // a[3]
             if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c == a[3] * x[3] and 1 <= x[3] and x[3] <= n:
                 solutions.append((x[0], x[1], x[2], x[3]))
+    """
 
     x[3] = n
     for x[0] in range(1, n + 1):
@@ -89,42 +88,6 @@ def solve_equation(n):
                 solutions.append((x[0], x[1], x[2], x[3]))
 
     return solutions
-
-# validate coefficients by checking regularity
-# Theorem 1.1 (i)
-def regular(coeffs):
-    coeffs[-1] = -coeffs[-1]
-    for i in range(1, len(coeffs) + 1):
-        for subset in itertools.combinations(coeffs, i):
-            if sum(subset) == 0:
-                return True
-    return False
-
-# converts model to numbers (mod k)
-def toNumbers(model):
-    cols = ""
-    for m in model:
-        if m > 0:
-            cols += str(m % k)
-    return cols
-
-# consistency checking
-def check(model, n):
-    model = [m % k for m in model if m > 0]
-    equation_solutions = solve_equation(n)
-
-    for i in range(len(equation_solutions)):
-        for j in range(m):
-            x[j] = equation_solutions[i][j]
-
-        if model[x[0] - 1] == model[x[1] - 1] and model[x[1] - 1] == model[x[2] - 1] and model[x[2] - 1] == model[x[3] - 1]:
-            return "Monochromatic Solution Found"
-    
-    return ""
-
-# validate coefficients by checking regularity
-if regular(a) == False:
-    print("Not Regular")
 
 with Solver(use_timer = True) as s:
 
@@ -152,12 +115,11 @@ with Solver(use_timer = True) as s:
 
         # no monochromatic solution found
         if result:
-            model = s.get_model()
-            print("R > %d" % (n), toNumbers(model), check(model, n))
+            print("%d" % (n))
 
         # monochromatic solution found    
         else:
-            print("Result: %d\t%d\t%d\t%d\t%d" % (a[0], a[1], a[2], a[3], n))
+            print("%d %d %d %d %d" % (a[0], a[1], a[2], a[3], n))
             break
 
         n += 1

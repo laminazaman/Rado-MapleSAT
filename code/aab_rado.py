@@ -193,10 +193,6 @@ with Cadical153(use_timer = True) as s:
                 number_colouring = toNumbers(s.get_model())
                 exponent_colouring = toExponents(s.get_model())
 
-                # timeout
-                if n == 120000:
-                    break
-
             else:
                 print("%d %d %d %d" % (a, b, c, n))
                 break

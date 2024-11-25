@@ -1,7 +1,6 @@
 # two colours, three terms
 
 from pysat.solvers import Solver
-import sys
 
 k = 2 # colours
 n = 2 # start
