@@ -1,0 +1,3 @@
+S 0
+Number Colouring: None
+Exponent Colouring: None
