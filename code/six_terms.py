@@ -67,44 +67,6 @@ def solve_equation(n):
                     if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + a[3] * x[3] + a[4] * x[4] + c == a[5] * x[5] and 1 <= x[5] and x[5] <= n:
                         solutions.append((x[0], x[1], x[2], x[3], x[4], x[5]))
     
-    """
-    x[1] = n
-    for x[0] in range(1, n + 1):
-        for x[2] in range(1, n + 1):
-            for x[3] in range(1, n + 1):
-                for x[4] in range(1, n + 1):
-                    x[5] = (a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + a[3] * x[3] + a[4] * x[4] + c) // a[5]
-                    if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + a[3] * x[3] + a[4] * x[4] + c == a[5] * x[5] and 1 <= x[5] and x[5] <= n:
-                        solutions.append((x[0], x[1], x[2], x[3], x[4], x[5]))
-
-    x[2] = n
-    for x[0] in range(1, n + 1):
-        for x[1] in range(1, n + 1):
-            for x[3] in range(1, n + 1):
-                for x[4] in range(1, n + 1):
-                    x[5] = (a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + a[3] * x[3] + a[4] * x[4] + c) // a[5]
-                    if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + a[3] * x[3] + a[4] * x[4] + c == a[5] * x[5] and 1 <= x[5] and x[5] <= n:
-                        solutions.append((x[0], x[1], x[2], x[3], x[4], x[5]))
-
-    x[3] = n
-    for x[0] in range(1, n + 1):
-        for x[1] in range(1, n + 1):
-            for x[2] in range(1, n + 1):
-                for x[4] in range(1, n + 1):
-                    x[5] = (a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + a[3] * x[3] + a[4] * x[4] + c) // a[5]
-                    if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + a[3] * x[3] + a[4] * x[4] + c == a[5] * x[5] and 1 <= x[5] and x[5] <= n:
-                        solutions.append((x[0], x[1], x[2], x[3], x[4], x[5]))
-
-    x[4] = n
-    for x[0] in range(1, n + 1):
-        for x[1] in range(1, n + 1):
-            for x[2] in range(1, n + 1):
-                for x[3] in range(1, n + 1):
-                    x[5] = (a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + a[3] * x[3] + a[4] * x[4] + c) // a[5]
-                    if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + a[3] * x[3] + a[4] * x[4] + c == a[5] * x[5] and 1 <= x[5] and x[5] <= n:
-                        solutions.append((x[0], x[1], x[2], x[3], x[4], x[5]))
-    """
-    
     x[5] = n
     for x[0] in range(1, n + 1):
         for x[1] in range(1, n + 1):

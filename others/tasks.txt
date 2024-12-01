@@ -3,6 +3,4 @@ To-Do:
 4.3 Table
 Repeats
 Seminar (3)
-
-generate_clauses.py
 six_terms.py

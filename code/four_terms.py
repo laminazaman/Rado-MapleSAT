@@ -64,21 +64,6 @@ def solve_equation(n):
             x[3] = (a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c) // a[3]
             if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c == a[3] * x[3] and 1 <= x[3] and x[3] <= n:
                 solutions.append((x[0], x[1], x[2], x[3]))
-    """
-    x[1] = n
-    for x[0] in range(1, n + 1):
-        for x[2] in range(1, n + 1):
-            x[3] = (a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c) // a[3]
-            if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c == a[3] * x[3] and 1 <= x[3] and x[3] <= n:
-                solutions.append((x[0], x[1], x[2], x[3]))
-
-    x[2] = n
-    for x[0] in range(1, n + 1):
-        for x[1] in range(1, n + 1):
-            x[3] = (a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c) // a[3]
-            if a[0] * x[0] + a[1] * x[1] + a[2] * x[2] + c == a[3] * x[3] and 1 <= x[3] and x[3] <= n:
-                solutions.append((x[0], x[1], x[2], x[3]))
-    """
 
     x[3] = n
     for x[0] in range(1, n + 1):

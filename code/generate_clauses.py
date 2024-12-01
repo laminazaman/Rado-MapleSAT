@@ -7,7 +7,6 @@ import sys
 k = 3 # number of colours
 n = 1 # counter
 result = int(sys.argv[1]) # expected result
-clause_count = 0
 
 # equation: ax + ay = cz
 a = int(sys.argv[2])
@@ -80,25 +79,20 @@ def solve_equation(n):
 def write_clause(clause, file):
     file.write(" ".join(map(str, clause)) + " 0\n")
 
-cnf_file = open("clauses.cnf", "w")
+cnf_file = open("temp.txt", "w")
 
 with Cadical153(use_timer = True) as s:
-
-    cnf_file.write("p cnf 3 93954495\n")
 
     while True:
 
         # generate symmetry breaking clauses
         if n == 1:
             write_clause([mapped_variable(1, n)], cnf_file)
-            clause_count += 1
         elif n == 2:
             write_clause([mapped_variable(1, n), mapped_variable(2, n)], cnf_file)
-            clause_count += 1
 
         # generate positive clauses
         write_clause(positive_clause(n), cnf_file)
-        clause_count += 1
 
         # list of x, y, z values that satisfy ax + by = cz
         equation_solutions = solve_equation(n)
@@ -111,16 +105,14 @@ with Cadical153(use_timer = True) as s:
 
             for j in range(1, k + 1):
                 write_clause(negative_clause(j, x, y, z), cnf_file)
-                clause_count += 1
 
         # generate optional clauses
         for i in range(1, k + 1):
             write_clause(optional_clause(i, n), cnf_file)
-            clause_count += 1
 
         # print results
         if n == result:
-            print("%d %d %d %d %d" % (a, b, c, n, clause_count))
+            print("%d %d %d %d" % (a, b, c, n))
             break
         else:
             print("%d" % (n))
