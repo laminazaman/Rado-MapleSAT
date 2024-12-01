@@ -2,8 +2,7 @@ To-Do:
 
 4.3 Table
 Repeats
-Seminar (6)
+Seminar (3)
 
 generate_clauses.py
-four_terms.py
 six_terms.py
