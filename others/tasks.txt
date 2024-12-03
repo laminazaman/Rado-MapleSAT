@@ -1,6 +1,7 @@
 To-Do:
 
 4.3 Table
+count_clauses.py
 Repeats
 Seminar (3)
 six_terms.py
