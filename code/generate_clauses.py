@@ -6,7 +6,9 @@ import sys
 
 k = 3 # number of colours
 n = 1 # counter
+
 result = int(sys.argv[1]) # expected result
+clause_count = 2
 
 # equation: ax + ay = cz
 a = int(sys.argv[2])
@@ -79,9 +81,24 @@ def solve_equation(n):
 def write_clause(clause, file):
     file.write(" ".join(map(str, clause)) + " 0\n")
 
-cnf_file = open("temp.txt", "w")
+cnf_file = open("clauses.cnf", "w")
 
 with Cadical153(use_timer = True) as s:
+
+    # count clauses
+    while n <= result:
+
+        clause_count += (k + 1)
+
+        equation_solutions = solve_equation(n)
+        for i in range(len(equation_solutions)):
+            clause_count += k
+
+        n += 1
+
+    cnf_file.write("p cnf %d %d\n" % (result * 3, clause_count))
+
+    n = 1
 
     while True:
 

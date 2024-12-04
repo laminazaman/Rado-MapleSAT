@@ -8,4 +8,4 @@
 
 module load kissat
 cd /home/zamanl/scratch/kissat/build
-./kissat --relaxed /home/zamanl/scratch/clauses.cnf
+./kissat /home/zamanl/scratch/clauses.cnf
