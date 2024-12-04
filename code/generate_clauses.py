@@ -1,4 +1,4 @@
-# ax + ay = bz, multiple colours
+# multiple colours, ax + ay = bz
 
 from pysat.solvers import Solver, Cadical153
 import math
