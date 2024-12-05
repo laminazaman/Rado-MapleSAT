@@ -5,3 +5,5 @@ generate_clauses.py
 Repeats
 Seminar (3)
 six_terms.py
+
+https://kienyew.github.io/CDCL-SAT-Solver-from-Scratch/The-Theory.html
