@@ -1,5 +1,7 @@
 To-Do:
 
+(9, 9, 10)
+
 4.3 Table
 generate_clauses.py
 Repeats
