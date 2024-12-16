@@ -81,7 +81,7 @@ def solve_equation(n):
 def write_clause(clause, file):
     file.write(" ".join(map(str, clause)) + " 0\n")
 
-cnf_file = open("clauses.cnf", "w")
+cnf_file = open(f"clauses_{a}.{b}.{c}.cnf", "w")
 
 with Cadical153(use_timer = True) as s:
 
