@@ -7,4 +7,4 @@ Seminar (3)
 
 https://kienyew.github.io/CDCL-SAT-Solver-from-Scratch/The-Theory.html
 
-Kissat too high?
+Q: Kissat Unsat
