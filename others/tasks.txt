@@ -8,3 +8,5 @@ Seminar (3)
 https://kienyew.github.io/CDCL-SAT-Solver-from-Scratch/The-Theory.html
 
 Q: Kissat Unsat
+
+15: 8, 11, 13, 22, 23
