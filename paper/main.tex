@@ -1,4 +1,4 @@
-\documentclass{article}
+\documentclass{amsart}
 \usepackage{graphicx} % Required for inserting images
 
 \usepackage{amsmath}
@@ -8,7 +8,11 @@
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \usepackage{verbatim}
+
 \usepackage{longtable}
+\usepackage{geometry}
+\usepackage{pdflscape}
+
 \usepackage{mathrsfs}
 \usepackage{xcolor}
 \usepackage[table]{xcolor}
@@ -17,9 +21,9 @@
 \usepackage{tikz}
 \usetikzlibrary{fit, backgrounds}
 
-\title{On some values and bounds of Rado numbers}
+\title{On some values and bounds of $3$-colour Rado numbers}
 \author{Tanbir Ahmed \and Curtis Bright \and Lamina Zaman}
-\date{August 2024}
+\date{January 2025}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -48,6 +52,7 @@
 
 \renewcommand{\leq}{\leqslant}
 \renewcommand{\geq}{\geqslant}
+\newcommand{\cal}{\mathcal}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -63,6 +68,9 @@
 \begin{document}
 
 \maketitle
+
+\section*{Abstract}
+Given a linear equation $\cal E$ of the form $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ where $a_1,a_2,\ldots,a_m \in {\mathbb Z}-\set{0}$ and $c\in {\mathbb Z}$, the $k$-colour \emph{Rado number} $R_k({\cal E})$ is the smallest positive integer $n$, if it exists, such that every $k$-colouring of the integers $1,2,\ldots,n$, there exists a monochromatic solution $(x_1,x_2,\ldots,x_m)$ where $x_i$ are integers form the coloured set satisfying the given equation. If no such finite $n$ exists, we define $R_k({\cal E})=\infty$. This occurs when it is possible to construct a $k$-colouring of the positive integers ${\mathbb N}$ avoiding a monochromatic solution to the equation. In this paper, we consider $k=3$ and the linear equations $ax+by=bz$ and $ax+ay=bz$. We have computed several previously unknown Rado numbers corresponding to these equations using SAT solvers. Based on computational data, we have formulated conjectures and proven some general lower bounds.
 
 \section{Introduction}
 Given $a,b \in {\mathbb Z}$, let $[a,b]$ denote the interval $\set{x: a\leq x\leq b}$. 
@@ -99,9 +107,9 @@ $R_k({\cal E}(m,c; a_1,a_2,\ldots,a_m))=\infty$ if there is a $k$	-coloring of $
 Note that non-regular equations may have finite Rado numbers for small $k$. 
 The largest positive integer $k$ for which a linear equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ is $k$-regular,  
 is called \emph{the degree of regularity} of ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$, denoted $dor({\cal E}(m,c; a_1,a_2,\ldots,a_m))$.
-If linear equation ${\cal E}$ is regular, then the $dor({\cal E})$ is $\infty$ .
+If a linear equation ${\cal E}$ is regular, then the $dor({\cal E})$ is $\infty$ .
 
-In this paper, we ... \TA{Contribution of the paper: TODO}
+%In this paper, we ... \TA{Contribution of the paper: TODO}
 
 \section{Background}
 \input{sections/background.tex}
@@ -110,21 +118,23 @@ In this paper, we ... \TA{Contribution of the paper: TODO}
 
 \todo{...}
 
-%\section{Some ${\cal E}(3,0;a,b,c)$ with degree of regularity 2}
-%\input{sections/dor_colouring_lemmas.tex}
-
 \section{Computational results}\label{sec:computational-results}
 
 \setlength{\extrarowheight}{3pt}
 
-\setlength{\LTleft}{-4cm}
+\newgeometry{left=2cm, right=2cm, top=2cm, bottom=2cm}
+\begin{landscape}
+\normalsize
 \input{sections/computational_results_a-ab.tex}
+\end{landscape}
+\restoregeometry
 
-%\setlength{\LTleft}{-4cm}
-%\input{sections/computational_results_abc.tex}
-
-\setlength{\LTleft}{-3cm}
+\newgeometry{left=2cm, right=2cm, top=2cm, bottom=2cm}
+\begin{landscape}
+\normalsize
 \input{sections/computational_results_aab.tex}
+\end{landscape}
+\restoregeometry
 
 
 \section{General results}
@@ -165,7 +175,7 @@ In this paper, we ... \TA{Contribution of the paper: TODO}
 \bibitem{chang2022} Y. Chang, J. A. De Loera, W. J. Wesley, \emph{ISAAC},  (2022), Villeneuve-d'Ascq, France.
 
 \bibitem{fox2006} J. Fox, D. J. Kleitman. On Rado's boundedness conjecture. \emph{J. Combin. Theory Ser. A}, \textbf{113(1)} (2006) 84--100.
-
+s
 \bibitem{fs2000} H. Fredricksen and M. M. Sweet, Symmetric Sum-Free Partitions and Lower Bounds for Schur Numbers, \emph{Electron. J. Combin.}, \textbf{7} (2000), R32, 9 pp.
 
 \bibitem{gs2008}  Song Guo and Zhi-Wei Sun, Determination of the Two-Color Rado Number
@@ -202,9 +212,7 @@ $x_1+x_2+\ldots+x_{m-1}=ax_m$, \emph{Ars Combinatoria} \textbf{113} (2013) 81--9
 
 \bibitem{ss2008}  D. Schaal, H. Snevily, A multiplicity problem related to Schur numbers, \emph{Integers}, \textbf{8} (2008), \#A26, 7 pp.
 
-
 \bibitem{schur} I. Schur. Uber die Kongruenz $x^m + y^m \equiv z^m \pmod{p}$. \emph{Jahresber. Deutsch. Math.-Verin.}, \textrm{25} (1916), 114--116.
-
 
 \end{thebibliography}
 

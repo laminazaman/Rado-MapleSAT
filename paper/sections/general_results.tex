@@ -84,6 +84,7 @@ Assume that there exists a solution to $ax+y=z$ monochromatic in colour 2. If $x
 \end{proof}
 \end{lemma}
 
+\begin{comment}
 \subsection{Proving upper bounds using Symbolic Computation}
 Given a finite alphabet $\Sigma$, let ${\cal E}$ be a linear equation $\sum_{i=1}^{m-1}a_ix_i=a_mx_m$ with $a_i\in\Sigma$ for $1\leq i\leq m$. Let $S$ be a set of symbolic polynomials over $\Sigma$, and let $C\subset S^m$ be a set of solutions to ${\cal E}$.
 
@@ -115,6 +116,8 @@ TBD
 
 \end{proof}
 \end{lemma}
+\end{comment}
+
 
 \subsection{A new lower bound for $R_3({\cal E}(3, 0; a, b, b))$}
 
@@ -130,8 +133,6 @@ R_3({\cal E}(3, 0; a/g, g, g)), & \text{if $2 \leq g \leq b-1$.}
 \right.
 \end{eqnarray*}
 \end{fact}
-
-\newpage
 
 \begin{observation}\label{obs:abb-lb}
 Given positive integers $a$ and $b$ such that $a\geq b$, if $gcd(a,b)=1$, then
@@ -485,34 +486,34 @@ For each of these Rado numbers, these patterns can be repeated by exactly copyin
 
 \begin{proof}[Proof of Lemma \ref{lem:lb-aaap1}]
 Let $N = a^3(a+1)-1$.
+Let $f(a,i,j)$ denote the function ${a(a+1)\over 2}+{a+1\over 2}+ai+j$.
 Let the sets $P_0$, $P_1$, $A$, $B$, $X$, $Y$, $Z_0$, and $Z_1$ are defined as follows:
+
 \begin{eqnarray*}
 P_0 &=& \set{x : x\equiv{0}\pmod{a}} \cap [1,N] \\
 P_1 &=& \set{x : x\not\equiv{0}\pmod{a} } \cap [1,N], \\
-A(a,b) &=& \set{ai+j+1: 0\leq i,j\leq a-b/2-2} \\
-B(a,b) &=& \set{ab-(a+1)(a-{b\over 2}-1)+a+ai+j: 0\leq i,j\leq a-b/2-2} \\
-X(a,b) &=& \set{a-{b\over 2}+ai+j: 0\leq i,j\leq a-b/2} \\
-Y(a,b) &=& \set{{ab\over 2}+1+ai+j: 0\leq i,j\leq a-b/2}\\
-f(a,b,i,j) &=& {ab\over 2}+(a-{b\over 2}+2)+ai+j\\
-Z_0(a,b) &=& \set{f(a,b,i,j): 0\leq i,j\leq a-b/2-2, (i+j)\equiv{0}\pmod{2}}\\
-Z_1(a,b) &=& \set{f(a,b,i,j): 0\leq i,j\leq a-b/2-2, (i+j)\equiv{1}\pmod{2}}\\
+A(a) &=& \set{ai+j+1: 0\leq i,j\leq {a-5\over 2}} \\
+B(a) &=& \set{{(a+1)(a-3)\over 2}+a+ai+j: 0\leq i,j\leq {a-5 \over 2}} \\
+C(a) &=& \set{a}\cup \set{a^3*i : 1\leq i\leq a-1}\\
+X(a) &=& \set{{a-1\over 2}+ai+j: 0\leq i,j\leq {a-1 \over 2}} \\
+Y(a) &=& \set{{a(a+1)\over 2}+1+ai+j: 0\leq i,j\leq {a-1 \over 2}}\\
+Z_0(a) &=& \set{f(a,i,j): 0\leq i,j\leq {a-5\over 2}, (i+j)\equiv{0}\pmod{2}}\\
+Z_1(a) &=& \set{f(a,i,j): 0\leq i,j\leq {a-5\over 2}, (i+j)\equiv{1}\pmod{2}}\\
 \end{eqnarray*}
-
-
 Consider the colouring $\delta: [1, a^3(a+1)-1] \rightarrow [0,1,2]$ defined as:
 $$
 \delta(x) = 
 \left\{
 	\begin{array}{ll}
-	0, & \text{if $x\in \set{v \in P_0: v\not\equiv{0}\pmod{a^2}} = A_1$ (say);} \\
-	1, & \text{if $x\in \set{v \in P_0: v\equiv{0}\pmod{a^2}} = A_2$ (say);} \\
-	1, & \text{if $x\in \set{v \in P_1:  v\equiv X(a,b)\pmod{ab}} = A_3$ (say);} \\	
-	1, & \text{if $x\in \set{v :  v\equiv A(a,b)\pmod{ab}} = A_4$ (say);} \\	
-	1, & \text{if $x\in \set{v :  v\equiv Z_0(a,b)\pmod{ab}} = A_5$ (say);} \\	
-	2, & \text{if $x\in \set{v :  v\equiv B(a,b)\pmod{ab}} = A_6$ (say);} \\	
-	
-	2, & \text{if $x\in \set{v \in P_1:  v\equiv Y(a,b)\pmod{ab}} = A_7$ (say);} \\	
-	2, & \text{if $x\in \set{v :  v\equiv Z_1(a,b)\pmod{ab}} = A_8$ (say);} \\	
+	0, & \text{if $x\in \set{v \in P_0: v\not\equiv{0}\pmod{a^2}}\setminus\set{a} = A_1$ (say);} \\
+	1, & \text{if $x\in \set{v \in P_0: v\equiv{0}\pmod{a^2}, (v/a^2)\not\in Y(a)\cup B(a)\cup Z_1(a), v\not\in{C(a)}} = A_2$ (say);} \\
+	2, & \text{if $x\in \set{v \in P_0: v\equiv{0}\pmod{a^2}, (v/a^2)\in Y(a)\cup B(a)\cup Z_1(a), v\in{C(a)}} = A_9$ (say);} \\
+	1, & \text{if $x\in \set{v \in P_1:  v\equiv X(a)\pmod{a(a+1)}} = A_3$ (say);} \\	
+	1, & \text{if $x\in \set{v \in P_1:  v\equiv A(a)\pmod{a(a+1)}} = A_4$ (say);} \\	
+	1, & \text{if $x\in \set{v \in P_1:  v\equiv Z_0(a)\pmod{a(a+1)}} = A_5$ (say);} \\	
+	2, & \text{if $x\in \set{v \in P_1:  v\equiv B(a)\pmod{a(a+1)}} = A_6$ (say);} \\		
+	2, & \text{if $x\in \set{v \in P_1:  v\equiv Y(a)\pmod{a(a+1)}} = A_7$ (say);} \\	
+	2, & \text{if $x\in \set{v \in P_1:  v\equiv Z_1(a)\pmod{a(a+1)}} = A_8$ (say);} \\	
 	\end{array}
 \right.
 $$
@@ -520,7 +521,40 @@ $$
 Suppose there is a solution to $R_3({\cal E}(3, 0; a,a,a+1))$ monochromatic in colour 0.
 Let $x, y, z \in A_1$ such that $ax+ay=(a+1)z$. Let $x=a\cdot i$ and $y=a\cdot j$ with $i\neq a$ and $j\neq a$. Then $ax+ay = a^2(i+j)$. Suppose $(i+j)\equiv{0}\pmod{a+1}$, but then $z= (ax+ay) / (a+1)\equiv{0}\pmod{a^2}$. Hence, $z\not\in A_1$, a contradiction.   
 
+Suppose there is a solution to $R_3({\cal E}(3, 0; a,a,a+1))$ monochromatic in colour 2.
+Now, we have the following cases:
+\begin{itemize}
+\item Let $x,y \in A_6$. Suppose $x \equiv u_1\pmod{a(a+1)}$ and $y \equiv u_2\pmod{a(a+1)}$ with $u_1,u_2\in B(a)$. Then, 
+$ax+ay \equiv{a(u_1+u_2)}\pmod{a(a+1)}$ which implies $(a+1)z\equiv{a(u_1+u_2)}\pmod{a(a+1)}$ that further implies $z\equiv{a(u_1+u_2) \over a+1}\pmod{a(a+1)}$. Now,
+\[u_1+u_2 = a(a+1)(a-3)+2a+a(i_1+i_2)+(j_1+j_2)\]
+for $0\leq i_1,i_2,j_1,j_2\leq {a-5\over 2}$. 
+\begin{itemize}
+\item For $z$ to be in $A_6$, we require 
+\[z\equiv{{(a+1)(a-3)\over 2} +a + ai+j}\pmod{a(a+1)}\] 
+for some $i,j\in [0,{a-5\over 2}]$. However, we have 
+\[(a+1)z\equiv{a(a+1)(a-3)+a^2(2+i_1+i_2) + a(j_1+j_2)}\pmod{a(a+1)}.\] 
 
+Clearly, $a(a+1)(a-3)\equiv{0}\pmod{a(a+1)}$. 
+Hence,
+\[z\equiv{a^2(2+i_1+i_2) + a(j_1+j_2) \over a+1}\pmod{a(a+1)}.\]
+
+Since $0\leq i_1,i_2,j_1,j_2\leq {a-5\over 2}$, and $a$ and $a+1$ are coprime,
+neither ${a^2(2+i_1+i_2) \over a+1}$ nor ${a(j_1+j_2) \over a+1}$ is an integer. 
+If their sum is not an integer, then $z$ is not an integer and hence $z\not\in A_6$.
+For their sum to be an integer, we require
+$a^2(2+i_1+i_2)+a(j_1+j_2)\equiv{0}\pmod{a+1}$, which simplifies to $j_1+j_2\equiv{2+i_1+i_2}\pmod{a+1}$. An integer $z$ is only possible if $j_1+j_2=2+i_1+i_2$, but then $z\not\equiv{B(a)}\pmod{a(a+1)}$.
+
+\item For $z$ to be in $A_7$, we require 
+\[z\equiv{{a(a+1)\over 2} +1 + ai+j}\pmod{a(a+1)}\] 
+for some $i,j\in [0,{a-1\over 2}]$. In this case, we have
+\[(a+1)z\equiv{a^2(a+1)+a^2(i_1+i_2) + a(2+j_1+j_2)}\pmod{a(a+1)}.\] 
+Clearly, $a^2(a+1)\equiv{0}\pmod{a(a+1)}$. Hence,
+\[z\equiv{a^2(2+j_1+j_2) + a(i_1+i_2) \over a+1}\pmod{a(a+1)}.\]
+
+
+\end{itemize}
+
+\end{itemize}
 
 \end{proof}
 
