@@ -340,32 +340,36 @@ Here is an example of the colouring used in Theorem \ref{th:lb-abb} to prove tha
 
 \end{example}
 
-\subsection{A new lower bound for $R_3({\cal E}(3, 0; a, a, b))$}
+\subsection{A new conjecture for $R_3({\cal E}(3, 0; a, a, b))$}
 
-\begin{conjecture}
-Given positive integers $a$ and $b$, if $gcd(a,b)=1$, then
+In Table \ref{tab:aab}, we have computed several new exact values of $R_3({\cal E}(3, 0; a, a, b))$ that motivated the following conjecture and some general observations: 
+
+\begin{conjecture}\label{conj-aab-odd}
+Given $a, b \in {\mathbb Z}^+$, if $gcd(a,b)=1$ and $a\equiv{1}\pmod{2}$, then
+for $3\leq a<b\leq 2a-1$,
+\[
+R_3({\cal E}(3, 0; a, a, b)) = a^3b.
+\]
+\end{conjecture}
+
+\begin{observation}
+Given $a, b \in {\mathbb Z}^+$, if $gcd(a,b)=1$, then 
 \[
 {R_3}({\cal E}(3, 0; a, a, b)) = 
 \left\{
 \begin{array}{ll}
-a^3b, & \text{if $a\equiv{1}\pmod{2}$ and $3\leq a<b\leq 2a-1$} \\
-a^3b/2, & \text{if $a\equiv{0}\pmod{2}$ and $?$} \\
-a^3b/4, & \text{if $a\equiv{0}\pmod{2}$ and $?$} \\
+a^3b/2, & \text{if $a\in\set{6,8,10,14}$ and $a<b\leq 2a-1$} \\
+a^3b/4, & \text{if $a\in\set{12}$ and $a<b\leq 2a-1$} \\
 \end{array}
 \right.
 \]
-\end{conjecture}
 
+A general characterization of the cases with $a$ even is not possible at the moment due to lack of further data. Now, we investigate a general case of Conjecture \ref{conj-aab-odd} with $b=a+1$.
+\end{observation}
 
-\begin{lemma}\label{lem:lb-aaap1}
-Given an odd positive integer $a$ with $a \geq 3$, we have
-\[
-{R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1).
-\]
-\end{lemma}
 
 \begin{observation}
-For odd positive integers $a\geq 5$, there exists a certificate (computed using a SAT solver) for ${R_3}({\cal E}(3, 0; a,a, b)) \geq a^3(a+1)$ of length $a^3(a+1)-1$ where certain repetitive patterns appear as blocks of coloured integers within the certificate. Consider the examples for ${R_3}({\cal E}(3, 0; 5, 5, 6))$, ${R_3}({\cal E}(3, 0; 7, 7, 8))$, and ${R_3}({\cal E}(3, 0; 9, 9, 10))$.
+For odd positive integers $a\geq 5$, there exists a certificate (computed using a SAT solver) for ${R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1)$ of length $a^3(a+1)-1$ where certain repetitive patterns appear as blocks of coloured integers within the certificate. Consider the examples for ${R_3}({\cal E}(3, 0; 5, 5, 6))$, ${R_3}({\cal E}(3, 0; 7, 7, 8))$, and ${R_3}({\cal E}(3, 0; 9, 9, 10))$.
 
 \begin{center}
 \begin{tabular}{cc}
@@ -611,10 +615,17 @@ For each of these Rado numbers, these patterns can be repeated by exactly copyin
 
 %%%%%%%%%%%%%%%%%%%%%%%%
 
+\begin{lemma}\label{lem:lb-aaap1}
+Given an odd positive integer $a$ with $a \geq 5$, where $a$ is a prime, we have
+\[
+{R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1).
+\]
+\end{lemma}
+
 \begin{proof}[Proof of Lemma \ref{lem:lb-aaap1}]
-Let $N = a^3(a+1)-1$.
+Let $N = a^3(a+1)-1$ with $a$ being a prime positive integer.
 %Let $f(a,i,j)$ denote the function ${a(a+1)\over 2}+{a+3\over 2}+ai+j$.
-Let the sets $P_r$, $P_{\ell}$, $R_{\ell}$, $B_{\ell}$ are defined as follows:
+Let the sets $P_r$, $P_{\ell}$, $B_{r}$, $B_{\ell}$ are defined as follows:
 
 \begin{eqnarray*}
 P_{r} &=& \set{x : x\equiv{0}\pmod{a}} \\
@@ -643,12 +654,11 @@ $$
 \delta(x) = 
 \left\{
 	\begin{array}{ll}
-	%1, & \text{if $x\in \set{v \in P_{\ell}: v\equiv{0}\pmod{R_{\ell}(a)}} = A_1$ (say);} \\
 	2, & \text{if $x\in \set{v \in P_{\ell}: v\equiv{0}\pmod{B_{\ell}(a)}} = A_2$ (say);} \\
 	1, & \text{if $x\in \set{v \in P_{\ell}: v\not\equiv{0}\pmod{B_{\ell}(a)}} = A_1$ (say);} \\
-	2, & \text{if $x\in \set{v\in P_r: a \text{ prime},  v \in S(a), v \in B_r(a)} = A_{2a}$ (say);}\\
-	1, & \text{if $x\in \set{v\in P_r: a \text{ prime}, v \in S(a), v \not\in B_r(a)} = A_{1a}$ (say);}\\
-	0, & \text{if $x\in \set{v \in P_r: a \text{ prime}, v\not\in S(a)} = A_{0}$ (say);}\\
+	2, & \text{if $x\in \set{v\in P_r: v \in S(a), v \in B_r(a)} = A_{2a}$ (say);}\\
+	1, & \text{if $x\in \set{v\in P_r: v \in S(a), v \not\in B_r(a)} = A_{1a}$ (say);}\\
+	0, & \text{if $x\in \set{v \in P_r: v\not\in S(a)} = A_{0}$ (say);}\\
 	\end{array}
 \right.
 $$
