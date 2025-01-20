@@ -1,0 +1,784 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%  ltexpprt_twocolumn.tex  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% This is ltexpprt_twocolumn.tex, an example file for use with the SIAM LaTeX2E
+% Preprint Series macros. It is designed to provide two-column output.
+% Please take the time to read the following comments, as they document
+% how to use these macros. This file can be composed and printed out for
+% use as sample output.
+
+% Any comments or questions regarding these macros should be directed to:
+%
+%                 Rachel Ginder
+%                 SIAM
+%                 3600 University City Science Center
+%                 Philadelphia, PA 19104-2688
+%                 USA
+%                 Telephone: (215) 382-9800
+%                 Fax: (215) 386-7999
+%                 e-mail: rginder@siam.org
+
+
+% This file is to be used as an example for style only. It should not be read
+% for content.
+
+%%%%%%%%%%%%%%% PLEASE NOTE THE FOLLOWING STYLE RESTRICTIONS %%%%%%%%%%%%%%%
+
+%%  1. There are no new tags.  Existing LaTeX tags have been formatted to match
+%%     the Preprint series style.
+%%
+%%  2. Do not change the margins or page size!  Do not change from the default
+%%     text font!
+%%
+%%  3. You must use \cite in the text to mark your reference citations and
+%%     \bibitem in the listing of references at the end of your chapter. See
+%%     the examples in the following file. If you are using BibTeX, please
+%%     supply the bst file with the manuscript file.
+%%
+%%  4. This macro is set up for two levels of headings (\section and
+%%     \subsection). The macro will automatically number the headings for you.
+%%
+%%  5. No running heads are to be used for this volume.
+%%
+%%  6. Theorems, Lemmas, Definitions, Equations, etc. are to be double numbered,
+%%     indicating the section and the occurrence of that element
+%%     within that section. (For example, the first theorem in the second
+%%     section would be numbered 2.1. The macro will
+%%     automatically do the numbering for you.
+%%
+%%  7. Figures and Tables must be single-numbered.
+%%     Use existing LaTeX tags for these elements.
+%%     Numbering will be done automatically.
+%%
+%%  8. Page numbering is no longer included in this macro.
+%%     Pagination will be set by the program committee.
+%%
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\documentclass[twoside,leqno,twocolumn]{article}
+
+% Comment out the line below if using A4 paper size
+\usepackage[letterpaper]{geometry}
+
+\usepackage{ltexpprt}
+\usepackage{hyperref}
+
+\usepackage{graphicx} % Required for inserting images
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{verbatim}
+
+\usepackage{longtable}
+\usepackage{geometry}
+\usepackage{pdflscape}
+
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+\usepackage[table]{xcolor}
+\usepackage{diagbox}
+\usepackage{comment}
+\usepackage{tikz}
+\usetikzlibrary{fit, backgrounds}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\parens}[1]{\left(#1\right)}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+
+
+\newcommand{\todo}[1]{\vspace{2mm} \noindent\textbf{TODO} #1 }
+\newcommand{\TA}[1]{\marginpar{\color{red}\footnotesize\raggedright \textbf{TA:} #1}}
+\newcommand{\LZ}[1]{\marginpar{\color{green}\footnotesize\raggedright \textbf{LZ:} #1}}
+
+\newcommand{\ub}[1]{\underline{\textbf{#1}}}
+\newcommand{\ur}[1]{\underline{\text{#1}}}
+\newcommand{\dur}[1]{\underline{\underline{\text{#1}}}}
+\newcommand{\tur}[1]{\underline{\underline{\underline{\text{#1}}}}}
+\newcommand{\dub}[1]{\underline{\underline{\textbf{#1}}}}
+\newcommand{\tub}[1]{\underline{\underline{\underline{\textbf{#1}}}}}
+
+
+\newcommand{\rb}[1]{{\textbf{#1}}}
+\newcommand{\infinity}{{${\infty}$}}
+
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+
+
+\newtheorem{observation}[subsection]{Observation}
+\newtheorem{conjecture}[subsection]{Conjecture}
+\newtheorem{example}[subsection]{Example}
+
+
+
+\begin{document}
+
+%
+\newcommand\relatedversion{}
+\renewcommand\relatedversion{\thanks{The full version of the paper can be accessed at \protect\url{https://arxiv.org/abs/1902.09310}}} % Replace URL with link to full paper or comment out this line
+
+
+%\setcounter{chapter}{2} % If you are doing your chapter as chapter one,
+%\setcounter{section}{3} % comment these two lines out.
+
+\title{\Large On Some Values and Bounds of $3$-Colour Rado Numbers}
+\author{Tanbir Ahmed\thanks{University of Windsor}
+\and Curtis Bright\thanks{University of Windsor}
+\and Lamina Zaman\thanks{University of Windsor}
+}
+
+\date{}
+
+\maketitle
+
+% Copyright Statement
+% When submitting your final paper to a SIAM proceedings, it is requested that you include
+% the appropriate copyright in the footer of the paper.  The copyright added should be
+% consistent with the copyright selected on the copyright form submitted with the paper.
+% Please note that "20XX" should be changed to the year of the meeting.
+
+% Default Copyright Statement
+\fancyfoot[R]{\scriptsize{Copyright \textcopyright\ 20XX by SIAM\\
+Unauthorized reproduction of this article is prohibited}}
+
+% Depending on which copyright you agree to when you sign the copyright form, the copyright
+% can be changed to one of the following after commenting out the default copyright statement
+% above.
+
+%\fancyfoot[R]{\scriptsize{Copyright \textcopyright\ 20XX\\
+%Copyright for this paper is retained by authors}}
+
+%\fancyfoot[R]{\scriptsize{Copyright \textcopyright\ 20XX\\
+%Copyright retained by principal author's organization}}
+
+%\pagenumbering{arabic}
+%\setcounter{page}{1}%Leave this line commented out.
+
+\begin{abstract} \small\baselineskip=9pt 
+Given a linear equation $\cal E$ of the form $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ where $a_1,a_2,\ldots,a_m \in {\mathbb Z}-\set{0}$ and $c\in {\mathbb Z}$, the $k$-colour \emph{Rado number} $R_k({\cal E})$ is the smallest positive integer $n$, if it exists, such that every $k$-colouring of the integers $1,2,\ldots,n$, there exists a monochromatic solution $(x_1,x_2,\ldots,x_m)$ where $x_i$ are integers form the coloured set satisfying the given equation. If no such finite $n$ exists, we define $R_k({\cal E})=\infty$. This occurs when it is possible to construct a $k$-colouring of the positive integers ${\mathbb N}$ avoiding a monochromatic solution to the equation. In this paper, we consider $k=3$ and the linear equations $ax+by=bz$ and $ax+ay=bz$. We have computed several previously unknown Rado numbers corresponding to these equations using SAT solvers. Based on computational data, we have formulated conjectures and proven some general lower bounds.
+\end{abstract}
+
+\section{Introduction}
+Given $a,b \in {\mathbb Z}$, let $[a,b]$ denote the interval $\set{x: a\leq x\leq b}$. 
+Given a positive integer $k\geq 2$, a system of linear equations ${\cal L}$ is \emph{$k$-regular} if and only if there exists a positive integer $n$ such that for every $k$-coloring of 
+$[1,n]$, there exists a monochromatic solution to the system ${\cal L}$.
+A system ${\cal L}$ is \emph{regular} if and only if it is $k$-regular for every integer $k\geq 2$. The following theorem by Rado \cite{rado1933} gives necessary and sufficient conditions for when a linear equation is regular:
+
+\begin{theorem}[Rado \cite{rado1933}]\label{th-rado}
+Given $a_1, a_2, \ldots, a_m \in {\mathbb Z}-\set{0}$ and $c \in {\mathbb Z}$, 
+%let ${\cal E}(m,c)$ represent the equation $\sum_{i=1}^ma_ix_i=c,$
+let $s=\sum_{i=1}^ma_i$. Then,
+\begin{itemize}
+\item [$(i)$] The equation $\sum_{i=1}^ma_ix_i=0$ is regular if and only if there 
+exists a nonempty set $D\subseteq [1,m]$ such that
+$\sum_{d\in D}a_d=0$.
+\item [$(ii)$] The equation $\sum_{i=1}^ma_ix_i=c$ is regular if and only if one 
+of the following two conditions holds:
+$(a)$ ${c\over s}\in {\mathbb Z}^+$;
+$(b)$ ${c\over s}\in {\mathbb Z}^-$ and $\sum_{i=1}^ma_ix_i=0$ is regular.
+\end{itemize}
+\end{theorem}
+
+Given $a_1, a_2, \ldots, a_m \in {\mathbb Z}-\set{0}$ and $c \in {\mathbb Z}$, let the linear equation $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ be represented by
+${\cal E}(m, c; a_1,a_2,\ldots,a_m)$. For simplicity, we write ${\cal E}(m, c; a_1,a_2,\ldots,a_m)$ as ${\cal E}(m,c)$
+if $a_i=1$ for $1\leq i\leq m$ in the equation. 
+
+For a given linear equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ and a positive integer $k$, the $k$-color
+\emph{Rado number} $R_k({\cal E}(m,c; a_1,a_2,\ldots,a_m))$ is defined as the smallest positive integer
+$N$ such that the equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ is $k$-regular. Also,
+$R_k({\cal E}(m,c; a_1,a_2,\ldots,a_m))=\infty$ if there is a $k$	-coloring of ${\mathbb N}$ with no monochromatic solution to ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$. 
+
+Note that non-regular equations may have finite Rado numbers for small $k$. 
+The largest positive integer $k$ for which a linear equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ is $k$-regular,  
+is called \emph{the degree of regularity} of ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$, denoted $dor({\cal E}(m,c; a_1,a_2,\ldots,a_m))$.
+If a linear equation ${\cal E}$ is regular, then the $dor({\cal E})$ is $\infty$ .
+
+In this paper, we have investigated the values and bounds of the Rado numbers for the equations ${\cal E}(3,0; a,a,b)$ and ${\cal E}(3,0; a,b,b)$.
+We have computed several previously unknown exact values using SAT-solvers and based on computational data, we have formulated conjectures and have proven some general lower bounds.
+
+\section{Background}
+
+\section{Computational results}\label{sec:computational-results}
+
+Introduction for the section...
+
+\subsection{Encoding Rado numbers as SAT problems}
+
+\setlength{\extrarowheight}{3pt}
+
+\normalsize
+\onecolumn
+\input{sections/computational_results_a-ab.tex}
+\twocolumn
+
+\normalsize
+\onecolumn
+\input{sections/computational_results_aab.tex}
+\twocolumn
+
+
+\section{General Results}
+In Section \ref{sec:computational-results}, we have extended the known numerical
+values of Rado numbers corresponding to the equations ${\cal E}(3, 0; a, -a, b)$, 
+and ${\cal E}(3, 0; a, b, b)$. We have observed several
+previously unknown bounds for these numbers. In this section, we discuss and prove
+some of those bounds.
+
+
+\begin{fact}\label{fact:equiv}
+Equations ${\cal E}(3, 0; a, -a, b)$ and ${\cal E}(3, 0; b, a, a)$ are equivalent.
+\end{fact} 
+
+\begin{theorem}[Chang et al. \cite{chang2022}] \label{th:chang.a-ab}
+Given positive integers $a$ and $b$, the Rado numbers $R_3({\cal E}(3, 0; a, -a, b))$ equals
+\[
+\left\{
+\begin{array}{ll}
+m^3-m^2-m-1, & \text{if $a=1$ \& $b=m-2$};\\
+a^3+(a-1)^2, & \text{if $b=a-1\geq 2$};\\
+a^3, & \text{if $a\geq b+2 \geq 3$ \& $gcd(a,b)=1$}.\\
+\end{array}
+\right.
+\]
+\end{theorem}
+
+\begin{corollary}
+For $a\geq 1$, 
+$$R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1.$$
+\begin{proof}
+By Fact \ref{fact:equiv}, we have $R_3({\cal E}(3, 0; a, 1, 1)) = R_3({\cal E}(3, 0; 1, -1, a))$. By Theorem \ref{th:chang.a-ab}, for $m\geq 3$, 
+$R_3({\cal E}(3, 0; 1, -1, m-2)) = m^3-m^2-m-1$. Replacing $a$ with $m-2$, we get
+for $a\geq 1$, $$R_3({\cal E}(3, 0; 1, -1, a)) = a^3+5a^2+7a+1.$$
+Hence, $R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1.$
+\end{proof}
+\end{corollary}
+
+\noindent
+We intend to formulate general properties of $R_3({\cal E}(3, 0; a, b, b))$ for $a\geq b\geq 3$. 
+
+\subsection{Proving lower bounds by construction}
+A general technique to prove a lower-bound is to construct a colouring avoiding forbidden patterns. Specifically, to show $R_k({\cal E})\geq n+1$, constructing a $k$-colouring of the
+positive integers $[1,n]$ that avoids any monochromatic solution to the equation ${\cal E}$ would be sufficient. As an example, Lemma \ref{lemma:a11:lb} provides a construction of lower bound for $R_3({\cal E}(3, 0; a, 1, 1))$.
+
+\begin{lemma}\label{lemma:a11:lb}
+For $a\geq 1$, 
+$$R_3({\cal E}(3, 0; a, 1, 1)) \geq a^3+5a^2+7a+1.$$
+\begin{proof}
+Consider the partition of $[1, a^3+5a^2+7a]$ using the following intervals:
+\begin{eqnarray*}
+P_0 &=& [1,a] \\
+P_1 &=& [a+1, a^2+2a] \\
+P_2 &=& [a^2+2a+1, a^2+3a] \\
+P_3 &=& [a^2+3a+1, a^3+4a^2+4a]\\
+P_4 &=& [a^3+4a^2+4a+1, a^3+4a^2+5a]\\
+P_5 &=& [a^3+4a^2+5a+1, a^3+5a^2+6a]\\
+P_6 &=& [a^3+5a^2+6a+1, a^3+5a^2+7a]
+\end{eqnarray*}
+and consider the colouring $\delta: [1, a^3+5a^2+7a] \rightarrow [0,1,2]$ defined as:
+$$
+\delta(i) = 
+\left\{
+	\begin{array}{ll}
+		0, & \text{if $i\in P_0 \cup P_2 \cup P_4 \cup P_6$;} \\
+		1, & \text{if $i\in P_1 \cup P_5$;} \\
+		2, & \text{if $i\in P_3$.} \\
+	\end{array}
+\right.
+$$
+
+Assume that there exists a solution to $ax+y=z$ monochromatic in colour 0. 
+If $x, y\in P_0$, then $a+1 \leq z \leq a^2+a$ which implies $\delta(z)=1$, a contradiction. 
+If $x\in P_0$ and $y\in P_2$, then $a^2+3a+1\leq z\leq 2a^2+3a$ which implies $\delta(z)=2$, a contradiction. 
+If $x\in P_0$ and $y\in P_4$, then $a^3+4a^2+5a+1\leq z\leq a^3+5a^2+5a$ which implies $\delta(z)=1$, a contradiction.
+If $x\in P_0$ and $y\in P_6$, then $z \geq a^3+5a^2+7a+1$ which implies a contradiction.
+If $x,y\in P_2$, then $a^3+3a^2+3a+1 \leq z \leq a^3+4a^2+3a$ which implies $\delta(z)=2$, a contradiction. 
+If $x\in P_2$ and $y\in P_4$, then $z \geq 2a^3+6a^2+5a+1>a^3+5a^2+7a$ which implies a contradiction. Similarly, for the cases $x\in P_2, y\in P_6$;  
+$x, y \in P_4$; $x\in P_4, y\in P_6$; and $x, y\in P_6$; we get contradictions.
+
+Assume that there exists a solution to $ax+y=z$ monochromatic in colour 1. If $x, y\in P_1$, then $a^2+2a+1 \leq z \leq a^3+3a^2+2a$, i. e., $z\in P_2\cup P_3\cup P4$ which implies $\delta(z)\in \set{0,2}$, a contradiction. If $x\in P_1$ and $y\in P_5$, then $z \geq a^3+5a^2+6a+1 > \max(P_5)$ which implies either $z\in P_6$ (that is $\delta(z)= 0$) or $z > a^3+5a^2+7a$, each of which leads to a contradiction.
+If $x, y\in P_5$, then $z > a^3+5a^2+7a$, a contradiction.
+
+Assume that there exists a solution to $ax+y=z$ monochromatic in colour 2. If $x, y\in P_3$, then $z \geq a^3+4a^2+4a+1 > \max(P_3)$ which implies either $z\in P_4\cup P_5\cup P_6$ (that is $\delta(z)\in\set{0,1}$) or $z > a^3+5a^2+7a$, each of which leads to a contradiction. Therefore, $R_3({\cal E}(3, 0; a, 1, 1)) \geq a^3+5a^2+7a+1.$
+\end{proof}
+\end{lemma}
+
+\subsection{A new lower bound for $R_3({\cal E}(3, 0; a, b, b))$}
+
+\begin{fact}\label{obs:t-divides-a}
+Given positive integers $a$ and $b$ such that $a \geq b\geq 2$ and $g=gcd(a,b)$, 
+the Rado number $R_3({\cal E}(3, 0; a, b, b))$ equals
+\[ 
+\left\{
+\begin{array}{ll}
+R_3({\cal E}(3, 0; a/b, 1, 1)), & \text{if $a\equiv 0\pmod{b}$;}\\
+R_3({\cal E}(3, 0; a/g, g, g)), & \text{if $2 \leq g \leq b-1$.}
+\end{array}
+\right.
+\]
+\end{fact}
+
+\begin{observation}\label{obs:abb-lb}
+Given positive integers $a$ and $b$ such that $a\geq b$, if $gcd(a,b)=1$, then
+based on computed data (Table \ref{tab:a-ab}), we observe the following patterns:
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline\hline
+$b$ & Range of $a$ & $R_3({\cal E}(3, 0; a, b, b))$ \\
+\hline
+$2$ & $[7,30]$ & $a^3+a^2+5a+1$ \\
+\hline
+$3$ & $[4,30]$ & $a^3+a^2+7a+1$ \\
+\hline
+$4$ & $[7,30]$ & $a^3+a^2+9a+1$ \\
+\hline
+$5$ & $[7,30]$ & $a^3+a^2+11a+1$ \\
+\hline
+$6$ & $[11,30]$ & $a^3+a^2+13a+1$ \\
+\hline
+$7$ & $[11,30]$ & $a^3+a^2+15a+1$ \\
+\hline
+$8$ & $[13,30]$ & $a^3+a^2+17a+1$ \\
+\hline
+$9$ & $[14,30]$ & $a^3+a^2+19a+1$ \\
+\hline
+$10$ & $[17,30]$ & $a^3+a^2+21a+1$ \\
+\hline
+$11$ & $[17,30]$ & $a^3+a^2+23a+1$ \\
+\hline
+$12$ & $[19,30]$ & $a^3+a^2+25a+1$ \\
+\hline
+$13$ & $[20,30]$ & $a^3+a^2+27a+1$ \\
+\hline
+$14$ & $[23,30]$ & $a^3+a^2+29a+1$ \\
+\hline
+$15$ & $[26,30]$ & $a^3+a^2+31a+1$ \\
+\hline\hline
+\end{tabular}
+\end{center}
+\end{observation}
+
+\begin{conjecture}
+Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\geq b\geq 3$, if $gcd(a, b)=1$, then
+\[
+{R_3}({\cal E}(3, 0; a, b, b)) = a^3 + a^2 + (2b+1)a + 1.
+\]
+\end{conjecture}
+
+\begin{theorem}\label{th:lb-abb}
+Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\geq b\geq 3$, if $gcd(a, b)=1$, then
+\[
+{R_3}({\cal E}(3, 0; a, b, b)) \geq a^3 + a^2 + (2b+1)a + 1.
+\]
+\begin{proof}
+Since $gcd(a,b)=1$, the variable $z$ to be an integer in the equation $ax+by=bz$, the variable $x$ must be a multiple of $b$. Consider the partition of $[1, a^3+a^2+(2b+1)a]$ using the following intervals:
+\begin{eqnarray*}
+P_0 &=& [1,ba] \\
+P_1 &=& [ba+1, b^2a], \\
+P_2 &=& [b^2a+1, ba^2+ba], \\
+P_3 &=& [ba^2+ba+1, a^3+a^2+(b+1)a], \\
+P_4 &=& [a^3+a^2+(b+1)a+1, a^3+a^2+(2b+1)a].
+\end{eqnarray*}
+
+Clearly, $[1,a^3+a^2+(2b+1)a]=P_0\cup P_1\cup P_2\cup P_3\cup P_4$; and
+$P_i\cap P_j=\emptyset$ for $i\neq j$. Define the sets:
+\begin{eqnarray*}
+A_1 &=& \set{v \in P_0: v\equiv{1,2,\ldots,b-1}\pmod{b}} \\
+A_2 &=& \set{v \in P_0 \cup P_1: v\equiv{0}\pmod{b^2}} \\
+A_3 &=& P_4 \\
+B_1 &=& \set{v \in P_1 \cup P_2 : v\equiv{1,2,\ldots,b-1}\pmod{b}}\\
+B_2 &=& P_3 \\
+C_1 &=& \set{v \in P_0 \cup P_1: v\equiv{b,2b,\ldots,b(b-1)}\pmod{b^2}}\\
+C_2 &=& \set{v \in P_2: v\equiv{0}\pmod{b}}
+\end{eqnarray*}
+
+Now, consider the colouring $\delta: [1, a^3+a^2+(2b+1)a] \rightarrow [0,1,2]$ defined as:
+\begin{eqnarray*}
+\delta(i) &=& \left\{
+	\begin{array}{ll}
+	0, & \text{if $i\in A_1 \cup A_2 \cup A_3$;} \\
+	1, & \text{if $i\in B_1 \cup B_2$;} \\
+	2, & \text{if $i\in C_1 \cup C_2$;} \\ 
+	\end{array}
+\right.
+\end{eqnarray*}
+
+Suppose there is a solution to $ax+by=bz$ monochromatic in colour $1$.
+Since there is no multiple of $b$ in $B_1$, the variable $x$ must be in $B_2$. Taking $x=ba^2+ba+b$ and $y=\min(B_1)=ba+1$ as smallest possible values, we get $z = a^3+a^2+(b+1)a+1$, but $\delta(z)=0$ for $z \geq a^3+a^2+(b+1)a+1$, a contradiction.
+
+Suppose there is a solution to $ax+by=bz$ monochromatic in colour $0$. 
+Since $A_1$ does not contain a multiple of $b$, variable $x$ cannot be in $A_1$.  
+Also, if $x, y \in A_3$, then clearly $z > a^3+a^2+(2b+1)a$. So, $x$ and $y$ both cannot be in $A_3$. Now we consider the following cases:
+\begin{itemize}
+	\item [(a)] $x\in A_2$ and $y\in A_1$:  
+We have $z={ax\over b}+y = baw+y$ for $1\leq w\leq a$. 
+Since, $y \not\equiv{0}\pmod{b}$, we have $baw+y \not\equiv{0}\pmod{b}$ which implies
+$baw+y \not\equiv{0}\pmod{b^2}$. Hence $baw+y \not\in A_2$. If $baw+y \in A_1$, then 
+since $w\geq 1$ and $y\geq 1$, we have $baw+y > ba = \max{(A_1)}$, a contradiction.
+
+	\item [(b)] $x\in A_2$ and $y\in A_2$:  We have 
+\begin{eqnarray*}
+z &\leq& a(b^2a)/b+b^2a = ba^2+b^2a \\ 
+  &\leq& a^3+a^2+(b+1)a < \min(A_3)
+\end{eqnarray*} 
+when $a^2+a+b > b^2 + ba$. Hence, $\delta(z)\neq 0$, a contradiction.
+	\item [(c)] $x\in A_3$ and $y\in A_1$:  
+Consider the condition, with $a^3+a^2+(b+1)a + c$ being the smallest integer in $A_3$ which is divisible by $b$. Then, we have $a^2+a+b > ba+b^2$ which can be re-written as
+${a\over b}(a^3+a^2+(b+1)a + c)+1 > {a\over b}(ba^2 + ab^2 + a + c)+1$, which implies \[z > (a^3 + a^2b+a^2/b + ac/b) > \max(A_3).\]
+
+Hence, $\delta(z)\neq 0$, a contradiction.
+	\item [(d)] $x\in A_3$ and $y\in A_2$:
+As in the previous case, considering the condition as in the previous case, with $a^3+a^2+(b+1)a + c$ being the smallest integer in $A_3$ which is divisible by $b$, and $b^2$ being the smallest integer in $A_2$, we get $z > \max(A_3)$ implying 
+$\delta(z)\neq 0$, a contradiction. 
+\end{itemize}
+
+Suppose there is a solution to $ax+by=bz$ monochromatic in colour $2$. Then we have the following cases:
+\begin{itemize}
+\item [(i)] If $x, y \in C_2$, then 
+\begin{eqnarray*}
+z&=&{ax\over b}+y\geq {a(b^2a+b)\over b}+(b^2a+b) \\ 
+  &=& ba^2+b^2a+a+b > \max(C_2),
+\end{eqnarray*}
+which results a contradiction since integers beyond $\max(C_2)$ are coloured in either colour $0$ or in colour $1$.
+
+\item [(ii)] If $x, y \in C_1$, then in the equation $z={ax\over b}+y$, we have ${x\over b} \equiv 1,2,\ldots,b-1\pmod{b}$. Since $gcd(a,b)=1$, we have ${ax\over b}\not\equiv{0}\pmod{b}$. Hence, $z={ax\over b}+y\not\equiv{b,2b,\ldots,b(b-1)}\pmod{b^2}$ and $z\not\equiv{0}\pmod{b}$ implying $\delta(z)\neq 2$, a contradiction.
+
+\item [(iii)] If $x\in C_1$ and $y\in C_2$, then as in the previous case, we have ${ax\over b}\not\equiv{0}\pmod{b}$. Since $y\equiv{0}\pmod{b}$, we have ${ax\over b}+y\not\equiv{0}\pmod{b}$, that is, $z\not\in C_2$. 
+Hence, $\delta(z)\neq 2$, a contradiction.
+
+\item [(iv)] If $x\in C_2$ and $y\in C_1$, then
+$z = {ax\over b}+y \geq {a(b^2a+b)/b+b} = a^2b+a+b > \max(C_1)$.
+Also, since $z\not\equiv{0}\pmod{b}$, we have $z\not\in C_2$. Hence, $\delta(z)\neq 2$, a contradiction.
+\end{itemize}
+Hence, $$R_3({\cal E}(3, 0; a, b, b)) \geq a^3+a^2+(2b+1)a+1$$
+if $a^2+a+b > b^2 + ba$. 
+\end{proof}
+\end{theorem}
+
+\begin{example}
+Here is an example of the colouring used in Theorem \ref{th:lb-abb} to prove that $R_3({\cal E}(3,0;4,3,3))\geq 109$:
+
+\begin{center}
+\begin{tabular}{cccc}
+\begin{tabular}{|c|c|c|}
+\hline
+\color{red} r1 & \color{red} r2 & \color{blue} b3 \\ \hline
+\color{red} r4 & \color{red} r5 & \color{blue} b6 \\ \hline
+\color{red} r7 & \color{red} r8 & \color{red} r9 \\ \hline
+\color{red} r10 & \color{red} r11 & \color{blue} b12 \\ \hline
+13 & 14 & \color{blue} b15 \\ \hline
+16 & 17 & \color{red} r18 \\ \hline
+19 & 20 & \color{blue} b21 \\ \hline
+22 & 23 & \color{blue} b24 \\ \hline
+25 & 26 & \color{red} r27 \\ \hline
+28 & 29 & \color{blue} b30 \\ \hline
+31 & 32 & \color{blue} b33 \\ \hline
+34 & 35 & \color{red} r36 \\ \hline
+\multicolumn{3}{|c|}{$P_0\cup P_1$} \\ \hline
+\end{tabular}
+&
+\begin{tabular}{|c|c|c|}
+\hline
+37 & 38 & \color{blue} b39 \\ \hline
+40 & 41 & \color{blue} b42 \\ \hline
+43 & 44 & \color{blue} b45 \\ \hline
+46 & 47 & \color{blue} b48 \\ \hline
+49 & 50 & \color{blue} b51 \\ \hline
+52 & 53 & \color{blue} b54 \\ \hline
+55 & 56 & \color{blue} b57 \\ \hline
+58 & 59 & \color{blue} b60 \\ \hline
+\multicolumn{3}{|c|}{$P_2$} \\ \hline
+\end{tabular}
+& \\
+\\
+\begin{tabular}{|c|c|c|}
+\hline
+61 & 62 & 63 \\ \hline
+64 & 65 & 66 \\ \hline
+67 & 68 & 69 \\ \hline
+70 & 71 & 72 \\ \hline
+73 & 74 & 75 \\ \hline
+76 & 77 & 78 \\ \hline
+79 & 80 & 81 \\ \hline
+82 & 83 & 84 \\ \hline
+85 & 86 & 87 \\ \hline
+88 & 89 & 90 \\ \hline
+91 & 92 & 93 \\ \hline
+94 & 95 & 96 \\ \hline
+\multicolumn{3}{|c|}{$P_3$} \\ \hline
+\end{tabular}
+& 
+\begin{tabular}{|c|c|c|}
+\hline
+\color{red} r97 & \color{red} r98 & \color{red} r99 \\ \hline
+\color{red} r100 & \color{red} r101 & \color{red} r102 \\ \hline
+\color{red} r103 & \color{red} r104 & \color{red} r105 \\ \hline
+\color{red} r106 & \color{red} r107 & \color{red} r108 \\ \hline
+\multicolumn{3}{|c|}{$P_4$} \\ \hline\hline
+\end{tabular}
+\end{tabular}
+\end{center}
+\end{example}
+
+\subsection{A new conjecture for $R_3({\cal E}(3, 0; a, a, b))$}
+
+In Table \ref{tab:aab}, we have computed several new exact values of $R_3({\cal E}(3, 0; a, a, b))$ that motivated the following conjecture and some general observations: 
+
+\begin{conjecture}\label{conj-aab-odd}
+Given $a, b \in {\mathbb Z}^+$, if $gcd(a,b)=1$ and $a\equiv{1}\pmod{2}$, then
+for $3\leq a<b\leq 2a-1$,
+\[
+R_3({\cal E}(3, 0; a, a, b)) = a^3b.
+\]
+\end{conjecture}
+
+\begin{observation}
+Given $a, b \in {\mathbb Z}^+$, if $gcd(a,b)=1$, then 
+${R_3}({\cal E}(3, 0; a, a, b))$ equals
+\[
+\left\{
+\begin{array}{ll}
+a^3b/2, & \text{if $a\in\set{6,8,10,14}$ and $a<b\leq 2a-1$} \\
+a^3b/4, & \text{if $a\in\set{12}$ and $a<b\leq 2a-1$} \\
+\end{array}
+\right.
+\]
+
+A general characterization of the cases with $a$ even is not possible at the moment due to lack of further data. Now, we investigate a general case of Conjecture \ref{conj-aab-odd} with $b=a+1$.
+\end{observation}
+
+
+\begin{observation}\label{obs:example-grids}
+For odd positive integers $a\geq 5$, there exists a certificate (computed using a SAT solver) for ${R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1)$ of length $a^3(a+1)-1$ where certain repetitive patterns appear as blocks of coloured integers within the certificate. Consider the examples for ${R_3}({\cal E}(3, 0; 7, 7, 8))$.
+\begin{center}
+\begin{tabular}{c}
+\begin{tabular}{|c|c|c|c|c|c||c|}
+\hline
+\color{red} r1& \color{red} r2 & \color{red} r3 & \color{red} r4 & \color{red} r5 & \color{red} r6 & ? \\ \hline
+\color{red} r8& \color{red} r9 & \color{red} r10 & \color{red} r11 & \color{red} r12 & \color{red} r13 & ? \\ \hline
+\color{blue} b15 & \color{blue} b16 & \color{red} r17 & \color{red} r18 & \color{red} r19 & \color{red} r20 & ? \\ \hline
+\color{blue} b22 & \color{blue} b23 & \color{red} r24 & \color{red} r25 & \color{red} r26 & \color{red} r27 & ? \\ \hline
+\color{blue} b29 & \color{blue} b30 & \color{blue} b31 & \color{blue} b32 & \color{red} r33 & \color{red} r34 & ? \\ \hline
+\color{blue} b36 & \color{blue} b37 & \color{blue} b38 & \color{blue} b39 & \color{red} r40 & \color{red} r41 & ? \\ \hline
+\color{blue} b43 & \color{blue} b44 & \color{blue} b45 & \color{blue} b46 & \color{blue} b47 & \color{blue} b48 & ? \\ \hline
+\color{blue} b50 & \color{blue} b51 & \color{blue} b52 & \color{blue} b53 & \color{blue} b54 & \color{blue} b55 & ? \\ \hline
+\multicolumn{7}{|c|}{Colour block 1 for $R_3({\cal E}(3,0; 7,7,8))$} \\ \hline\hline
+\end{tabular}
+\\
+\\
+\begin{tabular}{|c|c|c|c|c|c||c|}
+\hline
+\color{red} r57 & \color{red} r58 & \color{red} r59 & \color{red} r60 & \color{red} r61 & \color{red} r62 & ? \\ \hline
+
+\color{red} r64 & \color{red} r65 & \color{red} r66 & \color{red} r67 & \color{red} r68 & \color{red} r69 & ? \\ \hline
+
+\color{blue} b71 & \color{blue} b72 & \color{red} r73 & \color{red} r74 & \color{red} r75 & \color{red} r76 & ?\\ \hline
+
+\color{blue} b78 & \color{blue} b79 & \color{red} r80 & \color{red} r81 & \color{red} r82 & \color{red} r83 & ?\\ \hline
+
+\color{blue} b85 & \color{blue} b86 & \color{blue} b87 & \color{blue} b88 & \color{red} r89 & \color{red} r90 & ?\\ \hline
+
+\color{blue} b92 & \color{blue} b93 & \color{blue} b94 & \color{blue} b95 & \color{red} r96 & \color{red} r97 & ?\\ \hline
+
+\color{blue} b99 & \color{blue} b100 & \color{blue} b101 & \color{blue} b102 & \color{blue} b103 & \color{blue} b104 & ?\\ \hline
+
+\color{blue} b106 & \color{blue} b107 & \color{blue} b108 & \color{blue} b109 & \color{blue} b110 & \color{blue} b111 & ? \\ \hline
+\multicolumn{7}{|c|}{Colour-block 2 for $R_3({\cal E}(3,0; 7,7,8))$} \\ \hline\hline
+\end{tabular}
+\end{tabular}
+\end{center}
+For each of these Rado numbers, these patterns can be repeated by exactly copying the colours in the subsequent blocks of integers. We may carefully choose colours to avoid monochromatic solutions for the integers marked by '?'.   
+\end{observation}
+
+\begin{theorem}\label{th:lb-aaap1}
+Given a prime $a$ with $a \geq 7$, we have
+\[
+{R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1).
+\]
+\end{theorem}
+
+Before we prove the lower bound, we construct a partition of the set $[1,N]$ where $N = a^3(a+1)-1$ with $a\geq 7$ being a prime. We define the sets $P_r$, $P_{\ell}$, $B_{r}$, $B_{\ell}$, $R_{r}$, and $R_{\ell}$; explore their properties, and then define a $3$-colouring $\delta$ of $[1,N]$. The insight about the structure of these sets arises from the certificates produced by a SAT solver on the instances corresponding to prime values of $a\geq 7$. 
+
+For $1\leq i \leq a^2$:
+\begin{eqnarray*}
+f(a, i) &=& a(a+1)i \\
+A(a,1) &=& \set{x: 1 \leq x \leq f(a,i)}\\
+A(a,a^2) &=& \set{x: f(a,i-1) \leq x \leq f(a,i)-1}\\
+A(a,i) &=& \set{x: f(a,i-1) \leq x \leq f(a,i)} \\
+P_{r}(a, i) &=& \set{x \in A(a, i): x\equiv{0}\pmod{a}} \\
+P_{r}(a) &=& \bigcup_{i=1}^{a^2}P_r(a,i) \\
+P_{\ell}(a, i) &=& \set{x \in A(a, i) : x\not\equiv{0}\pmod{a}} \\
+P_{\ell}(a) &=& \bigcup_{i=1}^{a^2}P_{\ell}(a,i) \\
+\end{eqnarray*}
+\[
+B_0(a) = \left\{
+\begin{array}{rl}
+ & x \in P_{\ell}(a,1): \\
+ & x = \frac{a(a-3)}{2} + ar + c + 1, \\
+ & 0 \leq r \leq 1, \; 0 \leq c \leq \frac{a-5}{2} \\
+\end{array}
+\right\}
+\]
+\[
+B_1(a) = \left\{
+\begin{array}{rl}
+ & x \in P_{\ell}(a,1): \\
+ & x={a(a+1)\over 2}+ar+c+1, \\
+ & 0 \leq r, c \leq \frac{a-1}{2} \\
+\end{array}
+\right\}
+\]
+\[
+B_2(a) = \left\{
+\begin{array}{rl}
+ & x\in P_{\ell}(a,1): \\ 
+ & x={a^2+6a+1\over 2}+ar+c+1, \\
+ & 0 \leq r, c \leq \frac{a-5}{2} \\
+\end{array}
+\right\}
+\]
+
+\begin{eqnarray*}
+B_{\ell}(a,1) &=& B_0 \cup B_1 \cup B_2 \\
+R_{\ell}(a,1) &=& P_{\ell}(a, 1) \setminus B_{\ell}(a,1) \\
+\end{eqnarray*}
+
+Note that the structure of $P_{\ell}(a)$ appears to be consistent for all odd $a\geq 5$ that we have computed. But we have found consistent certificates for both $P_{\ell}(a)$ and $P_r(a)$ for the prime values of $a\geq 7$. 
+
+\begin{lemma}\label{lem:A_0}
+Let $a$ be a positive integer and $X = \set{v \in P_r(a): v\not\equiv{0}\pmod{a^2}}$. Then the set $X$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
+\begin{proof}
+Suppose $x,y,z \in X$ such that $ax+ay=(a+1)z$. 
+Let $x=a\cdot k_1$, $y=a\cdot k_2$, and $z=a\cdot k_3$ such that $k_1,k_2,k_3\not\equiv{0}\pmod{a}$. Then, substituting $x$, $y$, and $z$ in the equation,
+we get $a^2\cdot(k_1+k_2-k_3)=a\cdot k_3$ which implies $k_3\equiv{0}\pmod{a}$, a contradiction because the definition of $X$ requires $z\not\equiv{0}\pmod{a^2}$, which in turn implies $k_3\not\equiv{0}\pmod{a}$.
+\end{proof}
+\end{lemma}
+
+
+\begin{lemma}\label{lem:A_1.or.A_2}
+Let $a$ be a positive integer and $X = P_{\ell}(a)$. Then the set $X$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
+\begin{proof}
+Suppose $x,y,z \in X$ such that $ax+ay=(a+1)z$. Since $X \subset P_{\ell}(a)$, we have $x, y, z\not\equiv{0}\pmod{a}$. Trivially $ax+ay\equiv{0}\pmod{a}$. Again, since $x+y=z+z/a$ and both sides must be integers, we have $a|z$, that is, $z\equiv{0}\pmod{a}$, a contradiction. 
+\end{proof}
+\end{lemma}
+
+\begin{lemma}
+Given an odd positive integers $a\geq 5$, the set $B_{\ell}(a,1)$ is a partition of 
+$P_{\ell}(a,1)$ over the sets $B_0(a)$, $B_1(a)$, and $B_2(a)$.
+\begin{proof}
+Each of the rectangular blocks $B_0(a)$, $B_1(a)$, and $B_2(a)$ are part of the 
+$(a+1)\times (a-1)$ grid $P_{\ell}(a,1)$. These blocks are bounded as follows:
+\begin{itemize}
+\item $\min{B_0(a)}={a(a-3)\over 2}+1$ and $\max{B_0(a)}\leq {a^2-3\over 2}$.
+\item $\min{B_1(a)}\geq {a^2+a+2\over 2}$ and $\max{B_1(a)}\leq {a^2+4a+1\over 2}$.
+\item $\min{B_2(a)}\geq {a^2+6a+1\over 2}+1$ and $\max{B_2(a)\leq {a^2+a-1}}$.
+\end{itemize}
+
+Clearly, the subsets $B_0(a)$, $B_1(a)$, and $B_2(a)$ are mutually disjoint 
+and $B_{\ell}(a,1)\subset P_{\ell}(a,1)$ with range ${a(a-3)\over 2}+1 \leq B_{\ell}(a,1)\leq a^2+a-1$ is a partition of $P_{\ell}(a,1)$ over these sets. 
+\end{proof}
+\end{lemma}
+
+Then consider the integers in $P_r(a)$ that are multiples of $a^2$: 
+\begin{eqnarray*}
+S(a) &=& \set{x \in P_{r}(a) : x \equiv{0}\pmod{a^2}}\\
+S_0(a) &=& \set{x \in S(a): x = a^4+ia^2, 1\leq i\leq (a-1) }\\
+S_1(a) &=& \set{x \in S(a): 
+\begin{array}{l}
+x=ia^3+ja^2, \\ 
+1\leq i \leq {a+1\over 2}-1, \\
+1\leq j\leq i-1
+\end{array}
+}\\
+S_2(a) &=& \set{x \in S(a): 
+\begin{array}{l}
+x=ia^3+ja^2, \\ 
+{a+1\over 2}\leq i \leq a-1, \\ 
+1\leq j\leq i
+\end{array}
+}\\
+B_r(a) &=& S_0(a) \cup S_1(a) \cup S_2(a) \\
+R_{r}(a) &=& S(a)\setminus B_r(a)
+\end{eqnarray*}
+
+Clearly, by definition, the sets $S_0(a)$, $S_1(a)$, and $S_2(a)$ are disjoint.
+Consider $a=7$ for an example:
+\begin{eqnarray*}
+S(7) &=& \set{49,98,147,196,245,294,\ldots,2695} \\
+S_0(7) &=& \set{2450, 2499, 2548, 2597, 2646, 2695} \\
+S_1(7) &=& \set{343, 686, 735, 1029, 1078, 1127} \\
+S_2(7) &=& \begin{array}{l}\{
+1372, 1421, 1470, 1519, 1568, 1715, \\ 
+1764, 1813, 1862, 1911, 1960, 2058, \\ 
+2107, 2156, 2205, 2254, 2303, 2352\} \end{array}
+\end{eqnarray*}
+
+Define the sets:
+\begin{eqnarray*}
+A_0 &=& \set{v \in P_r(a): v\not\in S(a)}\\
+A_1 &=& \set{v \in P_{\ell}(a): v\mod{a(a+1)} \in{R_{\ell}(a,1)}}\\
+A_{1a} &=& \set{v\in P_r(a): v \in S(a), v \in R_r(a)}\\ 
+A_2 &=& \set{v \in P_{\ell}(a): v\mod{a(a+1)} \in{B_{\ell}(a,1)}}\\
+A_{2a} &=& \set{v\in P_r(a): v \in S(a), v \in B_r(a)}
+\end{eqnarray*}
+
+Consider the colouring $\delta: [1, a^3(a+1)-1] \rightarrow [0,1,2]$ defined as:
+
+$$
+\delta(x) = 
+\left\{
+	\begin{array}{ll}
+	2, & \text{if $x\in A_2 \cup A_{2a}$;}\\
+	1, & \text{if $x\in A_1 \cup A_{1a}$;}\\
+	0, & \text{if $x\in A_{0}$.}\\
+	\end{array}
+\right.
+$$
+
+\begin{lemma}
+Let $a$ be a positive integer and $X = \set{v \in P_r(a): v\in S(a), v\in B_r(a)}$. Then the set $X$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
+\begin{proof}
+The proof involves cases for $x,y,z$ being contained in different combinations of $S_0(a)$,
+$S_1(a)$, and $S_2(a)$. 
+\end{proof}
+\end{lemma}
+
+\begin{proof}[Proof of Theorem \ref{th:lb-aaap1}]
+Given a prime $a\geq 7$ and a positive integer $N=a^3(a+1)-1$, we want to show that the $3$-colouring defined by $\delta$ avoid any monochromatic solution to ${\cal E}(3,0;a,a,a+1)$. We have the following cases to verify:
+
+\begin{itemize}
+\item \textbf{No monochromatic solution in colour $0$:} $x,y,z\in A_0$: By Lemma \ref{lem:A_0}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A_0$ implying no monochromatic solution in $[1,N]$ in colour $0$.
+	
+\item \textbf{No monochromatic solution in colour $1$:}
+	\begin{itemize}
+		\item $x,y,z\in A_1$: By Lemma \ref{lem:A_1.or.A_2}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A_1$ implying no monochromatic solution in $[1,N]$ in colour $1$.
+	\end{itemize}
+\item \textbf{No monochromatic solution in colour $2$:}
+	\begin{itemize}
+		\item $x,y,z\in A_2$: By Lemma \ref{lem:A_1.or.A_2}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A_2$ implying no monochromatic solution in $[1,N]$ in colour $2$.
+	\end{itemize}
+\end{itemize}
+
+ By Lemma \ref{lem:A_1.or.A_2}, the set $A_1$
+\end{proof}
+
+
+
+\begin{thebibliography}{99}
+
+\bibitem{chang2022} Y. Chang, J. A. De Loera, W. J. Wesley, {\em Rado Numbers and SAT Computations}, ISAAC,  (2022), Villeneuve-d'Ascq, France.
+
+\bibitem{rado1933} R. Rado, {\em Studien zur Kombinatorik}, 
+Math Zeit, 36 (1933), pp.~242--280.
+\end{thebibliography}
+
+\end{document}
+
+
+% End of ltexpprt.tex 

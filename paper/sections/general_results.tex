@@ -1,6 +1,6 @@
 In Section \ref{sec:computational-results}, we have extended the known numerical
 values of Rado numbers corresponding to the equations ${\cal E}(3, 0; a, -a, b)$, 
-${\cal E}(3, 0; a, b, c)$, and ${\cal E}(3, 0; a, b, b)$. We have observed several
+and ${\cal E}(3, 0; a, b, b)$. We have observed several
 previously unknown bounds for these numbers. In this section, we discuss and prove
 some of those bounds.
 
@@ -368,7 +368,7 @@ A general characterization of the cases with $a$ even is not possible at the mom
 \end{observation}
 
 
-\begin{observation}
+\begin{observation}\label{obs:example-grids}
 For odd positive integers $a\geq 5$, there exists a certificate (computed using a SAT solver) for ${R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1)$ of length $a^3(a+1)-1$ where certain repetitive patterns appear as blocks of coloured integers within the certificate. Consider the examples for ${R_3}({\cal E}(3, 0; 5, 5, 6))$, ${R_3}({\cal E}(3, 0; 7, 7, 8))$, and ${R_3}({\cal E}(3, 0; 9, 9, 10))$.
 
 \begin{center}
@@ -424,7 +424,7 @@ For odd positive integers $a\geq 5$, there exists a certificate (computed using 
 
 For each of these Rado numbers, these patterns can be repeated by exactly copying the colours in the subsequent blocks of integers. We may carefully choose colours to avoid monochromatic solutions for the integers marked by '?'.   
 
-
+\begin{comment}
 \begin{center}
 \begin{tabular}{|c|c|c|c|c||c|c|c|c|c||c|c|c|c|c|}
 \hline
@@ -585,6 +585,7 @@ For each of these Rado numbers, these patterns can be repeated by exactly copyin
 \multicolumn{15}{|c|}{Colour-blocks 10--12 for $R_3({\cal E}(3,0; 5,5,6))$} \\ \hline\hline
 \end{tabular}
 \end{center}
+\end{comment}
 
 \begin{comment}
 \begin{center}
@@ -614,39 +615,98 @@ For each of these Rado numbers, these patterns can be repeated by exactly copyin
 %%%%%%%%%%%%%%%%%%%%%%%%%
 
 %%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
 
-\begin{lemma}\label{lem:lb-aaap1}
+\begin{theorem}\label{th:lb-aaap1}
 Given an odd positive integer $a$ with $a \geq 5$, where $a$ is a prime, we have
 \[
 {R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1).
 \]
-\end{lemma}
+\end{theorem}
 
-\begin{proof}[Proof of Lemma \ref{lem:lb-aaap1}]
-Let $N = a^3(a+1)-1$ with $a$ being a prime positive integer.
-%Let $f(a,i,j)$ denote the function ${a(a+1)\over 2}+{a+3\over 2}+ai+j$.
-Let the sets $P_r$, $P_{\ell}$, $B_{r}$, $B_{\ell}$ are defined as follows:
+Before we prove the lower bound, we construct a partition of the set $[1,N]$ where $N = a^3(a+1)-1$ with $a\geq 7$ being a prime. We define the sets $P_r$, $P_{\ell}$, $B_{r}$, $B_{\ell}$, $R_{r}$, and $R_{\ell}$; explore their properties, and then define a $3$-colouring $\delta$ of $[1,N]$. The insight about the structure of these sets arises from the certificates produced by a SAT solver on the instances corresponding to prime values of $a\geq 7$. 
+
 
 \begin{eqnarray*}
-P_{r} &=& \set{x : x\equiv{0}\pmod{a}} \\
-P_{\ell} &=& \set{x : x\not\equiv{0}\pmod{a}} \\
-%R_0(a) &=& \set{ai+j+1: 0\leq i,j\leq {a-5\over 2}} \\
-%R_1(a) &=& \set{{(a+1)(a+3)\over 2}+a+ai+j: 0\leq i,j\leq {a-5 \over 2}} \\
-%R_2(a) &=& \set{{a(a+1)\over 2}+{a+3\over 2}+ai+j: 0\leq i\leq 1, 0\leq j\leq {a-5 \over 2}} \\
-%R_{\ell}(a) &=& R_0 \cup R_1 \cup R_2 \\ 
-B_0(a) & = & \set{{a(a-3)\over 2}+ai+j+1: 0\leq i\leq 1, 0\leq j\leq {a-5 \over 2}} \\
-B_1(a) &=& \set{{a-1\over 2}+ai+j: 0\leq i,j\leq {a-1 \over 2}} \\
-B_2(a) &=& \set{{a(a+1)\over 2}+1+ai+j: 0\leq i,j\leq {a-1 \over 2}}\\
-B_{\ell}(a) &=& B_0 \cup B_1 \cup B_2 \\
-S(a) &=& \set{x \in P_r: x \equiv{0}\pmod{a^2}}\\
-S_0(a) &=& \set{x \in S(a): x > a^4 }\\
-S_1(a) &=& \set{x \in S(a): a^3 \leq x < a^4,  \floor{x\over a^3} <{a+1 \over 2}, {x\mod a^3 \over a^2} < \floor{x\over a^3}}\\
-S_2(a) &=& \set{x \in S(a): a^3 \leq x < a^4,  \floor{x\over a^3}\geq {a+1 \over 2}, {x\mod a^3 \over a^2} \leq \floor{x\over a^3}}\\
-t(a) &=& \left\{\begin{array}{ll}\set{5, 100}, & \text{if $a=5$};\\ \set{}, & \text{otherwise.}\end{array}\right. \\
-B_r(a) &=& S_0(a) \cup S_1(a) \cup S_2(a)\cup t(a) \\
+f(a, i) &=& a(a+1)i \\
+A(a, i) &=& \left\{
+\begin{array}{ll}
+\set{x: 1 \leq x \leq f(a,i)}, & \text{if $i=1$;}\\
+\set{x: f(a,i-1) \leq x \leq f(a,i)}, & \text{if $2\leq i \leq a^2-1$;}\\
+\set{x: f(a,i-1) \leq x \leq f(a,i)-1}, & \text{if $i = a^2$.}
+\end{array}
+\right.
+\\
+%A(a) &=& \set{x: 1\leq x \leq a(a+1)}\\
+P_{r}(a, i) &=& \set{x \in A(a, i): x\equiv{0}\pmod{a}} \\
+P_{r}(a) &=& \bigcup_{i=1}^{a^2}P_r(a,i) \\
+P_{\ell}(a, i) &=& \set{x \in A(a, i) : x\not\equiv{0}\pmod{a}} \\
+P_{\ell}(a) &=& \bigcup_{i=1}^{a^2}P_{\ell}(a,i) \\
+B_0(a) & = & \set{x\in P_{\ell}(a,1): x={a(a-3)\over 2}+ar+c+1, 0\leq r\leq 1, 0\leq c\leq {a-5 \over 2}} \\
+B_1(a) &=& \set{x\in P_{\ell}(a,1): x={a(a+1)\over 2}+ar+c+1, 0\leq r,c\leq {a-1 \over 2}}\\
+B_2(a) &=& \set{x\in P_{\ell}(a,1): x={a^2+6a+1\over 2}+ar+c+1, 0\leq r,c\leq {a-5 \over 2}} \\
+B_{\ell}(a,1) &=& B_0 \cup B_1 \cup B_2 \\
+R_{\ell}(a,1) &=& P_{\ell}(a, 1) \setminus B_{\ell}(a,1) \\
 \end{eqnarray*}
 
+Note that the structure of $P_{\ell}(a)$ appears to be consistent for all odd $a\geq 5$ (as shown in the examples of Observation \ref{obs:example-grids}). But we have found consistent certificates for both $P_{\ell}(a)$ and $P_r(a)$ for the prime values of $a\geq 7$. 
 
+\begin{lemma}\label{lem:A_0}
+Let $a$ be a positive integer and $X = \set{v \in P_r(a): v\not\equiv{0}\pmod{a^2}}$. Then the set $X$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
+\begin{proof}
+Suppose $x,y,z \in X$ such that $ax+ay=(a+1)z$. 
+Let $x=a\cdot k_1$, $y=a\cdot k_2$, and $z=a\cdot k_3$ such that $k_1,k_2,k_3\not\equiv{0}\pmod{a}$. Then, substituting $x$, $y$, and $z$ in the equation,
+we get $a^2\cdot(k_1+k_2-k_3)=a\cdot k_3$ which implies $k_3\equiv{0}\pmod{a}$, a contradiction because the definition of $X$ requires $z\not\equiv{0}\pmod{a^2}$, which in turn implies $k_3\not\equiv{0}\pmod{a}$.
+\end{proof}
+\end{lemma}
+
+
+\begin{lemma}\label{lem:A_1.or.A_2}
+Let $a$ be a positive integer and $X = P_{\ell}(a)$. Then the set $X$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
+\begin{proof}
+Suppose $x,y,z \in X$ such that $ax+ay=(a+1)z$. Since $X \subset P_{\ell}(a)$, we have $x, y, z\not\equiv{0}\pmod{a}$. Trivially $ax+ay\equiv{0}\pmod{a}$. Again, since $x+y=z+z/a$ and both sides must be integers, we have $a|z$, that is, $z\equiv{0}\pmod{a}$, a contradiction. 
+\end{proof}
+\end{lemma}
+
+\begin{lemma}
+Given an odd positive integers $a\geq 5$, the set $B_{\ell}(a,1)$ is a partition of 
+$P_{\ell}(a,1)$ over the sets $B_0(a)$, $B_1(a)$, and $B_2(a)$.
+%Given an odd positive integers $a\geq 5$, the congruences of $B_0(a)$, $B_1(a)$, and $B_2(a)$ modulo $a(a+1)$ do not overlap.
+\begin{proof}
+Each of the rectangular blocks $B_0(a)$, $B_1(a)$, and $B_2(a)$ are part of the 
+$(a+1)\times (a-1)$ grid $P_{\ell}(a,1)$. These blocks are bounded as follows:
+\begin{itemize}
+\item $\min{B_0(a)}={a(a-3)\over 2}+1$ and $\max{B_0(a)}\leq {a^2-3\over 2}$.
+\item $\min{B_1(a)}\geq {a^2+a+2\over 2}$ and $\max{B_1(a)}\leq {a^2+4a+1\over 2}$.
+\item $\min{B_2(a)}\geq {a^2+6a+1\over 2}+1$ and $\max{B_2(a)\leq {a^2+a-1}}$.
+\end{itemize}
+
+Clearly, the subsets $B_0(a)$, $B_1(a)$, and $B_2(a)$ are mutually disjoint 
+and $B_{\ell}(a,1)\subset P_{\ell}(a,1)$ with range ${a(a-3)\over 2}+1 \leq B_{\ell}(a,1)\leq a^2+a-1$ is a partition of $P_{\ell}(a,1)$ over these sets. 
+\end{proof}
+\end{lemma}
+
+Then consider,
+\begin{eqnarray*}
+S(a) &=& \set{x \in P_{r}(a) : x \equiv{0}\pmod{a^2}}\\
+%S_0(a) &=& \set{x \in S(a): x > a^4 }\\
+S_0(a) &=& \set{x \in S(a): x = a^4+ia^2, 1\leq i\leq (a-1) }\\
+S_1(a) &=& \set{x \in S(a): x=ia^3+ja^2, 1\leq i \leq {a+1\over 2}-1, 1\leq j\leq i-1}\\
+%S_1(a) &=& \set{x \in S(a): a^3 \leq x < a^4,  \floor{x\over a^3} <{a+1 \over 2}, {x\mod a^3 \over a^2} < \floor{x\over a^3}}\\
+S_2(a) &=& \set{x \in S(a): x=ia^3+ja^2, {a+1\over 2}\leq i \leq a-1, 1\leq j\leq i}\\
+%S_2(a) &=& \set{x \in S(a): a^3 \leq x < a^4,  \floor{x\over a^3}\geq {a+1 \over 2}, {x\mod a^3 \over a^2} \leq \floor{x\over a^3}}\\
+B_r(a) &=& S_0(a) \cup S_1(a) \cup S_2(a) \\
+R_{r}(a) &=& P_r(a)\setminus B_r(a)
+\end{eqnarray*}
+
+Clearly, by definition, the sets $S_0(a)$, $S_1(a)$, and $S_2(a)$ are disjoint.
+Consider $a=7$ for an example:
+\begin{eqnarray*}
+S(7) &=& \set{49,98,147,196,245,294,\ldots,2695} \\
+S_0(7) &=& \set{2450, 2499, 2548, 2597, 2646, 2695} \\
+S_1(7) &=& \set{343, 686, 735, 1029, 1078, 1127} \\
+S_2(7) &=& \begin{array}{l}\{1372, 1421, 1470, 1519, 1568, 1715, 1764, 1813, 1862, \\ 1911, 1960, 2058, 2107, 2156, 2205, 2254, 2303, 2352\} \end{array}
+\end{eqnarray*}
 
 Consider the colouring $\delta: [1, a^3(a+1)-1] \rightarrow [0,1,2]$ defined as:
 
@@ -654,15 +714,43 @@ $$
 \delta(x) = 
 \left\{
 	\begin{array}{ll}
-	2, & \text{if $x\in \set{v \in P_{\ell}: v\equiv{0}\pmod{B_{\ell}(a)}} = A_2$ (say);} \\
-	1, & \text{if $x\in \set{v \in P_{\ell}: v\not\equiv{0}\pmod{B_{\ell}(a)}} = A_1$ (say);} \\
-	2, & \text{if $x\in \set{v\in P_r: v \in S(a), v \in B_r(a)} = A_{2a}$ (say);}\\
-	1, & \text{if $x\in \set{v\in P_r: v \in S(a), v \not\in B_r(a)} = A_{1a}$ (say);}\\
-	0, & \text{if $x\in \set{v \in P_r: v\not\in S(a)} = A_{0}$ (say);}\\
+	2, & \text{if $x\in \set{v \in P_{\ell}(a): v\mod{a(a+1)} \in{B_{\ell}(a,1)}} = A_2$ (say);} \\
+	1, & \text{if $x\in \set{v \in P_{\ell}(a): v\mod{a(a+1)} \in{R_{\ell}(a,1)}} = A_1$ (say);} \\
+	2, & \text{if $x\in \set{v\in P_r(a): v \in S(a), v \in B_r(a)} = A_{2a}$ (say);}\\
+	1, & \text{if $x\in \set{v\in P_r(a): v \in S(a), v \in R_r(a)} = A_{1a}$ (say);}\\
+	0, & \text{if $x\in \set{v \in P_r(a): v\not\in S(a)} = A_{0}$ (say);}\\
 	\end{array}
 \right.
 $$
 
+
+\begin{lemma}
+Let $a$ be a positive integer and $X = \set{v \in P_r(a): v\in S(a), v\in B_r(a)}$. Then the set $X$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
+\begin{proof}
+The proof involves cases for $x,y,z$ being contained in different combinations of $S_0(a)$,
+$S_1(a)$, and $S_2(a)$. 
+\end{proof}
+\end{lemma}
+
+\begin{proof}[Proof of Theorem \ref{th:lb-aaap1}]
+Given a prime $a\geq 7$ and a positive integer $N=a^3(a+1)-1$, we want to show that the $3$-colouring defined by $\delta$ avoid any monochromatic solution to ${\cal E}(3,0;a,a,a+1)$. We have the following cases to verify:
+
+\begin{itemize}
+\item \textbf{No monochromatic solution in colour $0$:}
+	\begin{itemize}
+		\item $x,y,z\in A_0$: By Lemma \ref{lem:A_0}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A_0$ implying no monochromatic solution in $[1,N]$ in colour $0$.
+	\end{itemize}
+\item \textbf{No monochromatic solution in colour $1$:}
+	\begin{itemize}
+		\item $x,y,z\in A_1$: By Lemma \ref{lem:A_1.or.A_2}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A_1$ implying no monochromatic solution in $[1,N]$ in colour $1$.
+	\end{itemize}
+\item \textbf{No monochromatic solution in colour $2$:}
+	\begin{itemize}
+		\item $x,y,z\in A_2$: By Lemma \ref{lem:A_1.or.A_2}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A_2$ implying no monochromatic solution in $[1,N]$ in colour $2$.
+	\end{itemize}
+\end{itemize}
+
+ By Lemma \ref{lem:A_1.or.A_2}, the set $A_1$
 \end{proof}
 
 
