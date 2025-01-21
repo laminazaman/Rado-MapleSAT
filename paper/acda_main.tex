@@ -84,6 +84,7 @@
 \usepackage{diagbox}
 \usepackage{comment}
 \usepackage{tikz}
+\usepackage{enumitem}
 \usetikzlibrary{fit, backgrounds}
 
 
@@ -110,6 +111,7 @@
 
 \renewcommand{\leq}{\leqslant}
 \renewcommand{\geq}{\geqslant}
+\newcommand{\myitemize}[2]{\begin{itemize}[leftmargin=#1,nosep]#2\end{itemize}}
 
 
 \newtheorem{observation}[subsection]{Observation}
@@ -465,7 +467,7 @@ if $a^2+a+b > b^2 + ba$.
 Here is an example of the colouring used in Theorem \ref{th:lb-abb} to prove that $R_3({\cal E}(3,0;4,3,3))\geq 109$:
 
 \begin{center}
-\begin{tabular}{cccc}
+\begin{tabular}{cc}
 \begin{tabular}{|c|c|c|}
 \hline
 \color{red} r1 & \color{red} r2 & \color{blue} b3 \\ \hline
@@ -495,8 +497,11 @@ Here is an example of the colouring used in Theorem \ref{th:lb-abb} to prove tha
 58 & 59 & \color{blue} b60 \\ \hline
 \multicolumn{3}{|c|}{$P_2$} \\ \hline
 \end{tabular}
-& \\
-\\
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{cc}
 \begin{tabular}{|c|c|c|}
 \hline
 61 & 62 & 63 \\ \hline
@@ -721,11 +726,11 @@ S_2(7) &=& \begin{array}{l}\{
 
 Define the sets:
 \begin{eqnarray*}
-A_0 &=& \set{v \in P_r(a): v\not\in S(a)}\\
-A_1 &=& \set{v \in P_{\ell}(a): v\mod{a(a+1)} \in{R_{\ell}(a,1)}}\\
-A_{1a} &=& \set{v\in P_r(a): v \in S(a), v \in R_r(a)}\\ 
-A_2 &=& \set{v \in P_{\ell}(a): v\mod{a(a+1)} \in{B_{\ell}(a,1)}}\\
-A_{2a} &=& \set{v\in P_r(a): v \in S(a), v \in B_r(a)}
+A_0(a) &=& \set{v \in P_r(a): v\not\in S(a)}\\
+A^{\ell}_{1}(a) &=& \set{v \in P_{\ell}(a): v\mod{a(a+1)} \in{R_{\ell}(a,1)}}\\
+A^r_{1}(a) &=& \set{v\in P_r(a): v \in S(a), v \in R_r(a)}\\ 
+A^{\ell}_{2}(a) &=& \set{v \in P_{\ell}(a): v\mod{a(a+1)} \in{B_{\ell}(a,1)}}\\
+A^r_{2}(a) &=& \set{v\in P_r(a): v \in S(a), v \in B_r(a)}
 \end{eqnarray*}
 
 Consider the colouring $\delta: [1, a^3(a+1)-1] \rightarrow [0,1,2]$ defined as:
@@ -734,18 +739,17 @@ $$
 \delta(x) = 
 \left\{
 	\begin{array}{ll}
-	2, & \text{if $x\in A_2 \cup A_{2a}$;}\\
-	1, & \text{if $x\in A_1 \cup A_{1a}$;}\\
-	0, & \text{if $x\in A_{0}$.}\\
+	2, & \text{if $x\in A^{\ell}_{2}(a) \cup A^r_{2}(a)$;}\\
+	1, & \text{if $x\in A^{\ell}_{1}(a) \cup A^r_{1}(a)$;}\\
+	0, & \text{if $x\in A_{0}(a)$.}\\
 	\end{array}
 \right.
 $$
 
 \begin{lemma}
-Let $a$ be a positive integer and $X = \set{v \in P_r(a): v\in S(a), v\in B_r(a)}$. Then the set $X$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
+For a prime $a\geq 7$, the set $A^{\ell}_2$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
 \begin{proof}
-The proof involves cases for $x,y,z$ being contained in different combinations of $S_0(a)$,
-$S_1(a)$, and $S_2(a)$. 
+The proof involves cases for $x,y,z$ in the equation $ax+ay=(a+1)z$ being contained in different combinations of $S_0(a)$, $S_1(a)$, and $S_2(a)$. We require $z={ax+ay \over a+1}$ to be an integer and contained in $S_0$
 \end{proof}
 \end{lemma}
 
@@ -753,19 +757,22 @@ $S_1(a)$, and $S_2(a)$.
 Given a prime $a\geq 7$ and a positive integer $N=a^3(a+1)-1$, we want to show that the $3$-colouring defined by $\delta$ avoid any monochromatic solution to ${\cal E}(3,0;a,a,a+1)$. We have the following cases to verify:
 
 \begin{itemize}
-\item \textbf{No monochromatic solution in colour $0$:} $x,y,z\in A_0$: By Lemma \ref{lem:A_0}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A_0$ implying no monochromatic solution in $[1,N]$ in colour $0$.
+\item \textbf{No monochromatic solution in colour $0$:} $x,y,z\in A_0(a)$: By Lemma \ref{lem:A_0}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A_0(a)$ implying no monochromatic solution in $[1,N]$ in colour $0$.
 	
 \item \textbf{No monochromatic solution in colour $1$:}
-	\begin{itemize}
-		\item $x,y,z\in A_1$: By Lemma \ref{lem:A_1.or.A_2}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A_1$ implying no monochromatic solution in $[1,N]$ in colour $1$.
-	\end{itemize}
+	\myitemize{11pt}{
+		\item $x,y,z\in A^{\ell}_1(a)$: By Lemma \ref{lem:A_1.or.A_2}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A^{\ell}_1(a)$ implying no monochromatic solution in $[1,N]$ in colour $1$.
+		\item $x,y,z\in A^{r}_1(a)$:
+		\item $x,y,z\in A^{\ell}_1(a)\cup A^{r}_1(a)$:
+	}
 \item \textbf{No monochromatic solution in colour $2$:}
-	\begin{itemize}
-		\item $x,y,z\in A_2$: By Lemma \ref{lem:A_1.or.A_2}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A_2$ implying no monochromatic solution in $[1,N]$ in colour $2$.
-	\end{itemize}
+	\myitemize{11pt}{
+		\item $x,y,z\in A^{\ell}_2(a)$: By Lemma \ref{lem:A_1.or.A_2}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A^{\ell}_2(a)$ implying no monochromatic solution in $[1,N]$ in colour $2$.
+		\item $x,y,z\in A^{r}_2(a)$:
+		\item $x,y,z\in A^{\ell}_2(a)\cup A^{r}_2(a)$:
+	}
 \end{itemize}
 
- By Lemma \ref{lem:A_1.or.A_2}, the set $A_1$
 \end{proof}
 
 
