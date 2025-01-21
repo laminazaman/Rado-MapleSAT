@@ -656,16 +656,6 @@ R_{\ell}(a,1) &=& P_{\ell}(a, 1) \setminus B_{\ell}(a,1) \\
 
 Note that the structure of $P_{\ell}(a)$ appears to be consistent for all odd $a\geq 5$ that we have computed. But we have found consistent certificates for both $P_{\ell}(a)$ and $P_r(a)$ for the prime values of $a\geq 7$. 
 
-\begin{lemma}\label{lem:A_0}
-Let $a$ be a positive integer and $X = \set{v \in P_r(a): v\not\equiv{0}\pmod{a^2}}$. Then the set $X$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
-\begin{proof}
-Suppose $x,y,z \in X$ such that $ax+ay=(a+1)z$. 
-Let $x=a\cdot k_1$, $y=a\cdot k_2$, and $z=a\cdot k_3$ such that $k_1,k_2,k_3\not\equiv{0}\pmod{a}$. Then, substituting $x$, $y$, and $z$ in the equation,
-we get $a^2\cdot(k_1+k_2-k_3)=a\cdot k_3$ which implies $k_3\equiv{0}\pmod{a}$, a contradiction because the definition of $X$ requires $z\not\equiv{0}\pmod{a^2}$, which in turn implies $k_3\not\equiv{0}\pmod{a}$.
-\end{proof}
-\end{lemma}
-
-
 \begin{lemma}\label{lem:A_1.or.A_2}
 Let $a$ be a positive integer and $X = P_{\ell}(a)$. Then the set $X$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
 \begin{proof}
@@ -746,10 +736,26 @@ $$
 \right.
 $$
 
-\begin{lemma}
-For a prime $a\geq 7$, the set $A^{\ell}_2$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
+\begin{lemma}\label{lem:A_0}
+For a prime $a\geq 7$, the set $A_0(a)$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
 \begin{proof}
-The proof involves cases for $x,y,z$ in the equation $ax+ay=(a+1)z$ being contained in different combinations of $S_0(a)$, $S_1(a)$, and $S_2(a)$. We require $z={ax+ay \over a+1}$ to be an integer and contained in $S_0(a)\cup S_1(a)\cup S_2(a)$.
+Suppose $x,y,z \in X$ such that $ax+ay=(a+1)z$. 
+Let $x=a\cdot k_1$, $y=a\cdot k_2$, and $z=a\cdot k_3$ such that $k_1,k_2,k_3\not\equiv{0}\pmod{a}$. Then, substituting $x$, $y$, and $z$ in the equation,
+we get $a^2\cdot(k_1+k_2-k_3)=a\cdot k_3$ which implies $k_3\equiv{0}\pmod{a}$, a contradiction because the definition of $X$ requires $z\not\equiv{0}\pmod{a^2}$, which in turn implies $k_3\not\equiv{0}\pmod{a}$.
+\end{proof}
+\end{lemma}
+
+
+\begin{lemma}\label{lem:Ar2}
+For a prime $a\geq 7$, the set $A^{r}_2(a)$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
+\begin{proof}
+Given $x,y\in B_r(a)$, assume that $z={ax+ay \over a+1}$ and $z\in B_r(a)$. Let
+$x=k_1a^2$ and $y=k_2a^2$ for positive integers $k_1$ and $k_2$. Substituting for $z$, we get $x=a^3(k_1+k_2)$. Since $a$ is a prime, $a^3$ shares no factor with $a+1$. Hence, if
+$a+1$ does not divide $k_1+k_2$, then $z\not\in {\mathbb Z}$, a contradiction.  
+Assume that $k_1+k_2=m(a+1)$ for some positive integer $m$. Then, $z=a^3m$ and assume $z\in B_r(a)$. For $1\leq i\leq a-1$, $a^4+ia^2$ is not an integer multiple of $a^3$.
+So, $z\not\in S_0(a)$. Similarly, due to the bounds of $i$ and $j$, $ia^3+ja^2$ is not a multiple of $a^3$. Hence, $z\not\in B_r(a)$.
+
+Therefore,  the set $A^{r}_2(a)$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
 \end{proof}
 \end{lemma}
 
@@ -757,18 +763,18 @@ The proof involves cases for $x,y,z$ in the equation $ax+ay=(a+1)z$ being contai
 Given a prime $a\geq 7$ and a positive integer $N=a^3(a+1)-1$, we want to show that the $3$-colouring defined by $\delta$ avoid any monochromatic solution to ${\cal E}(3,0;a,a,a+1)$. We have the following cases to verify:
 
 \begin{itemize}
-\item \textbf{No monochromatic solution in colour $0$:} $x,y,z\in A_0(a)$: By Lemma \ref{lem:A_0}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A_0(a)$ implying no monochromatic solution in $[1,N]$ in colour $0$.
+\item \textbf{No monochromatic solution in colour $0$:} $x,y,z\in A_0(a)$: By Lemma \ref{lem:A_0}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A_0(a)$.
 	
 \item \textbf{No monochromatic solution in colour $1$:}
 	\myitemize{11pt}{
-		\item $x,y,z\in A^{\ell}_1(a)$: By Lemma \ref{lem:A_1.or.A_2}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A^{\ell}_1(a)$ implying no monochromatic solution in $[1,N]$ in colour $1$.
+		\item $x,y,z\in A^{\ell}_1(a)$: By Lemma \ref{lem:A_1.or.A_2}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A^{\ell}_1(a)$.
 		\item $x,y,z\in A^{r}_1(a)$:
 		\item $x,y,z\in A^{\ell}_1(a)\cup A^{r}_1(a)$:
 	}
 \item \textbf{No monochromatic solution in colour $2$:}
 	\myitemize{11pt}{
-		\item $x,y,z\in A^{\ell}_2(a)$: By Lemma \ref{lem:A_1.or.A_2}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A^{\ell}_2(a)$ implying no monochromatic solution in $[1,N]$ in colour $2$.
-		\item $x,y,z\in A^{r}_2(a)$:
+		\item $x,y,z\in A^{\ell}_2(a)$: By Lemma \ref{lem:A_1.or.A_2}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A^{\ell}_2(a)$.
+		\item $x,y,z\in A^{r}_2(a)$: By Lemma \ref{lem:Ar2}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A^{r}_2(a)$.
 		\item $x,y,z\in A^{\ell}_2(a)\cup A^{r}_2(a)$:
 	}
 \end{itemize}
