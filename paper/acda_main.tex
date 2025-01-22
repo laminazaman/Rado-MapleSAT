@@ -164,12 +164,12 @@ Unauthorized reproduction of this article is prohibited}}
 %\setcounter{page}{1}%Leave this line commented out.
 
 \begin{abstract} \small\baselineskip=9pt 
-Given a linear equation $\cal E$ of the form $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ where $a_1,a_2,\ldots,a_m \in {\mathbb Z}-\set{0}$ and $c\in {\mathbb Z}$, the $k$-colour \emph{Rado number} $R_k({\cal E})$ is the smallest positive integer $n$, if it exists, such that every $k$-colouring of the integers $1,2,\ldots,n$, there exists a monochromatic solution $(x_1,x_2,\ldots,x_m)$ where $x_i$ are integers form the coloured set satisfying the given equation. If no such finite $n$ exists, we define $R_k({\cal E})=\infty$. This occurs when it is possible to construct a $k$-colouring of the positive integers ${\mathbb N}$ avoiding a monochromatic solution to the equation. In this paper, we consider $k=3$ and the linear equations $ax+by=bz$ and $ax+ay=bz$. We have computed several previously unknown Rado numbers corresponding to these equations using SAT solvers. Based on computational data, we have formulated conjectures and proven some general lower bounds.
+Given a linear equation $\cal E$ of the form $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ where $a_1,a_2,\ldots,a_m \in {\mathbb Z}-\set{0}$ and $c\in {\mathbb Z}$, the $k$-colour \emph{Rado number} $R_k({\cal E})$ is the smallest positive integer $n$, if it exists, such that every $k$-colouring of the integers $1,2,\ldots,n$ contains a monochromatic solution to ${\cal E}$. If no such finite $n$ exists, we define $R_k({\cal E})=\infty$. This occurs when it is possible to construct a $k$-colouring of the positive integers ${\mathbb N}$ avoiding a monochromatic solution to the equation. In this paper, we consider $k=3$ and the linear equations $ax+by=bz$ and $ax+ay=bz$. We have computed several previously unknown Rado numbers corresponding to these equations using SAT solvers. Based on computational data, we have formulated conjectures and proven some general lower bounds.
 \end{abstract}
 
 \section{Introduction}
 Given $a,b \in {\mathbb Z}$, let $[a,b]$ denote the interval $\set{x: a\leq x\leq b}$. 
-Given a positive integer $k\geq 2$, a system of linear equations ${\cal L}$ is \emph{$k$-regular} if and only if there exists a positive integer $n$ such that for every $k$-coloring of 
+Given a positive integer $k\geq 2$, a system of linear equations ${\cal L}$ is \emph{$k$-regular} if and only if there exists a positive integer $n$ such that for every $k$-colouring of 
 $[1,n]$, there exists a monochromatic solution to the system ${\cal L}$.
 A system ${\cal L}$ is \emph{regular} if and only if it is $k$-regular for every integer $k\geq 2$. The following theorem by Rado \cite{rado1933} gives necessary and sufficient conditions for when a linear equation is regular:
 
@@ -192,15 +192,15 @@ Given $a_1, a_2, \ldots, a_m \in {\mathbb Z}-\set{0}$ and $c \in {\mathbb Z}$, l
 ${\cal E}(m, c; a_1,a_2,\ldots,a_m)$. For simplicity, we write ${\cal E}(m, c; a_1,a_2,\ldots,a_m)$ as ${\cal E}(m,c)$
 if $a_i=1$ for $1\leq i\leq m$ in the equation. 
 
-For a given linear equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ and a positive integer $k$, the $k$-color
+For a given linear equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ and a positive integer $k$, the $k$-colour
 \emph{Rado number} $R_k({\cal E}(m,c; a_1,a_2,\ldots,a_m))$ is defined as the smallest positive integer
 $N$ such that the equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ is $k$-regular. Also,
-$R_k({\cal E}(m,c; a_1,a_2,\ldots,a_m))=\infty$ if there is a $k$	-coloring of ${\mathbb N}$ with no monochromatic solution to ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$. 
+$R_k({\cal E}(m,c; a_1,a_2,\ldots,a_m))=\infty$ if there is a $k$	-colouring of ${\mathbb N}$ with no monochromatic solution to ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$. 
 
 Note that non-regular equations may have finite Rado numbers for small $k$. 
 The largest positive integer $k$ for which a linear equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ is $k$-regular,  
 is called \emph{the degree of regularity} of ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$, denoted $dor({\cal E}(m,c; a_1,a_2,\ldots,a_m))$.
-If a linear equation ${\cal E}$ is regular, then the $dor({\cal E})$ is $\infty$ .
+If a linear equation ${\cal E}$ is regular, then the $dor({\cal E})$ is $\infty$.
 
 In this paper, we have investigated the values and bounds of the Rado numbers for the equations ${\cal E}(3,0; a,a,b)$ and ${\cal E}(3,0; a,b,b)$.
 We have computed several previously unknown exact values using SAT-solvers and based on computational data, we have formulated conjectures and have proven some general lower bounds.
@@ -239,7 +239,7 @@ Equations ${\cal E}(3, 0; a, -a, b)$ and ${\cal E}(3, 0; b, a, a)$ are equivalen
 \end{fact} 
 
 \begin{theorem}[Chang et al. \cite{chang2022}] \label{th:chang.a-ab}
-Given positive integers $a$ and $b$, the Rado numbers $R_3({\cal E}(3, 0; a, -a, b))$ equals
+Given positive integers $a$ and $b$, the Rado number $R_3({\cal E}(3, 0; a, -a, b))$ is equal to
 \[
 \left\{
 \begin{array}{ll}
@@ -267,7 +267,7 @@ We intend to formulate general properties of $R_3({\cal E}(3, 0; a, b, b))$ for 
 
 \subsection{Proving lower bounds by construction}
 A general technique to prove a lower-bound is to construct a colouring avoiding forbidden patterns. Specifically, to show $R_k({\cal E})\geq n+1$, constructing a $k$-colouring of the
-positive integers $[1,n]$ that avoids any monochromatic solution to the equation ${\cal E}$ would be sufficient. As an example, Lemma \ref{lemma:a11:lb} provides a construction of lower bound for $R_3({\cal E}(3, 0; a, 1, 1))$.
+positive integers $[1,n]$ that avoids any monochromatic solution to the equation ${\cal E}$ would be sufficient. As an example, Lemma \ref{lemma:a11:lb} provides a construction of a lower bound for $R_3({\cal E}(3, 0; a, 1, 1))$.
 
 \begin{lemma}\label{lemma:a11:lb}
 For $a\geq 1$, 
@@ -304,7 +304,7 @@ If $x,y\in P_2$, then $a^3+3a^2+3a+1 \leq z \leq a^3+4a^2+3a$ which implies $\de
 If $x\in P_2$ and $y\in P_4$, then $z \geq 2a^3+6a^2+5a+1>a^3+5a^2+7a$ which implies a contradiction. Similarly, for the cases $x\in P_2, y\in P_6$;  
 $x, y \in P_4$; $x\in P_4, y\in P_6$; and $x, y\in P_6$; we get contradictions.
 
-Assume that there exists a solution to $ax+y=z$ monochromatic in colour 1. If $x, y\in P_1$, then $a^2+2a+1 \leq z \leq a^3+3a^2+2a$, i. e., $z\in P_2\cup P_3\cup P4$ which implies $\delta(z)\in \set{0,2}$, a contradiction. If $x\in P_1$ and $y\in P_5$, then $z \geq a^3+5a^2+6a+1 > \max(P_5)$ which implies either $z\in P_6$ (that is $\delta(z)= 0$) or $z > a^3+5a^2+7a$, each of which leads to a contradiction.
+Assume that there exists a solution to $ax+y=z$ monochromatic in colour 1. If $x, y\in P_1$, then $a^2+2a+1 \leq z \leq a^3+3a^2+2a$, i. e., $z\in P_2\,\cup\,P_3\,\cup\,P_4$ which implies $\delta(z)\in \set{0,2}$, a contradiction. If $x\in P_1$ and $y\in P_5$, then $z \geq a^3+5a^2+6a+1 > \max(P_5)$ which implies either $z\in P_6$ (that is $\delta(z)= 0$) or $z > a^3+5a^2+7a$, each of which leads to a contradiction.
 If $x, y\in P_5$, then $z > a^3+5a^2+7a$, a contradiction.
 
 Assume that there exists a solution to $ax+y=z$ monochromatic in colour 2. If $x, y\in P_3$, then $z \geq a^3+4a^2+4a+1 > \max(P_3)$ which implies either $z\in P_4\cup P_5\cup P_6$ (that is $\delta(z)\in\set{0,1}$) or $z > a^3+5a^2+7a$, each of which leads to a contradiction. Therefore, $R_3({\cal E}(3, 0; a, 1, 1)) \geq a^3+5a^2+7a+1.$
@@ -315,7 +315,7 @@ Assume that there exists a solution to $ax+y=z$ monochromatic in colour 2. If $x
 
 \begin{fact}\label{obs:t-divides-a}
 Given positive integers $a$ and $b$ such that $a \geq b\geq 2$ and $g=gcd(a,b)$, 
-the Rado number $R_3({\cal E}(3, 0; a, b, b))$ equals
+the Rado number $R_3({\cal E}(3, 0; a, b, b))$ is equal to
 \[ 
 \left\{
 \begin{array}{ll}
@@ -388,15 +388,17 @@ P_3 &=& [ba^2+ba+1, a^3+a^2+(b+1)a], \\
 P_4 &=& [a^3+a^2+(b+1)a+1, a^3+a^2+(2b+1)a].
 \end{eqnarray*}
 
-Clearly, $[1,a^3+a^2+(2b+1)a]=P_0\cup P_1\cup P_2\cup P_3\cup P_4$; and
+Clearly, $[1,a^3+a^2+(2b+1)a]=P_0\,\cup\,P_1\,\cup\,P_2\,\cup\,P_3\,\cup\,P_4$; and
 $P_i\cap P_j=\emptyset$ for $i\neq j$. Define the sets:
 \begin{eqnarray*}
-A_1 &=& \set{v \in P_0: v\equiv{1,2,\ldots,b-1}\pmod{b}} \\
+Rb &=& \set{1,2,\ldots,b-1} \\
+Rb2 &=& \set{b,2b,\ldots,b(b-1)} \\
+A_1 &=& \set{v \in P_0: v\equiv Rb\pmod{b}} \\
 A_2 &=& \set{v \in P_0 \cup P_1: v\equiv{0}\pmod{b^2}} \\
 A_3 &=& P_4 \\
-B_1 &=& \set{v \in P_1 \cup P_2 : v\equiv{1,2,\ldots,b-1}\pmod{b}}\\
+B_1 &=& \set{v \in P_1 \cup P_2 : v\equiv Rb\pmod{b}}\\
 B_2 &=& P_3 \\
-C_1 &=& \set{v \in P_0 \cup P_1: v\equiv{b,2b,\ldots,b(b-1)}\pmod{b^2}}\\
+C_1 &=& \set{v \in P_0 \cup P_1: v\equiv Rb2\pmod{b^2}}\\
 C_2 &=& \set{v \in P_2: v\equiv{0}\pmod{b}}
 \end{eqnarray*}
 
@@ -545,7 +547,7 @@ R_3({\cal E}(3, 0; a, a, b)) = a^3b.
 
 \begin{observation}
 Given $a, b \in {\mathbb Z}^+$, if $gcd(a,b)=1$, then 
-${R_3}({\cal E}(3, 0; a, a, b))$ equals
+${R_3}({\cal E}(3, 0; a, a, b))$ is equal to
 \[
 \left\{
 \begin{array}{ll}
