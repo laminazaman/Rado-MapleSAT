@@ -711,7 +711,15 @@ S_1(7) &=& \set{343, 686, 735, 1029, 1078, 1127} \\
 S_2(7) &=& \begin{array}{l}\{
 1372, 1421, 1470, 1519, 1568, 1715, \\ 
 1764, 1813, 1862, 1911, 1960, 2058, \\ 
-2107, 2156, 2205, 2254, 2303, 2352\} \end{array}
+2107, 2156, 2205, 2254, 2303, 2352\} 
+\end{array}\\
+R_r(7) &=& \begin{array}{l}\{
+49, 98, 147, 196, 245, 294, 392, 441, \\ 
+490, 539, 588, 637, 784, 833, 882, 931, \\ 
+980, 1176, 1225, 1274, 1323, 1372, \\ 
+1617, 1666, 1715, 2009, 2058, 2401\}
+
+\end{array}
 \end{eqnarray*}
 
 Define the sets:
@@ -745,7 +753,6 @@ we get $a^2\cdot(k_1+k_2-k_3)=a\cdot k_3$ which implies $k_3\equiv{0}\pmod{a}$, 
 \end{proof}
 \end{lemma}
 
-
 \begin{lemma}\label{lem:Ar2}
 For a prime $a\geq 7$, the set $A^{r}_2(a)$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
 \begin{proof}
@@ -759,6 +766,18 @@ Therefore,  the set $A^{r}_2(a)$ contains no solution to ${\cal E}(3,0; a,a,a+1)
 \end{proof}
 \end{lemma}
 
+\begin{lemma}\label{lem:Ar1}
+For a prime $a\geq 7$, the set $A^{r}_1(a)$ contains no solution to 
+${\cal E}(3,0; a,a,a+1)$.
+\begin{proof}
+Given $x,y\in R_r(a)$, assume that $z={ax+ay \over a+1}$ and $z\in R_r(a)$. Let
+$x=k_1a^2$ and $y=k_2a^2$ for positive integers $k_1$ and $k_2$. Substituting for $z$, we get $x=a^3(k_1+k_2)$. Since $a$ is a prime, $a^3$ shares no factor with $a+1$. Hence, if $a+1$ does not divide $k_1+k_2$, then $z\not\in {\mathbb Z}$, a contradiction.
+
+Assume that $k_1+k_2=m(a+1)$ for some positive integer $m$. Then, $z=a^3m$, but for $1\leq m \leq a-1$, by definition of the sets $B_r(a)$ and $R_r(a)$, we have $a^3m\in B_r(a)$ and hence $a^3m\not\in R_r(a)$. If $z=a^4$, then $m=a$ implying $k_1+k_2=a(a+1)$ which is impossible since at least one of $k_1$ or $k_2$ corresponds to $B_r(a)$. 
+\end{proof}
+\end{lemma}
+
+
 \begin{proof}[Proof of Theorem \ref{th:lb-aaap1}]
 Given a prime $a\geq 7$ and a positive integer $N=a^3(a+1)-1$, we want to show that the $3$-colouring defined by $\delta$ avoid any monochromatic solution to ${\cal E}(3,0;a,a,a+1)$. We have the following cases to verify:
 
@@ -768,7 +787,7 @@ Given a prime $a\geq 7$ and a positive integer $N=a^3(a+1)-1$, we want to show t
 \item \textbf{No monochromatic solution in colour $1$:}
 	\myitemize{11pt}{
 		\item $x,y,z\in A^{\ell}_1(a)$: By Lemma \ref{lem:A_1.or.A_2}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A^{\ell}_1(a)$.
-		\item $x,y,z\in A^{r}_1(a)$:
+		\item $x,y,z\in A^{r}_1(a)$: By Lemma \ref{lem:Ar1}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A^{r}_1(a)$.
 		\item $x,y,z\in A^{\ell}_1(a)\cup A^{r}_1(a)$:
 	}
 \item \textbf{No monochromatic solution in colour $2$:}
