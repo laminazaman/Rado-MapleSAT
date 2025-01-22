@@ -1,8 +1,7 @@
 To-Do:
 
-4.3 Table
+Check Tables + Ranges
 Kissat Unsat
-Repeats
 Seminar (3)
 
 https://kienyew.github.io/CDCL-SAT-Solver-from-Scratch/The-Theory.html
