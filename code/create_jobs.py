@@ -15,7 +15,7 @@ for fname in os.listdir(folder):
 
 # generate files
 for i in range(len(results)):
-    fname = "job" + str(i + 3) + ".sh"
+    fname = "job" + str(i + 1) + ".sh"
     file = open(fname, "w")
 
     result = results[i]
@@ -24,17 +24,17 @@ for i in range(len(results)):
     c = coeffs[i][2]
 
     content = f"""#!/bin/bash
-#SBATCH --job-name=rado{i + 3}
-#SBATCH --output=sat_{result}_{a}.{b}.{c}.txt
+#SBATCH --job-name=rado{i + 1}
+#SBATCH --output=output{i + 1}.txt
 #SBATCH --account=def-cbright
 #SBATCH --time=72:00:00
-#SBATCH --mem=12G
+#SBATCH --mem=16G
 #SBATCH --mail-user=zamanl@uwindsor.ca
 #SBATCH --mail-type=ALL
 
-module load kissat
-cd /home/zamanl/scratch/kissat/build
-./kissat /home/zamanl/scratch/clauses_{a}.{b}.{c}.cnf"""
+module load python/3.10
+pip install python-sat
+python generate_clauses.py {result} {a} {c}"""
     
     file.write(content)
     file.close()
