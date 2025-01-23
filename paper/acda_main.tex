@@ -852,6 +852,147 @@ Therefore,  the set $A^{r}_2(a)$ contains no solution to ${\cal E}(3,0; a,a,a+1)
 \end{proof}
 \end{lemma}
 
+
+\begin{lemma}\label{lem:A2-mixed}
+For a prime $a\geq 7$, the set $A^{r}_2(a)\cup A^{\ell}_2(a)$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
+\begin{proof}
+Lemma \ref{lem:A_1.or.A_2} verifies the case $x,y,z \in A^{\ell}_2(a)$ and Lemma
+\ref{lem:Ar2} verifies the case $x,y,z\in A^r_2(a)$. As a general setup, for a variable  
+$u\in A^{\ell}_2(a)$, we may let $u=ma(a+1)+r$ with $0\leq m<a^2$ and $1\leq r < a(a+1)$; and for a variable $v \in A^r_2(a)$, we may let $v=ka^2$. For the remaining $6$ cases with variables $x,y,z$, we verified the integrality of some $k$ corresponding to a variable in $A^r_2(a)$ using SimPy. 
+\myitemize{11pt}{
+\item 
+\begin{tabular}{|l|p{3.6cm}|}
+\hline
+\begin{tabular}{p{3.25cm}}
+$x = m_1 a (a + 1) + r_1$ \\ 
+$y = m_2 a (a + 1) + r_2$ \\ 
+$z = k_3 a^2$ \\ 
+$\text{Solve for: } k_3$\\
+$\text{Divisor: } a (a+1)$ \\ 
+$\text{Quotient: } m_1 + m_2$ \\ 
+$\text{Remainder: } r_1 + r_2$
+\end{tabular}
+&
+\begin{tabular}{p{3.35cm}}
+By definition $r_1+r_2>0$. Hence $k_3\not\in{\mathbb Z}$, a contradiction.
+If $r_1+r_2=a(a+1)$, then by construction of $P_{\ell}(a,1)$, one of the integers $x$ and $y$ is not coloured in colour $2$ (blue), a contradiction. 
+\end{tabular}
+\\
+\hline
+\end{tabular}
+
+
+\item 
+\begin{tabular}{|l|p{3.75cm}|}
+\hline
+\begin{tabular}{p{3.25cm}}
+$x = k_1a^2$ \\
+$y = k_2a^2$ \\
+$z = m_3a(a + 1) + r_3$ \\
+$\text{Solve for: } k_1+k_2$ \\
+$\text{Divisor: } a^3$ \\
+$\text{Quotient: } m_3$\\
+$\text{Remainder: } 2a^2m_3 + am_3 + ar_3 + r_3$ \\
+\end{tabular}
+&
+\begin{tabular}{p{3.5cm}}
+The remainder $2a^2m_3 + am_3 + ar_3 + r_3>0$ since $0\leq m_3<a^2$ and $1\leq r_3<a(a+1)$. If $m_3\not\in\set{0,a}$, then clearly, the remainder is not divisible by $a^3$.
+If $m_3\in\set{0,a}$, then $am_3 + ar_3 + r_3$ is not divisible by $a^3$.
+\end{tabular}
+\\
+\hline
+\end{tabular}
+
+
+\item 
+\begin{tabular}{|l|p{3.75cm}|}
+\hline
+\begin{tabular}{p{3.25cm}}
+$x = m_1a(a + 1) + r_1$ \\
+$y = k_2a^2$ \\
+$z = k_3a^2$ \\
+$\text{Solve for: } k_3$ \\
+$\text{Divisor: } a(a + 1)$ \\
+$\text{Quotient: } k_2 + m_1$\\
+$\text{Remainder: } -ak_2 + r_1$ \\
+\end{tabular}
+&
+\begin{tabular}{p{3.5cm}}
+Suppose $r_1-ak_2=0$, then $r_1=ak_2$ which is not possible since $r_1\in P_{\ell}(a,1)$
+and $a$ does not devide $r_1$. Hence, $k_3\not\in {\mathbb Z}$, a contradiction. 
+\end{tabular}
+\\
+\hline
+\end{tabular}
+
+\item 
+\begin{tabular}{|l|p{3.75cm}|}
+\hline
+\begin{tabular}{p{3.25cm}}
+$x = k_1a^2$ \\
+$y = m_2a(a + 1) + r_2$ \\
+$z = k_3a^2$ \\
+$\text{Solve for: } k_3$ \\
+$\text{Divisor: } a(a + 1)$ \\
+$\text{Quotient: } k_1 + m_2$\\
+$\text{Remainder: } -ak_1 + r_2$ \\
+\end{tabular}
+&
+\begin{tabular}{p{3.5cm}}
+Similar reasoning as above.
+%Suppose $r_2-ak_1=0$, then $r_2=ak_1$ which is not possible since $r_2\in P_{\ell}(a,1)$ and $a$ does not devide $r_2$. Hence, $k_3\not\in {\mathbb Z}$, a contradiction. 
+\end{tabular}
+\\
+\hline
+\end{tabular}
+
+\item 
+\begin{tabular}{|l|p{3.75cm}|}
+\hline
+\begin{tabular}{p{3.25cm}}
+$x = m_1a(a + 1) + r_1$ \\
+$y = k_2a^2$ \\
+$z = m_3a(a + 1) + r_3$ \\
+$\text{Solve for: } k_2$ \\
+$\text{Divisor: } a^3$ \\
+$\text{Quotient: } - m_1 + m_3$\\
+$\text{Remainder: } -a^2m_1 + 2a^2m_3 + am_3 - ar_1 + ar_3 + r_3$ \\
+\end{tabular}
+&
+\begin{tabular}{p{3.5cm}}
+If $m_3=0$, then $a^3$ does not divide $- ar_1 + ar_3 + r_3$.
+If $m_3=a$, then $a^3$ does not divide $am_3- ar_1 + ar_3 + r_3$.
+If $m_3\not\in{0,a}$, then the remainder is not divisible by $a^3$.
+Also, the remainder is not zero.
+\end{tabular}
+\\
+\hline
+\end{tabular}
+
+\item 
+\begin{tabular}{|l|p{3.75cm}|}
+\hline
+\begin{tabular}{p{3.25cm}}
+$x = k_1a^2$ \\
+$y = m_2a(a + 1) + r_2$ \\
+$z = m_3a(a + 1) + r_3$ \\
+$\text{Solve for: } k_1$ \\
+$\text{Divisor: } a^3$ \\
+$\text{Quotient: } - m_2 + m_3$\\
+$\text{Remainder: } -a^2m_2 + 2a^2m_3 + am_3 - ar_2 + ar_3 + r_3$ \\
+\end{tabular}
+&
+\begin{tabular}{p{3.5cm}}
+Similar reasoning as above.
+\end{tabular}
+\\
+\hline
+\end{tabular}
+}
+
+Hence, the set $A^{r}_2(a)\cup A^{\ell}_2(a)$ contains no solution to ${\cal E}(3,0; a,a,a+1)$\end{proof}
+\end{lemma}
+
 \begin{lemma}\label{lem:Ar1}
 For a prime $a\geq 7$, the set $A^{r}_1(a)$ contains no solution to 
 ${\cal E}(3,0; a,a,a+1)$.
@@ -868,19 +1009,15 @@ Assume that $k_1+k_2=m(a+1)$ for some positive integer $m$. Then, $z=a^3m$, but 
 Given a prime $a\geq 7$ and a positive integer $N=a^3(a+1)-1$, we want to show that the $3$-colouring defined by $\delta$ avoid any monochromatic solution to ${\cal E}(3,0;a,a,a+1)$. We have the following cases to verify:
 
 \begin{itemize}
-\item \textbf{No monochromatic solution in colour $0$:} $x,y,z\in A_0(a)$: By Lemma \ref{lem:A_0}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A_0(a)$.
-	
+\item \textbf{No monochromatic solution in colour $0$:} By Lemma \ref{lem:A_0}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A_0(a)$.
+
+\item \textbf{No monochromatic solution in colour $2$:} By Lemmas \ref{lem:A_1.or.A_2}, \ref{lem:Ar2}, and \ref{lem:A2-mixed}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A^{\ell}_2(a)\cup A^r_2(a)$.
+
 \item \textbf{No monochromatic solution in colour $1$:}
 	\myitemize{11pt}{
 		\item $x,y,z\in A^{\ell}_1(a)$: By Lemma \ref{lem:A_1.or.A_2}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A^{\ell}_1(a)$.
 		\item $x,y,z\in A^{r}_1(a)$: By Lemma \ref{lem:Ar1}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A^{r}_1(a)$.
 		\item $x,y,z\in A^{\ell}_1(a)\cup A^{r}_1(a)$:
-	}
-\item \textbf{No monochromatic solution in colour $2$:}
-	\myitemize{11pt}{
-		\item $x,y,z\in A^{\ell}_2(a)$: By Lemma \ref{lem:A_1.or.A_2}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A^{\ell}_2(a)$.
-		\item $x,y,z\in A^{r}_2(a)$: By Lemma \ref{lem:Ar2}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A^{r}_2(a)$.
-		\item $x,y,z\in A^{\ell}_2(a)\cup A^{r}_2(a)$:
 	}
 \end{itemize}
 
