@@ -85,6 +85,7 @@
 \usepackage{comment}
 \usepackage{tikz}
 \usepackage{enumitem}
+\usepackage{microtype}
 \usetikzlibrary{fit, backgrounds}
 
 
@@ -118,7 +119,10 @@
 \newtheorem{conjecture}[subsection]{Conjecture}
 \newtheorem{example}[subsection]{Example}
 
+\DeclareMathOperator{\dor}{dor}
 
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\CB}[1]{{\bf\textcolor{red}{CB: #1}}}
 
 \begin{document}
 
@@ -164,17 +168,17 @@ Unauthorized reproduction of this article is prohibited}}
 %\setcounter{page}{1}%Leave this line commented out.
 
 \begin{abstract} \small\baselineskip=9pt 
-Given a linear equation $\cal E$ of the form $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ where $a_1,a_2,\ldots,a_m \in {\mathbb Z}-\set{0}$ and $c\in {\mathbb Z}$, the $k$-colour \emph{Rado number} $R_k({\cal E})$ is the smallest positive integer $n$, if it exists, such that every $k$-colouring of the integers $1,2,\ldots,n$ contains a monochromatic solution to ${\cal E}$. If no such finite $n$ exists, we define $R_k({\cal E})=\infty$. This occurs when it is possible to construct a $k$-colouring of the positive integers ${\mathbb N}$ avoiding a monochromatic solution to the equation. In this paper, we consider $k=3$ and the linear equations $ax+by=bz$ and $ax+ay=bz$. We have computed several previously unknown Rado numbers corresponding to these equations using SAT solvers. Based on computational data, we have formulated conjectures and proven some general lower bounds.
+Given a linear equation $\cal E$ of the form $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ in unknowns $x_1,x_2,\dotsc,x_m$ where $a_1,a_2,\ldots,a_m \in {\mathbb Z}\setminus\set{0}$ and $c\in {\mathbb Z}$, the $k$-colour \emph{Rado number} $R_k({\cal E})$ is the smallest positive integer $n$, if it exists, such that every $k$-colouring of the integers $1,2,\ldots,n$ contains a monochromatic solution to ${\cal E}$. If no such finite $n$ exists, we define $R_k({\cal E})=\infty$. This occurs when it is possible to construct a $k$-colouring of the positive integers ${\mathbb N}$ avoiding a monochromatic solution to the equation. In this paper, we consider $k=3$ and the linear equations $ax+by=bz$ and $ax+ay=bz$. We have computed several previously unknown Rado numbers corresponding to these equations using SAT solvers. Based on computational data, we have formulated conjectures and proven some general lower bounds.
 \end{abstract}
 
 \section{Introduction}
-Given $a,b \in {\mathbb Z}$, let $[a,b]$ denote the interval $\set{x: a\leq x\leq b}$. 
+Given $a$, $b \in {\mathbb Z}$, let $[a,b]$ denote the interval $\set{x: a\leq x\leq b}$. 
 Given a positive integer $k\geq 2$, a system of linear equations ${\cal L}$ is \emph{$k$-regular} if and only if there exists a positive integer $n$ such that for every $k$-colouring of 
 $[1,n]$, there exists a monochromatic solution to the system ${\cal L}$.
 A system ${\cal L}$ is \emph{regular} if and only if it is $k$-regular for every integer $k\geq 2$. The following theorem by Rado \cite{rado1933} gives necessary and sufficient conditions for when a linear equation is regular:
 
 \begin{theorem}[Rado \cite{rado1933}]\label{th-rado}
-Given $a_1, a_2, \ldots, a_m \in {\mathbb Z}-\set{0}$ and $c \in {\mathbb Z}$, 
+Given $a_1, a_2, \ldots, a_m \in {\mathbb Z}\setminus\set{0}$ and $c \in {\mathbb Z}$, 
 %let ${\cal E}(m,c)$ represent the equation $\sum_{i=1}^ma_ix_i=c,$
 let $s=\sum_{i=1}^ma_i$. Then,
 \begin{itemize}
@@ -188,7 +192,7 @@ $(b)$ ${c\over s}\in {\mathbb Z}^-$ and $\sum_{i=1}^ma_ix_i=0$ is regular.
 \end{itemize}
 \end{theorem}
 
-Given $a_1, a_2, \ldots, a_m \in {\mathbb Z}-\set{0}$ and $c \in {\mathbb Z}$, let the linear equation $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ be represented by
+Given $a_1, a_2, \ldots, a_m \in {\mathbb Z}\setminus\set{0}$ and $c \in {\mathbb Z}$, let the linear equation $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ be represented by
 ${\cal E}(m, c; a_1,a_2,\ldots,a_m)$. For simplicity, we write ${\cal E}(m, c; a_1,a_2,\ldots,a_m)$ as ${\cal E}(m,c)$ and $R_k({\cal E}(m,c))$ as $R_k(m,c)$
 if $a_i=1$ for $1\leq i\leq m$ in the equation. 
 
@@ -199,56 +203,57 @@ $R_k({\cal E}(m,c; a_1,a_2,\ldots,a_m))=\infty$ if there is a $k$	-colouring of 
 
 Note that non-regular equations may have finite Rado numbers for small $k$. 
 The largest positive integer $k$ for which a linear equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ is $k$-regular,  
-is called \emph{the degree of regularity} of ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$, denoted $dor({\cal E}(m,c; a_1,a_2,\ldots,a_m))$.
-If a linear equation ${\cal E}$ is regular, then the $dor({\cal E})$ is $\infty$.
+is called \emph{the degree of regularity} of ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$, denoted $\dor({\cal E}(m,c; a_1,a_2,\ldots,a_m))$.
+If a linear equation ${\cal E}$ is regular, then the $\dor({\cal E})$ is $\infty$.
 
 In this paper, we have investigated the values and bounds of the Rado numbers for the equations ${\cal E}(3,0; a,a,b)$ and ${\cal E}(3,0; a,b,b)$.
-We have computed several previously unknown exact values using SAT-solvers and based on computational data, we have formulated conjectures and have proven some general lower bounds.
+We have computed several previously unknown exact values using SAT solvers.
+Based on computational data, we have formulated conjectures and have proven some general lower bounds.
 
 \section{Background and Our Contributions}
 Surprisingly, not much is known about the properties of Rado numbers for $k=3$.
-Schaal \cite{schaal1995} (1995) proved the first general result for $R_3(m,c)$ and showed that 3-color Rado numbers $R_3(3,c)$ is always finite, more precisely, for $c\geq 0$, $R_3(3, c) = 13c+14$. Along the line, Adhikari et al. \cite{adhikari2015} (2015) showed the following two exact formulas for $c\geq 0$,
-\begin{eqnarray*}
-R_3(4,c) &=& \left\{
+Schaal \cite{schaal1995} (1995) proved the first general result for $R_3(m,c)$ and showed that 3-color Rado numbers $R_3(3,c)$ is always finite, more precisely, for $c\geq 0$, $R_3(3, c) = 13c+14$. Adhikari et al.~\cite{adhikari2015} (2015) showed the following two exact formulas for $c\geq 0$,
+\begin{align*}
+R_3(4,c) &= \left\{
 \begin{array}{ll}
 \infty, & \text{if $c$ is odd};\\
 21c+43, & \text{otherwise}.
 \end{array}
 \right.
-\end{eqnarray*}
+\end{align*}
 and
-\begin{eqnarray*}
-R_3(5,c) &=& \left\{
+\begin{align*}
+R_3(5,c) &= \left\{
 \begin{array}{ll}
 \infty, & \text{if $c\not\in 3{\mathbb N}$};\\
 31c+94, & \text{otherwise}.
 \end{array}
 \right.
-\end{eqnarray*}
+\end{align*}
 
 \noindent
-Chang et al. \cite{chang2022} (2022) recently showed 
+Chang et al.~\cite{chang2022} (2022) recently showed 
 \myitemize{11pt}{
 \item $R_3({\cal E}(3, 0; 1, -1, a-2)) = a^3-a^2-a-1$ for $a\geq 3$,
 which was previously conjectured by Myers \cite{myers2015}.
 \item $R_3({\cal E}(3, 0, a, -a, (a-1))) = a^3+(a-1)^2$ for $a\geq 3$. 
-\item $R_3({\cal E}(3, 0;a, -a, b)) = a^3$ for $b\geq 1$, $a\geq b+2$, and $gcd(a,b)=1$. 
+\item $R_3({\cal E}(3, 0;a, -a, b)) = a^3$ for $b\geq 1$, $a\geq b+2$, and $\gcd(a,b)=1$. 
 }
 
 \noindent
-Chang et al. \cite{chang2022} also computed the following numerical results:
+Chang et al.~\cite{chang2022} also computed the following numerical results:
 \myitemize{11pt}{
     \item \( R_3({\cal E}(3, 0;a, -a, b)) \) for \( 1 \leq a, b \leq 15 \).
     \item \( R_3({\cal E}(3, 0;a, a, b)) \) for \( 1 \leq a, b \leq 10 \).
     \item \( R_3({\cal E}(3, 0;a, b, c)) \) for \( 1 \leq a, b, c \leq 6 \).
 }
 as well as the following general results:
-\begin{theorem}[Chang et al. \cite{chang2022}]\label{th:chang2022}
+\begin{theorem}[Chang et al.~\cite{chang2022}]\label{th:chang2022}
 The following results are true for a 3-term homogeneous linear equation:
 \myitemize{11pt}{
 \item $R_3({\cal E}(3, 0; 1, 1, a)) = \infty$ for $a\geq 4$.
 \item $R_3({\cal E}(3, 0; a, a, 1)) = \infty$ for $a\geq 2$.
-\item $dor({\cal E}(3, 0; a, a, b)) \leq 3$ unless $a=1, b=2$.
+\item $\dor({\cal E}(3, 0; a, a, b)) \leq 3$ unless $a=1, b=2$.
 }
 \end{theorem}
 
@@ -256,7 +261,7 @@ The following results are true for a 3-term homogeneous linear equation:
 In this paper, we make the following contributions: 
 
 \myitemize{11pt}{
-\item We extend the results presented in Chang et al. \cite{chang2022} and provide previously unknown numerical results:
+\item We extend the results presented in Chang et al.~\cite{chang2022} and provide previously unknown numerical results:
 \myitemize{11pt}{
 \item $R_3({\cal E}(3,0;a,b,b))$ for $1\leq b\leq 15$ and $1\leq a\leq 30$.
 \item $R_3({\cal E}(3,0;a,a,b))$ for $1\leq a, b\leq 15$ and $1\leq b\leq 26$.
@@ -265,11 +270,11 @@ In this paper, we make the following contributions:
 \item We formulate the following conjectures:
 
 \myitemize{11pt}{
-\item Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\geq b\geq 3$, if $gcd(a, b)=1$, then
+\item Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\geq b\geq 3$, if $\gcd(a, b)=1$, then
 \[
 {R_3}({\cal E}(3, 0; a, b, b)) = a^3 + a^2 + (2b+1)a + 1.
 \]
-\item Given $a, b \in {\mathbb Z}^+$, if $gcd(a,b)=1$ and $a$ is odd, then
+\item Given $a, b \in {\mathbb Z}^+$, if $\gcd(a,b)=1$ and $a$ is odd, then
 for $3\leq a<b\leq 2a-1$,
 \[
 R_3({\cal E}(3, 0; a, a, b)) = a^3b.
@@ -278,7 +283,7 @@ R_3({\cal E}(3, 0; a, a, b)) = a^3b.
 
 \item We prove the following lower bounds:
 \myitemize{11pt}{
-\item Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\geq b\geq 3$, if $gcd(a, b)=1$, then
+\item Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\geq b\geq 3$, if $\gcd(a, b)=1$, then
 \[
 {R_3}({\cal E}(3, 0; a, b, b)) \geq a^3 + a^2 + (2b+1)a + 1.
 \]
@@ -290,19 +295,19 @@ R_3({\cal E}(3, 0; a, a, b)) = a^3b.
 }
 \section{Computational results}\label{sec:computational-results}
 
-One of the key challenges in the research of Ramsey Theory on the integers is the scarcity of data, as generating individual data points is an exceptionally difficult task. However, modern computational tools, including SAT solvers, have significantly alleviated these computational challenges. During the last two decades, SAT solvers have been employed to compute Ramsey-type numbers at different scales and capacities. Some example are computation of the values and bounds of van der Waerden numbers (Kouril and Paul \cite{kouril2006}, Herwig et al. \cite{herwig2007}, Ahmed \cite{ahmed2009, ahmed2010, ahmed2011}, Ahmed et. al \cite{aks2014}) and Schur numbers (Ahmed and Schaal \cite{as2015}, Ahmed et al. \cite{abrs2023a}).  A notable success of SAT solvers in this area of mathematics is the computation of Schur number 5 by Heule \cite{heules5}. 
+One of the key challenges in the research of Ramsey Theory on the integers is the scarcity of data, as generating individual data points is an exceptionally difficult task. However, modern computational tools, including SAT solvers, have significantly alleviated these computational challenges. During the last two decades, SAT solvers have been employed to compute Ramsey-type numbers at different scales and capacities. Some examples are the computation of the values and bounds of van der Waerden numbers (Kouril and Paul \cite{kouril2006}, Herwig et al.~\cite{herwig2007}, Ahmed \cite{ahmed2009, ahmed2010, ahmed2011}, Ahmed et al.~\cite{aks2014}) and Schur numbers (Ahmed and Schaal \cite{as2015}, Ahmed et al.~\cite{abrs2023a}).  A notable success of SAT solvers in this area of mathematics is the computation of Schur number 5 by Heule \cite{heules5}. 
 
-Recently, Chang et al. \cite{chang2022} applied SAT solvers to compute Rado numbers. Building on this progress, we have utilized SAT solvers to determine new exact values of Rado numbers and to uncover patterns in the colorings that avoid monochromatic solutions to the linear equations under investigation. Additionally, we employed symbolic computation to automate certain case-based analyses, further enhancing the efficiency and precision of our study.
+Recently, Chang et al.~\cite{chang2022} applied SAT solvers to compute Rado numbers. Building on this progress, we have utilized SAT solvers to determine new exact values of Rado numbers and to uncover patterns in the colorings that avoid monochromatic solutions to the linear equations under investigation. Additionally, we employed symbolic computation to automate certain case-based analyses to automate the verification of our lower bounds. %, further enhancing the efficiency and precision of our study.
 
 \subsection{The Satisfiability Problem (SAT):}
-A {\em literal} is a Boolean variable and its negation. A {\em clause} is a logical disjunction of literals. A {\em formula} is in {\em Conjunctive Normal Form (CNF)} if it is a logical conjunction of clauses.
+A {\em literal} is a Boolean variable (say $x$) or its negation (denoted $\bar x$). A {\em clause} is a logical disjunction of literals. A {\em formula} is in {\em Conjunctive Normal Form (CNF)} if it is a logical conjunction of clauses.
 
 A {\em truth assignment} is a mapping that maps each variable in its domain to True or False. A truth assignment {\em satisfies a clause} if it maps at least one of its literals to True; the assignment {\em satisfies a formula} if and only if it satisfies each of its clauses. A formula is called {\em satisfiable} if it is satisfied by at least one truth assignment; otherwise it is called {\em unsatisfiable}. The problem of recognizing satisfiable formulas is known as {\em the satisfiability problem}, or SAT for short.
 
 \subsection{Encoding Rado numbers as SAT problems:}
 Given positive integers $n$ and $k$, let $F_n^k({\cal E})$ denote a formula that is 
-satisfiable if and only if there exists a $k$-colouring of $[1,n]$ that avoids a monochromatic solution to ${\cal E}$. Therefore, $F_n^k({\cal E})$ is satisfiable if  
-$R_k({\cal E})>n$ and otherwise $R_k({\cal E})\leq n$.
+satisfiable if and only if there exists a $k$-colouring of $[1,n]$ avoiding monochromatic solutions of ${\cal E}$. Therefore, $F_n^k({\cal E})$ is satisfiable if  
+$R_k({\cal E})>n$ and unsatisfiable if $R_k({\cal E})\leq n$.
 \myitemize{11pt}{
 	\item \textbf{Variables:} Variables in $F_n^k({\cal E})$ are defined as $v_{i,j}$ for $0 \leq i  \leq k-1$ and $1\leq j\leq n$, such that $v_{i,j}$ is set to True if and only if colour $i$ is assigned to integer $j$. There are $nk$ variables in the formula. 
 	\item \textbf{Clauses:} Clauses in $F_n^k({\cal E})$ ensure the following contraints:
@@ -315,21 +320,21 @@ $R_k({\cal E})>n$ and otherwise $R_k({\cal E})\leq n$.
 $$(\bar{v}_{i,x_1} \vee \bar{v}_{i,x_2} \vee \cdots \vee \bar{v}_{i,x_m})$$ ensures that
 the solution $(x_1,x_2,\ldots,x_m)$ is avoided in colour class $i$.
 
-		\item {\em Permutation symmetry of colours is broken:} The unit clause $$(v_{0,1})$$ ensures that the permutation symmetry of the colours is broken. The clause $$(v_{0,2}\vee v_{1,2})$$ further reduces the search space and breaks the positional symmetry of the integers. 
+		\item {\em Permutation symmetry of colours is broken:} The unit clause $$(v_{0,1})$$ ensures that the permutation symmetry of the colours is broken. \CB{This only breaks the symmetry of a single colour.} The clause $$(v_{0,2}\vee v_{1,2})$$ further reduces the search space and breaks the positional symmetry of the integers.  \CB{Give reason.  Also, there are more symmetries than this, at least for general $k$.}
 	}
 }
 
 \subsection{Some new exact values of $R_3({\cal E}(3,0;a,b,b))$:}
 We have computed $R_3({\cal E}(3,0;a,b,b))$ for $1\leq b\leq 15$ and $1\leq a\leq 30$.
-By Rado's theorem \ref{th-rado}, all elements in Table \ref{tab:a-ab} are finite.
-We have computed several previously unknown values presented as boldface entries in the table. The underlined entries correspond to equations whose coefficients are not kcoprime. 
+By Rado's theorem \ref{th-rado}, all elements in Table~\ref{tab:a-ab} are finite.
+We have computed several previously unknown values presented as boldface entries in the table. The underlined entries correspond to equations whose coefficients are not coprime. 
 
 \subsection{Some new exact values of $R_3({\cal E}(3,0;a,a,b))$:}
 By Theorem \ref{th:chang2022}, $R_3({\cal E}(3, 0;a, a, 1))=\infty$ for $a\geq 2$ and $R_3({\cal E}(3, 0;1, 1, b))=\infty$ for $b\geq 4$. Also, $R_3({\cal E}(3, 0;a, a, b))=\infty$
 if $2a \leq a^2/b$ or $2a \leq \sqrt{ab}$.
-Chang et al. \cite{chang2022} provided the values of $R_3({\cal E}(3,0;a,a,b))$ for $1\leq a, b\leq 10$ and also for $3\leq a\leq 6, 11\leq b\leq 20$. 
+Chang et al.~\cite{chang2022} provided the values of $R_3({\cal E}(3,0;a,a,b))$ for $1\leq a, b\leq 10$ and also for $3\leq a\leq 6, 11\leq b\leq 20$. 
 We have extended them for $1\leq a\leq 15$, $1\leq b\leq 25$. 
-These numbers are reported in Table \ref{tab:aab} in Appendix 1. 
+These numbers are reported in Table~\ref{tab:aab} in Appendix 1. 
 
 \section{General Results}
 In Section \ref{sec:computational-results}, we have extended the known numerical
@@ -343,14 +348,14 @@ some of those bounds.
 Equations ${\cal E}(3, 0; a, -a, b)$ and ${\cal E}(3, 0; b, a, a)$ are equivalent.
 \end{fact} 
 
-\begin{theorem}[Chang et al. \cite{chang2022}] \label{th:chang.a-ab}
+\begin{theorem}[Chang et al.~\cite{chang2022}] \label{th:chang.a-ab}
 Given positive integers $a$ and $b$, the Rado number $R_3({\cal E}(3, 0; a, -a, b))$ is equal to
 \[
 \left\{
 \begin{array}{ll}
 m^3-m^2-m-1, & \text{if $a=1$ \& $b=m-2$};\\
 a^3+(a-1)^2, & \text{if $b=a-1\geq 2$};\\
-a^3, & \text{if $a\geq b+2 \geq 3$ \& $gcd(a,b)=1$}.\\
+a^3, & \text{if $a\geq b+2 \geq 3$ \& $\gcd(a,b)=1$}.\\
 \end{array}
 \right.
 \]
@@ -371,8 +376,8 @@ Hence, $R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1.$
 We intend to formulate general properties of $R_3({\cal E}(3, 0; a, b, b))$ for $a\geq b\geq 3$. 
 
 \subsection{Proving lower bounds by construction}
-A general technique to prove a lower-bound is to construct a colouring avoiding forbidden patterns. Specifically, to show $R_k({\cal E})\geq n+1$, constructing a $k$-colouring of the
-positive integers $[1,n]$ that avoids any monochromatic solution to the equation ${\cal E}$ would be sufficient. As an example, Lemma \ref{lemma:a11:lb} provides a construction of a lower bound for $R_3({\cal E}(3, 0; a, 1, 1))$.
+A general technique to prove a lower bound is to construct a colouring avoiding forbidden patterns. Specifically, to show $R_k({\cal E})\geq n+1$, constructing a $k$-colouring of the
+positive integers $[1,n]$ avoiding any monochromatic solution to the equation ${\cal E}$ would be sufficient. As an example, Lemma \ref{lemma:a11:lb} provides a construction of a lower bound for $R_3({\cal E}(3, 0; a, 1, 1))$.
 
 \begin{lemma}\label{lemma:a11:lb}
 For $a\geq 1$, 
@@ -388,7 +393,7 @@ P_4 &=& [a^3+4a^2+4a+1, a^3+4a^2+5a]\\
 P_5 &=& [a^3+4a^2+5a+1, a^3+5a^2+6a]\\
 P_6 &=& [a^3+5a^2+6a+1, a^3+5a^2+7a]
 \end{eqnarray*}
-and consider the colouring $\delta: [1, a^3+5a^2+7a] \rightarrow [0,1,2]$ defined as:
+and consider the colouring $\delta\colon [1, a^3+5a^2+7a] \rightarrow [0,1,2]$ defined as:
 $$
 \delta(i) = 
 \left\{
@@ -414,12 +419,13 @@ If $x, y\in P_5$, then $z > a^3+5a^2+7a$, a contradiction.
 
 Assume that there exists a solution to $ax+y=z$ monochromatic in colour 2. If $x, y\in P_3$, then $z \geq a^3+4a^2+4a+1 > \max(P_3)$ which implies either $z\in P_4\cup P_5\cup P_6$ (that is $\delta(z)\in\set{0,1}$) or $z > a^3+5a^2+7a$, each of which leads to a contradiction. Therefore, $R_3({\cal E}(3, 0; a, 1, 1)) \geq a^3+5a^2+7a+1.$
 \end{proof}
+\CB{This proof looks very tedious. Can the cases be verified by computer?  Also, how were the sets $P_i$ found?}
 \end{lemma}
 
 \subsection{A new lower bound for $R_3({\cal E}(3, 0; a, b, b))$}
 
 \begin{fact}\label{obs:t-divides-a}
-Given positive integers $a$ and $b$ such that $a \geq b\geq 2$ and $g=gcd(a,b)$, 
+Given positive integers $a$ and $b$ such that $a \geq b\geq 2$ and $g=\gcd(a,b)$, 
 the Rado number $R_3({\cal E}(3, 0; a, b, b))$ is equal to
 \[ 
 \left\{
@@ -432,12 +438,12 @@ R_3({\cal E}(3, 0; a/g, g, g)), & \text{if $2 \leq g \leq b-1$.}
 \end{fact}
 
 \begin{observation}\label{obs:abb-lb}
-Given positive integers $a$ and $b$ such that $a\geq b$, if $gcd(a,b)=1$, then
-based on computed data (Table \ref{tab:a-ab}), we observe the following patterns:
+Given positive integers $a$ and $b$ such that $a\geq b$, if $\gcd(a,b)=1$, then
+based on computed data (Table~\ref{tab:a-ab}), we observe the following patterns:
 \begin{center}
 \begin{tabular}{|c|c|c|}
-\hline\hline
-$b$ & Range of $a$ & $R_3({\cal E}(3, 0; a, b, b))$ \\
+\hline
+$b$ & Range of\/ $a$ & $R_3({\cal E}(3, 0; a, b, b))$ \\
 \hline
 $2$ & $[7,30]$ & $a^3+a^2+5a+1$ \\
 \hline
@@ -466,25 +472,25 @@ $13$ & $[20,30]$ & $a^3+a^2+27a+1$ \\
 $14$ & $[23,30]$ & $a^3+a^2+29a+1$ \\
 \hline
 $15$ & $[26,30]$ & $a^3+a^2+31a+1$ \\
-\hline\hline
+\hline
 \end{tabular}
 \end{center}
 \end{observation}
 
 \begin{conjecture}
-Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\geq b\geq 3$, if $gcd(a, b)=1$, then
+Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\geq b\geq 3$, if $\gcd(a, b)=1$, then
 \[
 {R_3}({\cal E}(3, 0; a, b, b)) = a^3 + a^2 + (2b+1)a + 1.
 \]
 \end{conjecture}
 
 \begin{theorem}\label{th:lb-abb}
-Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\geq b\geq 3$, if $gcd(a, b)=1$, then
+Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\geq b\geq 3$, if $\gcd(a, b)=1$, then
 \[
 {R_3}({\cal E}(3, 0; a, b, b)) \geq a^3 + a^2 + (2b+1)a + 1.
 \]
 \begin{proof}
-Since $gcd(a,b)=1$, the variable $z$ to be an integer in the equation $ax+by=bz$, the variable $x$ must be a multiple of $b$. Consider the partition of $[1, a^3+a^2+(2b+1)a]$ using the following intervals:
+Since $\gcd(a,b)=1$, the variable $z$ to be an integer in the equation $ax+by=bz$, the variable $x$ must be a multiple of $b$. Consider the partition of $[1, a^3+a^2+(2b+1)a]$ using the following intervals:
 \begin{eqnarray*}
 P_0 &=& [1,ba] \\
 P_1 &=& [ba+1, b^2a], \\
@@ -507,7 +513,7 @@ C_1 &=& \set{v \in P_0 \cup P_1: v\equiv Rb2\pmod{b^2}}\\
 C_2 &=& \set{v \in P_2: v\equiv{0}\pmod{b}}
 \end{eqnarray*}
 
-Now, consider the colouring $\delta: [1, a^3+a^2+(2b+1)a] \rightarrow [0,1,2]$ defined as:
+Now, consider the colouring $\delta\colon [1, a^3+a^2+(2b+1)a] \rightarrow [0,1,2]$ defined as:
 \begin{eqnarray*}
 \delta(i) &=& \left\{
 	\begin{array}{ll}
@@ -556,7 +562,7 @@ z&=&{ax\over b}+y\geq {a(b^2a+b)\over b}+(b^2a+b) \\
 \end{eqnarray*}
 which results a contradiction since integers beyond $\max(C_2)$ are coloured in either colour $0$ or in colour $1$.
 
-\item [(ii)] If $x, y \in C_1$, then in the equation $z={ax\over b}+y$, we have ${x\over b} \equiv 1,2,\ldots,b-1\pmod{b}$. Since $gcd(a,b)=1$, we have ${ax\over b}\not\equiv{0}\pmod{b}$. Hence, $z={ax\over b}+y\not\equiv{b,2b,\ldots,b(b-1)}\pmod{b^2}$ and $z\not\equiv{0}\pmod{b}$ implying $\delta(z)\neq 2$, a contradiction.
+\item [(ii)] If $x, y \in C_1$, then in the equation $z={ax\over b}+y$, we have ${x\over b} \equiv 1,2,\ldots,b-1\pmod{b}$. Since $\gcd(a,b)=1$, we have ${ax\over b}\not\equiv{0}\pmod{b}$. Hence, $z={ax\over b}+y\not\equiv{b,2b,\ldots,b(b-1)}\pmod{b^2}$ and $z\not\equiv{0}\pmod{b}$ implying $\delta(z)\neq 2$, a contradiction.
 
 \item [(iii)] If $x\in C_1$ and $y\in C_2$, then as in the previous case, we have ${ax\over b}\not\equiv{0}\pmod{b}$. Since $y\equiv{0}\pmod{b}$, we have ${ax\over b}+y\not\equiv{0}\pmod{b}$, that is, $z\not\in C_2$. 
 Hence, $\delta(z)\neq 2$, a contradiction.
@@ -632,7 +638,7 @@ Here is an example of the colouring used in Theorem \ref{th:lb-abb} to prove tha
 \color{red} r100 & \color{red} r101 & \color{red} r102 \\ \hline
 \color{red} r103 & \color{red} r104 & \color{red} r105 \\ \hline
 \color{red} r106 & \color{red} r107 & \color{red} r108 \\ \hline
-\multicolumn{3}{|c|}{$P_4$} \\ \hline\hline
+\multicolumn{3}{|c|}{$P_4$} \\ \hline
 \end{tabular}
 \end{tabular}
 \end{center}
@@ -640,10 +646,10 @@ Here is an example of the colouring used in Theorem \ref{th:lb-abb} to prove tha
 
 \subsection{A new conjecture for $R_3({\cal E}(3, 0; a, a, b))$}
 
-In Table \ref{tab:aab}, we have computed several new exact values of $R_3({\cal E}(3, 0; a, a, b))$ that motivated the following conjecture and some general observations: 
+In Table~\ref{tab:aab}, we have computed several new exact values of $R_3({\cal E}(3, 0; a, a, b))$ that motivated the following conjecture and some general observations: 
 
 \begin{conjecture}\label{conj-aab-odd}
-Given $a, b \in {\mathbb Z}^+$, if $gcd(a,b)=1$ and $a\equiv{1}\pmod{2}$, then
+Given $a, b \in {\mathbb Z}^+$, if $\gcd(a,b)=1$ and $a\equiv{1}\pmod{2}$, then
 for $3\leq a<b\leq 2a-1$,
 \[
 R_3({\cal E}(3, 0; a, a, b)) = a^3b.
@@ -651,7 +657,7 @@ R_3({\cal E}(3, 0; a, a, b)) = a^3b.
 \end{conjecture}
 
 \begin{observation}
-Given $a, b \in {\mathbb Z}^+$, if $gcd(a,b)=1$, then 
+Given $a, b \in {\mathbb Z}^+$, if $\gcd(a,b)=1$, then 
 ${R_3}({\cal E}(3, 0; a, a, b))$ is equal to
 \[
 \left\{
@@ -662,7 +668,7 @@ a^3b/4, & \text{if $a\in\set{12}$ and $a<b\leq 2a-1$} \\
 \right.
 \]
 
-A general characterization of the cases with $a$ even is not possible at the moment due to lack of further data. Now, we investigate a general case of Conjecture \ref{conj-aab-odd} with $b=a+1$.
+A general characterization of the cases with even $a$ is not possible at the moment due to lack of further data. Now, we investigate a general case of Conjecture \ref{conj-aab-odd} with $b=a+1$.
 \end{observation}
 
 
@@ -680,7 +686,7 @@ For odd positive integers $a\geq 5$, there exists a certificate (computed using 
 \color{blue} b36 & \color{blue} b37 & \color{blue} b38 & \color{blue} b39 & \color{red} r40 & \color{red} r41 & ? \\ \hline
 \color{blue} b43 & \color{blue} b44 & \color{blue} b45 & \color{blue} b46 & \color{blue} b47 & \color{blue} b48 & ? \\ \hline
 \color{blue} b50 & \color{blue} b51 & \color{blue} b52 & \color{blue} b53 & \color{blue} b54 & \color{blue} b55 & ? \\ \hline
-\multicolumn{7}{|c|}{Colour block 1 for $R_3({\cal E}(3,0; 7,7,8))$} \\ \hline\hline
+\multicolumn{7}{|c|}{Colour block 1 for $R_3({\cal E}(3,0; 7,7,8))$} \\ \hline
 \end{tabular}
 \\
 \\
@@ -701,7 +707,7 @@ For odd positive integers $a\geq 5$, there exists a certificate (computed using 
 \color{blue} b99 & \color{blue} b100 & \color{blue} b101 & \color{blue} b102 & \color{blue} b103 & \color{blue} b104 & ?\\ \hline
 
 \color{blue} b106 & \color{blue} b107 & \color{blue} b108 & \color{blue} b109 & \color{blue} b110 & \color{blue} b111 & ? \\ \hline
-\multicolumn{7}{|c|}{Colour-block 2 for $R_3({\cal E}(3,0; 7,7,8))$} \\ \hline\hline
+\multicolumn{7}{|c|}{Colour-block 2 for $R_3({\cal E}(3,0; 7,7,8))$} \\ \hline
 \end{tabular}
 \end{tabular}
 \end{center}
@@ -709,7 +715,7 @@ For each of these Rado numbers, these patterns can be repeated by exactly copyin
 \end{observation}
 
 \begin{theorem}\label{th:lb-aaap1}
-Given a prime $a$ with $a \geq 7$, we have
+Given a prime $a \geq 7$, we have
 \[
 {R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1).
 \]
@@ -730,28 +736,28 @@ P_{\ell}(a) &=& \bigcup_{i=1}^{a^2}P_{\ell}(a,i) \\
 \end{eqnarray*}
 \[
 B_0(a) = \left\{
-\begin{array}{rl}
- & x \in P_{\ell}(a,1): \\
- & x = \frac{a(a-3)}{2} + ar + c + 1, \\
- & 0 \leq r \leq 1, \; 0 \leq c \leq \frac{a-5}{2} \\
+\begin{array}{l}
+ x \in P_{\ell}(a,1): \\
+ x = \frac{a(a-3)}{2} + ar + c + 1, \\
+ 0 \leq r \leq 1, \; 0 \leq c \leq \frac{a-5}{2} \\
 \end{array}
 \right\}
 \]
 \[
 B_1(a) = \left\{
-\begin{array}{rl}
- & x \in P_{\ell}(a,1): \\
- & x={a(a+1)\over 2}+ar+c+1, \\
- & 0 \leq r, c \leq \frac{a-1}{2} \\
+\begin{array}{l}
+ x \in P_{\ell}(a,1): \\
+ x={a(a+1)\over 2}+ar+c+1, \\
+ 0 \leq r, c \leq \frac{a-1}{2} \\
 \end{array}
 \right\}
 \]
 \[
 B_2(a) = \left\{
-\begin{array}{rl}
- & x\in P_{\ell}(a,1): \\ 
- & x={a^2+6a+1\over 2}+ar+c+1, \\
- & 0 \leq r, c \leq \frac{a-5}{2} \\
+\begin{array}{l}
+ x\in P_{\ell}(a,1): \\ 
+ x={a^2+6a+1\over 2}+ar+c+1, \\
+ 0 \leq r, c \leq \frac{a-5}{2} \\
 \end{array}
 \right\}
 \]
@@ -764,7 +770,7 @@ R_{\ell}(a,1) &=& P_{\ell}(a, 1) \setminus B_{\ell}(a,1) \\
 Note that the structure of $P_{\ell}(a)$ appears to be consistent for all odd $a\geq 5$ that we have computed. But we have found consistent certificates for both $P_{\ell}(a)$ and $P_r(a)$ for the prime values of $a\geq 7$. 
 
 \begin{lemma}\label{lem:A_1.or.A_2}
-Let $a$ be a positive integer and $X = P_{\ell}(a)$. Then the set $X$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
+Let\/ $a$ be a positive integer and\/ $X = P_{\ell}(a)$. Then the set\/ $X$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
 \begin{proof}
 Suppose $x,y,z \in X$ such that $ax+ay=(a+1)z$. Since $X \subset P_{\ell}(a)$, we have $x, y, z\not\equiv{0}\pmod{a}$. Trivially $ax+ay\equiv{0}\pmod{a}$. Again, since $x+y=z+z/a$ and both sides must be integers, we have $a|z$, that is, $z\equiv{0}\pmod{a}$, a contradiction. 
 \end{proof}
@@ -782,7 +788,7 @@ $(a+1)\times (a-1)$ grid $P_{\ell}(a,1)$. These blocks are bounded as follows:
 \item $\min{B_2(a)}\geq {a^2+6a+1\over 2}+1$ and $\max{B_2(a)\leq {a^2+a-1}}$.
 \end{itemize}
 
-Clearly, the subsets $B_0(a)$, $B_1(a)$, and $B_2(a)$ are mutually disjoint 
+By their definition, the subsets $B_0(a)$, $B_1(a)$, and $B_2(a)$ are mutually disjoint 
 and $B_{\ell}(a,1)\subset P_{\ell}(a,1)$ with range ${a(a-3)\over 2}+1 \leq B_{\ell}(a,1)\leq a^2+a-1$ is a partition of $P_{\ell}(a,1)$ over these sets. 
 \end{proof}
 \end{lemma}
@@ -809,7 +815,7 @@ B_r(a) &=& S_0(a) \cup S_1(a) \cup S_2(a) \\
 R_{r}(a) &=& S(a)\setminus B_r(a)
 \end{eqnarray*}
 
-Clearly, by definition, the sets $S_0(a)$, $S_1(a)$, and $S_2(a)$ are disjoint.
+By their definition, the sets $S_0(a)$, $S_1(a)$, and $S_2(a)$ are disjoint.
 Consider $a=7$ for an example:
 \begin{eqnarray*}
 S(7) &=& \set{49,98,147,196,245,294,\ldots,2695} \\
@@ -838,7 +844,7 @@ A^{\ell}_{2}(a) &=& \set{v \in P_{\ell}(a): v\mod{a(a+1)} \in{B_{\ell}(a,1)}}\\
 A^r_{2}(a) &=& \set{v\in P_r(a): v \in S(a), v \in B_r(a)}
 \end{eqnarray*}
 
-Consider the colouring $\delta: [1, a^3(a+1)-1] \rightarrow [0,1,2]$ defined as:
+Consider the colouring $\delta\colon [1, a^3(a+1)-1] \rightarrow [0,1,2]$ defined as:
 
 $$
 \delta(x) = 
@@ -879,7 +885,7 @@ For a prime $a\geq 7$, the set $A^{r}_2(a)\cup A^{\ell}_2(a)$ contains no soluti
 \begin{proof}
 Lemma \ref{lem:A_1.or.A_2} verifies the case $x,y,z \in A^{\ell}_2(a)$ and Lemma
 \ref{lem:Ar2} verifies the case $x,y,z\in A^r_2(a)$. As a general setup, for a variable  
-$u\in A^{\ell}_2(a)$, we may let $u=ma(a+1)+r$ with $0\leq m<a^2$ and $1\leq r < a(a+1)$; and for a variable $v \in A^r_2(a)$, we may let $v=ka^2$. For the remaining $6$ cases with variables $x,y,z$, we verified the integrality of some $k$ corresponding to a variable in $A^r_2(a)$ using SimPy. 
+$u\in A^{\ell}_2(a)$, we may let $u=ma(a+1)+r$ with $0\leq m<a^2$ and $1\leq r < a(a+1)$; and for a variable $v \in A^r_2(a)$, we may let $v=ka^2$. For the remaining $6$ cases with variables $x,y,z$, we verified the integrality of some $k$ corresponding to a variable in $A^r_2(a)$ using SymPy. 
 \myitemize{11pt}{
 \item 
 \begin{tabular}{|l|p{3.6cm}|}
@@ -1010,6 +1016,8 @@ Similar reasoning as above.
 \hline
 \end{tabular}
 }
+\CB{The formatting of this (bullet points followed by two boxes) is strange. But moreover, there is no explanation
+of what the boxes contain or why each line has two boxes side by side.}
 
 Hence, the set $A^{r}_2(a)\cup A^{\ell}_2(a)$ contains no solution to ${\cal E}(3,0; a,a,a+1)$\end{proof}
 \end{lemma}
@@ -1044,7 +1052,12 @@ Given a prime $a\geq 7$ and a positive integer $N=a^3(a+1)-1$, we want to show t
 
 \end{proof}
 
+Comments from Curtis:
+For convenience, use BibTeX.
+You can also define macros for commonly used constructs like $\Z$.
+For better formatting, use align* environments instead of eqnarray.
 
+In terms of the content, there were no computational details provided. What were the computation times, memory usage, hardware, and SAT solvers, etc.? Similarly, the paper mentions the usage of SymPy but has no details about why, what, or how SymPy was used. Section 4 is filled with long and technical case-based arguments which look difficult to verify for correctness and for which it looks very easy to make a mistake (and how were the proofs produced in the first place)? Cite and read Shallit's paper ``Say No to Case Analysis: Automating the Drudgery of Case-Based Proofs''. The way it is written now, I think the reviewer's eyes will glaze over during section 4. Also, there is no conclusion.
 
 \begin{thebibliography}{99}
 \bibitem{adhikari2015} S. D. Adhikari, L. Boza, S. Eliahou, J. M. Marin, M. P. Revuelta, and M. I. Sanz, {\em On the $n$-color Rado Number for the equation $x_1+x_2+\cdots+x_k+c=x_{k+1}$}, Mathematics of Computation, 85 (300) (2015), pp.~2047--2064.
