@@ -288,15 +288,50 @@ R_3({\cal E}(3, 0; a, a, b)) = a^3b.
 \]
 }
 }
-
-
-
 \section{Computational results}\label{sec:computational-results}
 
-Introduction for the section...
+One of the key challenges in the research of Ramsey Theory on the integers is the scarcity of data, as generating individual data points is an exceptionally difficult task. However, modern computational tools, including SAT solvers, have significantly alleviated these computational challenges. During the last two decades, SAT solvers have been employed to compute Ramsey-type numbers at different scales and capacities. Some example are computation of the values and bounds of van der Waerden numbers (Kouril and Paul \cite{kouril2006}, Herwig et al. \cite{herwig2007}, Ahmed \cite{ahmed2009, ahmed2010, ahmed2011}, Ahmed et. al \cite{aks2014}) and Schur numbers (Ahmed and Schaal \cite{as2015}, Ahmed et al. \cite{abrs2023a}).  A notable success of SAT solvers in this area of mathematics is the computation of Schur number 5 by Heule \cite{heules5}. 
 
-\subsection{Encoding Rado numbers as SAT problems}
+Recently, Chang et al. \cite{chang2022} applied SAT solvers to compute Rado numbers. Building on this progress, we have utilized SAT solvers to determine new exact values of Rado numbers and to uncover patterns in the colorings that avoid monochromatic solutions to the linear equations under investigation. Additionally, we employed symbolic computation to automate certain case-based analyses, further enhancing the efficiency and precision of our study.
 
+\subsection{The Satisfiability Problem (SAT):}
+A {\em literal} is a Boolean variable and its negation. A {\em clause} is a logical disjunction of literals. A {\em formula} is in {\em Conjunctive Normal Form (CNF)} if it is a logical conjunction of clauses.
+
+A {\em truth assignment} is a mapping that maps each variable in its domain to True or False. A truth assignment {\em satisfies a clause} if it maps at least one of its literals to True; the assignment {\em satisfies a formula} if and only if it satisfies each of its clauses. A formula is called {\em satisfiable} if it is satisfied by at least one truth assignment; otherwise it is called {\em unsatisfiable}. The problem of recognizing satisfiable formulas is known as {\em the satisfiability problem}, or SAT for short.
+
+\subsection{Encoding Rado numbers as SAT problems:}
+Given positive integers $n$ and $k$, let $F_n^k({\cal E})$ denote a formula that is 
+satisfiable if and only if there exists a $k$-colouring of $[1,n]$ that avoids a monochromatic solution to ${\cal E}$. Therefore, $F_n^k({\cal E})$ is satisfiable if  
+$R_k({\cal E})>n$ and otherwise $R_k({\cal E})\leq n$.
+\myitemize{11pt}{
+	\item \textbf{Variables:} Variables in $F_n^k({\cal E})$ are defined as $v_{i,j}$ for $0 \leq i  \leq k-1$ and $1\leq j\leq n$, such that $v_{i,j}$ is set to True if and only if colour $i$ is assigned to integer $j$. There are $nk$ variables in the formula. 
+	\item \textbf{Clauses:} Clauses in $F_n^k({\cal E})$ ensure the following contraints:
+	\myitemize{11pt}{
+		\item {\em At least one colour is assigned to integer $j$:} For each integer $j\in [1,n]$, the clause $$(v_{0,j}\vee v_{1,j}\vee\cdots\vee v_{k-1,j})$$ ensures that at least one colour $i\in [0,k-1]$ is assigned to $j$. 
+
+		\item {\em At most one colour is assigned to integer $j$:} For each integer $j\in [1,n]$, the clauses $$\bigwedge_{0\leq i_1 < i_2\leq k-1}(\bar{v}_{i_1,j} \vee \bar{v}_{i_2,j})$$ ensure that at most one colour $i\in [0,k-1]$ is assigned to $j$.
+
+		\item {\em There is no monochromatic solution to ${\cal E}$:} For each colour $i\in [0,k-1]$ and for each solution $(x_1,x_2,\ldots,x_m)$ to ${\cal E}$, the clause
+$$(\bar{v}_{i,x_1} \vee \bar{v}_{i,x_2} \vee \cdots \vee \bar{v}_{i,x_m})$$ ensures that
+the solution $(x_1,x_2,\ldots,x_m)$ is avoided in colour class $i$.
+
+		\item {\em Permutation symmetry of colours is broken:} The unit clause $$(v_{0,1})$$ ensures that the permutation symmetry of the colours is broken. The clause $$(v_{0,2}\vee v_{1,2})$$ further reduces the search space and breaks the positional symmetry of the integers. 
+	}
+}
+
+\subsection{Some new exact values of $R_3({\cal E}(3,0;a,b,b))$:}
+We have computed $R_3({\cal E}(3,0;a,b,b))$ for $1\leq b\leq 15$ and $1\leq a\leq 30$.
+By Rado's theorem \ref{th-rado}, all elements in Table \ref{tab:a-ab} are finite.
+We have computed several previously unknown values presented as boldface entries in the table. The underlined entries correspond to equations whose coefficients are not kcoprime. 
+
+\subsection{Some new exact values of $R_3({\cal E}(3,0;a,a,b))$:}
+By Theorem \ref{th:chang2022}, $R_3({\cal E}(3, 0;a, a, 1))=\infty$ for $a\geq 2$ and $R_3({\cal E}(3, 0;1, 1, b))=\infty$ for $b\geq 4$. Also, $R_3({\cal E}(3, 0;a, a, b))=\infty$
+if $2a \leq a^2/b$ or $2a \leq \sqrt{ab}$.
+Chang et al. \cite{chang2022} provided the values of $R_3({\cal E}(3,0;a,a,b))$ for $1\leq a, b\leq 10$ and also for $3\leq a\leq 6, 11\leq b\leq 20$. 
+We have extended them for $1\leq a\leq 15$, $1\leq b\leq 25$. 
+These numbers are reported in Table \ref{tab:aab} in Appendix 1. 
+
+\begin{comment}
 \setlength{\extrarowheight}{3pt}
 
 \normalsize
@@ -308,7 +343,7 @@ Introduction for the section...
 \onecolumn
 \input{sections/computational_results_aab.tex}
 \twocolumn
-
+\end{comment}
 
 \section{General Results}
 In Section \ref{sec:computational-results}, we have extended the known numerical
@@ -1028,9 +1063,34 @@ Given a prime $a\geq 7$ and a positive integer $N=a^3(a+1)-1$, we want to show t
 \begin{thebibliography}{99}
 \bibitem{adhikari2015} S. D. Adhikari, L. Boza, S. Eliahou, J. M. Marin, M. P. Revuelta, and M. I. Sanz, {\em On the $n$-color Rado Number for the equation $x_1+x_2+\cdots+x_k+c=x_{k+1}$}, Mathematics of Computation, 85 (300) (2015), pp.~2047--2064.
 
+\bibitem{ahmed2009} T. Ahmed, 
+{\em Some new van der Waerden numbers and some van der Waerden-type numbers}, Integers, 9 (2009), pp.~65--76, A06.
+
+\bibitem{ahmed2010} T. Ahmed, 
+{\em Two new van der Waerden numbers: w(2; 3, 17) and w(2; 3, 18)}, Integers, 10 (2010), pp.~369--377, A32.
+
+\bibitem{ahmed2011} T. Ahmed, {\em On computation of exact van der Waerden numbers},
+Integers, 12(3) (2012), pp.~417--425, A71.
+
+\bibitem{abrs2023a} T. Ahmed, L. Boza, M. P. Revuelta, and M. I. Sanz, {\em Exact values and lower bounds on the $n$-color weak Schur numbers for $n=2,3$},
+The Ramanujan Journal, 62 (2) (2023), pp.~347--363. 
+
+\bibitem{aks2014} T. Ahmed, O. Kullmann, H, Snevily, {\em On the van der Waerden numbers $w(2;3,t)$}, Discrete Applied Math., 174 (2014), pp.~27--51.
+
+\bibitem{as2015} T. Ahmed, D. J. Schaal, {\em On Generalized Schur Numbers},
+Experimental Mathematics, 25 (2) (2016), pp.~213--218.
+
+
+
 \bibitem{chang2022} Y. Chang, J. A. De Loera, W. J. Wesley, {\em Rado Numbers and SAT Computations}, ISAAC,  (2022), Villeneuve-d'Ascq, France.
 
-\bibitem{myers2015} Kellen Myers. 2015. {\em Computational advances in Rado numbers.} ProQuest LLC, Ann Arbor, MI. 133 pages. Thesis (Ph.D.)–Rutgers The State University of New
+\bibitem{herwig2007} {\em A NewMethod to Construct Lower Bounds for Van der Waerden Numbers}, The Electronic Journal of Combinatorics, 14 (2007), \#R6.
+
+\bibitem{heules5} M. J. H. Heule, {\em Schur number five}, Proceedings of AAAI-18,  (2018) pp.~6598--6606.
+
+\bibitem{kouril2006} M. Kouril, J. L. Paul, {\em The van der Waerden number W(2,6) is 1132}, Experimental Mathematics, 17(1) (2008), pp.~53--61.
+
+\bibitem{myers2015} K. Myers. 2015. {\em Computational advances in Rado numbers.} ProQuest LLC, Ann Arbor, MI. 133 pages. Thesis (Ph.D.)–Rutgers The State University of New
 Jersey - New Brunswick.
 
 \bibitem{rado1933} R. Rado, {\em Studien zur Kombinatorik}, 
@@ -1038,6 +1098,23 @@ Math Zeit, 36 (1933), pp.~242--280.
 
 \bibitem{schaal1995} \textrm{D. Schaal}, {\em A Family of 3-Color Rado Numbers}, Congr. Numer., 111 (1995), pp.~150--160.
 \end{thebibliography}
+
+
+\section*{Appendix 1}
+
+\setlength{\extrarowheight}{3pt}
+
+\normalsize
+\onecolumn
+\input{sections/computational_results_a-ab.tex}
+\twocolumn
+
+\normalsize
+\onecolumn
+\input{sections/computational_results_aab.tex}
+\twocolumn
+
+
 
 \end{document}
 
