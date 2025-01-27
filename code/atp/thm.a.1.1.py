@@ -1,5 +1,6 @@
 from sympy import symbols, Eq, simplify, solve, Interval, And
 from interval_checker import IntervalChecker
+import pprint
 
 a, x, y, z = symbols('a x y z', positive=True, integer=True)
 
@@ -46,25 +47,34 @@ for color_case in color_cases:
         x_lower = ic.intervals[case[0]].start
         y_lower = ic.intervals[case[1]].start
 
+        x_upper = ic.intervals[case[0]].end
+        y_upper = ic.intervals[case[1]].end
+
         lhs = simplify(equation[0] * x_lower + equation[1] * y_lower)
+        rhs = simplify(equation[0] * x_upper + equation[1] * y_upper)
+        
         z_lower = simplify(lhs / equation[2])
+        z_upper = simplify(rhs / equation[2])
 
         subcase = {
             'x' : {'in': case[0], 'range': [ic.intervals[case[0]].start, ic.intervals[case[0]].end]},
             'y' : {'in': case[1], 'range': [ic.intervals[case[1]].start, ic.intervals[case[1]].end]},
             'z' : {
                 '>=': z_lower,
+                '<=': z_upper,
                 'in': dict()
                 }
         }
 
         for case2 in case[2]:
-            subcase['z']['in'][case2] = ic.check_in_interval(simplify(z_lower), case2, a, 1)
+            check_lower = ic.check_in_interval(simplify(z_lower), case2, a, 1)
+            check_upper = ic.check_in_interval(simplify(z_upper), case2, a, 1)
+            subcase['z']['in'][case2] = (check_lower or check_upper) # ic.check_in_interval(simplify(z_lower), case2, a, 1)
             if subcase['z']['in'][case2] == True:
                 output_verified = False
         output[color_case].append(subcase)
 
-print(f"Output: {output}")
+print(f"Output: {pprint.pprint(output)}")
 print(f"Theorem proven: {output_verified}")
 
 
