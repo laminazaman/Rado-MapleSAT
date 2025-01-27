@@ -1,0 +1,70 @@
+from sympy import symbols, Eq, simplify, solve, Interval, And
+from interval_checker import IntervalChecker
+
+a, x, y, z = symbols('a x y z', positive=True, integer=True)
+
+ic = IntervalChecker()
+ic.add_interval("P0", Interval(1, a))
+ic.add_interval("P1", Interval(a+1, a**2 + 2*a))
+ic.add_interval("P2", Interval(a**2 + 2*a + 1, a**2 + 3*a))
+ic.add_interval("P3", Interval(a**2 + 3*a + 1, a**3 + 4*a**2 + 4*a))
+ic.add_interval("P4", Interval(a**3 + 4*a**2 + 4*a + 1, a**3 + 4*a**2 + 5*a))
+ic.add_interval("P5", Interval(a**3 + 4*a**2 + 5*a + 1, a**3 + 5*a**2 + 6*a))
+ic.add_interval("P6", Interval(a**3 + 5*a**2 + 6*a + 1, a**3 + 5*a**2 + 7*a))
+
+
+equation = [a, 1, 1]
+threshold = 7
+color_cases = {
+    0 : [ # P0, P2, P4, and P6 are colored 0
+        ["P0", "P0", ["P0", "P2", "P4", "P6"]],
+        ["P0", "P2", ["P2", "P4", "P6"]],
+        ["P0", "P4", ["P4", "P6"]],
+        ["P0", "P6", ["P6"]],
+        ["P2", "P2", ["P2", "P4", "P6"]],
+        ["P2", "P4", ["P4", "P6"]],
+        ["P2", "P6", ["P6"]],
+        ["P4", "P4", ["P4", "P6"]],
+        ["P4", "P6", ["P6"]],
+        ["P6", "P6", ["P6"]],
+    ],
+    1 : [ # P1 and P5 are colored 1 
+        ["P1", "P1", ["P1", "P5"]],
+        ["P1", "P5", ["P5"]],
+        ["P5", "P5", ["P5"]],
+    ],
+    2 : [ # P3 is colored 2
+        ["P3", "P3", ["P3"]], 
+    ]
+}
+
+output = dict()
+output_verified = True
+for color_case in color_cases:
+    output[color_case] = []
+    for case in color_cases[color_case]:
+        x_lower = ic.intervals[case[0]].start
+        y_lower = ic.intervals[case[1]].start
+
+        lhs = simplify(equation[0] * x_lower + equation[1] * y_lower)
+        z_lower = simplify(lhs / equation[2])
+
+        subcase = {
+            'x' : {'in': case[0], 'range': [ic.intervals[case[0]].start, ic.intervals[case[0]].end]},
+            'y' : {'in': case[1], 'range': [ic.intervals[case[1]].start, ic.intervals[case[1]].end]},
+            'z' : {
+                '>=': z_lower,
+                'in': dict()
+                }
+        }
+
+        for case2 in case[2]:
+            subcase['z']['in'][case2] = ic.check_in_interval(simplify(z_lower), case2, a, 1)
+            if subcase['z']['in'][case2] == True:
+                output_verified = False
+        output[color_case].append(subcase)
+
+print(f"Output: {output}")
+print(f"Theorem proven: {output_verified}")
+
+
