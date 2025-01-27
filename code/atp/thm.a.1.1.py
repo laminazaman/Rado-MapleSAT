@@ -16,8 +16,8 @@ ic.add_interval("P6", Interval(a**3 + 5*a**2 + 6*a + 1, a**3 + 5*a**2 + 7*a))
 
 equation = [a, 1, 1]
 threshold = 7
-color_cases = {
-    0 : [ # P0, P2, P4, and P6 are colored 0
+colour_cases = {
+    0 : [ # P0, P2, P4, and P6 are coloured 0
         ["P0", "P0", ["P0", "P2", "P4", "P6"]],
         ["P0", "P2", ["P2", "P4", "P6"]],
         ["P0", "P4", ["P4", "P6"]],
@@ -29,21 +29,21 @@ color_cases = {
         ["P4", "P6", ["P6"]],
         ["P6", "P6", ["P6"]],
     ],
-    1 : [ # P1 and P5 are colored 1 
+    1 : [ # P1 and P5 are coloured 1 
         ["P1", "P1", ["P1", "P5"]],
         ["P1", "P5", ["P5"]],
         ["P5", "P5", ["P5"]],
     ],
-    2 : [ # P3 is colored 2
+    2 : [ # P3 is coloured 2
         ["P3", "P3", ["P3"]], 
     ]
 }
 
 output = dict()
 output_verified = True
-for color_case in color_cases:
-    output[color_case] = []
-    for case in color_cases[color_case]:
+for colour_case in colour_cases:
+    output[colour_case] = []
+    for case in colour_cases[colour_case]:
         x_lower = ic.intervals[case[0]].start
         y_lower = ic.intervals[case[1]].start
 
@@ -72,7 +72,7 @@ for color_case in color_cases:
             subcase['z']['in'][case2] = (check_lower or check_upper) # ic.check_in_interval(simplify(z_lower), case2, a, 1)
             if subcase['z']['in'][case2] == True:
                 output_verified = False
-        output[color_case].append(subcase)
+        output[colour_case].append(subcase)
 
 pprint.pprint(output)
 print(f"Theorem proven: {output_verified}")
