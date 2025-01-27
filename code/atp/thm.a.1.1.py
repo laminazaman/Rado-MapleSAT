@@ -74,7 +74,7 @@ for color_case in color_cases:
                 output_verified = False
         output[color_case].append(subcase)
 
-print(f"Output: {pprint.pprint(output)}")
+pprint.pprint(output)
 print(f"Theorem proven: {output_verified}")
 
 
