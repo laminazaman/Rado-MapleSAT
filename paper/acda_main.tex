@@ -437,7 +437,7 @@ color_cases = {
 }
 \end{verbatim}
  
-Our prover outputs a dictionary as follows:
+In each of the above cases, $x$ belongs to the first interval, $y$ belongs to the second interval, and $z$ will be tested for belonging to any of the intervals given in the third item which is a list. Our prover outputs a dictionary as follows:
 
 \begin{verbatim}
 {0: [{'x': {'in': 'P0', 'range': [1, a]},
@@ -470,7 +470,7 @@ Theorem proven: True
 
 Our prover verifies that \( z \) does not belong to any of the possible intervals in all considered cases. This result contradicts the assumption that there exists a monochromatic solution to the equation \( ax + y = z \).
 \end{proof}
-\CB{This proof looks very tedious. Can the cases be verified by computer?  Also, how were the sets $P_i$ found?}
+%\CB{This proof looks very tedious. Can the cases be verified by computer?  Also, how were the sets $P_i$ found?}
 \end{lemma}
 
 \begin{comment}
