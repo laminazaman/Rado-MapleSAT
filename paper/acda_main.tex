@@ -574,7 +574,22 @@ P_4 &=& [a^3+a^2+(b+1)a+1, a^3+a^2+(2b+1)a].
 \end{eqnarray*}
 
 Clearly, $[1,a^3+a^2+(2b+1)a]=P_0\,\cup\,P_1\,\cup\,P_2\,\cup\,P_3\,\cup\,P_4$; and
-$P_i\cap P_j=\emptyset$ for $i\neq j$. Define the sets:
+$P_i\cap P_j=\emptyset$ for $i\neq j$. Define the following sets to
+filter the above sets for colouring in Dark Gray (0), Red (1), and Blue (2):
+\begin{eqnarray*}
+R_1 &=& \set{v \in P_0: v\not\equiv 0\pmod{b}} \\
+R_2 &=& \set{v \in P_0\cup P_1: v\equiv 0\pmod{b^2}}\\
+R_3 &=& P_4 \\
+B_1 &=& \set{v \in P_0\cup P_1 : \begin{array}{l}
+						v\equiv 0\pmod{b}, \\ 
+                                                        v\not\equiv 0\pmod{b^2}
+					\end{array}}\\
+B_2 &=& \set{v \in P_2: v\equiv 0\pmod{b}}\\
+D_1 &=& \set{v \in P_1\cup P_2: v\not\equiv 0\pmod{b}}\\
+D_2 &=& P_3
+\end{eqnarray*}
+
+\begin{comment}
 \begin{eqnarray*}
 Rb &=& \set{1,2,\ldots,b-1} \\
 Rb2 &=& \set{b,2b,\ldots,b(b-1)} \\
@@ -586,8 +601,20 @@ B_2 &=& P_3 \\
 C_1 &=& \set{v \in P_0 \cup P_1: v\equiv Rb2\pmod{b^2}}\\
 C_2 &=& \set{v \in P_2: v\equiv{0}\pmod{b}}
 \end{eqnarray*}
+\end{comment}
 
-Now, consider the colouring $\delta\colon [1, a^3+a^2+(2b+1)a] \rightarrow [0,1,2]$ defined as:
+See Example \ref{example:abb} for a demonstration of the above arrangement. Now, consider the colouring $\delta\colon [1, a^3+a^2+(2b+1)a] \rightarrow [0,1,2]$ defined as:
+\begin{eqnarray*}
+\delta(i) &=& \left\{
+	\begin{array}{ll}
+	0, & \text{if $i\in D_1 \cup D_2$;} \\ 
+	1, & \text{if $i\in R_1 \cup R_2 \cup R_3$;} \\
+	2, & \text{if $i\in B_1 \cup B_2$;} \\
+	\end{array}
+\right.
+\end{eqnarray*}
+
+\begin{comment}
 \begin{eqnarray*}
 \delta(i) &=& \left\{
 	\begin{array}{ll}
@@ -597,8 +624,11 @@ Now, consider the colouring $\delta\colon [1, a^3+a^2+(2b+1)a] \rightarrow [0,1,
 	\end{array}
 \right.
 \end{eqnarray*}
+\end{comment}
 
 By simplifying the equation $ax+by=bz$, we obtain $ax/b + y = z$. Since $gcd(a,b)=1$, the variable $x$ must be a multiple of $b$ for $z$ to be an integer.
+
+=====CURRENTLY, replacing the rest of the proof.====== 
 
 Suppose there is a solution to $ax+by=bz$ monochromatic in colour $1$.
 Since there is no multiple of $b$ in $B_1$, the variable $x$ must be in $B_2$. Taking $x=ba^2+ba+b$ and $y=\min(B_1)=ba+1$ as smallest possible values, we get $z = a^3+a^2+(b+1)a+1$, but $\delta(z)=0$ for $z \geq a^3+a^2+(b+1)a+1$, a contradiction.
@@ -652,7 +682,7 @@ if $a^2+a+b > b^2 + ba$.
 \end{proof}
 \end{theorem}
 
-\begin{example}
+\begin{example}\label{example:abb}
 Here is an example of the colouring used in Theorem \ref{th:lb-abb} to prove that $R_3({\cal E}(3,0;4,3,3))\geq 109$:
 
 \begin{center}
