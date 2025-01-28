@@ -15,28 +15,25 @@ ic.add_interval("P6", Interval(a**3 + 5*a**2 + 6*a + 1, a**3 + 5*a**2 + 7*a))
 
 
 equation = [a, 1, 1]
-threshold = 7
+threshold = 1
+
+def generate_cases(interval_names):
+    case = []
+    for i in range(len(interval_names)):
+        for j in range(len(interval_names)):
+            x_interval_name = interval_names[i]
+            y_interval_name = interval_names[j]
+
+            xy_intervals = [x_interval_name, y_interval_name]
+            earliest_interval = sorted(xy_intervals)[0]
+            z_intervals = [interval_names[i] for i in range(len(interval_names)) if interval_names[i]>=earliest_interval]
+            case.append([x_interval_name, y_interval_name, z_intervals])
+    return case
+
 colour_cases = {
-    0 : [ # P0, P2, P4, and P6 are coloured 0
-        ["P0", "P0", ["P0", "P2", "P4", "P6"]],
-        ["P0", "P2", ["P2", "P4", "P6"]],
-        ["P0", "P4", ["P4", "P6"]],
-        ["P0", "P6", ["P6"]],
-        ["P2", "P2", ["P2", "P4", "P6"]],
-        ["P2", "P4", ["P4", "P6"]],
-        ["P2", "P6", ["P6"]],
-        ["P4", "P4", ["P4", "P6"]],
-        ["P4", "P6", ["P6"]],
-        ["P6", "P6", ["P6"]],
-    ],
-    1 : [ # P1 and P5 are coloured 1 
-        ["P1", "P1", ["P1", "P5"]],
-        ["P1", "P5", ["P5"]],
-        ["P5", "P5", ["P5"]],
-    ],
-    2 : [ # P3 is coloured 2
-        ["P3", "P3", ["P3"]], 
-    ]
+    0: generate_cases(["P0", "P2", "P4", "P6"]),
+    1: generate_cases(["P1", "P5"]),
+    2: generate_cases(["P3"])
 }
 
 output = dict()
@@ -74,7 +71,11 @@ for colour_case in colour_cases:
                 output_verified = False
         output[colour_case].append(subcase)
 
+print("Colour Cases:")
+pprint.pprint(colour_cases)
+
+print("\nProof:")
 pprint.pprint(output)
-print(f"Theorem proven: {output_verified}")
+print(f"\nTheorem proven: {output_verified}")
 
 

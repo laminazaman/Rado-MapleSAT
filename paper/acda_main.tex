@@ -408,33 +408,40 @@ $$
 \right.
 $$
  
-Given \( x \in P_i \) and \( y \in P_j \), the core idea of the proof is to demonstrate that \( z = ax + y \), satisfying \( z \geq a \cdot \min(P_i) + \min(P_j) \), does not belong to any partition blocks that are coloured with the same colour. As suggested by Shallit \cite{shallit2021}, rather than relying on a traditional case-by-case analysis, we employ an automated approach using a Python program with the \texttt{SymPy} library. This program takes the defined intervals and cases (as outlined below) as inputs to efficiently verify all scenarios.
+Given \( x \in P_i \) and \( y \in P_j \), the core idea of the proof is to demonstrate that \( z = ax + y \), satisfying \( z \geq a \cdot \min(P_i) + \min(P_j) \), does not belong to any partition blocks that are coloured with the same colour. As suggested by Shallit \cite{shallit2021}, rather than relying on a traditional case-by-case analysis, we employ an automated approach using a Python program with the \texttt{SymPy} library. This program \footnote{Link to GitHub Repo} takes the defined intervals, generates the cases, and verifies all possible scenarios.
 
 \begin{verbatim}
-equation = [a, 1, 1]
-threshold = 1
 colour_cases = {
-    0 : [ # P0, P2, P4, and P6 are coloured 0
-        ["P0", "P0", ["P0", "P2", "P4", "P6"]],
-        ["P0", "P2", ["P2", "P4", "P6"]],
-        ["P0", "P4", ["P4", "P6"]],
-        ["P0", "P6", ["P6"]],
-        ["P2", "P2", ["P2", "P4", "P6"]],
-        ["P2", "P4", ["P4", "P6"]],
-        ["P2", "P6", ["P6"]],
-        ["P4", "P4", ["P4", "P6"]],
-        ["P4", "P6", ["P6"]],
-        ["P6", "P6", ["P6"]],
-    ],
-    1 : [ # P1 and P5 are coloured 1 
-        ["P1", "P1", ["P1", "P5"]],
-        ["P1", "P5", ["P5"]],
-        ["P5", "P5", ["P5"]],
-    ],
-    2 : [ # P3 is colored 2
-        ["P3", "P3", ["P3"]], 
-    ]
+    0: generate_cases(["P0","P2","P4","P6"]),
+    1: generate_cases(["P1","P5"]),
+    2: generate_cases(["P3"])
 }
+\end{verbatim}
+
+\noindent
+The generated colour-cases are:
+\begin{verbatim}
+{0: [['P0', 'P0', ['P0', 'P2', 'P4', 'P6']],
+     ['P0', 'P2', ['P0', 'P2', 'P4', 'P6']],
+     ['P0', 'P4', ['P0', 'P2', 'P4', 'P6']],
+     ['P0', 'P6', ['P0', 'P2', 'P4', 'P6']],
+     ['P2', 'P0', ['P0', 'P2', 'P4', 'P6']],
+     ['P2', 'P2', ['P2', 'P4', 'P6']],
+     ['P2', 'P4', ['P2', 'P4', 'P6']],
+     ['P2', 'P6', ['P2', 'P4', 'P6']],
+     ['P4', 'P0', ['P0', 'P2', 'P4', 'P6']],
+     ['P4', 'P2', ['P2', 'P4', 'P6']],
+     ['P4', 'P4', ['P4', 'P6']],
+     ['P4', 'P6', ['P4', 'P6']],
+     ['P6', 'P0', ['P0', 'P2', 'P4', 'P6']],
+     ['P6', 'P2', ['P2', 'P4', 'P6']],
+     ['P6', 'P4', ['P4', 'P6']],
+     ['P6', 'P6', ['P6']]],
+ 1: [['P1', 'P1', ['P1', 'P5']],
+     ['P1', 'P5', ['P1', 'P5']],
+     ['P5', 'P1', ['P1', 'P5']],
+     ['P5', 'P5', ['P5']]],
+ 2: [['P3', 'P3', ['P3']]]}
 \end{verbatim}
  
 In each of the above cases, $x$ belongs to the first interval, $y$ belongs to the second interval, and $z$ will be tested for belonging to any of the intervals given in the third item which is a list. Our prover outputs a dictionary as follows:
@@ -575,6 +582,7 @@ A_1 &=& \set{v \in P_0: v\equiv Rb\pmod{b}} \\
 A_2 &=& \set{v \in P_0 \cup P_1: v\equiv{0}\pmod{b^2}} \\
 A_3 &=& P_4 \\
 B_1 &=& \set{v \in P_1 \cup P_2 : v\equiv Rb\pmod{b}}\\
+      &=& \set{}\\
 B_2 &=& P_3 \\
 C_1 &=& \set{v \in P_0 \cup P_1: v\equiv Rb2\pmod{b^2}}\\
 C_2 &=& \set{v \in P_2: v\equiv{0}\pmod{b}}
@@ -590,6 +598,8 @@ Now, consider the colouring $\delta\colon [1, a^3+a^2+(2b+1)a] \rightarrow [0,1,
 	\end{array}
 \right.
 \end{eqnarray*}
+
+By simplifying the equation $ax+by=bz$, we obtain $ax/b + y = z$. Since $gcd(a,b)=1$, the variable $x$ must be a multiple of $b$ for $z$ to be an integer.
 
 Suppose there is a solution to $ax+by=bz$ monochromatic in colour $1$.
 Since there is no multiple of $b$ in $B_1$, the variable $x$ must be in $B_2$. Taking $x=ba^2+ba+b$ and $y=\min(B_1)=ba+1$ as smallest possible values, we get $z = a^3+a^2+(b+1)a+1$, but $\delta(z)=0$ for $z \geq a^3+a^2+(b+1)a+1$, a contradiction.
