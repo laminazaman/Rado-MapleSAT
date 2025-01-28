@@ -1,7 +1,6 @@
 To-Do:
 
 Check Tables + Ranges
+Data Table(s)
+Draft Implementation
 Kissat Unsat
-Seminar (3)
-
-https://kienyew.github.io/CDCL-SAT-Solver-from-Scratch/The-Theory.html
