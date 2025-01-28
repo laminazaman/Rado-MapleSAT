@@ -71,7 +71,10 @@ for colour_case in colour_cases:
                 output_verified = False
         output[colour_case].append(subcase)
 
-print("Colour Cases:")
+print("Intervals:")
+pprint.pprint(ic.intervals)
+
+print("\nColour Cases:")
 pprint.pprint(colour_cases)
 
 print("\nProof:")
