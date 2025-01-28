@@ -408,7 +408,7 @@ $$
 \right.
 $$
  
-Given \( x \in P_i \) and \( y \in P_j \), the core idea of the proof is to demonstrate that \( z = ax + y \), satisfying \( z \geq a \cdot \min(P_i) + \min(P_j) \), does not belong to any partition blocks that are coloured with the same colour. As suggested by Shallit \cite{shallit2021}, rather than relying on a traditional case-by-case analysis, we employ an automated approach using a Python program with the \texttt{SymPy} library. This program \footnote{Link to GitHub Repo} takes the defined intervals, generates the cases, and verifies all possible scenarios.
+Given \( x \in P_i \) and \( y \in P_j \), the core idea of the proof is to demonstrate that \( z = ax + y \), satisfying \( a \cdot \min(P_i) + \min(P_j) \leq z \leq a \cdot \max(P_i) + \max(P_j) \), does not belong to any partition block that is coloured with the same colour. As suggested by Shallit \cite{shallit2021}, rather than relying on a traditional case-by-case analysis, we employ an automated approach using a Python program with the \texttt{SymPy} library. This program \footnote{Link to GitHub Repo} takes the defined intervals, generates the cases, and verifies all possible scenarios.
 
 \begin{verbatim}
 colour_cases = {
@@ -582,7 +582,6 @@ A_1 &=& \set{v \in P_0: v\equiv Rb\pmod{b}} \\
 A_2 &=& \set{v \in P_0 \cup P_1: v\equiv{0}\pmod{b^2}} \\
 A_3 &=& P_4 \\
 B_1 &=& \set{v \in P_1 \cup P_2 : v\equiv Rb\pmod{b}}\\
-      &=& \set{}\\
 B_2 &=& P_3 \\
 C_1 &=& \set{v \in P_0 \cup P_1: v\equiv Rb2\pmod{b^2}}\\
 C_2 &=& \set{v \in P_2: v\equiv{0}\pmod{b}}
