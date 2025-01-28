@@ -1,6 +1,14 @@
 To-Do:
 
-Check Tables + Ranges
-Data Table(s)
+Check Tables
+
 Draft Implementation
-Kissat Unsat
+- Algorithms (2)
+- DIMACS
+- Numerical Methods
+
+Data Table(s)
+- Number of Variables
+- Number of Clauses
+- Runtime (s)
+- Memory Allocation
