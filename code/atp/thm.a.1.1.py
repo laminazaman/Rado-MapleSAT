@@ -47,11 +47,11 @@ for colour_case in colour_cases:
         x_upper = ic.intervals[case[0]].end
         y_upper = ic.intervals[case[1]].end
 
-        lhs = simplify(equation[0] * x_lower + equation[1] * y_lower)
-        rhs = simplify(equation[0] * x_upper + equation[1] * y_upper)
+        lb = simplify(equation[0] * x_lower + equation[1] * y_lower)
+        ub = simplify(equation[0] * x_upper + equation[1] * y_upper)
         
-        z_lower = simplify(lhs / equation[2])
-        z_upper = simplify(rhs / equation[2])
+        z_lower = simplify(lb / equation[2])
+        z_upper = simplify(ub / equation[2])
 
         subcase = {
             'x' : {'in': case[0], 'range': [ic.intervals[case[0]].start, ic.intervals[case[0]].end]},
@@ -64,8 +64,8 @@ for colour_case in colour_cases:
         }
 
         for case2 in case[2]:
-            check_lower = ic.check_in_interval(simplify(z_lower), case2, a, 1)
-            check_upper = ic.check_in_interval(simplify(z_upper), case2, a, 1)
+            check_lower = ic.check_in_interval(simplify(z_lower), case2, {a: 1})
+            check_upper = ic.check_in_interval(simplify(z_upper), case2, {a: 1})
             subcase['z']['in'][case2] = (check_lower or check_upper) # ic.check_in_interval(simplify(z_lower), case2, a, 1)
             if subcase['z']['in'][case2] == True:
                 output_verified = False
