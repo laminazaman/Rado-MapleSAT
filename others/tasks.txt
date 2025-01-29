@@ -1,7 +1,5 @@
 To-Do:
 
-Swap (?) Variables
-
 Table 4.11
 - Even Formula Upper Bounds
 - Bold
