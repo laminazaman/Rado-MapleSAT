@@ -1,6 +1,18 @@
 To-Do:
 
-Check Tables
+Swap (?) Variables
+
+Table 4.11
+- Even Formula Upper Bounds
+- Bold
+- 5 5 18
+- 5 5 19
+- 9 9 19
+- 9 9 20
+- 12 12 19
+- 14 14 9
+- 14 14 11
+- 14 14 13
 
 Draft Implementation
 - Cadical, Kissat
