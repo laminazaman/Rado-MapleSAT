@@ -3,6 +3,7 @@ To-Do:
 Check Tables
 
 Draft Implementation
+- Cadical, Kissat
 - Algorithms (2)
 - DIMACS
 - Numerical Methods
