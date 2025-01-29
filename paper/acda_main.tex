@@ -325,7 +325,7 @@ the solution $(x_1,x_2,\ldots,x_m)$ is avoided in colour class $i$.
 }
 
 \subsection{Some new exact values of $R_3({\cal E}(3,0;a,b,b))$:}
-We have computed $R_3({\cal E}(3,0;a,b,b))$ for $1\leq b\leq 15$ and $1\leq a\leq 30$.
+We have computed $R_3({\cal E}(3,0;a,b,b))$ for $1\leq a\leq 15$ and $1\leq b\leq 30$.
 By Rado's theorem \ref{th-rado}, all elements in Table~\ref{tab:a-ab} are finite.
 We have computed several previously unknown values presented as boldface entries in the table. The underlined entries correspond to equations whose coefficients are not coprime. 
 
@@ -334,7 +334,7 @@ By Theorem \ref{th:chang2022}, $R_3({\cal E}(3, 0;a, a, 1))=\infty$ for $a\geq 2
 if $2a \leq a^2/b$ or $2a \leq \sqrt{ab}$.
 Chang et al.~\cite{chang2022} provided the values of $R_3({\cal E}(3,0;a,a,b))$ for $1\leq a, b\leq 10$ and also for $3\leq a\leq 6, 11\leq b\leq 20$. 
 We have extended them for $1\leq a\leq 15$, $1\leq b\leq 25$. 
-These numbers are reported in Table~\ref{tab:aab} in Appendix 1. 
+These numbers are reported in Table~\ref{tab:aab}. 
 
 \section{General Results}
 In Section \ref{sec:computational-results}, we have extended the known numerical
@@ -1165,6 +1165,22 @@ For better formatting, use align* environments instead of eqnarray.
 
 In terms of the content, there were no computational details provided. What were the computation times, memory usage, hardware, and SAT solvers, etc.? Similarly, the paper mentions the usage of SymPy but has no details about why, what, or how SymPy was used. Section 4 is filled with long and technical case-based arguments which look difficult to verify for correctness and for which it looks very easy to make a mistake (and how were the proofs produced in the first place)? Cite and read Shallit's paper ``Say No to Case Analysis: Automating the Drudgery of Case-Based Proofs''. The way it is written now, I think the reviewer's eyes will glaze over during section 4. Also, there is no conclusion.
 
+
+\section{Data Tables}
+
+\setlength{\extrarowheight}{3pt}
+
+\normalsize
+\onecolumn
+\input{sections/computational_results_a-ab.tex}
+\twocolumn
+
+\normalsize
+\onecolumn
+\input{sections/computational_results_aab.tex}
+\twocolumn
+
+
 \begin{thebibliography}{99}
 \bibitem{adhikari2015} S. D. Adhikari, L. Boza, S. Eliahou, J. M. Marin, M. P. Revuelta, and M. I. Sanz, {\em On the $n$-color Rado Number for the equation $x_1+x_2+\cdots+x_k+c=x_{k+1}$}, Mathematics of Computation, 85 (300) (2015), pp.~2047--2064.
 
@@ -1204,23 +1220,6 @@ Math Zeit, 36 (1933), pp.~242--280.
 
 \bibitem{shallit2021} J. Shallit, {\em Say No to Case Analysis: Automating the Drudgery of Case-Based Proofs}, CIAA 2021, LNCS 12803, pp.~14--24.
 \end{thebibliography}
-
-
-\section*{Appendix 1}
-
-\setlength{\extrarowheight}{3pt}
-
-\normalsize
-\onecolumn
-\input{sections/computational_results_a-ab.tex}
-\twocolumn
-
-\normalsize
-\onecolumn
-\input{sections/computational_results_aab.tex}
-\twocolumn
-
-
 
 \end{document}
 
