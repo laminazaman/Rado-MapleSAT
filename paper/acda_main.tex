@@ -377,6 +377,17 @@ Hence, $R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1.$
 \noindent
 We intend to formulate general properties of $R_3({\cal E}(3, 0; a, b, b))$ for $a\geq b\geq 3$. 
 
+\subsection{Automating case-based analysis:}
+As suggested by Shallit \cite{shallit2021}, rather than relying on a traditional case-by-case analysis, we employ an automated proving approach (using our tool \texttt{AutoCase} \footnote{Link to GitHub Repo}) and do the following:
+\myitemize{11pt}{
+\item We define a Python class \texttt{IntervalChecker} that compares bounds and checks for set-membership both symbolically and numerically. 
+\item A program (the Prover) replaces the colouring theorem. It takes a set of intervals covering a desired range, filtered sets such as conditional sets covering those intervals, and a colouring using the intervals and/or the filtered sets. This program performs the following tasks:  
+	\myitemize{11pt}{
+	\item Generates all feasible cases.
+	\item Verifies the cases while maintaining a log of human-readable arguments that lead to contradictions. If each of the cases leads to a contradiction to the assumption of the theorem, then the theorem is proven.  
+	}
+}
+
 \subsection{Proving lower bounds by construction}
 A general technique to prove a lower bound is to construct a colouring avoiding forbidden patterns. Specifically, to show $R_k({\cal E})\geq n+1$, constructing a $k$-colouring of the
 positive integers $[1,n]$ avoiding any monochromatic solution to the equation ${\cal E}$ would be sufficient. As an example, Lemma \ref{lemma:a11:lb} provides a construction of a lower bound for $R_3({\cal E}(3, 0; a, 1, 1))$.
@@ -409,7 +420,7 @@ $$
 \right.
 $$
  
-Given \( x \in P_i \) and \( y \in P_j \), the core idea of the proof is to demonstrate that \( z = ax + y \), satisfying \( a \cdot \min(P_i) + \min(P_j) \leq z \leq a \cdot \max(P_i) + \max(P_j) \), does not belong to any partition block that is coloured with the same colour. As suggested by Shallit \cite{shallit2021}, rather than relying on a traditional case-by-case analysis, we employ an automated approach using a Python program with the \texttt{SymPy} library. This program \footnote{Link to GitHub Repo} takes the defined intervals, generates the cases, and verifies all possible scenarios.
+Given \( x \in P_i \) and \( y \in P_j \), the core idea of the proof is to demonstrate that \( z = ax + y \), satisfying \( a \cdot \min(P_i) + \min(P_j) \leq z \leq a \cdot \max(P_i) + \max(P_j) \), does not belong to any partition block that is coloured with the same colour. 
 
 \begin{verbatim}
 colour_cases = {
