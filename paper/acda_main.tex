@@ -500,6 +500,7 @@ Proof:
 }
 Theorem proven: True
 \end{verbatim}
+(The complete proof is available under the GitHub repository for AutoCase)
 
 Our prover verifies that \( z \) does not belong to any of the possible intervals in all considered cases. This result contradicts the assumption that there exists a monochromatic solution to the equation \( ax + y = z \). The prover also generates the arguments leading to the contradictions.
 \end{proof}
@@ -638,6 +639,69 @@ See Example \ref{example:abb} for a demonstration of the above arrangement. Now,
 
 By simplifying the equation $ax+by=bz$, we obtain $ax/b + y = z$. Since $gcd(a,b)=1$, the variable $x$ must be a multiple of $b$ for $z$ to be an integer.
 
+\noindent
+The generates colour cases are:
+
+\begin{verbatim}
+Colour Cases:
+{0: [['D2', 'D1', ['D1', 'D2']], 
+				['D2', 'D2', ['D2']]],
+ 1: [['R2', 'R1', ['R1', 'R2', 'R3']],
+     ['R2', 'R2', ['R2', 'R3']],
+     ['R2', 'R3', ['R2', 'R3']],
+     ['R3', 'R1', ['R1', 'R2', 'R3']],
+     ['R3', 'R2', ['R2', 'R3']],
+     ['R3', 'R3', ['R3']]],
+ 2: [['B1', 'B1', ['B1', 'B2']],
+     ['B1', 'B2', ['B1', 'B2']],
+     ['B2', 'B1', ['B1', 'B2']],
+     ['B2', 'B2', ['B2']]]}
+\end{verbatim}
+
+\noindent
+The generated proof looks as follows:
+
+\begin{verbatim}
+Proof:
+{0: [{'c': ['z not in D1: z >= a*b + '
+            'a*(a**2 + a + 1) + 1 >'
+            'a**2*b + a*b = max(D1)',
+            'z not in D2: z >= a*b + '
+            'a*(a**2 + a + 1) + 1 > '
+            'a**3 + a**2 + a*(b + 1) = max(D2)'],
+      'x': {'in': 'D2', 'range': Interval(
+             a**2*b + a*b + 1, 
+             a**3 + a**2 + a*(b + 1))},
+      'y': {'in': 'D1', 'range': Interval(
+             a*b + 1, a**2*b + a*b)},
+      'z': {'<=': a*(a*(a**2 + a + b + 1) + 
+             b**2*(a + 1))/b,
+            '>=': a*b + a*(a**2 + a + 1)+1,
+            'in': {'D1': False,'D2': False}}},
+     {'c': ['z not in D2: z >= 
+            (a + b)*(a**2 + a + 1) > 
+            a**3 + a**2 + a*(b+1) = max(D2)'],
+      'x': {'in': 'D2', 'range': Interval(
+            a**2*b + a*b + 1, 
+            a**3 + a**2 + a*(b+1))},
+      'y': {'in': 'D2', 'range': Interval(
+            a**2*b + a*b + 1, 
+            a**3 + a**2 + a*(b+1))},
+      'z': {'<=': a*(a +  b) * 
+            (a**2 + a + b + 1)/b,
+            '>=': (a + b)*(a**2 + a + 1),
+            'in': {'D2': False}}}],
+1 : [ ... ],
+2 : [ ... ]
+}
+
+Theorem proven: True
+\end{verbatim}
+(The complete proof is available under the GitHub repository for AutoCase)
+\end{proof}
+\end{theorem}
+
+\begin{comment}
 =====CURRENTLY, replacing the rest of the proof.====== 
 
 Suppose there is a solution to $ax+by=bz$ monochromatic in colour $1$.
@@ -689,8 +753,8 @@ Also, since $z\not\equiv{0}\pmod{b}$, we have $z\not\in C_2$. Hence, $\delta(z)\
 \end{itemize}
 Hence, $$R_3({\cal E}(3, 0; a, b, b)) \geq a^3+a^2+(2b+1)a+1$$
 if $a^2+a+b > b^2 + ba$. 
-\end{proof}
-\end{theorem}
+\end{comment}
+
 
 \begin{example}\label{example:abb}
 Here is an example of the colouring used in Theorem \ref{th:lb-abb} to prove that $R_3({\cal E}(3,0;4,3,3))\geq 109$:
