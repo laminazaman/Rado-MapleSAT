@@ -1,4 +1,4 @@
-from sympy import symbols, Eq, simplify, solve, Interval, And, denom
+from sympy import symbols, Eq, simplify, solve, Interval, And, denom, Mod
 
 class IntervalChecker:
     def __init__(self):
@@ -35,7 +35,7 @@ class IntervalChecker:
             if 'divisible_by' not in interval:
                 return True
             else:
-                return (denom(simplify(z / interval['divisible_by'])) == 1)    
+                return (simplify(Mod(z, interval['divisible_by']) == 0))    
 
     def z_not_divisible_by(self, z, interval_name):
         interval = self.intervals[interval_name]
@@ -45,4 +45,4 @@ class IntervalChecker:
             if 'not_divisible_by' not in interval:
                 return True
             else:
-                return (denom(simplify(z / interval['not_divisible_by'])) != 1) 
+                return (simplify(Mod(z, interval['not_divisible_by'])) != 0) 

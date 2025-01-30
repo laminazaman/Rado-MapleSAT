@@ -491,22 +491,6 @@ Our prover verifies that \( z \) does not belong to any of the possible interval
 %\CB{This proof looks very tedious. Can the cases be verified by computer?  Also, how were the sets $P_i$ found?}
 \end{lemma}
 
-\begin{comment}
-Assume that there exists a solution to $ax+y=z$ monochromatic in colour 0. 
-If $x, y\in P_0$, then $a+1 \leq z \leq a^2+a$ which implies $\delta(z)=1$, a contradiction. 
-If $x\in P_0$ and $y\in P_2$, then $a^2+3a+1\leq z\leq 2a^2+3a$ which implies $\delta(z)=2$, a contradiction. 
-If $x\in P_0$ and $y\in P_4$, then $a^3+4a^2+5a+1\leq z\leq a^3+5a^2+5a$ which implies $\delta(z)=1$, a contradiction.
-If $x\in P_0$ and $y\in P_6$, then $z \geq a^3+5a^2+7a+1$ which implies a contradiction.
-If $x,y\in P_2$, then $a^3+3a^2+3a+1 \leq z \leq a^3+4a^2+3a$ which implies $\delta(z)=2$, a contradiction. 
-If $x\in P_2$ and $y\in P_4$, then $z \geq 2a^3+6a^2+5a+1>a^3+5a^2+7a$ which implies a contradiction. Similarly, for the cases $x\in P_2, y\in P_6$;  
-$x, y \in P_4$; $x\in P_4, y\in P_6$; and $x, y\in P_6$; we get contradictions.
-
-Assume that there exists a solution to $ax+y=z$ monochromatic in colour 1. If $x, y\in P_1$, then $a^2+2a+1 \leq z \leq a^3+3a^2+2a$, i. e., $z\in P_2\,\cup\,P_3\,\cup\,P_4$ which implies $\delta(z)\in \set{0,2}$, a contradiction. If $x\in P_1$ and $y\in P_5$, then $z \geq a^3+5a^2+6a+1 > \max(P_5)$ which implies either $z\in P_6$ (that is $\delta(z)= 0$) or $z > a^3+5a^2+7a$, each of which leads to a contradiction.
-If $x, y\in P_5$, then $z > a^3+5a^2+7a$, a contradiction.
-
-Assume that there exists a solution to $ax+y=z$ monochromatic in colour 2. If $x, y\in P_3$, then $z \geq a^3+4a^2+4a+1 > \max(P_3)$ which implies either $z\in P_4\cup P_5\cup P_6$ (that is $\delta(z)\in\set{0,1}$) or $z > a^3+5a^2+7a$, each of which leads to a contradiction. Therefore, $R_3({\cal E}(3, 0; a, 1, 1)) \geq a^3+5a^2+7a+1.$
-\end{comment}
-
 \subsection{A new lower bound for $R_3({\cal E}(3, 0; a, b, b))$}
 
 \begin{fact}\label{obs:t-divides-a}
@@ -1177,7 +1161,7 @@ For better formatting, use align* environments instead of eqnarray.
 In terms of the content, there were no computational details provided. What were the computation times, memory usage, hardware, and SAT solvers, etc.? Similarly, the paper mentions the usage of SymPy but has no details about why, what, or how SymPy was used. Section 4 is filled with long and technical case-based arguments which look difficult to verify for correctness and for which it looks very easy to make a mistake (and how were the proofs produced in the first place)? Cite and read Shallit's paper ``Say No to Case Analysis: Automating the Drudgery of Case-Based Proofs''. The way it is written now, I think the reviewer's eyes will glaze over during section 4. Also, there is no conclusion.
 
 
-\section{Data Table}
+\section{Data Tables}
 
 \setlength{\extrarowheight}{3pt}
 
@@ -1230,6 +1214,25 @@ Math Zeit, 36 (1933), pp.~242--280.
 
 \bibitem{shallit2021} J. Shallit, {\em Say No to Case Analysis: Automating the Drudgery of Case-Based Proofs}, CIAA 2021, LNCS 12803, pp.~14--24.
 \end{thebibliography}
+
+\begin{comment}
+\begin{proof}[Traditional proof of Lemma \ref{lemma:a11:lb}]
+Assume that there exists a solution to $ax+y=z$ monochromatic in colour 0. 
+If $x, y\in P_0$, then $a+1 \leq z \leq a^2+a$ which implies $\delta(z)=1$, a contradiction. 
+If $x\in P_0$ and $y\in P_2$, then $a^2+3a+1\leq z\leq 2a^2+3a$ which implies $\delta(z)=2$, a contradiction. 
+If $x\in P_0$ and $y\in P_4$, then $a^3+4a^2+5a+1\leq z\leq a^3+5a^2+5a$ which implies $\delta(z)=1$, a contradiction.
+If $x\in P_0$ and $y\in P_6$, then $z \geq a^3+5a^2+7a+1$ which implies a contradiction.
+If $x,y\in P_2$, then $a^3+3a^2+3a+1 \leq z \leq a^3+4a^2+3a$ which implies $\delta(z)=2$, a contradiction. 
+If $x\in P_2$ and $y\in P_4$, then $z \geq 2a^3+6a^2+5a+1>a^3+5a^2+7a$ which implies a contradiction. Similarly, for the cases $x\in P_2, y\in P_6$;  
+$x, y \in P_4$; $x\in P_4, y\in P_6$; and $x, y\in P_6$; we get contradictions.
+
+Assume that there exists a solution to $ax+y=z$ monochromatic in colour 1. If $x, y\in P_1$, then $a^2+2a+1 \leq z \leq a^3+3a^2+2a$, i. e., $z\in P_2\,\cup\,P_3\,\cup\,P_4$ which implies $\delta(z)\in \set{0,2}$, a contradiction. If $x\in P_1$ and $y\in P_5$, then $z \geq a^3+5a^2+6a+1 > \max(P_5)$ which implies either $z\in P_6$ (that is $\delta(z)= 0$) or $z > a^3+5a^2+7a$, each of which leads to a contradiction.
+If $x, y\in P_5$, then $z > a^3+5a^2+7a$, a contradiction.
+
+Assume that there exists a solution to $ax+y=z$ monochromatic in colour 2. If $x, y\in P_3$, then $z \geq a^3+4a^2+4a+1 > \max(P_3)$ which implies either $z\in P_4\cup P_5\cup P_6$ (that is $\delta(z)\in\set{0,1}$) or $z > a^3+5a^2+7a$, each of which leads to a contradiction. Therefore, $R_3({\cal E}(3, 0; a, 1, 1)) \geq a^3+5a^2+7a+1.$
+\end{proof}
+\end{comment}
+
 \end{multicols}
 \end{document}
 
