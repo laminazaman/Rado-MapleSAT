@@ -321,7 +321,11 @@ $R_k({\cal E})>n$ and unsatisfiable if $R_k({\cal E})\leq n$.
 $$(\bar{v}_{i,x_1} \vee \bar{v}_{i,x_2} \vee \cdots \vee \bar{v}_{i,x_m})$$ ensures that
 the solution $(x_1,x_2,\ldots,x_m)$ is avoided in colour class $i$.
 
-		\item {\em Permutation symmetry of colours is broken:} The unit clause $$(v_{0,1})$$ ensures that the permutation symmetry of the colours is broken. \CB{This only breaks the symmetry of a single colour.} The clause $$(v_{0,2}\vee v_{1,2})$$ further reduces the search space and breaks the positional symmetry of the integers.  \CB{Give reason.  Also, there are more symmetries than this, at least for general $k$.}
+		\item {\em Permutation symmetry of colours is broken:} For $1\leq j\leq k$,
+the clauses $$(v_{0,j} \vee v_{1, j} \vee \cdots \vee v_{j-1,j})$$ break the colour permutation symmetry by enforcing a strict order for all $k$ colours as they first appear. Note that the last clause with $j=k$ is a duplicate as it has already been included to ensure
+at least one colour is assigned to integer $j$.
+
+%The unit clause $$(v_{0,1})$$ ensures that the permutation symmetry of the colours is broken. \CB{This only breaks the symmetry of a single colour.} The clause $$(v_{0,2}\vee v_{1,2})$$ further reduces the search space and breaks the positional symmetry of the integers.  \CB{Give reason.  Also, there are more symmetries than this, at least for general $k$.}
 	}
 }
 
