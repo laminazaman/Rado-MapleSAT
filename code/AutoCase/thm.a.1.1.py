@@ -60,13 +60,34 @@ for colour_case in colour_cases:
                 '>=': z_lower,
                 '<=': z_upper,
                 'in': dict()
-                }
+                },
+            'c' : []
         }
 
         for case2 in case[2]:
-            check_lower = ic.check_in_interval(simplify(z_lower), case2, {a: 1})
-            check_upper = ic.check_in_interval(simplify(z_upper), case2, {a: 1})
-            subcase['z']['in'][case2] = (check_lower or check_upper) # ic.check_in_interval(simplify(z_lower), case2, a, 1)
+            interval = ic.intervals[case2]
+
+            solution_exists = True
+            ######################################################
+            z_LB_beyond_interval = ic.z_LB_beyond_interval(z_lower, case2, {a:1})
+            if z_LB_beyond_interval == True:
+                end = interval.end if isinstance(interval, Interval) else interval['end']
+                argument = f"z not in {case2}: z >= {z_lower} > {end} = max({case2})"
+                subcase['c'].append(argument)
+
+            solution_exists = solution_exists & (not z_LB_beyond_interval)
+
+            ######################################################
+            z_UB_before_interval = ic.z_UB_before_interval(z_upper, case2, {a:1})
+            if z_UB_before_interval == True:
+                start = interval.start if isinstance(interval, Interval) else interval['start']
+                argument = f"z not in {case2}: z <= {z_upper} < {start} = min({case2})"
+                subcase['c'].append(argument)
+
+            solution_exists = solution_exists & (not z_UB_before_interval)
+
+
+            subcase['z']['in'][case2] = solution_exists 
             if subcase['z']['in'][case2] == True:
                 output_verified = False
         output[colour_case].append(subcase)
