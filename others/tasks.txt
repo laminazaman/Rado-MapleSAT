@@ -4,10 +4,7 @@ Table 4.11
 - Bold
 
 Draft Implementation
-- Cadical, Kissat
 - Algorithms (2)
-- DIMACS
-- Numerical Methods
 
 Data Table(s)
 - Number of Variables
