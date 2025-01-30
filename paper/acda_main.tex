@@ -448,26 +448,36 @@ The generated colour-cases are:
 In each of the above cases, $x$ belongs to the first interval, $y$ belongs to the second interval, and $z$ will be tested for belonging to any of the intervals given in the third item which is a list. Our prover outputs a dictionary as follows:
 
 \begin{verbatim}
-{0: [{'x': {'in': 'P0', 'range': [1, a]},
+Proof:
+{0: [{'c': ['z not in P0: z >= a + 1 > 
+                                a = max(P0)',
+            'z not in P2: z <= a*(a + 1) 
+                 < a**2 + 2*a + 1 = min(P2)',
+            'z not in P4: z <= a*(a + 1) 
+        < a**3 + 4*a**2 + 4*a + 1 = min(P4)',
+            'z not in P6: z <= a*(a + 1) 
+        < a**3 + 5*a**2 + 6*a + 1 = min(P6)'],
+      'x': {'in': 'P0', 'range': [1, a]},
       'y': {'in': 'P0', 'range': [1, a]},
       'z': {'<=': a*(a + 1),
             '>=': a + 1,
             'in': {'P0': False, 'P2': False, 
-		'P4': False, 'P6': False}}},
-     {'x': {'in': 'P0', 'range': [1, a]},
+                   'P4': False, 'P6': False}}},
+     {'c': ['z not in P0: z >= a**2 + 3*a + 1 
+                         > a = max(P0)',
+            'z not in P2: z >= a**2 + 3*a + 1 
+                  > a**2 + 3*a = max(P2)',
+            'z not in P4: z <= a*(2*a + 3) 
+          < a**3 + 4*a**2 + 4*a + 1 = min(P4)',
+            'z not in P6: z <= a*(2*a + 3) 
+          < a**3 + 5*a**2 + 6*a + 1 = min(P6)'],
+      'x': {'in': 'P0', 'range': [1, a]},
       'y': {'in': 'P2', 'range': 
-		[a**2 + 2*a + 1, a**2 + 3*a]},
+                  [a**2 + 2*a + 1, a**2 + 3*a]},
       'z': {'<=': a*(2*a + 3),
             '>=': a**2 + 3*a + 1,
-            'in': {'P2': False, 'P4': False, 
-		'P6': False}}},
-     {'x': {'in': 'P0', 'range': [1, a]},
-      'y': {'in': 'P4',
-            'range': [a**3 + 4*a**2 + 4*a + 1, 
-			a**3 + 4*a**2 + 5*a]},
-      'z': {'<=': a*(a**2 + 5*a + 5),
-            '>=': a**3 + 4*a**2 + 5*a + 1,
-            'in': {'P4': False, 'P6': False}}},
+            'in': {'P0': False, 'P2': False, 
+                   'P4': False, 'P6': False}}},
 ...
 ],
 1: [ ... ],
@@ -476,7 +486,7 @@ In each of the above cases, $x$ belongs to the first interval, $y$ belongs to th
 Theorem proven: True
 \end{verbatim}
 
-Our prover verifies that \( z \) does not belong to any of the possible intervals in all considered cases. This result contradicts the assumption that there exists a monochromatic solution to the equation \( ax + y = z \).
+Our prover verifies that \( z \) does not belong to any of the possible intervals in all considered cases. This result contradicts the assumption that there exists a monochromatic solution to the equation \( ax + y = z \). The prover also generates the arguments leading to the contradictions.
 \end{proof}
 %\CB{This proof looks very tedious. Can the cases be verified by computer?  Also, how were the sets $P_i$ found?}
 \end{lemma}
