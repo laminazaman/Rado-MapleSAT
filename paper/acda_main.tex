@@ -914,6 +914,13 @@ P_{r}(a) &=& \bigcup_{i=1}^{a^2}P_r(a,i) \\
 P_{\ell}(a, i) &=& \set{x \in A(a, i) : x\not\equiv{0}\pmod{a}} \\
 P_{\ell}(a) &=& \bigcup_{i=1}^{a^2}P_{\ell}(a,i) \\
 \end{eqnarray*}
+
+\[
+B_{\ell}(a) = TBD
+\]
+
+=== Replace the following 3 with 1 simpler set
+
 \[
 B_0(a) = \left\{
 \begin{array}{l}
@@ -956,6 +963,7 @@ Suppose $x,y,z \in X$ such that $ax+ay=(a+1)z$. Since $X \subset P_{\ell}(a)$, w
 \end{proof}
 \end{lemma}
 
+\begin{comment}
 \begin{lemma}
 Given an odd positive integers $a\geq 5$, the set $B_{\ell}(a,1)$ is a partition of 
 $P_{\ell}(a,1)$ over the sets $B_0(a)$, $B_1(a)$, and $B_2(a)$.
@@ -972,6 +980,7 @@ By their definition, the subsets $B_0(a)$, $B_1(a)$, and $B_2(a)$ are mutually d
 and $B_{\ell}(a,1)\subset P_{\ell}(a,1)$ with range ${a(a-3)\over 2}+1 \leq B_{\ell}(a,1)\leq a^2+a-1$ is a partition of $P_{\ell}(a,1)$ over these sets. 
 \end{proof}
 \end{lemma}
+\end{comment}
 
 Then consider the integers in $P_r(a)$ that are multiples of $a^2$: 
 \begin{eqnarray*}
@@ -1064,140 +1073,26 @@ Therefore,  the set $A^{r}_2(a)$ contains no solution to ${\cal E}(3,0; a,a,a+1)
 For a prime $a\geq 7$, the set $A^{r}_2(a)\cup A^{\ell}_2(a)$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
 \begin{proof}
 Lemma \ref{lem:A_1.or.A_2} verifies the case $x,y,z \in A^{\ell}_2(a)$ and Lemma
-\ref{lem:Ar2} verifies the case $x,y,z\in A^r_2(a)$. As a general setup, for a variable  
-$u\in A^{\ell}_2(a)$, we may let $u=ma(a+1)+r$ with $0\leq m<a^2$ and $1\leq r < a(a+1)$; and for a variable $v \in A^r_2(a)$, we may let $v=ka^2$. For the remaining $6$ cases with variables $x,y,z$, we verified the integrality of some $k$ corresponding to a variable in $A^r_2(a)$ using SymPy. 
+\ref{lem:Ar2} verifies the case $x,y,z\in A^r_2(a)$. For the remaining $6$ cases with variables $x,y,z$, are easy to verify by verifying the integrality of some $k$ corresponding to a variable in $A^r_2(a)$. As a general setup, for a variable  
+$u\in A^{\ell}_2(a)$, we may let $u=ma(a+1)+r$ with $0\leq m<a^2$ and $1\leq r < a(a+1)$; and for a variable $v \in A^r_2(a)$, we may let $v=ka^2$. 
 \myitemize{11pt}{
-\item 
-\begin{tabular}{|l|p{3.6cm}|}
-\hline
-\begin{tabular}{p{3.25cm}}
-$x = m_1 a (a + 1) + r_1$ \\ 
-$y = m_2 a (a + 1) + r_2$ \\ 
-$z = k_3 a^2$ \\ 
-$\text{Solve for: } k_3$\\
-$\text{Divisor: } a (a+1)$ \\ 
-$\text{Quotient: } m_1 + m_2$ \\ 
-$\text{Remainder: } r_1 + r_2$
-\end{tabular}
-&
-\begin{tabular}{p{3.35cm}}
-By definition $r_1+r_2>0$. Hence $k_3\not\in{\mathbb Z}$, a contradiction.
-If $r_1+r_2=a(a+1)$, then by construction of $P_{\ell}(a,1)$, one of the integers $x$ and $y$ is not coloured in colour $2$ (blue), a contradiction. 
-\end{tabular}
-\\
-\hline
-\end{tabular}
+\item \textbf{Case $x,y\in A^{\ell}_2(a); z\in A^{r}_2(a)$}: Substituting $x = m_1 a (a + 1) + r_1$, $y = m_2 a (a + 1) + r_2$, $z = k_3 a^2$ in $ax+ay=(a+1)z$, we get $$k_3 = (m_1+m_2)+{r_1+r_2\over a(a+1)}.$$ If $r_1+r_2=a(a+1)$, then by construction of $P_{\ell}(a,1)$, one of the integers $x$ and $y$ is not coloured in colour $2$ (blue), a contradiction. 
 
+\item \textbf{Case $x,y\in A^{r}_2(a); z\in A^{\ell}_2(a)$}: Substituting $x = k_1 a^2$, $y = k_2 a^2$, and $z = m_3 a (a + 1) + r_3$  in $ax+ay=(a+1)z$, we get $$k_1+k_2 = m_3+{2a^2m_3+am_3+ar_3+r_3\over a^3}.$$ The term $2a^2m_3 + am_3 + ar_3 + r_3 > 0$ since $0\leq m_3<a^2$ and $1\leq r_3<a(a+1)$; but clearly is not divisible by $a^3$, a contradiction to the integrality of $k_1+k_2$.
 
-\item 
-\begin{tabular}{|l|p{3.75cm}|}
-\hline
-\begin{tabular}{p{3.25cm}}
-$x = k_1a^2$ \\
-$y = k_2a^2$ \\
-$z = m_3a(a + 1) + r_3$ \\
-$\text{Solve for: } k_1+k_2$ \\
-$\text{Divisor: } a^3$ \\
-$\text{Quotient: } m_3$\\
-$\text{Remainder: } 2a^2m_3 + am_3 + ar_3 + r_3$ \\
-\end{tabular}
-&
-\begin{tabular}{p{3.5cm}}
-The remainder $2a^2m_3 + am_3 + ar_3 + r_3>0$ since $0\leq m_3<a^2$ and $1\leq r_3<a(a+1)$. If $m_3\not\in\set{0,a}$, then clearly, the remainder is not divisible by $a^3$.
-If $m_3\in\set{0,a}$, then $am_3 + ar_3 + r_3$ is not divisible by $a^3$.
-\end{tabular}
-\\
-\hline
-\end{tabular}
+\item \textbf{Case $y,z\in A^{r}_2(a); x\in A^{\ell}_2(a)$}: Substituting $x = m_1 a (a + 1) + r_1$, $y = k_2 a^2$, and $z = k_3 a^2$ in $ax+ay=(a+1)z$, we get $$k_3=m_1+{r_1\over a(a+1)}+{ak_2 \over a+1},$$ resulting $k_3\not\in\Z$, a contradiction.
 
+\item \textbf{Case $x,z\in A^{r}_2(a); y\in A^{\ell}_2(a)$}: Similar reasoning as above.
 
-\item 
-\begin{tabular}{|l|p{3.75cm}|}
-\hline
-\begin{tabular}{p{3.25cm}}
-$x = m_1a(a + 1) + r_1$ \\
-$y = k_2a^2$ \\
-$z = k_3a^2$ \\
-$\text{Solve for: } k_3$ \\
-$\text{Divisor: } a(a + 1)$ \\
-$\text{Quotient: } k_2 + m_1$\\
-$\text{Remainder: } -ak_2 + r_1$ \\
-\end{tabular}
-&
-\begin{tabular}{p{3.5cm}}
-Suppose $r_1-ak_2=0$, then $r_1=ak_2$ which is not possible since $r_1\in P_{\ell}(a,1)$
-and $a$ does not devide $r_1$. Hence, $k_3\not\in {\mathbb Z}$, a contradiction. 
-\end{tabular}
-\\
-\hline
-\end{tabular}
+\item \textbf{Case $x,z\in A^{\ell}_2(a); y\in A^{r}_2(a)$}: Substituting $x = m_1 a (a + 1) + r_1$, $y = k_2 a^2$, and $z = m_3 a(a+1)+r_3$ in $ax+ay=(a+1)z$, we get 
+$$k_2=(m_3-m_1)+{2m_3-m_1\over a}+{m_3+r_3-r_1\over a^2}+{r_3\over a^3},$$
+resulting $k_2\not\in \Z$, a contradiction.
 
-\item 
-\begin{tabular}{|l|p{3.75cm}|}
-\hline
-\begin{tabular}{p{3.25cm}}
-$x = k_1a^2$ \\
-$y = m_2a(a + 1) + r_2$ \\
-$z = k_3a^2$ \\
-$\text{Solve for: } k_3$ \\
-$\text{Divisor: } a(a + 1)$ \\
-$\text{Quotient: } k_1 + m_2$\\
-$\text{Remainder: } -ak_1 + r_2$ \\
-\end{tabular}
-&
-\begin{tabular}{p{3.5cm}}
-Similar reasoning as above.
-%Suppose $r_2-ak_1=0$, then $r_2=ak_1$ which is not possible since $r_2\in P_{\ell}(a,1)$ and $a$ does not devide $r_2$. Hence, $k_3\not\in {\mathbb Z}$, a contradiction. 
-\end{tabular}
-\\
-\hline
-\end{tabular}
-
-\item 
-\begin{tabular}{|l|p{3.75cm}|}
-\hline
-\begin{tabular}{p{3.25cm}}
-$x = m_1a(a + 1) + r_1$ \\
-$y = k_2a^2$ \\
-$z = m_3a(a + 1) + r_3$ \\
-$\text{Solve for: } k_2$ \\
-$\text{Divisor: } a^3$ \\
-$\text{Quotient: } - m_1 + m_3$\\
-$\text{Remainder: } -a^2m_1 + 2a^2m_3 + am_3 - ar_1 + ar_3 + r_3$ \\
-\end{tabular}
-&
-\begin{tabular}{p{3.5cm}}
-If $m_3=0$, then $a^3$ does not divide $- ar_1 + ar_3 + r_3$.
-If $m_3=a$, then $a^3$ does not divide $am_3- ar_1 + ar_3 + r_3$.
-If $m_3\not\in{0,a}$, then the remainder is not divisible by $a^3$.
-Also, the remainder is not zero.
-\end{tabular}
-\\
-\hline
-\end{tabular}
-
-\item 
-\begin{tabular}{|l|p{3.75cm}|}
-\hline
-\begin{tabular}{p{3.25cm}}
-$x = k_1a^2$ \\
-$y = m_2a(a + 1) + r_2$ \\
-$z = m_3a(a + 1) + r_3$ \\
-$\text{Solve for: } k_1$ \\
-$\text{Divisor: } a^3$ \\
-$\text{Quotient: } - m_2 + m_3$\\
-$\text{Remainder: } -a^2m_2 + 2a^2m_3 + am_3 - ar_2 + ar_3 + r_3$ \\
-\end{tabular}
-&
-\begin{tabular}{p{3.5cm}}
-Similar reasoning as above.
-\end{tabular}
-\\
-\hline
-\end{tabular}
+\item \textbf{Case $y,z\in A^{\ell}_2(a); x\in A^{r}_2(a)$}: Similar reasoning as above.
 }
-\CB{The formatting of this (bullet points followed by two boxes) is strange. But moreover, there is no explanation
-of what the boxes contain or why each line has two boxes side by side.}
+
+ 
+%\CB{The formatting of this (bullet points followed by two boxes) is strange. But moreover, there is no explanation of what the boxes contain or why each line has two boxes side by side.}
 
 Hence, the set $A^{r}_2(a)\cup A^{\ell}_2(a)$ contains no solution to ${\cal E}(3,0; a,a,a+1)$\end{proof}
 \end{lemma}
