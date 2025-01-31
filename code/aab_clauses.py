@@ -3,6 +3,7 @@
 from pysat.solvers import Solver, Cadical153
 import math
 import sys
+import time
 
 k = 3 # number of colours
 n = 1 # counter
@@ -81,7 +82,7 @@ def solve_equation(n):
 def write_clause(clause, file):
     file.write(" ".join(map(str, clause)) + " 0\n")
 
-cnf_file = open(f"clauses_{a}.{b}.{c}.cnf", "w")
+cnf_file = open(f"clauses_{result}_{a}.{b}.{c}.cnf", "w")
 
 with Cadical153(use_timer = True) as s:
 
@@ -99,6 +100,9 @@ with Cadical153(use_timer = True) as s:
     cnf_file.write("p cnf %d %d\n" % (result * 3, clause_count))
 
     n = 1
+
+    # start timer
+    start_time = time.time()
 
     while True:
 
@@ -127,6 +131,9 @@ with Cadical153(use_timer = True) as s:
         for i in range(1, k + 1):
             write_clause(optional_clause(i, n), cnf_file)
 
+        # end timer
+        end_time = time.time()
+
         # print results
         if n == result:
             print("%d %d %d %d" % (a, b, c, n))
@@ -137,3 +144,7 @@ with Cadical153(use_timer = True) as s:
         n += 1
 
 cnf_file.close()
+
+time_file = open(f"time_{result}_{a}.{b}.{c}.txt", "w")
+time_file.write("%.2f\n" % (end_time - start_time))
+time_file.close()

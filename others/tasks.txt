@@ -1,13 +1,14 @@
 To-Do:
 
+Draft
+
 Table 4.11
 - Bold
+- ?
 
-Draft Implementation
-- Algorithms (2)
-
-Data Table(s)
+Data Table
 - Number of Variables
 - Number of Clauses
-- Runtime (s)
+- Generation Time (s)
+- Solve Time (s)
 - Memory Allocation

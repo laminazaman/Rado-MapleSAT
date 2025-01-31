@@ -1,0 +1,120 @@
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2024 A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt
+c 
+c Version 2.1.0
+c Apple clang version 13.1.6 (clang-1316.0.21.2.5) -Wall -Wextra -O3 -DNDEBUG -std=c++11
+c Fri Nov 1 09:21:19 EDT 2024 Darwin Laminas-MacBook-Air-2.local 21.6.0 arm64
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from 'clauses_11.8.8.cnf'
+c opening file to read 'clauses_11.8.8.cnf'
+c found 'p cnf 4752 346106' header
+c parsed 346106 clauses in 0.06 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c all options are set to their default value
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds  reductions  redundant  irredundant
+c         MB    restarts       trail      variables
+c          level   conflicts       glue        remaining
+c 
+c *  0.06  0  0 0   0    0    0  0% 0 345816 4749 100%
+c {  0.07  0  0 0   0    0    0  0% 0 345816 4749 100%
+c -  0.08  0 110 1   1  301  275 12% 7 345815 4749 100%
+c }  0.09  0 41 1   1 1000  906  6% 5 345815 4749 100%
+c [  0.09  0  0 1   1 1000  906  0% 0 345815 4749 100%
+c O  0.09  0 18 1   1 1003  909  5% 4 345815 4749 100%
+c -  0.13  0 10 2   1 1224  989  4% 6 345815 4749 100%
+c -  0.16  0 10 3   2 2608 1954  6% 6 345815 4749 100%
+c ]  0.17  0 10 3   2 3000 2267  6% 6 345815 4749 100%
+c {  0.17  0 41 3   2 3000 2267  6% 5 345815 4749 100%
+c F  0.17  0 41 3   2 3004 2271  6% 5 345815 4749 100%
+c -  0.21  0 22 4 214 4458 2700  5% 6 345815 4749 100%
+c d  0.22  0 19 4 214 5003 3090  5% 6 345812 4748 100%
+c 2  0.25  0 19 4 214 5003 3090  5% 6 345812 4747 100%
+c i  0.28  0 17 4 214 5630 3390  5% 5 345812 4746 100%
+c #  0.28  0 16 4 235 6005 3685  5% 5 345812 4746 100%
+c -  0.31  0 15 5 347 6766 2708  5% 5 344379 4746 100%
+c }  0.31  0 15 5 347 7000 2838  5% 5 344379 4746 100%
+c [  0.31  0 10 5 347 7000 2838  6% 6 344379 4746 100%
+c i  0.31  0  9 5 348 7526 3183  5% 5 344379 4745 100%
+c 
+c  seconds  reductions  redundant  irredundant
+c         MB    restarts       trail      variables
+c          level   conflicts       glue        remaining
+c 
+c -  0.35  0  8 6 349 9534 3152  4% 5 342853 4745 100%
+c i  0.35  0  8 6 349 9687 3218  4% 5 342853 4741 100%
+c I  0.36  0  8 6 349 10006 3489  4% 5 342853 4741 100%
+c i  0.36  0  8 6 350 10375 3723  4% 5 342853 4738 100%
+c i  0.37  0  8 6 350 10565 3848  4% 5 342853 4723 99%
+c i  0.37  0  8 6 350 10588 3860  4% 5 342853 4722 99%
+c i  0.37  0  8 6 350 10600 3864  4% 5 342853 4721 99%
+c i  0.37  0  8 6 350 10607 3868  4% 5 342853 4717 99%
+c ]  0.37  0  8 6 350 10612 3869  4% 5 342853 4667 98%
+c 0  0.37  0  8 6 350 10612 3869  4% 5 342853 4667 98%
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s UNSATISFIABLE
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c         0.26   84.74% search
+c         0.14   44.84% stable
+c         0.12   39.10% unstable
+c         0.06   20.82% parse
+c         0.05   15.24% simplify
+c         0.02    5.01% ternary
+c         0.01    3.08% probe
+c         0.00    0.78% lucky
+c   =================================
+c         0.30   82.65% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c chronological:              1865        17.57 %  of conflicts
+c conflicts:                 10612     34977.62    per second
+c decisions:                 15297     50419.59    per second
+c fixed:                        84         1.77 %  of all variables
+c learned:                   10368        97.70 %  per conflict
+c learned_lits:             124805       100.00 %  learned literals
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                  22048        17.67 %  learned literals
+c minishrunken:              12366         9.91 %  learned literals
+c otfs:                         35         0.33 %  of conflict
+c propagations:             968835         3.19 M  per second
+c reduced:                    3228        30.42 %  per conflict
+c rephased:                      4      2653.00    interval
+c restarts:                    350        30.32    interval
+c stabilizing:                   2        52.86 %  of conflicts
+c substituted:                   1         0.02 %  of all variables
+c subsumed:                   2178         0.61 %  of all clauses
+c strengthened:                 33         0.01 %  of all clauses
+c weakened:                      2         2.00    average size
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:         0.37    seconds
+c total real time since initialization:            0.37    seconds
+c maximum resident set size of process:       103664.00    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 20
