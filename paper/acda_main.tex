@@ -382,16 +382,17 @@ Hence, $R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1.$
 We intend to formulate general properties of $R_3({\cal E}(3, 0; a, b, b))$ for $a\geq b\geq 3$. 
 
 \subsection{Automating case-based analysis:}
-As suggested by Shallit \cite{shallit2021}, rather than relying on a traditional case-by-case analysis, we employ an automated proving approach (using our tool \texttt{AutoCase} \footnote{Link to GitHub Repo}) and do the following:
+As suggested by Shallit \cite{shallit2021}, rather than relying on a traditional case-by-case analysis, we employ an automated proving approach (using our tool \texttt{AutoCase} \footnote{Link to GitHub Repo}) as follows:
 \myitemize{11pt}{
 \item We define a Python class \texttt{IntervalChecker} that compares bounds and checks for set-membership both symbolically and numerically. 
 \item A program (the Prover) replaces the colouring theorem. It takes a set of intervals covering a desired range, filtered sets such as conditional sets covering those intervals, and a colouring using the intervals and/or the filtered sets. This program performs the following tasks:  
 	\myitemize{11pt}{
 	\item Generates all feasible cases.
-	\item Verifies the cases while maintaining a log of human-readable arguments that lead to contradictions. If each of the cases leads to a contradiction to the assumption of the theorem, then the theorem is proven.  
+	\item Generates the cases while maintaining a log of human-readable arguments that lead to contradictions. If each of the cases leads to a contradiction to the assumption of the theorem, then the theorem is proven. 
 	}
+The Prover replaces the case analysis when there are many cases and the analysis process is mechanical. Note that the generated arguments require verification for a proven theorem.
 }
-
+ 
 \subsection{Proving lower bounds by construction}
 A general technique to prove a lower bound is to construct a colouring avoiding forbidden patterns. Specifically, to show $R_k({\cal E})\geq n+1$, constructing a $k$-colouring of the
 positive integers $[1,n]$ avoiding any monochromatic solution to the equation ${\cal E}$ would be sufficient. As an example, Lemma \ref{lemma:a11:lb} provides a construction of a lower bound for $R_3({\cal E}(3, 0; a, 1, 1))$.
@@ -1117,6 +1118,15 @@ In terms of the content, there were no computational details provided. What were
 \input{sections/computational_results_aab.tex}
 \begin{multicols}{2}
 
+\section*{Conclusion}
+
+In this work, we explored the computation of 3-color Rado numbers for specific linear equations and established several new results. Our computational approach, utilizing SAT solvers, enabled us to extend the known values of \( R_3({\cal E}(3,0;a,b,b)) \) and \( R_3({\cal E}(3,0;a,a,b)) \), discovering previously unknown Rado numbers and formulating conjectures based on observed patterns. 
+
+Through case analysis, automated reasoning, and symbolic computation, we proved general lower bounds, including \( R_3({\cal E}(3,0;a,b,b)) \geq a^3 + a^2 + (2b+1)a + 1 \) and \( R_3({\cal E}(3,0;a,a,a+1)) \geq a^3(a+1) \) for prime \( a \). Our results suggest a structured behavior of Rado numbers for these equations, providing insights into their growth and dependency on the coefficients.
+
+Future work involves extending these results to larger values, refining our conjectures, and leveraging more advanced combinatorial optimization techniques to prove exact values. Additionally, the automation of case-based proofs may further be enhanced for the verification of complex mathematical statements in Ramsey theory and combinatorics.
+
+
 \begin{thebibliography}{99}
 \bibitem{adhikari2015} S. D. Adhikari, L. Boza, S. Eliahou, J. M. Marin, M. P. Revuelta, and M. I. Sanz, {\em On the $n$-color Rado Number for the equation $x_1+x_2+\cdots+x_k+c=x_{k+1}$}, Mathematics of Computation, 85 (300) (2015), pp.~2047--2064.
 
@@ -1174,7 +1184,6 @@ If $x, y\in P_5$, then $z > a^3+5a^2+7a$, a contradiction.
 Assume that there exists a solution to $ax+y=z$ monochromatic in colour 2. If $x, y\in P_3$, then $z \geq a^3+4a^2+4a+1 > \max(P_3)$ which implies either $z\in P_4\cup P_5\cup P_6$ (that is $\delta(z)\in\set{0,1}$) or $z > a^3+5a^2+7a$, each of which leads to a contradiction. Therefore, $R_3({\cal E}(3, 0; a, 1, 1)) \geq a^3+5a^2+7a+1.$
 \end{proof}
 \end{comment}
-
 \end{multicols}
 \end{document}
 
