@@ -891,7 +891,7 @@ For odd positive integers $a\geq 5$, there exists a certificate (computed using 
 \end{tabular}
 \end{tabular}
 \end{center}
-For each of these Rado numbers, these patterns can be repeated by exactly copying the colours in the subsequent blocks of integers. We may carefully choose colours to avoid monochromatic solutions for the integers marked by '?'.   
+For each of these Rado numbers, these patterns can be repeated by exactly copying the colours in the subsequent blocks of integers. We may carefully choose colours to avoid monochromatic solutions for the integers marked by `?'.   
 \end{observation}
 
 \begin{theorem}\label{th:lb-aaap1}
@@ -910,48 +910,19 @@ A(a,1) &=& \set{x: 1 \leq x \leq f(a,i)}\\
 A(a,a^2) &=& \set{x: f(a,i-1) \leq x \leq f(a,i)-1}\\
 A(a,i) &=& \set{x: f(a,i-1) \leq x \leq f(a,i)} \\
 P_{r}(a, i) &=& \set{x \in A(a, i): x\equiv{0}\pmod{a}} \\
-P_{r}(a) &=& \bigcup_{i=1}^{a^2}P_r(a,i) \\
 P_{\ell}(a, i) &=& \set{x \in A(a, i) : x\not\equiv{0}\pmod{a}} \\
 P_{\ell}(a) &=& \bigcup_{i=1}^{a^2}P_{\ell}(a,i) \\
-\end{eqnarray*}
-
-\[
-B_{\ell}(a) = TBD
-\]
-
-=== Replace the following 3 with 1 simpler set
-
-\[
-B_0(a) = \left\{
-\begin{array}{l}
- x \in P_{\ell}(a,1): \\
- x = \frac{a(a-3)}{2} + ar + c + 1, \\
- 0 \leq r \leq 1, \; 0 \leq c \leq \frac{a-5}{2} \\
-\end{array}
-\right\}
-\]
-\[
-B_1(a) = \left\{
-\begin{array}{l}
- x \in P_{\ell}(a,1): \\
- x={a(a+1)\over 2}+ar+c+1, \\
- 0 \leq r, c \leq \frac{a-1}{2} \\
-\end{array}
-\right\}
-\]
-\[
-B_2(a) = \left\{
-\begin{array}{l}
- x\in P_{\ell}(a,1): \\ 
- x={a^2+6a+1\over 2}+ar+c+1, \\
- 0 \leq r, c \leq \frac{a-5}{2} \\
-\end{array}
-\right\}
-\]
-
-\begin{eqnarray*}
-B_{\ell}(a,1) &=& B_0 \cup B_1 \cup B_2 \\
-R_{\ell}(a,1) &=& P_{\ell}(a, 1) \setminus B_{\ell}(a,1) \\
+P_{r}(a) &=& \bigcup_{i=1}^{a^2}P_r(a,i) \\
+B_{\ell}(a,1) &=& \set{x \in P_{\ell}(a,1) : \begin{array}{l}
+					x = a(i-1)+j,  \\ 
+					j\leq 2\left\lfloor{i-1\over 2}\right\rfloor
+					\end{array}
+			}\\
+R_{\ell}(a,1) &=& \set{x \in P_{\ell}(a,1) : \begin{array}{l}
+					x = a(i-1)+j,  \\ 
+					j > 2\left\lfloor{i-1\over 2}\right\rfloor
+					\end{array}
+			}
 \end{eqnarray*}
 
 Note that the structure of $P_{\ell}(a)$ appears to be consistent for all odd $a\geq 5$ that we have computed. But we have found consistent certificates for both $P_{\ell}(a)$ and $P_r(a)$ for the prime values of $a\geq 7$. 
@@ -1070,13 +1041,13 @@ Therefore,  the set $A^{r}_2(a)$ contains no solution to ${\cal E}(3,0; a,a,a+1)
 
 
 \begin{lemma}\label{lem:A2-mixed}
-For a prime $a\geq 7$, the set $A^{r}_2(a)\cup A^{\ell}_2(a)$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
+For a prime $a\geq 7$, the sets $A^{r}_2(a)\cup A^{\ell}_2(a)$ or $A^{r}_1(a)\cup A^{\ell}_1(a)$ contain no solution to ${\cal E}(3,0; a,a,a+1)$.
 \begin{proof}
 Lemma \ref{lem:A_1.or.A_2} verifies the case $x,y,z \in A^{\ell}_2(a)$ and Lemma
 \ref{lem:Ar2} verifies the case $x,y,z\in A^r_2(a)$. For the remaining $6$ cases with variables $x,y,z$, are easy to verify by verifying the integrality of some $k$ corresponding to a variable in $A^r_2(a)$. As a general setup, for a variable  
 $u\in A^{\ell}_2(a)$, we may let $u=ma(a+1)+r$ with $0\leq m<a^2$ and $1\leq r < a(a+1)$; and for a variable $v \in A^r_2(a)$, we may let $v=ka^2$. 
 \myitemize{11pt}{
-\item \textbf{Case $x,y\in A^{\ell}_2(a); z\in A^{r}_2(a)$}: Substituting $x = m_1 a (a + 1) + r_1$, $y = m_2 a (a + 1) + r_2$, $z = k_3 a^2$ in $ax+ay=(a+1)z$, we get $$k_3 = (m_1+m_2)+{r_1+r_2\over a(a+1)}.$$ If $r_1+r_2=a(a+1)$, then by construction of $P_{\ell}(a,1)$, one of the integers $x$ and $y$ is not coloured in colour $2$ (blue), a contradiction. 
+\item \textbf{Case $x,y\in A^{\ell}_2(a); z\in A^{r}_2(a)$}: Substituting $x = m_1 a (a + 1) + r_1$, $y = m_2 a (a + 1) + r_2$, $z = k_3 a^2$ in $ax+ay=(a+1)z$, we get $$k_3 = (m_1+m_2)+{r_1+r_2\over a(a+1)}.$$ If $r_1+r_2=a(a+1)$, then by construction of $B_{\ell}(a,1)$ and $R_{\ell}(a,1)$, one of the integers $x$ and $y$ is not coloured in colour $2$ (blue), a contradiction. 
 
 \item \textbf{Case $x,y\in A^{r}_2(a); z\in A^{\ell}_2(a)$}: Substituting $x = k_1 a^2$, $y = k_2 a^2$, and $z = m_3 a (a + 1) + r_3$  in $ax+ay=(a+1)z$, we get $$k_1+k_2 = m_3+{2a^2m_3+am_3+ar_3+r_3\over a^3}.$$ The term $2a^2m_3 + am_3 + ar_3 + r_3 > 0$ since $0\leq m_3<a^2$ and $1\leq r_3<a(a+1)$; but clearly is not divisible by $a^3$, a contradiction to the integrality of $k_1+k_2$.
 
@@ -1094,7 +1065,8 @@ resulting $k_2\not\in \Z$, a contradiction.
  
 %\CB{The formatting of this (bullet points followed by two boxes) is strange. But moreover, there is no explanation of what the boxes contain or why each line has two boxes side by side.}
 
-Hence, the set $A^{r}_2(a)\cup A^{\ell}_2(a)$ contains no solution to ${\cal E}(3,0; a,a,a+1)$\end{proof}
+Hence, the set $A^{r}_2(a)\cup A^{\ell}_2(a)$ contains no solution to ${\cal E}(3,0; a,a,a+1)$. Similar reasoning can be done to show that the set $A^{r}_1(a)\cup A^{\ell}_1(a)$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
+\end{proof}
 \end{lemma}
 
 \begin{lemma}\label{lem:Ar1}
@@ -1112,28 +1084,24 @@ Assume that $k_1+k_2=m(a+1)$ for some positive integer $m$. Then, $z=a^3m$, but 
 \begin{proof}[Proof of Theorem \ref{th:lb-aaap1}]
 Given a prime $a\geq 7$ and a positive integer $N=a^3(a+1)-1$, we want to show that the $3$-colouring defined by $\delta$ avoid any monochromatic solution to ${\cal E}(3,0;a,a,a+1)$. We have the following cases to verify:
 
-\begin{itemize}
+\myitemize{11pt}{
 \item \textbf{No monochromatic solution in colour $0$:} By Lemma \ref{lem:A_0}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A_0(a)$.
 
 \item \textbf{No monochromatic solution in colour $2$:} By Lemmas \ref{lem:A_1.or.A_2}, \ref{lem:Ar2}, and \ref{lem:A2-mixed}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A^{\ell}_2(a)\cup A^r_2(a)$.
 
-\item \textbf{No monochromatic solution in colour $1$:}
-	\myitemize{11pt}{
-		\item $x,y,z\in A^{\ell}_1(a)$: By Lemma \ref{lem:A_1.or.A_2}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A^{\ell}_1(a)$.
-		\item $x,y,z\in A^{r}_1(a)$: By Lemma \ref{lem:Ar1}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A^{r}_1(a)$.
-		\item $x,y,z\in A^{\ell}_1(a)\cup A^{r}_1(a)$:
-	}
-\end{itemize}
+\item \textbf{No monochromatic solution in colour $1$:} By Lemmas \ref{lem:A_1.or.A_2}, \ref{lem:Ar1}, and \ref{lem:A2-mixed}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A^{\ell}_1(a)\cup A^r_1(a)$.	
+}
 
 \end{proof}
 
+\begin{comment}
 Comments from Curtis:
 For convenience, use BibTeX.
 You can also define macros for commonly used constructs like $\Z$.
 For better formatting, use align* environments instead of eqnarray.
 
 In terms of the content, there were no computational details provided. What were the computation times, memory usage, hardware, and SAT solvers, etc.? Similarly, the paper mentions the usage of SymPy but has no details about why, what, or how SymPy was used. Section 4 is filled with long and technical case-based arguments which look difficult to verify for correctness and for which it looks very easy to make a mistake (and how were the proofs produced in the first place)? Cite and read Shallit's paper ``Say No to Case Analysis: Automating the Drudgery of Case-Based Proofs''. The way it is written now, I think the reviewer's eyes will glaze over during section 4. Also, there is no conclusion.
-
+\end{comment}
 
 \section{Data Tables}
 
