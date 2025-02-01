@@ -299,39 +299,40 @@ R_3({\cal E}(3, 0; a, a, b)) = a^3b.
 
 \section{Computational results}\label{sec:computational-results}
 
-One of the key challenges in the research of Ramsey Theory on the integers is the scarcity of data, as generating individual data points is an exceptionally difficult task. However, modern computational tools, including SAT solvers, have significantly alleviated these computational challenges. During the last two decades, SAT solvers have been employed to compute Ramsey-type numbers at different scales and capacities. Some examples are the computation of the values and bounds of van der Waerden numbers (Kouril and Paul \cite{kouril2006}, Herwig et al.~\cite{herwig2007}, Ahmed \cite{ahmed2009, ahmed2010, ahmed2011, ahmed2013}, Ahmed et al.~\cite{aks2014}) and Schur numbers (Ahmed and Schaal \cite{as2015}, Ahmed et al.~\cite{abrs2023a}).  A notable success of SAT solvers in this area of mathematics is the computation of Schur number 5 by Heule \cite{heules5}. 
+One of the key challenges in Ramsey theory on the integers is the scarcity of data, as generating individual data points is an exceptionally difficult task. However, modern computational tools, including SAT solvers, have significantly alleviated these computational challenges. During the last two decades, SAT solvers have been employed to compute Ramsey-type numbers at different scales and capacities. Some examples are the computation of the values and bounds of van der Waerden numbers (Kouril and Paul \cite{kouril2006}, Herwig et al.~\cite{herwig2007}, Ahmed \cite{ahmed2009, ahmed2010, ahmed2011, ahmed2013}, Ahmed et al.~\cite{aks2014}) and Schur numbers (Ahmed and Schaal \cite{as2015}, Ahmed et al.~\cite{abrs2023a}).  A notable success of SAT solvers in this area of mathematics is the computation of the fifth Schur number by Heule~\cite{heules5}. 
 
-Recently, Chang et al.~\cite{chang2022} applied SAT solvers to compute Rado numbers. Building on this progress, we have utilized SAT solvers to determine new exact values of Rado numbers and to uncover patterns in the colorings that avoid monochromatic solutions to the linear equations under investigation. Additionally, we employed symbolic computation to automate certain case-based analyses to automate the verification of our lower bounds. %, further enhancing the efficiency and precision of our study.
+Recently, Chang et al.~\cite{chang2022} applied SAT solvers to compute Rado numbers. Building on this progress, we have utilized SAT solvers to determine new exact values of Rado numbers and to uncover patterns in the colourings that avoid monochromatic solutions to the linear equation under investigation. Additionally, we employed symbolic computation to automate certain case-based analyses to automate the verification of our lower bounds. %, further enhancing the efficiency and precision of our study.
 
 \subsection{The Satisfiability Problem (SAT):}
 A {\em literal} is a Boolean variable (say $x$) or its negation (denoted $\bar x$). A {\em clause} is a logical disjunction of literals. A {\em formula} is in {\em Conjunctive Normal Form (CNF)} if it is a logical conjunction of clauses.
 
-A {\em truth assignment} is a mapping that maps each variable in its domain to True or False. A truth assignment {\em satisfies a clause} if it maps at least one of its literals to True; the assignment {\em satisfies a formula} if and only if it satisfies each of its clauses. A formula is called {\em satisfiable} if it is satisfied by at least one truth assignment; otherwise it is called {\em unsatisfiable}. The problem of recognizing satisfiable formulas is known as {\em the satisfiability problem}, or SAT for short.
+A {\em truth assignment} is a mapping that maps each variable in its domain to true or false. A truth assignment {\em satisfies a clause} if it maps at least one of its literals to true; the assignment {\em satisfies a formula} if and only if it satisfies each of its clauses. A formula is called {\em satisfiable} if it is satisfied by at least one truth assignment; otherwise it is called {\em unsatisfiable}. The problem of recognizing satisfiable formulas is known as {\em the satisfiability problem}, or SAT for short.
 
 \subsection{Encoding Rado numbers as SAT problems:}
 Given positive integers $n$ and $k$, let $F_n^k({\cal E})$ denote a formula that is 
 satisfiable if and only if there exists a $k$-colouring of $[1,n]$ avoiding monochromatic solutions of ${\cal E}$. Therefore, $F_n^k({\cal E})$ is satisfiable if  
 $R_k({\cal E})>n$ and unsatisfiable if $R_k({\cal E})\leq n$.
 \myitemize{11pt}{
-	\item \textbf{Variables:} Variables in $F_n^k({\cal E})$ are defined as $v_{i,j}$ for $0 \leq i  \leq k-1$ and $1\leq j\leq n$, such that $v_{i,j}$ is set to True if and only if colour $i$ is assigned to integer $j$. There are $nk$ variables in the formula. 
+	\item \textbf{Variables:} Variables in $F_n^k({\cal E})$ are defined as $v_{i,j}$ for $0 \leq i \leq k-1$ and $1\leq j\leq n$, such that $v_{i,j}$ is true if and only if colour $i$ is assigned to integer $j$. There are $nk$ variables in the formula. 
 	\item \textbf{Clauses:} Clauses in $F_n^k({\cal E})$ ensure the following contraints:
 	\myitemize{11pt}{
-		\item {\em At least one colour is assigned to integer $j$:} For each integer $j\in [1,n]$, the clause $$(v_{0,j}\vee v_{1,j}\vee\cdots\vee v_{k-1,j})$$ ensures that at least one colour $i\in [0,k-1]$ is assigned to $j$. 
+		\item {\em At least one colour is assigned to integer $j$:} For each integer $j\in [1,n]$, the clause \[(v_{0,j}\vee v_{1,j}\vee\dotsb\vee v_{k-1,j})\] ensures at least one colour $i\in [0,k-1]$ is assigned to $j$. 
 
-		\item {\em At most one colour is assigned to integer $j$:} For each integer $j\in [1,n]$, the clauses $$\bigwedge_{0\leq i_1 < i_2\leq k-1}(\bar{v}_{i_1,j} \vee \bar{v}_{i_2,j})$$ ensure that at most one colour $i\in [0,k-1]$ is assigned to $j$.
+		\item {\em At most one colour is assigned to integer $j$:} For each integer $j\in [1,n]$, the clauses \[\bigwedge_{0\leq i_1 < i_2\leq k-1}(\bar{v}_{i_1,j} \vee \bar{v}_{i_2,j})\] ensure at most one colour $i\in [0,k-1]$ is assigned to $j$.
 
 		\item {\em There is no monochromatic solution to ${\cal E}$:} For each colour $i\in [0,k-1]$ and for each solution $(x_1,x_2,\ldots,x_m)$ to ${\cal E}$, the clause
-$$(\bar{v}_{i,x_1} \vee \bar{v}_{i,x_2} \vee \cdots \vee \bar{v}_{i,x_m})$$ ensures that
-the solution $(x_1,x_2,\ldots,x_m)$ is avoided in colour class $i$. Let ${\cal S}_{{\cal E}, n}$ denote the set of all solutions $(x_1,x_2,\ldots,x_m)$ in $[1,n]$ that satisfy the equation ${\cal E}$. There will be $k\cdot |{\cal S}_{{\cal E}, n}|$ such clauses where
+\[(\bar{v}_{i,x_1} \vee \bar{v}_{i,x_2} \vee \cdots \vee \bar{v}_{i,x_m})\] ensures
+the solution $(x_1,x_2,\dotsc,x_m)$ is not monochromatic in colour~$i$. Let ${\cal S}_{{\cal E}, n}$ denote the set of all solutions $(x_1,x_2,\ldots,x_m)$ in $[1,n]$ that satisfy the equation ${\cal E}$. There will be $k\cdot |{\cal S}_{{\cal E}, n}|$ such clauses where
  \begin{eqnarray*}
 |S_{\mathcal{E}, n}| &=& \sum_{x_1=1}^{n} \sum_{x_2=1}^{n} \dots \sum_{x_{m-1}=1}^{n} \mathbf{1}_{\left\{{\sum_{i=1}^{m-1}a_ix_i\over a_m} \in [1, n]\right\}}\\
 &=& {\cal O}(n^{m-1}).
 \end{eqnarray*}
-
+\CB{I don't understand either one of your equations here. What is being summed and where does the upper bound come from?  Also, don't use eqnarray.}
 
 		\item {\em Permutation symmetry of colours is broken:} For $1\leq j\leq k$,
 the clauses $$(v_{0,j} \vee v_{1, j} \vee \cdots \vee v_{j-1,j})$$ break the colour permutation symmetry by enforcing a strict order for all $k$ colours as they first appear. Note that the last clause with $j=k$ is a duplicate as it has already been included to ensure
 at least one colour is assigned to integer $j$.
+\CB{It's not true these clauses enforce a strict order on the colours as they first appear---e.g., 1,2,3 could be coloured 1,1,3.}
 
 %The unit clause $$(v_{0,1})$$ ensures that the permutation symmetry of the colours is broken. \CB{This only breaks the symmetry of a single colour.} The clause $$(v_{0,2}\vee v_{1,2})$$ further reduces the search space and breaks the positional symmetry of the integers.  \CB{Give reason.  Also, there are more symmetries than this, at least for general $k$.}
 	}
@@ -339,48 +340,44 @@ at least one colour is assigned to integer $j$.
 
 \subsection{Efficient generation of integer solutions:}
 To efficiently generate all integer solutions within the interval \([1, n]\) for the equation:
-
 \[
 ax + by = cz
 \]
-
 we iterate over \( i \) from \( 1 \) to \( n \) and create a system of three linear Diophantine equations:
-\begin{eqnarray*}
-ai &=& cz - by \\
-bi &=& cz - ax \\
-ci &=& ax + by
-\end{eqnarray*}
-
+\begin{align*}
+ai &= cz - by \\
+bi &= cz - ax \\
+ci &= ax + by
+\end{align*}
+%
 \myitemize{11pt}{
 \item Step 1 (Solving a Linear Diophantine Equation):
-For the first equation, we solve the linear Diophantine equation:
+For the first equation, we solve the linear Diophantine equation
 \[
 ax + by = c i
 \]
-
+\CB{Isn't this the last equation, not the first?}
 using the Extended Euclidean Algorithm to find a particular integer solution $(x_0, y_0)$. 
 The general solution to this equation is given by:
-\[
-x = x_0 + \frac{b k}{\gcd(a, b)}, \quad \forall k \in \mathbb{Z}
-\]
-\[
-y = y_0 - \frac{a k}{\gcd(a, b)}, \quad \forall k \in \mathbb{Z}
-\]
-
+\begin{align*}
+x &= x_0 + b k/{\gcd(a, b)}, \quad \forall k \in \mathbb{Z} \\
+y &= y_0 - a k/{\gcd(a, b)}, \quad \forall k \in \mathbb{Z}
+\end{align*}
+\CB{Usually equations should be considered as part of a sentence.}
+%
 \item Step 2 (Restricting to the interval $[1,n]$):
 Since we are only interested in integer solutions \( (x, y) \) satisfying \( 1 \leq x, y \leq n \), we determine valid bounds on \( k \) by enforcing:
-\[
-1 \leq x_0 + \frac{b k}{\gcd(a, b)} \leq n
-\]
-\[
-1 \leq y_0 - \frac{a k}{\gcd(a, b)} \leq n
-\]
+\begin{align*}
+1 &\leq x_0 + {b k}/{\gcd(a, b)} \leq n \\
+1 &\leq y_0 - {a k}/{\gcd(a, b)} \leq n
+\end{align*}
 
 Rearranging these inequalities provides upper and lower bounds on \( k \), which can be computed efficiently.
 
 \item Step 3 (Iterating Over Valid Values of \( k \)):
 We then iterate over all possible integer values of \( k \) within the computed bounds, solving for \( x \) and \( y \) at each step.
 }
+\CB{What happened to the other two equations?}
 
 \subsection{SAT solvers and computation resources:}
 For this work, we utilized two state-of-the-art \textit{SAT solvers}: \textbf{CaDiCaL} \cite{biere2018} and \textbf{Kissat} \cite{biere2021}. Initially, we used CaDiCaL due to its ease of integration with the \textbf{PySAT} library and its efficiency in proving exact values for Rado numbers. As our computations scaled and required increasing amounts of memory, we transitioned to writing clauses in \textit{DIMACS CNF format} instead of directly adding them to the solver. This approach allowed CaDiCaL to better manage memory usage while solving complex formulas.  
@@ -388,6 +385,7 @@ For this work, we utilized two state-of-the-art \textit{SAT solvers}: \textbf{Ca
 However, Kissat proved to be even more efficient in terms of memory management. For instance, solving \( R_3(\mathcal{E}(3, 0; 13, 13, 25)) = 54925 \) required approximately \textbf{27 GB} of memory using CaDiCaL, whereas Kissat completed the task with only \textbf{16 GB}. This demonstrated Kissat's superior handling of large-scale instances, making it our preferred solver for memory-intensive computations.  
 
 We have used Compute Canada cluster \href{https://docs.alliancecan.ca/wiki/Cedar}{\texttt{Cedar}} for performing our computations. 
+\CB{Give the specifications of e.g., the CPUs used.}
 
 \subsection{Some new exact values of $R_3({\cal E}(3,0;a,b,b))$:}
 We have computed $R_3({\cal E}(3,0;a,b,b))$ for $1\leq b\leq 15$ and $1\leq a\leq 30$.
@@ -395,7 +393,7 @@ By Rado's theorem \ref{th-rado}, all elements in Table~\ref{tab:a-ab} are finite
 We have computed several previously unknown values presented as boldface entries in the table. The underlined entries correspond to equations whose coefficients are not coprime. 
 
 \subsection{Some new exact values of $R_3({\cal E}(3,0;a,a,b))$:}
-By Theorem \ref{th:chang2022}, $R_3({\cal E}(3, 0;a, a, 1))=\infty$ for $a\geq 2$ and $R_3({\cal E}(3, 0;1, 1, b))=\infty$ for $b\geq 4$. Also, $R_3({\cal E}(3, 0;a, a, b))=\infty$
+By Theorem \ref{th:chang2022}, $R_3({\cal E}(3, 0;a, a, 1))$ is infinite for $a\geq 2$ and $R_3({\cal E}(3, 0;1, 1, b))$ is infinite for $b\geq 4$. Also, $R_3({\cal E}(3, 0;a, a, b))$ is infinite
 if $2a \leq a^2/b$ or $2a \leq \sqrt{ab}$.
 Chang et al.~\cite{chang2022} provided the values of $R_3({\cal E}(3,0;a,a,b))$ for $1\leq a, b\leq 10$ and also for $3\leq a\leq 6, 11\leq b\leq 20$. 
 We have extended them for $1\leq a\leq 15$, $1\leq b\leq 25$. 
