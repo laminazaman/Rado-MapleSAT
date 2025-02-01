@@ -5,4 +5,4 @@ while IFS= read -r command; do
         echo "Executing: $command"
         eval "$command"
     fi
-done < help.txt
+done < commands.txt

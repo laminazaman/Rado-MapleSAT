@@ -1,12 +1,12 @@
-a = 30
+a = 5
 
-f = open("help.txt", "w")
+f = open("commands.txt", "w")
 
-results = [31711, 4606, 1571, 3676, 439, 286, 28351, 3736, 1171, 94, 28591, 181, 28711, 3826, 43]
+results = [2000, 875, 14, 750, 875, 1000, 1125, 1, 1958, 2400, 3445, 3675, 54, 5725, 8330, 12069, 16397]
 
-for b in range(2, 16):
-    result = results[b - 1]
-    f.write(f"python code/abc_clauses.py {result} {a} {b} {b}\n")
-    f.write(f"kissat abb_log/cnf_files/clauses_{result}_{a}.{b}.{b}.cnf > abb_log/kissat_log/log_{result}_{a}.{b}.{b}.txt\n\n")
+for b in range(3, 20):
+    result = results[b - 3]
+    f.write(f"python code/abc_clauses.py {result} {a} {a} {b}\n")
+    f.write(f"kissat aab_log/cnf_files/clauses_{result}_{a}.{a}.{b}.cnf > aab_log/kissat_log/log_{result}_{a}.{a}.{b}.txt\n\n")
 
 f.close()

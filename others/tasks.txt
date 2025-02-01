@@ -1,6 +1,6 @@
 To-Do:
 
-RadoNumbers Repository (Anonymous)
+RadoNumbers (Anonymous)
 
 Data Table
 - Number of Variables
