@@ -379,6 +379,12 @@ Rearranging these inequalities provides upper and lower bounds on \( k \), which
 We then iterate over all possible integer values of \( k \) within the computed bounds, solving for \( x \) and \( y \) at each step.
 }
 
+\subsection{SAT Solvers:}
+For this work, we utilized two state-of-the-art \textit{SAT solvers}: \textbf{CaDiCaL} \cite{biere2018} and \textbf{Kissat} \cite{biere2021}. Initially, we used \textbf{CaDiCaL} due to its ease of integration with the \textbf{PySAT} library and its efficiency in proving exact values for Rado numbers. As our computations scaled and required increasing amounts of memory, we transitioned to writing clauses in \textit{DIMACS CNF format} instead of directly adding them to the solver. This approach allowed \textbf{CaDiCaL} to better manage memory usage while solving complex formulas.  
+
+However, \textbf{Kissat} proved to be even more efficient in terms of memory management. For instance, solving \( R_3(\mathcal{E}(3, 0; 13, 13, 25)) = 54925 \) required approximately \textbf{27 GB} of memory using \textbf{CaDiCaL}, whereas \textbf{Kissat} completed the task with only \textbf{16 GB}. This demonstrated \textbf{Kissat}'s superior handling of large-scale instances, making it our preferred solver for memory-intensive computations.  
+
+
 \subsection{Some new exact values of $R_3({\cal E}(3,0;a,b,b))$:}
 We have computed $R_3({\cal E}(3,0;a,b,b))$ for $1\leq b\leq 15$ and $1\leq a\leq 30$.
 By Rado's theorem \ref{th-rado}, all elements in Table~\ref{tab:a-ab} are finite.
@@ -1140,13 +1146,13 @@ Assume that $k_1+k_2=m(a+1)$ for some positive integer $m$. Then, $z=a^3m$, but 
 Given a prime $a\geq 7$ and a positive integer $N=a^3(a+1)-1$, we want to show that the $3$-colouring defined by $\delta$ avoid any monochromatic solution to ${\cal E}(3,0;a,a,a+1)$. We have the following cases to verify:
 
 \myitemize{11pt}{
-\item \textbf{No monochromatic solution in colour $0$:} By Lemma \ref{lem:A_0}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A_0(a)$.
+\item \textbf{No solution in colour $0$:} By Lemma \ref{lem:A_0}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A_0(a)$.
 
-\item \textbf{No monochromatic solution in colour $2$:} By Lemmas \ref{lem:A_1.or.A_2}, \ref{lem:Ar2}, and \ref{lem:A2-mixed}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A^{\ell}_2(a)\cup A^r_2(a)$.
+\item \textbf{No solution in colour $2$:} By Lemmas \ref{lem:A_1.or.A_2}, \ref{lem:Ar2}, and \ref{lem:A2-mixed}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A^{\ell}_2(a)\cup A^r_2(a)$.
 
-\item \textbf{No monochromatic solution in colour $1$:} By Lemmas \ref{lem:A_1.or.A_2}, \ref{lem:Ar1}, and \ref{lem:A2-mixed}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A^{\ell}_1(a)\cup A^r_1(a)$.	
+\item \textbf{No solution in colour $1$:} By Lemmas \ref{lem:A_1.or.A_2}, \ref{lem:Ar1}, and \ref{lem:A2-mixed}, there is no solution to ${\cal E}(3,0;a,a,a+1)$ in $A^{\ell}_1(a)\cup A^r_1(a)$.	
 }
-
+Hence, there is no monochromatic solution to the equation ${\cal E}(3,0;a,a,a+1)$. 
 \end{proof}
 
 \begin{comment}
@@ -1204,6 +1210,9 @@ The Ramanujan Journal, 62 (2) (2023), pp.~347--363.
 \bibitem{as2015} T. Ahmed, D. J. Schaal, {\em On Generalized Schur Numbers},
 Experimental Mathematics, 25 (2) (2016), pp.~213--218.
 
+\bibitem{biere2018} A. Biere, {\em CaDiCaL, Lingeling, Plingeling, Treengeling, YalSAT Entering the SAT Competition 2018}, Proceedings of SAT Competition 2018, (2018) pp.~ 13--14. \href{https://github.com/arminbiere/cadical}{Available here}.
+
+\bibitem{biere2021} A. Biere, {\em The SAT Solver Kissat}, Proceedings of SAT 2021, (2021) pp.~138--146. \href{https://github.com/arminbiere/kissat}{Available here}.
 
 \bibitem{chang2022} Y. Chang, J. A. De Loera, W. J. Wesley, {\em Rado Numbers and SAT Computations}, ISAAC,  (2022), Villeneuve-d'Ascq, France.
 
