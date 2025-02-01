@@ -380,9 +380,9 @@ We then iterate over all possible integer values of \( k \) within the computed 
 }
 
 \subsection{SAT Solvers:}
-For this work, we utilized two state-of-the-art \textit{SAT solvers}: \textbf{CaDiCaL} \cite{biere2018} and \textbf{Kissat} \cite{biere2021}. Initially, we used \textbf{CaDiCaL} due to its ease of integration with the \textbf{PySAT} library and its efficiency in proving exact values for Rado numbers. As our computations scaled and required increasing amounts of memory, we transitioned to writing clauses in \textit{DIMACS CNF format} instead of directly adding them to the solver. This approach allowed \textbf{CaDiCaL} to better manage memory usage while solving complex formulas.  
+For this work, we utilized two state-of-the-art \textit{SAT solvers}: \textbf{CaDiCaL} \cite{biere2018} and \textbf{Kissat} \cite{biere2021}. Initially, we used CaDiCaL due to its ease of integration with the \textbf{PySAT} library and its efficiency in proving exact values for Rado numbers. As our computations scaled and required increasing amounts of memory, we transitioned to writing clauses in \textit{DIMACS CNF format} instead of directly adding them to the solver. This approach allowed CaDiCaL to better manage memory usage while solving complex formulas.  
 
-However, \textbf{Kissat} proved to be even more efficient in terms of memory management. For instance, solving \( R_3(\mathcal{E}(3, 0; 13, 13, 25)) = 54925 \) required approximately \textbf{27 GB} of memory using \textbf{CaDiCaL}, whereas \textbf{Kissat} completed the task with only \textbf{16 GB}. This demonstrated \textbf{Kissat}'s superior handling of large-scale instances, making it our preferred solver for memory-intensive computations.  
+However, Kissat proved to be even more efficient in terms of memory management. For instance, solving \( R_3(\mathcal{E}(3, 0; 13, 13, 25)) = 54925 \) required approximately \textbf{27 GB} of memory using CaDiCaL, whereas Kissat completed the task with only \textbf{16 GB}. This demonstrated Kissat's superior handling of large-scale instances, making it our preferred solver for memory-intensive computations.  
 
 
 \subsection{Some new exact values of $R_3({\cal E}(3,0;a,b,b))$:}
