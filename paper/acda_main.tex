@@ -296,7 +296,7 @@ R_3({\cal E}(3, 0; a, a, b)) = a^3b.
 }
 \section{Computational results}\label{sec:computational-results}
 
-One of the key challenges in the research of Ramsey Theory on the integers is the scarcity of data, as generating individual data points is an exceptionally difficult task. However, modern computational tools, including SAT solvers, have significantly alleviated these computational challenges. During the last two decades, SAT solvers have been employed to compute Ramsey-type numbers at different scales and capacities. Some examples are the computation of the values and bounds of van der Waerden numbers (Kouril and Paul \cite{kouril2006}, Herwig et al.~\cite{herwig2007}, Ahmed \cite{ahmed2009, ahmed2010, ahmed2011}, Ahmed et al.~\cite{aks2014}) and Schur numbers (Ahmed and Schaal \cite{as2015}, Ahmed et al.~\cite{abrs2023a}).  A notable success of SAT solvers in this area of mathematics is the computation of Schur number 5 by Heule \cite{heules5}. 
+One of the key challenges in the research of Ramsey Theory on the integers is the scarcity of data, as generating individual data points is an exceptionally difficult task. However, modern computational tools, including SAT solvers, have significantly alleviated these computational challenges. During the last two decades, SAT solvers have been employed to compute Ramsey-type numbers at different scales and capacities. Some examples are the computation of the values and bounds of van der Waerden numbers (Kouril and Paul \cite{kouril2006}, Herwig et al.~\cite{herwig2007}, Ahmed \cite{ahmed2009, ahmed2010, ahmed2011, ahmed2013}, Ahmed et al.~\cite{aks2014}) and Schur numbers (Ahmed and Schaal \cite{as2015}, Ahmed et al.~\cite{abrs2023a}).  A notable success of SAT solvers in this area of mathematics is the computation of Schur number 5 by Heule \cite{heules5}. 
 
 Recently, Chang et al.~\cite{chang2022} applied SAT solvers to compute Rado numbers. Building on this progress, we have utilized SAT solvers to determine new exact values of Rado numbers and to uncover patterns in the colorings that avoid monochromatic solutions to the linear equations under investigation. Additionally, we employed symbolic computation to automate certain case-based analyses to automate the verification of our lower bounds. %, further enhancing the efficiency and precision of our study.
 
@@ -332,6 +332,51 @@ at least one colour is assigned to integer $j$.
 
 %The unit clause $$(v_{0,1})$$ ensures that the permutation symmetry of the colours is broken. \CB{This only breaks the symmetry of a single colour.} The clause $$(v_{0,2}\vee v_{1,2})$$ further reduces the search space and breaks the positional symmetry of the integers.  \CB{Give reason.  Also, there are more symmetries than this, at least for general $k$.}
 	}
+}
+
+\subsection{Efficient generation of integer solutions:}
+To efficiently generate all integer solutions within the interval \([1, n]\) for the equation:
+
+\[
+ax + by = cz
+\]
+
+we iterate over \( i \) from \( 1 \) to \( n \) and create a system of three linear Diophantine equations:
+\begin{eqnarray*}
+ai &=& cz - by \\
+bi &=& cz - ax \\
+ci &=& ax + by
+\end{eqnarray*}
+
+\myitemize{11pt}{
+\item Step 1 (Solving a Linear Diophantine Equation):
+For the first equation, we solve the linear Diophantine equation:
+\[
+ax + by = c i
+\]
+
+using the Extended Euclidean Algorithm to find a particular integer solution $(x_0, y_0)$. 
+The general solution to this equation is given by:
+\[
+x = x_0 + \frac{b k}{\gcd(a, b)}, \quad \forall k \in \mathbb{Z}
+\]
+\[
+y = y_0 - \frac{a k}{\gcd(a, b)}, \quad \forall k \in \mathbb{Z}
+\]
+
+\item Step 2 (Restricting to the interval $[1,n]$):
+Since we are only interested in integer solutions \( (x, y) \) satisfying \( 1 \leq x, y \leq n \), we determine valid bounds on \( k \) by enforcing:
+\[
+1 \leq x_0 + \frac{b k}{\gcd(a, b)} \leq n
+\]
+\[
+1 \leq y_0 - \frac{a k}{\gcd(a, b)} \leq n
+\]
+
+Rearranging these inequalities provides upper and lower bounds on \( k \), which can be computed efficiently.
+
+\item Step 3 (Iterating Over Valid Values of \( k \)):
+We then iterate over all possible integer values of \( k \) within the computed bounds, solving for \( x \) and \( y \) at each step.
 }
 
 \subsection{Some new exact values of $R_3({\cal E}(3,0;a,b,b))$:}
@@ -1143,6 +1188,9 @@ Future work involves extending these results to larger values, refining our conj
 
 \bibitem{ahmed2011} T. Ahmed, {\em On computation of exact van der Waerden numbers},
 Integers, 12(3) (2012), pp.~417--425, A71.
+
+\bibitem{ahmed2013} T. Ahmed, {\em Some more van der Waerden numbers},
+Journal of Integer Sequences, 16 (2013), Article 13.4.4.
 
 \bibitem{abrs2023a} T. Ahmed, L. Boza, M. P. Revuelta, and M. I. Sanz, {\em Exact values and lower bounds on the $n$-color weak Schur numbers for $n=2,3$},
 The Ramanujan Journal, 62 (2) (2023), pp.~347--363. 
