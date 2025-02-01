@@ -201,11 +201,13 @@ For a given linear equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ and a positive i
 $N$ such that the equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ is $k$-regular. Also,
 $R_k({\cal E}(m,c; a_1,a_2,\ldots,a_m))$ is infinite if there is a $k$-colouring of ${\mathbb N}$ with no monochromatic solution to ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$. 
 
+\begin{comment}
 Note that non-regular equations may have finite Rado numbers for small $k$. 
 The largest positive integer $k$ for which a linear equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ is $k$-regular 
 is called \emph{the degree of regularity} of ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ and is denoted by $\dor({\cal E}(m,c; a_1,a_2,\ldots,a_m))$.
 If a linear equation ${\cal E}$ is regular, then $\dor({\cal E})=\infty$.
 \CB{Comment: Perhaps there is a reason, but it is strange to me to use the third paragraph of your paper to define a term that appears only a single time.}
+\end{comment}
 
 In this paper, we have investigated the values and bounds of the Rado numbers for the equations ${\cal E}(3,0; a,a,b)$ and ${\cal E}(3,0; a,b,b)$.
 We have computed several previously unknown exact values using SAT solvers.
@@ -255,7 +257,7 @@ The following hold for a 3-term homogeneous linear equation:
 \myitemize{11pt}{
 \item $R_3({\cal E}(3, 0; 1, 1, a)) = \infty$ for $a\geq 4$.
 \item $R_3({\cal E}(3, 0; a, a, 1)) = \infty$ for $a\geq 2$.
-\item $\dor({\cal E}(3, 0; a, a, b)) \leq 3$ unless $a=1, b=2$.
+%\item $\dor({\cal E}(3, 0; a, a, b)) \leq 3$ unless $a=1, b=2$.
 }
 \end{theorem}
 
@@ -361,7 +363,7 @@ The goal is to determine all integer values \( x, y, z \) that satisfy this syst
 
 \myitemize{11pt}{
 \item Step 1 (Solving a Linear Diophantine Equation):
-To begin, we solve the third equation:
+To begin, we solve equation \ref{eq3}):
 \[
 ax + by = c i
 \]
@@ -369,10 +371,10 @@ ax + by = c i
 using the Extended Euclidean Algorithm, which provides a particular integer solution \((x_0, y_0)\).  
 The general solution to this equation is:
 
-\begin{align}
-x &= x_0 + \frac{b k}{\gcd(a, b)}, \quad \forall k \in \mathbb{Z} \label{sol_x} \\  
-y &= y_0 - \frac{a k}{\gcd(a, b)}, \quad \forall k \in \mathbb{Z} \label{sol_y}
-\end{align}
+\begin{align*}
+x &= x_0 + \frac{b k}{\gcd(a, b)}, \quad \forall k \in \mathbb{Z}  \\  
+y &= y_0 - \frac{a k}{\gcd(a, b)}, \quad \forall k \in \mathbb{Z} 
+\end{align*}
 
 \noindent
 where \( k \) is an integer parameter that generates all solutions.
@@ -382,19 +384,19 @@ where \( k \) is an integer parameter that generates all solutions.
 %
 \item Step 2 (Restricting to the interval $[1,n]$):
 Since we are only interested in solutions within \([1, n]\), we impose the constraints:
-\begin{align}
-1 &\leq x_0 + \frac{b k}{\gcd(a, b)} \leq n \label{constraint_x} \\  
-1 &\leq y_0 - \frac{a k}{\gcd(a, b)} \leq n \label{constraint_y}
-\end{align}
+\begin{align*}
+1 &\leq x_0 + \frac{b k}{\gcd(a, b)} \leq n \\  
+1 &\leq y_0 - \frac{a k}{\gcd(a, b)} \leq n 
+\end{align*}
 
 \noindent
 These inequalities provide upper and lower bounds on \( k \), ensuring that both \( x \) and \( y \) remain in the valid range. 
 
 \item Step 3 (Iterating over valid values of \( k \) and computing \( z \)):
 Once the feasible range for \( k \) is determined, we iterate over all valid values of \( k \) and compute:
-\begin{equation}
+\begin{equation*}
 z = \frac{a x + b y}{c}
-\end{equation}
+\end{equation*}
 
 \noindent
 using equations \eqref{eq1} and \eqref{eq2} to ensure that \( z \) is an integer and also satisfies \( 1 \leq z \leq n \).  Any solution that meets these criteria is included in the set of valid solutions.
