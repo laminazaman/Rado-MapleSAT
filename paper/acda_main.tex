@@ -63,8 +63,6 @@
 \usepackage[letterpaper]{geometry}
 
 \usepackage{ltexpprt}
-\usepackage{hyperref}
-
 \usepackage{graphicx} % Required for inserting images
 
 \usepackage{amsmath}
@@ -379,11 +377,12 @@ Rearranging these inequalities provides upper and lower bounds on \( k \), which
 We then iterate over all possible integer values of \( k \) within the computed bounds, solving for \( x \) and \( y \) at each step.
 }
 
-\subsection{SAT Solvers:}
+\subsection{SAT solvers and computation resources:}
 For this work, we utilized two state-of-the-art \textit{SAT solvers}: \textbf{CaDiCaL} \cite{biere2018} and \textbf{Kissat} \cite{biere2021}. Initially, we used CaDiCaL due to its ease of integration with the \textbf{PySAT} library and its efficiency in proving exact values for Rado numbers. As our computations scaled and required increasing amounts of memory, we transitioned to writing clauses in \textit{DIMACS CNF format} instead of directly adding them to the solver. This approach allowed CaDiCaL to better manage memory usage while solving complex formulas.  
 
 However, Kissat proved to be even more efficient in terms of memory management. For instance, solving \( R_3(\mathcal{E}(3, 0; 13, 13, 25)) = 54925 \) required approximately \textbf{27 GB} of memory using CaDiCaL, whereas Kissat completed the task with only \textbf{16 GB}. This demonstrated Kissat's superior handling of large-scale instances, making it our preferred solver for memory-intensive computations.  
 
+We have used Compute Canada cluster \href{https://docs.alliancecan.ca/wiki/Cedar}{\texttt{Cedar}} for performing our computations. 
 
 \subsection{Some new exact values of $R_3({\cal E}(3,0;a,b,b))$:}
 We have computed $R_3({\cal E}(3,0;a,b,b))$ for $1\leq b\leq 15$ and $1\leq a\leq 30$.
