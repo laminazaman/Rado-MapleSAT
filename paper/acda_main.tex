@@ -1180,6 +1180,8 @@ In terms of the content, there were no computational details provided. What were
 
 \section{Data Tables}
 
+\CB{You should not have a section containing nothing but tables.}
+
 \setlength{\extrarowheight}{3pt}
 
 \normalsize
@@ -1192,7 +1194,8 @@ In terms of the content, there were no computational details provided. What were
 \input{sections/computational_results_aab.tex}
 \begin{multicols}{2}
 
-\section*{Conclusion}
+% CB edit: The conclusion should have a section number
+\section{Conclusion}
 
 In this work, we explored the computation of 3-color Rado numbers for specific linear equations and established several new results. Our computational approach, utilizing SAT solvers, enabled us to extend the known values of \( R_3({\cal E}(3,0;a,b,b)) \) and \( R_3({\cal E}(3,0;a,a,b)) \), discovering previously unknown Rado numbers and formulating conjectures based on observed patterns. 
 
@@ -1200,6 +1203,7 @@ Through case analysis, automated reasoning, and symbolic computation, we proved 
 
 Future work involves extending these results to larger values, refining our conjectures, and leveraging more advanced combinatorial optimization techniques to prove exact values. Additionally, the automation of case-based proofs may further be enhanced for the verification of complex mathematical statements in Ramsey theory and combinatorics.
 
+% CB comment: For consistency and convenience, you shouldn't be manually adding references: use BibTeX.
 
 \begin{thebibliography}{99}
 \bibitem{adhikari2015} S. D. Adhikari, L. Boza, S. Eliahou, J. M. Marin, M. P. Revuelta, and M. I. Sanz, {\em On the $n$-color Rado Number for the equation $x_1+x_2+\cdots+x_k+c=x_{k+1}$}, Mathematics of Computation, 85 (300) (2015), pp.~2047--2064.
