@@ -121,7 +121,7 @@
 \DeclareMathOperator{\dor}{dor}
 
 \newcommand{\Z}{\mathbb{Z}}
-\newcommand{\CB}[1]{{\bf\textcolor{red}{CB: #1}}}
+\newcommand{\CB}[1]{\textcolor{red}{{\bf CB:} #1}}
 
 \begin{document}
 
@@ -177,9 +177,9 @@ $[1,n]$, there exists a monochromatic solution to the system ${\cal L}$.
 A system ${\cal L}$ is \emph{regular} if and only if it is $k$-regular for every integer $k\geq 2$. The following theorem by Rado \cite{rado1933} gives necessary and sufficient conditions for when a linear equation is regular:
 
 \begin{theorem}[Rado \cite{rado1933}]\label{th-rado}
-Given $a_1, a_2, \ldots, a_m \in {\mathbb Z}\setminus\set{0}$ and $c \in {\mathbb Z}$, 
+Given nonzero integers $a_1$, $a_2$, $\dotsc$, $a_m$ and integer $c$, 
 %let ${\cal E}(m,c)$ represent the equation $\sum_{i=1}^ma_ix_i=c,$
-let $s=\sum_{i=1}^ma_i$. Then,
+let $s=\sum_{i=1}^ma_i$. Then:
 \begin{itemize}
 \item [$(i)$] The equation $\sum_{i=1}^ma_ix_i=0$ is regular if and only if there 
 exists a nonempty set $D\subseteq [1,m]$ such that
@@ -198,12 +198,13 @@ if $a_i=1$ for $1\leq i\leq m$ in the equation.
 For a given linear equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ and a positive integer $k$, the $k$-colour
 \emph{Rado number} $R_k({\cal E}(m,c; a_1,a_2,\ldots,a_m))$ is defined as the smallest positive integer
 $N$ such that the equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ is $k$-regular. Also,
-$R_k({\cal E}(m,c; a_1,a_2,\ldots,a_m))=\infty$ if there is a $k$	-colouring of ${\mathbb N}$ with no monochromatic solution to ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$. 
+$R_k({\cal E}(m,c; a_1,a_2,\ldots,a_m))$ is infinite if there is a $k$-colouring of ${\mathbb N}$ with no monochromatic solution to ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$. 
 
 Note that non-regular equations may have finite Rado numbers for small $k$. 
-The largest positive integer $k$ for which a linear equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ is $k$-regular,  
-is called \emph{the degree of regularity} of ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$, denoted $\dor({\cal E}(m,c; a_1,a_2,\ldots,a_m))$.
-If a linear equation ${\cal E}$ is regular, then the $\dor({\cal E})$ is $\infty$.
+The largest positive integer $k$ for which a linear equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ is $k$-regular 
+is called \emph{the degree of regularity} of ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ and is denoted by $\dor({\cal E}(m,c; a_1,a_2,\ldots,a_m))$.
+If a linear equation ${\cal E}$ is regular, then $\dor({\cal E})=\infty$.
+\CB{Comment: Perhaps there is a reason, but it is strange to me to use the third paragraph of your paper to define a term that appears only a single time.}
 
 In this paper, we have investigated the values and bounds of the Rado numbers for the equations ${\cal E}(3,0; a,a,b)$ and ${\cal E}(3,0; a,b,b)$.
 We have computed several previously unknown exact values using SAT solvers.
@@ -211,12 +212,13 @@ Based on computational data, we have formulated conjectures and have proven some
 
 \section{Background and Our Contributions}
 Surprisingly, not much is known about the properties of Rado numbers for $k=3$.
-Schaal \cite{schaal1995} (1995) proved the first general result for $R_3(m,c)$ and showed that 3-color Rado numbers $R_3(3,c)$ is always finite, more precisely, for $c\geq 0$, $R_3(3, c) = 13c+14$. Adhikari et al.~\cite{adhikari2015} (2015) showed the following two exact formulas for $c\geq 0$,
+Schaal \cite{schaal1995} (1995) proved the first general result for $R_3(m,c)$ and showed that the 3-color Rado numbers $R_3(3,c)$ are always finite and $R_3(3, c) = 13c+14$ for $c\geq 0$.
+Adhikari et al.~\cite{adhikari2015} (2015) showed the following two exact formulas for $c\geq 0$,
 \begin{align*}
 R_3(4,c) &= \left\{
 \begin{array}{ll}
-\infty, & \text{if $c$ is odd};\\
-21c+43, & \text{otherwise}.
+\infty & \text{if $c$ is odd}\\
+21c+43 & \text{otherwise}
 \end{array}
 \right.
 \end{align*}
@@ -224,8 +226,8 @@ and
 \begin{align*}
 R_3(5,c) &= \left\{
 \begin{array}{ll}
-\infty, & \text{if $c\not\in 3{\mathbb N}$};\\
-31c+94, & \text{otherwise}.
+\infty & \text{if $c\not\in 3{\mathbb N}$}\\
+31c+94 & \text{otherwise}
 \end{array}
 \right.
 \end{align*}
@@ -248,7 +250,7 @@ Chang et al.~\cite{chang2022} also computed the following numerical results:
 }
 as well as the following general results:
 \begin{theorem}[Chang et al.~\cite{chang2022}]\label{th:chang2022}
-The following results are true for a 3-term homogeneous linear equation:
+The following hold for a 3-term homogeneous linear equation:
 \myitemize{11pt}{
 \item $R_3({\cal E}(3, 0; 1, 1, a)) = \infty$ for $a\geq 4$.
 \item $R_3({\cal E}(3, 0; a, a, 1)) = \infty$ for $a\geq 2$.
@@ -256,8 +258,9 @@ The following results are true for a 3-term homogeneous linear equation:
 }
 \end{theorem}
 
+%In our paper, we make the following contributions: 
 \noindent
-In this paper, we make the following contributions: 
+\textbf{Our contributions}
 
 \myitemize{11pt}{
 \item We extend the results presented in Chang et al.~\cite{chang2022} and provide previously unknown numerical results:
@@ -269,11 +272,11 @@ In this paper, we make the following contributions:
 \item We formulate the following conjectures:
 
 \myitemize{11pt}{
-\item Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\geq b\geq 3$, if $\gcd(a, b)=1$, then
+\item For positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\geq b\geq 3$, if $\gcd(a, b)=1$, then
 \[
 {R_3}({\cal E}(3, 0; a, b, b)) = a^3 + a^2 + (2b+1)a + 1.
 \]
-\item Given $a, b \in {\mathbb Z}^+$, if $\gcd(a,b)=1$ and $a$ is odd, then
+\item For $a, b \in {\mathbb Z}^+$, if $\gcd(a,b)=1$ and $a$ is odd, then
 for $3\leq a<b\leq 2a-1$,
 \[
 R_3({\cal E}(3, 0; a, a, b)) = a^3b.
@@ -282,16 +285,18 @@ R_3({\cal E}(3, 0; a, a, b)) = a^3b.
 
 \item We prove the following lower bounds:
 \myitemize{11pt}{
-\item Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\geq b\geq 3$, if $\gcd(a, b)=1$, then
+\item For positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\geq b\geq 3$, if $\gcd(a, b)=1$, then
 \[
 {R_3}({\cal E}(3, 0; a, b, b)) \geq a^3 + a^2 + (2b+1)a + 1.
 \]
-\item Given a prime $a$ with $a \geq 7$, we have
+\item For prime $a$ with $a \geq 7$, we have
 \[
 {R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1).
 \]
 }
 }
+\vspace{-1em}
+
 \section{Computational results}\label{sec:computational-results}
 
 One of the key challenges in the research of Ramsey Theory on the integers is the scarcity of data, as generating individual data points is an exceptionally difficult task. However, modern computational tools, including SAT solvers, have significantly alleviated these computational challenges. During the last two decades, SAT solvers have been employed to compute Ramsey-type numbers at different scales and capacities. Some examples are the computation of the values and bounds of van der Waerden numbers (Kouril and Paul \cite{kouril2006}, Herwig et al.~\cite{herwig2007}, Ahmed \cite{ahmed2009, ahmed2010, ahmed2011, ahmed2013}, Ahmed et al.~\cite{aks2014}) and Schur numbers (Ahmed and Schaal \cite{as2015}, Ahmed et al.~\cite{abrs2023a}).  A notable success of SAT solvers in this area of mathematics is the computation of Schur number 5 by Heule \cite{heules5}. 
