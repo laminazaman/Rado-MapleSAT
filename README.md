@@ -1,1 +1,1 @@
-Generate Rado numbers using PySAT solvers.
+Generate Rado numbers using SAT solvers.
