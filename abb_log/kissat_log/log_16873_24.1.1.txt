@@ -1,0 +1,92 @@
+c ---- [ banner ] ------------------------------------------------------------
+c
+c Kissat SAT Solver
+c 
+c Copyright (c) 2021-2024 Armin Biere University of Freiburg
+c Copyright (c) 2019-2021 Armin Biere Johannes Kepler University Linz
+c 
+c Version 4.0.1 da2b0641996913cbc18c2e08cc3945367c395143
+c Apple clang version 13.1.6 (clang-1316.0.21.2.5) -W -Wall -O3 -DNDEBUG
+c Thu Nov 21 20:01:39 EST 2024 Darwin Laminas-MacBook-Air-2.local 21.6.0 arm64
+c
+c ---- [ parsing ] -----------------------------------------------------------
+c
+c opened and reading DIMACS file:
+c
+c   clauses_16873_24.1.1.cnf
+c
+c parsed 'p cnf 50619 17835819' header
+c closing input after reading 369586752 bytes (352 MB)
+c finished parsing after 1.79 seconds
+c
+c ---- [ solving ] -----------------------------------------------------------
+c
+c  seconds  switched rate     size/glue tier1  binary             remaining
+c          MB reductions conflicts size  tier2      irredundant
+c           level restarts redundant glue  trail             variables
+c
+c *  1.79 684 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 70182 17713554 50615 100%
+c (  2.10 1303 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 70182 17713554 50615 100%
+c .  2.56 1348 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 70182 17713553 50615 100%
+c c  4.50 1014 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 70179 17696029 50612 100%
+c d  4.86 1112 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 70175 17696029 50612 100%
+c ) 14.19 1178 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 70175 17696029 50612 100%
+c { 14.28 1185 0 0 0  0 0   0   0 0.0 0 0 2 6 0% 70175 17696029 50612 100%
+c i 14.30 1188 231 0 0  1 9 162 110 1.5 6 4 2 6 2% 70186 17696029 50608 100%
+c i 14.34 1198 161 0 0  1 7 234 152 1.5 6 4 2 6 2% 70192 17696029 50607 100%
+c i 14.34 1198 140 0 0  1 6 273 174 1.5 6 4 3 5 2% 70194 17696029 50606 100%
+c i 14.34 1198 131 0 0  1 5 294 181 1.5 6 4 3 5 2% 70199 17696028 50604 100%
+c i 14.34 1198 123 0 0  1 5 313 189 1.5 6 4 3 5 2% 70203 17696028 50603 100%
+c i 14.45 1219 104 0 0 13 5 376 239 1.5 6 4 3 5 2% 70205 17696028 50600 100%
+c } 14.45 1219 103 0 0 13 5 379 239 1.5 6 4 3 5 2% 70206 17696028 50557 100%
+c 0 14.45 1219 103 0 0 13 5 379 239 1.5 6 4 3 5 2% 70206 17696028 50557 100%
+c
+c ---- [ result ] ------------------------------------------------------------
+c
+s UNSATISFIABLE
+c
+c ---- [ profiling ] ---------------------------------------------------------
+c
+c          12.08   83.63 %  preprocess
+c          10.98   75.97 %  probe
+c           7.73   53.51 %  factor
+c           1.94   13.44 %  congruence
+c           1.79   12.36 %  parse
+c           0.75    5.19 %  substitute
+c           0.65    4.48 %  fastel
+c           0.55    3.82 %  sweep
+c           0.41    2.81 %  lucky
+c           0.17    1.19 %  search
+c           0.17    1.19 %  focused
+c           0.00    0.03 %  backbone
+c           0.00    0.00 %  simplify
+c =============================================
+c          14.45  100.00 %  total
+c
+c ---- [ statistics ] --------------------------------------------------------
+c
+c chronological:                            3                1 %  conflicts
+c conflicts:                              379               26.22 per second
+c congruent:                                2                0 %  variables
+c decisions:                             1793                4.73 per conflict
+c iterations:                               7                0 %  variables
+c propagations:                        751512            51998    per second
+c restarts:                                13               29    interval
+c substituted:                              2                0 %  variables
+c switched:                                 0                0    interval
+c
+c ---- [ glue usage ] --------------------------------------------------------
+c
+c focused glue 3 used 116 clauses 24.84% accumulated 65.74% tier1
+c focused glue 4 used  63 clauses 13.49% accumulated 79.23%
+c focused glue 5 used  44 clauses  9.42% accumulated 88.65%
+c focused glue 6 used  19 clauses  4.07% accumulated 92.72% tier2
+c
+c ---- [ resources ] ---------------------------------------------------------
+c
+c maximum-resident-set-size:     1451346624512 bytes    1384112 MB
+c process-time:                            14s              14.45 seconds
+c
+c ---- [ shutting down ] -----------------------------------------------------
+c
+c exit 20

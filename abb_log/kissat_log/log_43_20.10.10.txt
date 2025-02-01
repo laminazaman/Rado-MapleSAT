@@ -1,0 +1,76 @@
+c ---- [ banner ] ------------------------------------------------------------
+c
+c Kissat SAT Solver
+c 
+c Copyright (c) 2021-2024 Armin Biere University of Freiburg
+c Copyright (c) 2019-2021 Armin Biere Johannes Kepler University Linz
+c 
+c Version 4.0.1 da2b0641996913cbc18c2e08cc3945367c395143
+c Apple clang version 13.1.6 (clang-1316.0.21.2.5) -W -Wall -O3 -DNDEBUG
+c Thu Nov 21 20:01:39 EST 2024 Darwin Laminas-MacBook-Air-2.local 21.6.0 arm64
+c
+c ---- [ parsing ] -----------------------------------------------------------
+c
+c opened and reading DIMACS file:
+c
+c   abb_log/cnf_files/clauses_43_20.10.10.cnf
+c
+c parsed 'p cnf 129 1497' header
+c closing input after reading 20451 bytes (20 KB)
+c finished parsing after 0.00 seconds
+c
+c ---- [ solving ] -----------------------------------------------------------
+c
+c  seconds switched rate     size/glue tier1 binary      remaining
+c         MB reductions conflicts size  tier2  irredundant
+c          level restarts redundant glue  trail      variables
+c
+c *  0.00  2 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 222 1090 125 97%
+c (  0.00  2 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 222 1090 125 97%
+c .  0.00  2 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 222 1089 125 97%
+c c  0.00  2 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 219 1033 122 95%
+c d  0.00  2 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 215 1033 122 95%
+c =  0.02  2 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 457 318 46 36%
+c )  0.02  2 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 457 318 89 69%
+c 0  0.02  2 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 457 318 89 69%
+c
+c ---- [ result ] ------------------------------------------------------------
+c
+s UNSATISFIABLE
+c
+c ---- [ profiling ] ---------------------------------------------------------
+c
+c           0.02   97.86 %  preprocess
+c           0.02   97.54 %  probe
+c           0.02   95.77 %  sweep
+c           0.00    1.29 %  congruence
+c           0.00    1.08 %  parse
+c           0.00    0.40 %  substitute
+c           0.00    0.28 %  lucky
+c           0.00    0.06 %  backbone
+c           0.00    0.00 %  search
+c           0.00    0.00 %  simplify
+c =============================================
+c           0.02  100.00 %  total
+c
+c ---- [ statistics ] --------------------------------------------------------
+c
+c conflicts:                                0                0.00 per second
+c congruent:                                2                2 %  variables
+c decisions:                                0                0.00 per conflict
+c propagations:                           981            55159    per second
+c substituted:                              2                2 %  variables
+c switched:                                 0                0    interval
+c
+c ---- [ glue usage ] --------------------------------------------------------
+c
+c no clauses used at all
+c
+c ---- [ resources ] ---------------------------------------------------------
+c
+c maximum-resident-set-size:       2298478592 bytes       2192 MB
+c process-time:                                              0.02 seconds
+c
+c ---- [ shutting down ] -----------------------------------------------------
+c
+c exit 20

@@ -1,0 +1,89 @@
+c ---- [ banner ] ------------------------------------------------------------
+c
+c Kissat SAT Solver
+c 
+c Copyright (c) 2021-2024 Armin Biere University of Freiburg
+c Copyright (c) 2019-2021 Armin Biere Johannes Kepler University Linz
+c 
+c Version 4.0.1 da2b0641996913cbc18c2e08cc3945367c395143
+c Apple clang version 13.1.6 (clang-1316.0.21.2.5) -W -Wall -O3 -DNDEBUG
+c Thu Nov 21 20:01:39 EST 2024 Darwin Laminas-MacBook-Air-2.local 21.6.0 arm64
+c
+c ---- [ parsing ] -----------------------------------------------------------
+c
+c opened and reading DIMACS file:
+c
+c   clauses_26069_28.1.1.cnf
+c
+c parsed 'p cnf 78207 36471931' header
+c closing input after reading 767359355 bytes (732 MB)
+c finished parsing after 4.12 seconds
+c
+c ---- [ solving ] -----------------------------------------------------------
+c
+c  seconds   switched rate     size/glue tier1   binary             remaining
+c           MB reductions conflicts size  tier2       irredundant
+c            level restarts redundant glue  trail              variables
+c
+c *  4.12 1197 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 107862 36283934 78203 100%
+c (  4.76 2475 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 107862 36283934 78203 100%
+c .  6.02 2552 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 107862 36283933 78203 100%
+c c 10.07 2274 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 107859 36256993 78200 100%
+c d 10.76 2311 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 107855 36256993 78200 100%
+c ) 23.47 2441 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 107855 36256993 78200 100%
+c { 23.65 2455 0 0 0  0 0   0   0 0.0 0 0 2 6 0% 107855 36256993 78200 100%
+c i 23.68 2459 309 0 0  1 12 163 116 1.5 6 4 2 6 2% 107861 36256993 78196 100%
+c i 23.69 2460 224 0 0  1 9 226 146 1.5 6 4 2 6 1% 107866 36256993 78194 100%
+c i 23.72 2467 209 0 0  1 8 243 149 1.5 6 4 2 6 1% 107872 36256993 78191 100%
+c i 23.72 2467 198 0 0  1 8 257 154 1.5 6 4 3 5 1% 107877 36256992 78165 100%
+c } 23.72 2467 198 0 0  1 8 259 154 1.5 5 4 3 5 1% 107877 36256992 78059 100%
+c 0 23.72 2467 198 0 0  1 8 259 154 1.5 5 4 3 5 1% 107877 36256992 78059 100%
+c
+c ---- [ result ] ------------------------------------------------------------
+c
+s UNSATISFIABLE
+c
+c ---- [ profiling ] ---------------------------------------------------------
+c
+c          18.71   78.87 %  preprocess
+c          16.02   67.53 %  probe
+c           9.11   38.41 %  factor
+c           4.12   17.37 %  parse
+c           4.05   17.09 %  congruence
+c           1.60    6.75 %  substitute
+c           1.43    6.05 %  fastel
+c           1.25    5.27 %  sweep
+c           0.81    3.43 %  lucky
+c           0.08    0.33 %  search
+c           0.08    0.33 %  focused
+c           0.00    0.02 %  backbone
+c           0.00    0.00 %  simplify
+c =============================================
+c          23.72  100.00 %  total
+c
+c ---- [ statistics ] --------------------------------------------------------
+c
+c chronological:                            3                1 %  conflicts
+c conflicts:                              259               10.92 per second
+c congruent:                                2                0 %  variables
+c decisions:                             2012                7.77 per conflict
+c iterations:                               5                0 %  variables
+c propagations:                        999587            42130    per second
+c restarts:                                 1              259    interval
+c substituted:                              2                0 %  variables
+c switched:                                 0                0    interval
+c
+c ---- [ glue usage ] --------------------------------------------------------
+c
+c focused glue 3 used 95 clauses 26.84% accumulated 73.73% tier1
+c focused glue 4 used 47 clauses 13.28% accumulated 87.01%
+c focused glue 5 used 18 clauses  5.08% accumulated 92.09% tier2
+c
+c ---- [ resources ] ---------------------------------------------------------
+c
+c maximum-resident-set-size:     2782400610304 bytes    2653504 MB
+c process-time:                            24s              23.72 seconds
+c
+c ---- [ shutting down ] -----------------------------------------------------
+c
+c exit 20
