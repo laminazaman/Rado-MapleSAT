@@ -85,6 +85,7 @@
 \usepackage{enumitem}
 \usepackage{microtype}
 \usepackage{multicol}
+\usepackage{upquote}
 \usetikzlibrary{fit, backgrounds}
 
 
@@ -403,19 +404,20 @@ Ideally any table or figure that is linked by number should appear in the same s
 
 \section{General Results}\label{sec:general-results}
 
-In Section \ref{sec:computational-results}, we have extended the known numerical
+In Section~\ref{sec:computational-results}, we extended the known numerical
 values of Rado numbers corresponding to the equations ${\cal E}(3, 0; a, -a, b)$, 
-and ${\cal E}(3, 0; a, b, b)$. We have observed several
+and ${\cal E}(3, 0; a, b, b)$. We observed several
 previously unknown bounds for these numbers. In this section, we discuss and prove
 some of those bounds.
 
-
 \begin{fact}\label{fact:equiv}
 Equations ${\cal E}(3, 0; a, -a, b)$ and ${\cal E}(3, 0; b, a, a)$ are equivalent.
-\end{fact} 
+\end{fact}
+
+\CB{Why? This fact has no context.}
 
 \begin{theorem}[Chang et al.~\cite{chang2022}] \label{th:chang.a-ab}
-Given positive integers $a$ and $b$, the Rado number $R_3({\cal E}(3, 0; a, -a, b))$ is equal to
+For positive integers $a$ and $b$, the Rado number $R_3({\cal E}(3, 0; a, -a, b))$ is %equal to
 \[
 \left\{
 \begin{array}{ll}
@@ -433,49 +435,51 @@ $$R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1.$$
 \begin{proof}
 By Fact \ref{fact:equiv}, we have $R_3({\cal E}(3, 0; a, 1, 1)) = R_3({\cal E}(3, 0; 1, -1, a))$. By Theorem \ref{th:chang.a-ab}, for $m\geq 3$, 
 $R_3({\cal E}(3, 0; 1, -1, m-2)) = m^3-m^2-m-1$. Replacing $a$ with $m-2$, we get
-for $a\geq 1$, $$R_3({\cal E}(3, 0; 1, -1, a)) = a^3+5a^2+7a+1.$$
+for $a\geq 1$, \[R_3({\cal E}(3, 0; 1, -1, a)) = a^3+5a^2+7a+1.\]
 Hence, $R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1.$
 \end{proof}
 \end{corollary}
-
 
 \noindent
 We intend to formulate general properties of $R_3({\cal E}(3, 0; a, b, b))$ for $a\geq b\geq 3$. 
 
 \subsection{Automating case-based analysis:}
-As suggested by Shallit \cite{shallit2021}, rather than relying on a traditional case-by-case analysis, we employ an automated proving approach (using our tool \texttt{AutoCase} \footnote{Link to GitHub Repo}) as follows:
+As suggested by Shallit \cite{shallit2021}, rather than relying on a traditional case-by-case analysis, we employ an automated proving approach (using our tool \texttt{AutoCase}\footnote{Link to GitHub Repo}) as follows:
 \myitemize{11pt}{
 \item We define a Python class \texttt{IntervalChecker} that compares bounds and checks for set-membership both symbolically and numerically. 
-\item A program (the Prover) replaces the colouring theorem. It takes a set of intervals covering a desired range, filtered sets such as conditional sets covering those intervals, and a colouring using the intervals and/or the filtered sets. This program performs the following tasks:  
+\item A program (the Prover) replaces the colouring theorem.
+\CB{What does it mean to ``replace the colouring theorem''?}
+It takes a set of intervals covering a desired range, filtered sets such as conditional sets covering those intervals, \CB{What are filtered sets and conditional sets?} and a colouring using the intervals and/or the filtered sets. This program performs the following tasks:  
 	\myitemize{11pt}{
-	\item Generates all feasible cases.
-	\item Generates the cases while maintaining a log of human-readable arguments that lead to contradictions. If each of the cases leads to a contradiction to the assumption of the theorem, then the theorem is proven. 
+	\item Generates all feasible cases. \CB{Of what? What is a feasible case?}
+	\item Generates the cases while maintaining a log of human-readable arguments that lead to contradictions. If each of the cases leads to a contradiction to the assumption of the theorem, then the theorem is proven.
+	\CB{What is the ``assumption of the theorem''? Is this a proof by contradiction?}
 	}
-The Prover replaces the case analysis when there are many cases and the analysis process is mechanical. Note that the generated arguments require verification for a proven theorem.
+The Prover replaces the case analysis when there are many cases and the analysis process is mechanical. Note that the generated arguments require verification for a proven theorem. \CB{They do?  Why?}
 }
  
 \subsection{Proving lower bounds by construction}
 A general technique to prove a lower bound is to construct a colouring avoiding forbidden patterns. Specifically, to show $R_k({\cal E})\geq n+1$, constructing a $k$-colouring of the
-positive integers $[1,n]$ avoiding any monochromatic solution to the equation ${\cal E}$ would be sufficient. As an example, Lemma \ref{lemma:a11:lb} provides a construction of a lower bound for $R_3({\cal E}(3, 0; a, 1, 1))$.
+positive integers $[1,n]$ avoiding any monochromatic solution to equation ${\cal E}$ would be sufficient. As an example, Lemma \ref{lemma:a11:lb} provides a construction of a lower bound for $R_3({\cal E}(3, 0; a, 1, 1))$.
 
 \begin{lemma}\label{lemma:a11:lb}
 For $a\geq 1$, 
 $$R_3({\cal E}(3, 0; a, 1, 1)) \geq a^3+5a^2+7a+1.$$
 \begin{proof}
 Consider the partition of $[1, a^3+5a^2+7a]$ using the following intervals:
-\begin{eqnarray*}
-P_0 &=& [1,a] \\
-P_1 &=& [a+1, a^2+2a] \\
-P_2 &=& [a^2+2a+1, a^2+3a] \\
-P_3 &=& [a^2+3a+1, a^3+4a^2+4a]\\
-P_4 &=& [a^3+4a^2+4a+1, a^3+4a^2+5a]\\
-P_5 &=& [a^3+4a^2+5a+1, a^3+5a^2+6a]\\
-P_6 &=& [a^3+5a^2+6a+1, a^3+5a^2+7a]
-\end{eqnarray*}
+\begin{align*}
+P_0 &= [1,a] \\
+P_1 &= [a+1, a^2+2a] \\
+P_2 &= [a^2+2a+1, a^2+3a] \\
+P_3 &= [a^2+3a+1, a^3+4a^2+4a]\\
+P_4 &= [a^3+4a^2+4a+1, a^3+4a^2+5a]\\
+P_5 &= [a^3+4a^2+5a+1, a^3+5a^2+6a]\\
+P_6 &= [a^3+5a^2+6a+1, a^3+5a^2+7a]
+\end{align*}
 
-We generalize the above partition from certificates (satisfying assignments) generated by 
+We generalize the above partition \CB{What do you mean generalize this?  I thought this was the generalized partition?} from certificates (satisfying assignments) generated by 
 CaDiCaL for some small values of $a$. Now, consider the colouring $\delta\colon [1, a^3+5a^2+7a] \rightarrow [0,1,2]$ defined as:
-$$
+\[
 \delta(i) = 
 \left\{
 	\begin{array}{ll}
@@ -484,7 +488,7 @@ $$
 		2, & \text{if $i\in P_3$.} \\
 	\end{array}
 \right.
-$$
+\]
  
 Given \( x \in P_i \) and \( y \in P_j \), the core idea of the proof is to demonstrate that \( z = ax + y \), satisfying \( a \cdot \min(P_i) + \min(P_j) \leq z \leq a \cdot \max(P_i) + \max(P_j) \), does not belong to any partition block that is coloured with the same colour. 
 
@@ -495,6 +499,7 @@ colour_cases = {
     2: generate_cases(["P3"])
 }
 \end{verbatim}
+\CB{The above environment abruptly comes with no context. What is it?}
 
 \noindent
 The generated colour-cases are:
@@ -521,8 +526,11 @@ The generated colour-cases are:
      ['P5', 'P5', ['P5']]],
  2: [['P3', 'P3', ['P3']]]}
 \end{verbatim}
+\CB{This also appears suddenly without an explanation of what it is.}
  
-In each of the above cases, $x$ belongs to the first interval, $y$ belongs to the second interval, and $z$ will be tested for belonging to any of the intervals given in the third item which is a list. Our prover outputs a dictionary as follows:
+In each of the above cases, $x$ belongs to the first interval, $y$ belongs to the second interval, and $z$ will be tested for belonging to any of the intervals given in the third item which is a list.
+\CB{Where did these cases come from?}
+Our prover outputs a dictionary as follows:
 
 \begin{verbatim}
 Proof:
@@ -562,9 +570,12 @@ Proof:
 }
 Theorem proven: True
 \end{verbatim}
+\CB{I don't understand this format, but it is also not clear to me why it is a proof.  Using the term ``proof'' implies that what you have is a collection of logical propositions, with each proposition either a premise or following from previous propositions by a rule of logic.}
 (The complete proof is available under the GitHub repository for AutoCase)
 
 Our prover verifies that \( z \) does not belong to any of the possible intervals in all considered cases. This result contradicts the assumption that there exists a monochromatic solution to the equation \( ax + y = z \). The prover also generates the arguments leading to the contradictions.
+
+\CB{I didn't realize until just now that this entire explanation was all in a proof environment.  Given it was a description of AutoCase, I would say that isn't appropriate.}
 \end{proof}
 %\CB{This proof looks very tedious. Can the cases be verified by computer?  Also, how were the sets $P_i$ found?}
 \end{lemma}
@@ -642,13 +653,13 @@ Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\geq b\geq 3$,
 \]
 \begin{proof}
 Since $\gcd(a,b)=1$, the variable $z$ to be an integer in the equation $ax+by=bz$, the variable $x$ must be a multiple of $b$. Consider the partition of $[1, a^3+a^2+(2b+1)a]$ using the following intervals:
-\begin{eqnarray*}
-P_0 &=& [1,ba] \\
-P_1 &=& [ba+1, b^2a], \\
-P_2 &=& [b^2a+1, ba^2+ba], \\
-P_3 &=& [ba^2+ba+1, a^3+a^2+(b+1)a], \\
-P_4 &=& [a^3+a^2+(b+1)a+1, a^3+a^2+(2b+1)a].
-\end{eqnarray*}
+\begin{align*}
+P_0 &= [1,ba] \\
+P_1 &= [ba+1, b^2a], \\
+P_2 &= [b^2a+1, ba^2+ba], \\
+P_3 &= [ba^2+ba+1, a^3+a^2+(b+1)a], \\
+P_4 &= [a^3+a^2+(b+1)a+1, a^3+a^2+(2b+1)a].
+\end{align*}
 
 Clearly, $[1,a^3+a^2+(2b+1)a]=P_0\,\cup\,P_1\,\cup\,P_2\,\cup\,P_3\,\cup\,P_4$; and
 $P_i\cap P_j=\emptyset$ for $i\neq j$. Define the following sets to
@@ -680,7 +691,7 @@ C_2 &=& \set{v \in P_2: v\equiv{0}\pmod{b}}
 \end{eqnarray*}
 \end{comment}
 
-See Example \ref{example:abb} for a demonstration of the above arrangement. Now, consider the colouring $\delta\colon [1, a^3+a^2+(2b+1)a] \rightarrow [0,1,2]$ defined as:
+See Example~\ref{example:abb} for a demonstration of the above arrangement. Now, consider the colouring $\delta\colon [1, a^3+a^2+(2b+1)a] \rightarrow [0,1,2]$ defined as:
 \begin{eqnarray*}
 \delta(i) &=& \left\{
 	\begin{array}{ll}
@@ -704,9 +715,7 @@ See Example \ref{example:abb} for a demonstration of the above arrangement. Now,
 \end{comment}
 
 By simplifying the equation $ax+by=bz$, we obtain $ax/b + y = z$. Since $gcd(a,b)=1$, the variable $x$ must be a multiple of $b$ for $z$ to be an integer.
-
-\noindent
-The generates colour cases are:
+The generated colour cases are:
 
 \begin{verbatim}
 Colour Cases:
