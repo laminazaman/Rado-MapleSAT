@@ -319,7 +319,12 @@ $R_k({\cal E})>n$ and unsatisfiable if $R_k({\cal E})\leq n$.
 
 		\item {\em There is no monochromatic solution to ${\cal E}$:} For each colour $i\in [0,k-1]$ and for each solution $(x_1,x_2,\ldots,x_m)$ to ${\cal E}$, the clause
 $$(\bar{v}_{i,x_1} \vee \bar{v}_{i,x_2} \vee \cdots \vee \bar{v}_{i,x_m})$$ ensures that
-the solution $(x_1,x_2,\ldots,x_m)$ is avoided in colour class $i$.
+the solution $(x_1,x_2,\ldots,x_m)$ is avoided in colour class $i$. Let ${\cal S}_{{\cal E}, n}$ denote the set of all solutions $(x_1,x_2,\ldots,x_m)$ in $[1,n]$ that satisfy the equation ${\cal E}$. There will be $k\cdot |{\cal S}_{{\cal E}, n}|$ such clauses where
+ \begin{eqnarray*}
+|S_{\mathcal{E}, n}| &=& \sum_{x_1=1}^{n} \sum_{x_2=1}^{n} \dots \sum_{x_{m-1}=1}^{n} \mathbf{1}_{\left\{{\sum_{i=1}^{m-1}a_ix_i\over a_m} \in [1, n]\right\}}\\
+&=& {\cal O}(n^{m-1}).
+\end{eqnarray*}
+
 
 		\item {\em Permutation symmetry of colours is broken:} For $1\leq j\leq k$,
 the clauses $$(v_{0,j} \vee v_{1, j} \vee \cdots \vee v_{j-1,j})$$ break the colour permutation symmetry by enforcing a strict order for all $k$ colours as they first appear. Note that the last clause with $j=k$ is a duplicate as it has already been included to ensure
