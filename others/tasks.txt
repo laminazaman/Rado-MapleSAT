@@ -1,10 +1,5 @@
 To-Do:
 
 RadoNumbers (Anonymous)
-
-Data Table
-- Number of Variables
-- Number of Clauses
-- Generation Time (s)
-- Solve Time (s)
-- Memory Allocation
+Compute Canada
+Jobs
