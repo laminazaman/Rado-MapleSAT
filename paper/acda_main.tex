@@ -352,14 +352,14 @@ ensure that only the first \( j \) colours can appear at position \( j \). This 
 }
 
 \subsection{Efficient generation of integer solutions:}
-To efficiently generate all integer solutions $(x,y,z)$ within the interval \([1, n]\) for
+To efficiently generate all integer solutions $(x, y, z)$ within the interval \([1, n]\) for
 $ax + by = cz$,
-we iterate \( i \) from \( 1 \) to \( n \) and construct a system of three linear Diophantine equations
+we iterate \( i \) from \( 1 \) to \( n \) and construct three linear Diophantine equations
 \begin{align}
-a i &= cz - by, \label{eq1}\\
-b i &= cz - ax, \label{eq2}\\
-c i &= ax + by. \label{eq3}
-\end{align}
+a i &= cz - by \quad \text{where } x = i, \label{eq1} \\
+b i &= cz - ax \quad \text{where } y = i, \label{eq2} \\
+c i &= ax + by \quad \text{where } z = i. \label{eq3}
+\end{align}  
 %
 The goal is to independently find solutions for each equation.  
 %\CB{Your description makes it sound like the same $x$, $y$, $z$ needs to solve all equations simultaneously.}
@@ -383,12 +383,9 @@ Since we are only interested in solutions within \([1, n]\), we impose the const
 \]
 These inequalities provide upper and lower bounds on \( k \), ensuring that both \( x \) and \( y \) remain in the valid range. 
 
-\item Step 3 (Iterating over valid values of \( k \) and computing \( z \)).
-Once the feasible range for \( k \) is determined, we iterate over all valid values of \( k \) and compute
-\begin{equation*}
-z = ({a x + b y})/{c}.
-\end{equation*}
-For \((x, y, z)\) to be a valid solution, we ensure that \( z \) is an integer and also satisfies \( 1 \leq z \leq n \). If these conditions hold, the solution \((x, y, z)\) is included in the set of valid integer solutions.
+\item Step 3 (Iterating over valid values of \( k \)).
+Once the feasible range for \( k \) is determined, we iterate over all valid values of \( k \) and 
+solve for \( x \) and \( y \) at each step, adding (\( x \), \( y \), \( i \)) to our list of solutions.
 %\CB{I thought you solve Equations~\eqref{eq1}, \eqref{eq2} and \eqref{eq3} separately.  So, you were solving them simultaneously all along? That doesn't make sense to me.  Please clarify.}
 }
 Finally, we repeat these steps for the first two equations.
