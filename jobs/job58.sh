@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=rado58
-#SBATCH --account=def-cbright
+#SBATCH --account=rrg-cbright
 #SBATCH --time=72:00:00
 #SBATCH --mem=16G
 #SBATCH --mail-user=zamanl@uwindsor.ca

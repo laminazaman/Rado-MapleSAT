@@ -19,7 +19,7 @@ for (b, result) in results:
     content = f"""#!/bin/bash
 #SBATCH --job-name=rado{last + i}
 #SBATCH --output=output{last + i}.txt
-#SBATCH --account=def-cbright
+#SBATCH --account=rrg-cbright
 #SBATCH --time=72:00:00
 #SBATCH --mem={mem}G
 #SBATCH --mail-user=zamanl@uwindsor.ca

@@ -146,7 +146,7 @@ def solve_equation(n):
 def write_clause(clause, file):
     file.write(" ".join(map(str, clause)) + " 0\n")
 
-cnf_file = open(f"aab_log/cnf_files/clauses_{result}_{a}.{b}.{c}.cnf", "w")
+cnf_file = open(f"clauses_{result}_{a}.{b}.{c}.cnf", "w")
 
 with Cadical153(use_timer = True) as s:
 

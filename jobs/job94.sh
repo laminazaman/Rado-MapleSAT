@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=rado94
 #SBATCH --output=output94.txt
-#SBATCH --account=def-cbright
+#SBATCH --account=rrg-cbright
 #SBATCH --time=72:00:00
 #SBATCH --mem=32G
 #SBATCH --mail-user=zamanl@uwindsor.ca
