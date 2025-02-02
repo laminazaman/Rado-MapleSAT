@@ -1,5 +1,8 @@
 To-Do:
 
-Repository
 Jobs
+Missing Numbers
 Paper
+Repository
+Symmetry Breaking
+Tables
