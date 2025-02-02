@@ -408,8 +408,8 @@ For this work, we utilized two state-of-the-art \textit{SAT solvers}: \textbf{Ca
 
 However, Kissat proved to be even more efficient in terms of memory management. For instance, solving \( R_3(\mathcal{E}(3, 0; 13, 13, 25)) = 54925 \) required approximately \textbf{27 GB} of memory using CaDiCaL, whereas Kissat completed the task with only \textbf{16 GB}. This demonstrated Kissat's superior handling of large-scale instances, making it our preferred solver for memory-intensive computations.  
 
-We have used Compute Canada cluster \href{https://docs.alliancecan.ca/wiki/Cedar}{\texttt{Cedar}} for performing our computations. 
-\CB{Give the specifications of e.g., the CPUs used.}
+Our computations were performed on the Compute Canada cluster, \href{https://docs.alliancecan.ca/wiki/Cedar}{\texttt{Cedar}}, utilizing Intel E5-2683 v4 Broadwell processors running at 2.1 GHz.
+%\CB{Give the specifications of e.g., the CPUs used.}
 
 \subsection{Some new exact values of $R_3({\cal E}(3,0;a,b,b))$:}
 We have computed $R_3({\cal E}(3,0;a,b,b))$ for $1\leq b\leq 15$ and $1\leq a\leq 30$.
@@ -438,18 +438,15 @@ These numbers are reported in Table~\ref{tab:aab}.
 
 
 \section{General Results}\label{sec:general-results}
+In Section~\ref{sec:computational-results}, we extended the known numerical values of Rado numbers corresponding to the equations ${\cal E}(3, 0; a, -a, b)$ and ${\cal E}(3, 0; a, b, b)$. We observed several previously unknown bounds for these numbers. In this section, we discuss and prove some of those bounds.
 
-In Section~\ref{sec:computational-results}, we extended the known numerical
-values of Rado numbers corresponding to the equations ${\cal E}(3, 0; a, -a, b)$, 
-and ${\cal E}(3, 0; a, b, b)$. We observed several
-previously unknown bounds for these numbers. In this section, we discuss and prove
-some of those bounds.
+Before proceeding, we note an important structural relationship between certain equations that helps in simplifying our analysis. Specifically, the equation ${\cal E}(3, 0; a, -a, b)$ can be transformed into ${\cal E}(3, 0; b, a, a)$ by permuting variables. This equivalence allows us to consider results for one of these equations as directly applicable to the other.
 
 \begin{fact}\label{fact:equiv}
 Equations ${\cal E}(3, 0; a, -a, b)$ and ${\cal E}(3, 0; b, a, a)$ are equivalent.
 \end{fact}
 
-\CB{Why? This fact has no context.}
+%\CB{Why? This fact has no context.}
 
 \begin{theorem}[Chang et al.~\cite{chang2022}] \label{th:chang.a-ab}
 For positive integers $a$ and $b$, the Rado number $R_3({\cal E}(3, 0; a, -a, b))$ is %equal to
@@ -482,15 +479,28 @@ We intend to formulate general properties of $R_3({\cal E}(3, 0; a, b, b))$ for 
 As suggested by Shallit \cite{shallit2021}, rather than relying on a traditional case-by-case analysis, we employ an automated proving approach (using our tool \texttt{AutoCase}\footnote{Link to GitHub Repo}) as follows:
 \myitemize{11pt}{
 \item We define a Python class \texttt{IntervalChecker} that compares bounds and checks for set-membership both symbolically and numerically. 
-\item A program (the Prover) replaces the colouring theorem.
-\CB{What does it mean to ``replace the colouring theorem''?}
-It takes a set of intervals covering a desired range, filtered sets such as conditional sets covering those intervals, \CB{What are filtered sets and conditional sets?} and a colouring using the intervals and/or the filtered sets. This program performs the following tasks:  
+\item A program (the Prover) automates the case-based reasoning process that is traditionally facilitated by a colouring theorem.
+%\item A program (the Prover) replaces the colouring theorem.
+%\CB{What does it mean to ``replace the colouring theorem''?}
+Specifically, the Prover takes as input:
+\myitemize{11pt}{
+\item A set of intervals covering a desired range of values.
+\item {\em Filtered sets}, which are subsets of the domain that satisfy specific constraints and/or {\em Conditional sets}, which consist of values satisfying additional logical conditions imposed by the problem statement. 
+%\CB{Clarified: These are preselected subsets of values based on conditions that make them relevant to the proof.}
+%\CB{Clarified: These are defined in terms of other variables or constraints, rather than being explicitly enumerated.}
+\item A {\em colouring function}, which assigns different labels or values to elements within the intervals or filtered sets according to predefined rules.
+}
+
+%It takes a set of intervals covering a desired range, filtered sets such as conditional sets covering those intervals, \CB{What are filtered sets and conditional sets?} and a colouring using the intervals and/or the filtered sets. 
+
+This program performs the following tasks:  
 	\myitemize{11pt}{
-	\item Generates all feasible cases. \CB{Of what? What is a feasible case?}
-	\item Generates the cases while maintaining a log of human-readable arguments that lead to contradictions. If each of the cases leads to a contradiction to the assumption of the theorem, then the theorem is proven.
-	\CB{What is the ``assumption of the theorem''? Is this a proof by contradiction?}
+	\item Generates all possible cases. %\CB{Of what? What is a feasible case?}
+	\item Analyzes each case while maintaining a structured log of human-readable arguments that lead to contradictions. If every case results in a contradiction, then the theorem is proven by contradiction.
+	%\CB{What is the ``assumption of the theorem''? Is this a proof by contradiction?}
 	}
-The Prover replaces the case analysis when there are many cases and the analysis process is mechanical. Note that the generated arguments require verification for a proven theorem. \CB{They do?  Why?}
+The Prover effectively replaces manual case analysis when the number of cases is large and the reasoning process follows a repetitive, rule-based pattern. Although the Prover automates the proof generation, the correctness of the proof still depends on validating its logic and implementation, just as one would check a formal proof.
+%The Prover replaces the case analysis when there are many cases and the analysis process is mechanical. Note that the generated arguments require verification for a proven theorem. \CB{They do?  Why?}
 }
  
 \subsection{Proving lower bounds by construction}
