@@ -311,12 +311,14 @@ One of the key challenges in Ramsey theory on the integers is the scarcity of da
 
 Recently, Chang et al.~\cite{chang2022} applied SAT solvers to compute Rado numbers. Building on this progress, we have utilized SAT solvers to determine new exact values of Rado numbers and to uncover patterns in the colourings that avoid monochromatic solutions to the linear equation under investigation. Additionally, we employed symbolic computation to automate certain case-based analyses to automate the verification of our lower bounds. %, further enhancing the efficiency and precision of our study.
 
-\subsection{The Satisfiability Problem (SAT):}
+\subsection{The satisfiability (SAT) problem}
+
 A {\em literal} is a Boolean variable (say $x$) or its negation (denoted $\bar x$). A {\em clause} is a logical disjunction of literals. A {\em formula} is in {\em Conjunctive Normal Form (CNF)} if it is a logical conjunction of clauses.
 
 A {\em truth assignment} is a mapping that maps each variable in its domain to true or false. A truth assignment {\em satisfies a clause} if it maps at least one of its literals to true; the assignment {\em satisfies a formula} if and only if it satisfies each of its clauses. A formula is called {\em satisfiable} if it is satisfied by at least one truth assignment; otherwise it is called {\em unsatisfiable}. The problem of recognizing satisfiable formulas is known as {\em the satisfiability problem}, or SAT for short.
 
-\subsection{Encoding Rado numbers as SAT problems:}
+\subsection{Encoding Rado numbers as SAT problems}
+
 Given positive integers $n$ and $k$, let $F_n^k({\cal E})$ denote a formula that is 
 satisfiable if and only if there exists a $k$-colouring of $[1,n]$ avoiding monochromatic solutions of ${\cal E}$. Therefore, $F_n^k({\cal E})$ is satisfiable if  
 $R_k({\cal E})>n$ and unsatisfiable if $R_k({\cal E})\leq n$.
@@ -355,7 +357,7 @@ ensure that only the first \( j \) colours can appear at position \( j \). This 
 	}
 }
 
-\subsection{Efficient generation of integer solutions:}
+\subsection{Efficient generation of integer solutions}
 To efficiently generate all integer solutions $(x, y, z)$ within the interval \([1, n]\) for
 $ax + by = cz$,
 we iterate \( i \) from \( 1 \) to \( n \) and construct three linear Diophantine equations
@@ -395,7 +397,7 @@ solve for \( x \) and \( y \) at each step, adding (\( x \), \( y \), \( i \)) t
 Finally, we repeat these steps for the first two equations.
 %\CB{What happened to the other two equations?}
 
-\subsection{SAT solvers and computation resources:}
+\subsection{SAT solvers and computation resources}
 For this work, we utilized two state-of-the-art \textit{SAT solvers}: \textbf{CaDiCaL} \cite{biere2018} and \textbf{Kissat} \cite{biere2021}. Initially, we used CaDiCaL due to its ease of integration with the \textbf{PySAT} library and its efficiency in proving exact values for Rado numbers. As our computations scaled and required increasing amounts of memory, we transitioned to writing clauses in \textit{DIMACS CNF format} instead of directly adding them to the solver. This approach allowed CaDiCaL to better manage memory usage while solving complex formulas.  
 
 However, Kissat proved to be even more efficient in terms of memory management. For instance, solving \( R_3(\mathcal{E}(3, 0; 13, 13, 25)) = 54925 \) required approximately \textbf{27 GB} of memory using CaDiCaL, whereas Kissat completed the task with only \textbf{16 GB}. This demonstrated Kissat's superior handling of large-scale instances, making it our preferred solver for memory-intensive computations.  
@@ -406,12 +408,12 @@ Our computations were performed on the Compute Canada cluster, \href{https://doc
 \CB{There are no details about how you determined the value of $n$ to use in your instances or the difference between SAT/UNSAT cases.
 My understanding was that PySAT was crucial for this because you called the solver incrementally until reaching UNSAT.}
 
-\subsection{Some new exact values of $R_3({\cal E}(3,0;a,b,b))$:}
+\subsection{Some new exact values of $R_3({\cal E}(3,0;a,b,b))$}
 We have computed $R_3({\cal E}(3,0;a,b,b))$ for $1\leq b\leq 15$ and $1\leq a\leq 30$.
 By Rado's theorem \ref{th-rado}, all elements in Table~\ref{tab:a-ab} are finite.
 We have computed several previously unknown values presented as boldface entries in the table. The underlined entries correspond to equations whose coefficients are not coprime. 
 
-\subsection{Some new exact values of $R_3({\cal E}(3,0;a,a,b))$:}
+\subsection{Some new exact values of $R_3({\cal E}(3,0;a,a,b))$}
 By Theorem \ref{th:chang2022}, $R_3({\cal E}(3, 0;a, a, 1))$ is infinite for $a\geq 2$ and $R_3({\cal E}(3, 0;1, 1, b))$ is infinite for $b\geq 4$. Also, $R_3({\cal E}(3, 0;a, a, b))$ is infinite
 if $2a \leq a^2/b$ or $2a \leq \sqrt{ab}$.
 Chang et al.~\cite{chang2022} provided the values of $R_3({\cal E}(3,0;a,a,b))$ for $1\leq a, b\leq 10$ and also for $3\leq a\leq 6, 11\leq b\leq 20$. 
@@ -470,7 +472,7 @@ Hence, $R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1.$
 \noindent
 We intend to formulate general properties of $R_3({\cal E}(3, 0; a, b, b))$ for $a\geq b\geq 3$. 
 
-\subsection{Automating case-based analysis:}
+\subsection{Automating case-based analysis}
 As suggested by Shallit \cite{shallit2021}, rather than relying on a traditional case-by-case analysis, we employ an automated proving approach (using our tool \texttt{AutoCase}\footnote{Link to GitHub Repo}) as follows:
 \myitemize{11pt}{
 \item We define a Python class \texttt{IntervalChecker} that compares bounds and checks for set-membership both symbolically and numerically. 
