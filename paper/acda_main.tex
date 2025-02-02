@@ -332,10 +332,12 @@ We may estimate $|\mathcal{S}_{\mathcal{E}, n}|$ by summing over all possible va
 \[
 |\mathcal{S}_{\mathcal{E}, n}| = \sum_{x_1=1}^{n} \sum_{x_2=1}^{n} \dots \sum_{x_{m-1}=1}^{n} \mathbf{1}_{\left\{\frac{\sum_{i=1}^{m-1} a_i x_i}{a_m} \in [1, n]\right\}}
 \]
-where the indicator function \( \mathbf{1}_{\{\cdot\}} \) ensures that the remaining variable \( x_m \) (which is determined by the equation) falls within \( [1, n] \).	Since there are \( (m-1) \) free variables, each ranging over \( [1, n] \), the worst-case count grows asymptotically as:
-\[
-|\mathcal{S}_{\mathcal{E}, n}| = \mathcal{O}(n^{m-1}).
-\]
+where the indicator function \( \mathbf{1}_{\{\cdot\}} \) ensures that the remaining variable \( x_m \) (determined by the equation) falls within \( [1, n] \).
+Note this gives $|\mathcal{S}_{\mathcal{E}, n}|\leq n^{m-1}$, since \( \mathbf{1}_{\{\cdot\}} \leq 1 \).
+%Since there are \( (m-1) \) free variables, each ranging over \( [1, n] \), the worst-case count grows asymptotically as:
+%\[
+%|\mathcal{S}_{\mathcal{E}, n}| = \mathcal{O}(n^{m-1}).
+%\]
 %\CB{I don't understand either one of your equations here. What is being summed and where does the upper bound come from?  Also, don't use eqnarray.}
 
 		\item {\em Permutation symmetry of colours is partially broken:} For \( 1 \leq j \leq k \), the clauses  
