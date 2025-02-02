@@ -346,11 +346,12 @@ Note this gives $|\mathcal{S}_{\mathcal{E}, n}|\leq n^{m-1}$, since \( \mathbf{1
 %\]
 %\CB{I don't understand either one of your equations here. What is being summed and where does the upper bound come from?  Also, don't use eqnarray.}
 
-		\item {\em Permutation symmetry of colours is partially broken:} For \( 1 \leq j \leq k \), the clauses  
+		\item {\em Permutation symmetry of colours is partially broken:} For \( 1 \leq j < k \), the clauses  
 \[
 (v_{0,j} \vee v_{1, j} \vee \cdots \vee v_{j-1,j})
 \]
-ensure that only the first \( j \) colours can appear at position \( j \). This constraint prevents the introduction of higher-indexed colours before lower-indexed ones have appeared. However, it does not enforce a strict order on the first occurrences of each colour. The last clause, for \( j = k \), is redundant as it is already included to ensure at least one colour is assigned to each integer.
+ensure that only the first \( j \) colours can appear at position \( j \). This constraint prevents the introduction of higher-indexed colours before lower-indexed ones have appeared. However, it does not enforce a strict order on the first occurrences of each colour.
+%The last clause, for \( j = k \), is redundant as it is already included to ensure at least one colour is assigned to each integer.
 %\CB{It is a shame we never discussed your symmetry breaking, as I'd estimate your search space is 50\% larger than it needs to be.
 %The clauses $v_{0,0}$ and $\bar v_{0,1}\lor\bar v_{2,2}$, $\bar v_{0,1}\lor\bar v_{0,2}\lor\bar v_{2,3}$, $\dotsc$, $\bigvee_{i=1}^{n-1}\bar v_{0,i}\lor\bar v_{2,n}$
 %where $n=R_1(\cal E)$ should remove all symmetry in your cases and we should add this to the final version of the paper.}
