@@ -361,8 +361,8 @@ b i &= cz - ax, \label{eq2}\\
 c i &= ax + by. \label{eq3}
 \end{align}
 %
-The goal is to determine all integer values \( x, y, z \) that satisfy this system while ensuring \( 1 \leq x, y, z \leq n \). 
-\CB{Your description makes it sound like the same $x$, $y$, $z$ needs to solve all equations simultaneously.}
+The goal is to independently find solutions for each equation.  
+%\CB{Your description makes it sound like the same $x$, $y$, $z$ needs to solve all equations simultaneously.}
 
 \myitemize{11pt}{
 \item Step 1 (Solving a linear Diophantine equation).
@@ -386,13 +386,12 @@ These inequalities provide upper and lower bounds on \( k \), ensuring that both
 \item Step 3 (Iterating over valid values of \( k \) and computing \( z \)).
 Once the feasible range for \( k \) is determined, we iterate over all valid values of \( k \) and compute
 \begin{equation*}
-z = ({a x + b y})/{c}
+z = ({a x + b y})/{c}.
 \end{equation*}
-using equations \eqref{eq1} and \eqref{eq2} to ensure that \( z \) is an integer and also satisfies \( 1 \leq z \leq n \).
-\CB{I thought you solve Equations~\eqref{eq1}, \eqref{eq2} and \eqref{eq3} separately.  So, you were
-solving them simultaneously all along? That doesn't make sense to me.  Please clarify.}
-Any solution that meets these criteria is included in the set of valid solutions.
+For \((x, y, z)\) to be a valid solution, we ensure that \( z \) is an integer and also satisfies \( 1 \leq z \leq n \). If these conditions hold, the solution \((x, y, z)\) is included in the set of valid integer solutions.
+%\CB{I thought you solve Equations~\eqref{eq1}, \eqref{eq2} and \eqref{eq3} separately.  So, you were solving them simultaneously all along? That doesn't make sense to me.  Please clarify.}
 }
+Finally, we repeat these steps for the first two equations.
 %\CB{What happened to the other two equations?}
 
 \subsection{SAT solvers and computation resources:}
