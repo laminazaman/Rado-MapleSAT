@@ -85,6 +85,7 @@
 \usepackage{enumitem}
 \usepackage{microtype}
 \usepackage{multicol}
+\usepackage{upquote}
 \usetikzlibrary{fit, backgrounds}
 
 
@@ -200,11 +201,13 @@ For a given linear equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ and a positive i
 $N$ such that the equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ is $k$-regular. Also,
 $R_k({\cal E}(m,c; a_1,a_2,\ldots,a_m))$ is infinite if there is a $k$-colouring of ${\mathbb N}$ with no monochromatic solution to ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$. 
 
+\begin{comment}
 Note that non-regular equations may have finite Rado numbers for small $k$. 
 The largest positive integer $k$ for which a linear equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ is $k$-regular 
 is called \emph{the degree of regularity} of ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ and is denoted by $\dor({\cal E}(m,c; a_1,a_2,\ldots,a_m))$.
 If a linear equation ${\cal E}$ is regular, then $\dor({\cal E})=\infty$.
 \CB{Comment: Perhaps there is a reason, but it is strange to me to use the third paragraph of your paper to define a term that appears only a single time.}
+\end{comment}
 
 In this paper, we have investigated the values and bounds of the Rado numbers for the equations ${\cal E}(3,0; a,a,b)$ and ${\cal E}(3,0; a,b,b)$.
 We have computed several previously unknown exact values using SAT solvers.
@@ -212,7 +215,7 @@ Based on computational data, we have formulated conjectures and have proven some
 
 \section{Background and Our Contributions}
 Surprisingly, not much is known about the properties of Rado numbers for $k=3$.
-Schaal \cite{schaal1995} (1995) proved the first general result for $R_3(m,c)$ and showed that the 3-color Rado numbers $R_3(3,c)$ are always finite and $R_3(3, c) = 13c+14$ for $c\geq 0$.
+Schaal \cite{schaal1995} (1995) proved the first general result for $R_3(m,c)$ and showed that the 3-colour Rado numbers $R_3(3,c)$ are always finite and $R_3(3, c) = 13c+14$ for $c\geq 0$.
 Adhikari et al.~\cite{adhikari2015} (2015) showed the following two exact formulas for $c\geq 0$,
 \begin{align*}
 R_3(4,c) &= \left\{
@@ -254,7 +257,7 @@ The following hold for a 3-term homogeneous linear equation:
 \myitemize{11pt}{
 \item $R_3({\cal E}(3, 0; 1, 1, a)) = \infty$ for $a\geq 4$.
 \item $R_3({\cal E}(3, 0; a, a, 1)) = \infty$ for $a\geq 2$.
-\item $\dor({\cal E}(3, 0; a, a, b)) \leq 3$ unless $a=1, b=2$.
+%\item $\dor({\cal E}(3, 0; a, a, b)) \leq 3$ unless $a=1, b=2$.
 }
 \end{theorem}
 
@@ -322,19 +325,24 @@ $R_k({\cal E})>n$ and unsatisfiable if $R_k({\cal E})\leq n$.
 
 		\item {\em There is no monochromatic solution to ${\cal E}$:} For each colour $i\in [0,k-1]$ and for each solution $(x_1,x_2,\ldots,x_m)$ to ${\cal E}$, the clause
 \[(\bar{v}_{i,x_1} \vee \bar{v}_{i,x_2} \vee \cdots \vee \bar{v}_{i,x_m})\] ensures
-the solution $(x_1,x_2,\dotsc,x_m)$ is not monochromatic in colour~$i$. Let ${\cal S}_{{\cal E}, n}$ denote the set of all solutions $(x_1,x_2,\ldots,x_m)$ in $[1,n]$ that satisfy the equation ${\cal E}$. There will be $k\cdot |{\cal S}_{{\cal E}, n}|$ such clauses where
- \begin{eqnarray*}
-|S_{\mathcal{E}, n}| &=& \sum_{x_1=1}^{n} \sum_{x_2=1}^{n} \dots \sum_{x_{m-1}=1}^{n} \mathbf{1}_{\left\{{\sum_{i=1}^{m-1}a_ix_i\over a_m} \in [1, n]\right\}}\\
-&=& {\cal O}(n^{m-1}).
-\end{eqnarray*}
-\CB{I don't understand either one of your equations here. What is being summed and where does the upper bound come from?  Also, don't use eqnarray.}
+the solution $(x_1,x_2,\dotsc,x_m)$ is not monochromatic in colour~$i$. Let ${\cal S}_{{\cal E}, n}$ denote the set of all solutions $(x_1,x_2,\ldots,x_m)$ in $[1,n]$ that satisfy the equation ${\cal E}$. There will be $k\cdot |{\cal S}_{{\cal E}, n}|$ such clauses. 
 
-		\item {\em Permutation symmetry of colours is broken:} For $1\leq j\leq k$,
-the clauses $$(v_{0,j} \vee v_{1, j} \vee \cdots \vee v_{j-1,j})$$ break the colour permutation symmetry by enforcing a strict order for all $k$ colours as they first appear. Note that the last clause with $j=k$ is a duplicate as it has already been included to ensure
-at least one colour is assigned to integer $j$.
-\CB{It's not true these clauses enforce a strict order on the colours as they first appear---e.g., 1,2,3 could be coloured 1,1,3.}
+We may estimate $|\mathcal{S}_{\mathcal{E}, n}|$ by summing over all possible values of \( (x_1, x_2, \dots, x_{m-1}) \) in the range \( [1, n] \) as follows: 
+\[
+|\mathcal{S}_{\mathcal{E}, n}| = \sum_{x_1=1}^{n} \sum_{x_2=1}^{n} \dots \sum_{x_{m-1}=1}^{n} \mathbf{1}_{\left\{\frac{\sum_{i=1}^{m-1} a_i x_i}{a_m} \in [1, n]\right\}}
+\]
+where the indicator function \( \mathbf{1}_{\{\cdot\}} \) ensures that the remaining variable \( x_m \) (which is determined by the equation) falls within \( [1, n] \).	Since there are \( (m-1) \) free variables, each ranging over \( [1, n] \), the worst-case count grows asymptotically as:
+\[
+|\mathcal{S}_{\mathcal{E}, n}| = \mathcal{O}(n^{m-1}).
+\]
+%\CB{I don't understand either one of your equations here. What is being summed and where does the upper bound come from?  Also, don't use eqnarray.}
 
-%The unit clause $$(v_{0,1})$$ ensures that the permutation symmetry of the colours is broken. \CB{This only breaks the symmetry of a single colour.} The clause $$(v_{0,2}\vee v_{1,2})$$ further reduces the search space and breaks the positional symmetry of the integers.  \CB{Give reason.  Also, there are more symmetries than this, at least for general $k$.}
+		\item {\em Permutation symmetry of colours is partially broken:} For \( 1 \leq j \leq k \), the clauses  
+\[
+(v_{0,j} \vee v_{1, j} \vee \cdots \vee v_{j-1,j})
+\]
+ensure that only the first \( j \) colors can appear at position \( j \). This constraint prevents the introduction of higher-indexed colors before lower-indexed ones have appeared. However, it does not enforce a strict order on the first occurrences of each color. The last clause, for \( j = k \), is redundant as it is already included to ensure at least one color is assigned to each integer.
+%\CB{It's not true these clauses enforce a strict order on the colours as they first appear---e.g., 1,2,3 could be coloured 1,1,3.}
 	}
 }
 
@@ -343,41 +351,57 @@ To efficiently generate all integer solutions within the interval \([1, n]\) for
 \[
 ax + by = cz
 \]
-we iterate over \( i \) from \( 1 \) to \( n \) and create a system of three linear Diophantine equations:
-\begin{align*}
-ai &= cz - by \\
-bi &= cz - ax \\
-ci &= ax + by
-\end{align*}
-%
+we iterate over \( i \) from \( 1 \) to \( n \) and construct a system of three linear Diophantine equations:
+\begin{align}
+a i &= cz - by \label{eq1}\\
+b i &= cz - ax \label{eq2}\\
+c i &= ax + by \label{eq3}
+\end{align}
+
+\noindent
+The goal is to determine all integer values \( x, y, z \) that satisfy this system while ensuring \( 1 \leq x, y, z \leq n \). 
+
 \myitemize{11pt}{
 \item Step 1 (Solving a Linear Diophantine Equation):
-For the first equation, we solve the linear Diophantine equation
+To begin, we solve equation \ref{eq3}):
 \[
 ax + by = c i
 \]
-\CB{Isn't this the last equation, not the first?}
-using the Extended Euclidean Algorithm to find a particular integer solution $(x_0, y_0)$. 
-The general solution to this equation is given by:
+
+using the Extended Euclidean Algorithm, which provides a particular integer solution \((x_0, y_0)\).  
+The general solution to this equation is:
+
 \begin{align*}
-x &= x_0 + b k/{\gcd(a, b)}, \quad \forall k \in \mathbb{Z} \\
-y &= y_0 - a k/{\gcd(a, b)}, \quad \forall k \in \mathbb{Z}
+x &= x_0 + \frac{b k}{\gcd(a, b)}, \quad \forall k \in \mathbb{Z}  \\  
+y &= y_0 - \frac{a k}{\gcd(a, b)}, \quad \forall k \in \mathbb{Z} 
 \end{align*}
-\CB{Usually equations should be considered as part of a sentence.}
+
+\noindent
+where \( k \) is an integer parameter that generates all solutions.
+
+%\CB{Isn't this the last equation, not the first?}
+%\CB{Usually equations should be considered as part of a sentence.}
 %
 \item Step 2 (Restricting to the interval $[1,n]$):
-Since we are only interested in integer solutions \( (x, y) \) satisfying \( 1 \leq x, y \leq n \), we determine valid bounds on \( k \) by enforcing:
+Since we are only interested in solutions within \([1, n]\), we impose the constraints:
 \begin{align*}
-1 &\leq x_0 + {b k}/{\gcd(a, b)} \leq n \\
-1 &\leq y_0 - {a k}/{\gcd(a, b)} \leq n
+1 &\leq x_0 + \frac{b k}{\gcd(a, b)} \leq n \\  
+1 &\leq y_0 - \frac{a k}{\gcd(a, b)} \leq n 
 \end{align*}
 
-Rearranging these inequalities provides upper and lower bounds on \( k \), which can be computed efficiently.
+\noindent
+These inequalities provide upper and lower bounds on \( k \), ensuring that both \( x \) and \( y \) remain in the valid range. 
 
-\item Step 3 (Iterating Over Valid Values of \( k \)):
-We then iterate over all possible integer values of \( k \) within the computed bounds, solving for \( x \) and \( y \) at each step.
+\item Step 3 (Iterating over valid values of \( k \) and computing \( z \)):
+Once the feasible range for \( k \) is determined, we iterate over all valid values of \( k \) and compute:
+\begin{equation*}
+z = \frac{a x + b y}{c}
+\end{equation*}
+
+\noindent
+using equations \eqref{eq1} and \eqref{eq2} to ensure that \( z \) is an integer and also satisfies \( 1 \leq z \leq n \).  Any solution that meets these criteria is included in the set of valid solutions.
 }
-\CB{What happened to the other two equations?}
+%\CB{What happened to the other two equations?}
 
 \subsection{SAT solvers and computation resources:}
 For this work, we utilized two state-of-the-art \textit{SAT solvers}: \textbf{CaDiCaL} \cite{biere2018} and \textbf{Kissat} \cite{biere2021}. Initially, we used CaDiCaL due to its ease of integration with the \textbf{PySAT} library and its efficiency in proving exact values for Rado numbers. As our computations scaled and required increasing amounts of memory, we transitioned to writing clauses in \textit{DIMACS CNF format} instead of directly adding them to the solver. This approach allowed CaDiCaL to better manage memory usage while solving complex formulas.  
@@ -398,24 +422,37 @@ if $2a \leq a^2/b$ or $2a \leq \sqrt{ab}$.
 Chang et al.~\cite{chang2022} provided the values of $R_3({\cal E}(3,0;a,a,b))$ for $1\leq a, b\leq 10$ and also for $3\leq a\leq 6, 11\leq b\leq 20$. 
 We have extended them for $1\leq a\leq 15$, $1\leq b\leq 25$. 
 These numbers are reported in Table~\ref{tab:aab}.
-\CB{It's strange to reference a table that doesn't appear until Section~5, many pages later.
-Ideally any table or figure that is linked by number should appear in the same section it is referenced.}
+%\CB{It's strange to reference a table that doesn't appear until Section~5, many pages later. Ideally any table or figure that is linked by number should appear in the same section it is referenced.}
+
+\setlength{\extrarowheight}{3pt}
+
+\normalsize
+\onecolumn
+\input{sections/computational_results_a-ab.tex}
+\normalsize
+
+\vspace{-1cm}
+
+\input{sections/computational_results_aab.tex}
+\begin{multicols}{2}
+
 
 \section{General Results}\label{sec:general-results}
 
-In Section \ref{sec:computational-results}, we have extended the known numerical
+In Section~\ref{sec:computational-results}, we extended the known numerical
 values of Rado numbers corresponding to the equations ${\cal E}(3, 0; a, -a, b)$, 
-and ${\cal E}(3, 0; a, b, b)$. We have observed several
+and ${\cal E}(3, 0; a, b, b)$. We observed several
 previously unknown bounds for these numbers. In this section, we discuss and prove
 some of those bounds.
 
-
 \begin{fact}\label{fact:equiv}
 Equations ${\cal E}(3, 0; a, -a, b)$ and ${\cal E}(3, 0; b, a, a)$ are equivalent.
-\end{fact} 
+\end{fact}
+
+\CB{Why? This fact has no context.}
 
 \begin{theorem}[Chang et al.~\cite{chang2022}] \label{th:chang.a-ab}
-Given positive integers $a$ and $b$, the Rado number $R_3({\cal E}(3, 0; a, -a, b))$ is equal to
+For positive integers $a$ and $b$, the Rado number $R_3({\cal E}(3, 0; a, -a, b))$ is %equal to
 \[
 \left\{
 \begin{array}{ll}
@@ -433,49 +470,51 @@ $$R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1.$$
 \begin{proof}
 By Fact \ref{fact:equiv}, we have $R_3({\cal E}(3, 0; a, 1, 1)) = R_3({\cal E}(3, 0; 1, -1, a))$. By Theorem \ref{th:chang.a-ab}, for $m\geq 3$, 
 $R_3({\cal E}(3, 0; 1, -1, m-2)) = m^3-m^2-m-1$. Replacing $a$ with $m-2$, we get
-for $a\geq 1$, $$R_3({\cal E}(3, 0; 1, -1, a)) = a^3+5a^2+7a+1.$$
+for $a\geq 1$, \[R_3({\cal E}(3, 0; 1, -1, a)) = a^3+5a^2+7a+1.\]
 Hence, $R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1.$
 \end{proof}
 \end{corollary}
-
 
 \noindent
 We intend to formulate general properties of $R_3({\cal E}(3, 0; a, b, b))$ for $a\geq b\geq 3$. 
 
 \subsection{Automating case-based analysis:}
-As suggested by Shallit \cite{shallit2021}, rather than relying on a traditional case-by-case analysis, we employ an automated proving approach (using our tool \texttt{AutoCase} \footnote{Link to GitHub Repo}) as follows:
+As suggested by Shallit \cite{shallit2021}, rather than relying on a traditional case-by-case analysis, we employ an automated proving approach (using our tool \texttt{AutoCase}\footnote{Link to GitHub Repo}) as follows:
 \myitemize{11pt}{
 \item We define a Python class \texttt{IntervalChecker} that compares bounds and checks for set-membership both symbolically and numerically. 
-\item A program (the Prover) replaces the colouring theorem. It takes a set of intervals covering a desired range, filtered sets such as conditional sets covering those intervals, and a colouring using the intervals and/or the filtered sets. This program performs the following tasks:  
+\item A program (the Prover) replaces the colouring theorem.
+\CB{What does it mean to ``replace the colouring theorem''?}
+It takes a set of intervals covering a desired range, filtered sets such as conditional sets covering those intervals, \CB{What are filtered sets and conditional sets?} and a colouring using the intervals and/or the filtered sets. This program performs the following tasks:  
 	\myitemize{11pt}{
-	\item Generates all feasible cases.
-	\item Generates the cases while maintaining a log of human-readable arguments that lead to contradictions. If each of the cases leads to a contradiction to the assumption of the theorem, then the theorem is proven. 
+	\item Generates all feasible cases. \CB{Of what? What is a feasible case?}
+	\item Generates the cases while maintaining a log of human-readable arguments that lead to contradictions. If each of the cases leads to a contradiction to the assumption of the theorem, then the theorem is proven.
+	\CB{What is the ``assumption of the theorem''? Is this a proof by contradiction?}
 	}
-The Prover replaces the case analysis when there are many cases and the analysis process is mechanical. Note that the generated arguments require verification for a proven theorem.
+The Prover replaces the case analysis when there are many cases and the analysis process is mechanical. Note that the generated arguments require verification for a proven theorem. \CB{They do?  Why?}
 }
  
 \subsection{Proving lower bounds by construction}
 A general technique to prove a lower bound is to construct a colouring avoiding forbidden patterns. Specifically, to show $R_k({\cal E})\geq n+1$, constructing a $k$-colouring of the
-positive integers $[1,n]$ avoiding any monochromatic solution to the equation ${\cal E}$ would be sufficient. As an example, Lemma \ref{lemma:a11:lb} provides a construction of a lower bound for $R_3({\cal E}(3, 0; a, 1, 1))$.
+positive integers $[1,n]$ avoiding any monochromatic solution to equation ${\cal E}$ would be sufficient. As an example, Lemma \ref{lemma:a11:lb} provides a construction of a lower bound for $R_3({\cal E}(3, 0; a, 1, 1))$.
 
 \begin{lemma}\label{lemma:a11:lb}
 For $a\geq 1$, 
 $$R_3({\cal E}(3, 0; a, 1, 1)) \geq a^3+5a^2+7a+1.$$
 \begin{proof}
 Consider the partition of $[1, a^3+5a^2+7a]$ using the following intervals:
-\begin{eqnarray*}
-P_0 &=& [1,a] \\
-P_1 &=& [a+1, a^2+2a] \\
-P_2 &=& [a^2+2a+1, a^2+3a] \\
-P_3 &=& [a^2+3a+1, a^3+4a^2+4a]\\
-P_4 &=& [a^3+4a^2+4a+1, a^3+4a^2+5a]\\
-P_5 &=& [a^3+4a^2+5a+1, a^3+5a^2+6a]\\
-P_6 &=& [a^3+5a^2+6a+1, a^3+5a^2+7a]
-\end{eqnarray*}
+\begin{align*}
+P_0 &= [1,a] \\
+P_1 &= [a+1, a^2+2a] \\
+P_2 &= [a^2+2a+1, a^2+3a] \\
+P_3 &= [a^2+3a+1, a^3+4a^2+4a]\\
+P_4 &= [a^3+4a^2+4a+1, a^3+4a^2+5a]\\
+P_5 &= [a^3+4a^2+5a+1, a^3+5a^2+6a]\\
+P_6 &= [a^3+5a^2+6a+1, a^3+5a^2+7a]
+\end{align*}
 
-We generalize the above partition from certificates (satisfying assignments) generated by 
+We generalize the above partition \CB{What do you mean generalize this?  I thought this was the generalized partition?} from certificates (satisfying assignments) generated by 
 CaDiCaL for some small values of $a$. Now, consider the colouring $\delta\colon [1, a^3+5a^2+7a] \rightarrow [0,1,2]$ defined as:
-$$
+\[
 \delta(i) = 
 \left\{
 	\begin{array}{ll}
@@ -484,7 +523,7 @@ $$
 		2, & \text{if $i\in P_3$.} \\
 	\end{array}
 \right.
-$$
+\]
  
 Given \( x \in P_i \) and \( y \in P_j \), the core idea of the proof is to demonstrate that \( z = ax + y \), satisfying \( a \cdot \min(P_i) + \min(P_j) \leq z \leq a \cdot \max(P_i) + \max(P_j) \), does not belong to any partition block that is coloured with the same colour. 
 
@@ -495,6 +534,7 @@ colour_cases = {
     2: generate_cases(["P3"])
 }
 \end{verbatim}
+\CB{The above environment abruptly comes with no context. What is it?}
 
 \noindent
 The generated colour-cases are:
@@ -521,8 +561,11 @@ The generated colour-cases are:
      ['P5', 'P5', ['P5']]],
  2: [['P3', 'P3', ['P3']]]}
 \end{verbatim}
+\CB{This also appears suddenly without an explanation of what it is.}
  
-In each of the above cases, $x$ belongs to the first interval, $y$ belongs to the second interval, and $z$ will be tested for belonging to any of the intervals given in the third item which is a list. Our prover outputs a dictionary as follows:
+In each of the above cases, $x$ belongs to the first interval, $y$ belongs to the second interval, and $z$ will be tested for belonging to any of the intervals given in the third item which is a list.
+\CB{Where did these cases come from?}
+Our prover outputs a dictionary as follows:
 
 \begin{verbatim}
 Proof:
@@ -562,9 +605,12 @@ Proof:
 }
 Theorem proven: True
 \end{verbatim}
+\CB{I don't understand this format, but it is also not clear to me why it is a proof.  Using the term ``proof'' implies that what you have is a collection of logical propositions, with each proposition either a premise or following from previous propositions by a rule of logic.}
 (The complete proof is available under the GitHub repository for AutoCase)
 
 Our prover verifies that \( z \) does not belong to any of the possible intervals in all considered cases. This result contradicts the assumption that there exists a monochromatic solution to the equation \( ax + y = z \). The prover also generates the arguments leading to the contradictions.
+
+\CB{I didn't realize until just now that this entire explanation was all in a proof environment.  Given it was a description of AutoCase, I would say that isn't appropriate.}
 \end{proof}
 %\CB{This proof looks very tedious. Can the cases be verified by computer?  Also, how were the sets $P_i$ found?}
 \end{lemma}
@@ -642,13 +688,13 @@ Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\geq b\geq 3$,
 \]
 \begin{proof}
 Since $\gcd(a,b)=1$, the variable $z$ to be an integer in the equation $ax+by=bz$, the variable $x$ must be a multiple of $b$. Consider the partition of $[1, a^3+a^2+(2b+1)a]$ using the following intervals:
-\begin{eqnarray*}
-P_0 &=& [1,ba] \\
-P_1 &=& [ba+1, b^2a], \\
-P_2 &=& [b^2a+1, ba^2+ba], \\
-P_3 &=& [ba^2+ba+1, a^3+a^2+(b+1)a], \\
-P_4 &=& [a^3+a^2+(b+1)a+1, a^3+a^2+(2b+1)a].
-\end{eqnarray*}
+\begin{align*}
+P_0 &= [1,ba] \\
+P_1 &= [ba+1, b^2a], \\
+P_2 &= [b^2a+1, ba^2+ba], \\
+P_3 &= [ba^2+ba+1, a^3+a^2+(b+1)a], \\
+P_4 &= [a^3+a^2+(b+1)a+1, a^3+a^2+(2b+1)a].
+\end{align*}
 
 Clearly, $[1,a^3+a^2+(2b+1)a]=P_0\,\cup\,P_1\,\cup\,P_2\,\cup\,P_3\,\cup\,P_4$; and
 $P_i\cap P_j=\emptyset$ for $i\neq j$. Define the following sets to
@@ -680,7 +726,7 @@ C_2 &=& \set{v \in P_2: v\equiv{0}\pmod{b}}
 \end{eqnarray*}
 \end{comment}
 
-See Example \ref{example:abb} for a demonstration of the above arrangement. Now, consider the colouring $\delta\colon [1, a^3+a^2+(2b+1)a] \rightarrow [0,1,2]$ defined as:
+See Example~\ref{example:abb} for a demonstration of the above arrangement. Now, consider the colouring $\delta\colon [1, a^3+a^2+(2b+1)a] \rightarrow [0,1,2]$ defined as:
 \begin{eqnarray*}
 \delta(i) &=& \left\{
 	\begin{array}{ll}
@@ -704,9 +750,7 @@ See Example \ref{example:abb} for a demonstration of the above arrangement. Now,
 \end{comment}
 
 By simplifying the equation $ax+by=bz$, we obtain $ax/b + y = z$. Since $gcd(a,b)=1$, the variable $x$ must be a multiple of $b$ for $z$ to be an integer.
-
-\noindent
-The generates colour cases are:
+The generated colour cases are:
 
 \begin{verbatim}
 Colour Cases:
@@ -1169,28 +1213,21 @@ For better formatting, use align* environments instead of eqnarray.
 In terms of the content, there were no computational details provided. What were the computation times, memory usage, hardware, and SAT solvers, etc.? Similarly, the paper mentions the usage of SymPy but has no details about why, what, or how SymPy was used. Section 4 is filled with long and technical case-based arguments which look difficult to verify for correctness and for which it looks very easy to make a mistake (and how were the proofs produced in the first place)? Cite and read Shallit's paper ``Say No to Case Analysis: Automating the Drudgery of Case-Based Proofs''. The way it is written now, I think the reviewer's eyes will glaze over during section 4. Also, there is no conclusion.
 \end{comment}
 
-\section{Data Tables}
+%\section{Data Tables}
 
-\setlength{\extrarowheight}{3pt}
+%\CB{You should not have a section containing nothing but tables.}
 
-\normalsize
-\onecolumn
-\input{sections/computational_results_a-ab.tex}
-\normalsize
 
-\vspace{-1cm}
+% CB edit: The conclusion should have a section number
+\section{Conclusion}
 
-\input{sections/computational_results_aab.tex}
-\begin{multicols}{2}
-
-\section*{Conclusion}
-
-In this work, we explored the computation of 3-color Rado numbers for specific linear equations and established several new results. Our computational approach, utilizing SAT solvers, enabled us to extend the known values of \( R_3({\cal E}(3,0;a,b,b)) \) and \( R_3({\cal E}(3,0;a,a,b)) \), discovering previously unknown Rado numbers and formulating conjectures based on observed patterns. 
+In this work, we explored the computation of 3-colour Rado numbers for specific linear equations and established several new results. Our computational approach, utilizing SAT solvers, enabled us to extend the known values of \( R_3({\cal E}(3,0;a,b,b)) \) and \( R_3({\cal E}(3,0;a,a,b)) \), discovering previously unknown Rado numbers and formulating conjectures based on observed patterns. 
 
 Through case analysis, automated reasoning, and symbolic computation, we proved general lower bounds, including \( R_3({\cal E}(3,0;a,b,b)) \geq a^3 + a^2 + (2b+1)a + 1 \) and \( R_3({\cal E}(3,0;a,a,a+1)) \geq a^3(a+1) \) for prime \( a \). Our results suggest a structured behavior of Rado numbers for these equations, providing insights into their growth and dependency on the coefficients.
 
 Future work involves extending these results to larger values, refining our conjectures, and leveraging more advanced combinatorial optimization techniques to prove exact values. Additionally, the automation of case-based proofs may further be enhanced for the verification of complex mathematical statements in Ramsey theory and combinatorics.
 
+% CB comment: For consistency and convenience, you shouldn't be manually adding references: use BibTeX.
 
 \begin{thebibliography}{99}
 \bibitem{adhikari2015} S. D. Adhikari, L. Boza, S. Eliahou, J. M. Marin, M. P. Revuelta, and M. I. Sanz, {\em On the $n$-color Rado Number for the equation $x_1+x_2+\cdots+x_k+c=x_{k+1}$}, Mathematics of Computation, 85 (300) (2015), pp.~2047--2064.
