@@ -352,53 +352,46 @@ ensure that only the first \( j \) colours can appear at position \( j \). This 
 }
 
 \subsection{Efficient generation of integer solutions:}
-To efficiently generate all integer solutions within the interval \([1, n]\) for the equation:
-\[
-ax + by = cz
-\]
-we iterate over \( i \) from \( 1 \) to \( n \) and construct a system of three linear Diophantine equations:
+To efficiently generate all integer solutions $(x,y,z)$ within the interval \([1, n]\) for
+$ax + by = cz$,
+we iterate \( i \) from \( 1 \) to \( n \) and construct a system of three linear Diophantine equations
 \begin{align}
-a i &= cz - by \label{eq1}\\
-b i &= cz - ax \label{eq2}\\
-c i &= ax + by \label{eq3}
+a i &= cz - by, \label{eq1}\\
+b i &= cz - ax, \label{eq2}\\
+c i &= ax + by. \label{eq3}
 \end{align}
-
-\noindent
+%
 The goal is to determine all integer values \( x, y, z \) that satisfy this system while ensuring \( 1 \leq x, y, z \leq n \). 
+\CB{Your description makes it sound like the same $x$, $y$, $z$ needs to solve all equations simultaneously.}
 
 \myitemize{11pt}{
-\item Step 1 (Solving a Linear Diophantine Equation):
+\item Step 1 (Solving a linear Diophantine equation).
 To begin, we solve equation \ref{eq3}) using the Extended Euclidean Algorithm, which provides a particular integer solution \((x_0, y_0)\).  
-The general solution to this equation is:
-\begin{align*}
-x &= x_0 + \frac{b k}{\gcd(a, b)}, \quad \forall k \in \mathbb{Z}  \\  
-y &= y_0 - \frac{a k}{\gcd(a, b)}, \quad \forall k \in \mathbb{Z} 
-\end{align*}
-
-\noindent
-where \( k \) is an integer parameter that generates all solutions.
+The general solution to this equation is
+\[
+x = x_0 + \frac{b k}{\gcd(a, b)} \quad\text{and}\quad y = y_0 - \frac{a k}{\gcd(a, b)},
+\]
+where \( k \) is a parameter that runs over all integers to generate all solutions.
 
 %\CB{Isn't this the last equation, not the first?}
 %\CB{Usually equations should be considered as part of a sentence.}
 %
-\item Step 2 (Restricting to the interval $[1,n]$):
-Since we are only interested in solutions within \([1, n]\), we impose the constraints:
-\begin{align*}
-1 &\leq x_0 + \frac{b k}{\gcd(a, b)} \leq n \\  
-1 &\leq y_0 - \frac{a k}{\gcd(a, b)} \leq n 
-\end{align*}
-
-\noindent
+\item Step 2 (Restricting to the interval $[1,n]$).
+Since we are only interested in solutions within \([1, n]\), we impose the constraints
+\[
+1 \leq x_0 + \frac{b k}{\gcd(a, b)} \leq n \;\text{ and }\; 1 \leq y_0 - \frac{a k}{\gcd(a, b)} \leq n .
+\]
 These inequalities provide upper and lower bounds on \( k \), ensuring that both \( x \) and \( y \) remain in the valid range. 
 
-\item Step 3 (Iterating over valid values of \( k \) and computing \( z \)):
-Once the feasible range for \( k \) is determined, we iterate over all valid values of \( k \) and compute:
+\item Step 3 (Iterating over valid values of \( k \) and computing \( z \)).
+Once the feasible range for \( k \) is determined, we iterate over all valid values of \( k \) and compute
 \begin{equation*}
-z = \frac{a x + b y}{c}
+z = ({a x + b y})/{c}
 \end{equation*}
-
-\noindent
-using equations \eqref{eq1} and \eqref{eq2} to ensure that \( z \) is an integer and also satisfies \( 1 \leq z \leq n \).  Any solution that meets these criteria is included in the set of valid solutions.
+using equations \eqref{eq1} and \eqref{eq2} to ensure that \( z \) is an integer and also satisfies \( 1 \leq z \leq n \).
+\CB{I thought you solve Equations~\eqref{eq1}, \eqref{eq2} and \eqref{eq3} separately.  So, you were
+solving them simultaneously all along? That doesn't make sense to me.  Please clarify.}
+Any solution that meets these criteria is included in the set of valid solutions.
 }
 %\CB{What happened to the other two equations?}
 
@@ -409,6 +402,9 @@ However, Kissat proved to be even more efficient in terms of memory management. 
 
 Our computations were performed on the Compute Canada cluster, \href{https://docs.alliancecan.ca/wiki/Cedar}{\texttt{Cedar}}, utilizing Intel E5-2683 v4 Broadwell processors running at 2.1 GHz.
 %\CB{Give the specifications of e.g., the CPUs used.}
+
+\CB{There are no details about how you determined the value of $n$ to use in your instances or the difference between SAT/UNSAT cases.
+My understanding was that PySAT was crucial for this because you called the solver incrementally until reaching UNSAT.}
 
 \subsection{Some new exact values of $R_3({\cal E}(3,0;a,b,b))$:}
 We have computed $R_3({\cal E}(3,0;a,b,b))$ for $1\leq b\leq 15$ and $1\leq a\leq 30$.
