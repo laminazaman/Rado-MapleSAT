@@ -600,10 +600,26 @@ The generated colour-cases are:
 Consider the first entry for \textbf{colour 0}: [`P0', `P0', [`P0', `P2', `P4', `P6']].
 We check a case where both \( x \in P_0 \) and \( y \in P_0 \).
 The computed \( z = ax + y \) must not belong to any of \( P_0, P_2, P_4, P_6 \).
-This restriction ensures that a monochromatic solution in colour 0 is impossible, as every possible case is covered by similar constraints.
-\CB{What similar constraints?  I would explain why $z$ cannot belong to any of $P_0, P_2, P_4, P_6$; right now it's just asserted.}
+The reasons why \( z \) cannot belong to any of \( P_0, P_2, P_4, P_6 \) are as follows:
 
-Since this process is repeated for every possible pair of partitions across all colours, the approach exhaustively covers all cases that could potentially lead to a monochromatic solution.
+%\CB{What similar constraints?  I would explain why $z$ cannot belong to any of $P_0, P_2, P_4, P_6$; right now it's just asserted.}
+
+\myitemize{11pt}{
+\item Lower bound of \( z \):  Since \( x, y \in P_0 = [1, a] \), their smallest possible values are \( x = 1 \) and \( y = 1 \). This gives \( z = ax + y \geq a(1) + 1 = a + 1 \).
+\item Upper bound of \( z \):  The largest values in \( P_0 \) are \( x = a \) and \( y = a \). This gives \( z = ax + y \leq a(a) + a = a^2 + a \).
+\item Now, we check whether \( z \) can belong to any forbidden partition:
+	\myitemize{11pt}{
+		\item \( P_0 = [1, a] \): Since \( z \geq a+1 \), \( z \notin P_0 \).
+		\item \( P_2 = [a^2 + 2a + 1, a^2 + 3a] \):  The maximum possible \( z \) is \( a^2 + a \), which is less than \( \min(P_2) = a^2 + 2a + 1 \).  Thus, \( z \notin P_2 \).
+		\item \( P_4 = [a^3 + 4a^2 + 4a + 1, a^3 + 4a^2 + 5a] \):  Clearly, \( z \leq a^2 + a \) is much smaller than \( \min(P_4) \), so \( z \notin P_4 \).
+		\item \( P_6 = [a^3 + 5a^2 + 6a + 1, a^3 + 5a^2 + 7a] \):  Again, \( z \) is far smaller than \( \min(P_6) \), so \( z \notin P_6 \).
+
+	}
+}
+Since \(z\) is forced outside the monochromatic partitions, we conclude that no monochromatic solution exists in colour 0. 
+The same type of analysis applies to all other colour cases, ensuring that the generated constraints exhaustively eliminate any monochromatic solution.
+
+The Prover then systematically verifies whether \(z\) belongs to any of the forbidden sets for all generated cases. If \(z\) remains outside these sets in every case, then the colouring successfully avoids monochromatic solutions to \(ax+y=z\), establishing the validity of the lower bound.
 
 %\CB{There should be some kind of introduction that explains the format you are using before giving a chunk of code. I would suggest giving an example in one case why the colour cases generated are exhaustive.}
 %\CB{This also appears suddenly without an explanation of what it is.}
@@ -612,9 +628,6 @@ Since this process is repeated for every possible pair of partitions across all 
 In each of the above cases, $x$ belongs to the first interval, $y$ belongs to the second interval, and $z$ will be tested for belonging to any of the intervals given in the third item which is a list.
 \CB{Where did these cases come from?}
 \end{comment}
-
-The prover then verifies whether \( z \) is contained in any of the forbidden sets for all generated cases. If in all cases \( z \) remains outside the required sets, then the colouring successfully avoids monochromatic solutions to \( ax + y = z \). The prover outputs:
-
 
 \begin{verbatim}
 Proof:
