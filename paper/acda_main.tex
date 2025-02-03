@@ -563,6 +563,13 @@ colour_cases = {
 To achieve this, AutoCase automates the verification process by taking the partition intervals and the colouring function as input. It systematically generates all possible pairs of partitions and determines which sets each computed value \(z\) must avoid.
 % CB: you should avoid \noindent
 %\noindent
+Each entry follows this format:
+\[
+\{\text{Colour}: [ [\text{P}_i, \text{P}_j, \text{Forbidden Colour Set}], \dots ] \}
+\]
+where each pair \((P_i, P_j)\) represents a case where values from partition \( P_i \) and partition \( P_j \) are chosen. The third element in each entry is the \textbf{forbidden set}—the set of partitions where \( z \) must not belong for the given colour.
+This ensures that no monochromatic solutions exist in the generated cases.
+
 The generated colour-cases are:
 \begin{verbatim}
 {0: [['P0', 'P0', ['P0', 'P2', 'P4', 'P6']],
@@ -587,8 +594,15 @@ The generated colour-cases are:
      ['P5', 'P5', ['P5']]],
  2: [['P3', 'P3', ['P3']]]}
 \end{verbatim}
-\CB{There should be some kind of introduction that explains the format you are using before giving a chunk of code.
-I would suggest giving an example in one case why the colour cases generated are exhaustive.}
+
+Consider the first entry for \textbf{colour 0}: [`P0', `P0', [`P0', `P2', `P4', `P6']].
+We check a case where both \( x \in P_0 \) and \( y \in P_0 \).
+The computed \( z = ax + y \) must not belong to any of \( P_0, P_2, P_4, P_6 \).
+This restriction ensures that a monochromatic solution in colour 0 is impossible, as every possible case is covered by similar constraints.
+
+Since this process is repeated for every possible pair of partitions across all colours, the approach exhaustively covers all cases that could potentially lead to a monochromatic solution.
+
+%\CB{There should be some kind of introduction that explains the format you are using before giving a chunk of code. I would suggest giving an example in one case why the colour cases generated are exhaustive.}
 %\CB{This also appears suddenly without an explanation of what it is.}
 
 \begin{comment} 
