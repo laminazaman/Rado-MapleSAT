@@ -637,10 +637,15 @@ Proof:
 }
 Theorem proven: True
 \end{verbatim}
+Since all interval bounds are defined by polynomials in \( a \) and increase as \( a \) grows, the relative positioning of intervals remains unchanged for all \( a \geq 1 \).  
+Thus, the proof structure that holds at any particular value of \( a \) extends to all \( a \geq 1 \).  Moreover, because the bounds grow strictly with \( a \), the contradiction logic—where \( z \) is forced outside the monochromatic partition—remains valid for larger values of \( a \).
+
+\begin{comment}
 Since all interval bounds are defined by polynomials in \(a\) and grow as \(a\) increases, the relative positioning of intervals remains unchanged.
 This means the proof structure that holds for any \(a\geq 1\) will hold for all \(a\geq 1\).
 \CB{The word ``any'' can be ambiguous, but in this context it seemingly just means ``for all''.  So, this sounds like a tautological claim.}
 Since the bounds increase strictly with \(a\), the contradiction logic (i.e., \(z\) being forced outside the monochromatic partition) does not change for larger \(a\).
+\end{comment}
 
 The term ``proof" here refers to a computational verification of cases.
 As with any formal proof, external validation—either by a human or an independent automated verifier—is necessary to ensure correctness.
