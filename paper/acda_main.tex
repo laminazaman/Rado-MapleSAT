@@ -124,6 +124,10 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\CB}[1]{\textcolor{red}{{\bf CB:} #1}}
 
+\makeatletter
+\g@addto@macro\bfseries{\boldmath}
+\makeatother
+
 \begin{document}
 
 %
@@ -307,12 +311,14 @@ One of the key challenges in Ramsey theory on the integers is the scarcity of da
 
 Recently, Chang et al.~\cite{chang2022} applied SAT solvers to compute Rado numbers. Building on this progress, we have utilized SAT solvers to determine new exact values of Rado numbers and to uncover patterns in the colourings that avoid monochromatic solutions to the linear equation under investigation. Additionally, we employed symbolic computation to automate certain case-based analyses to automate the verification of our lower bounds. %, further enhancing the efficiency and precision of our study.
 
-\subsection{The Satisfiability Problem (SAT):}
+\subsection{The satisfiability (SAT) problem}
+
 A {\em literal} is a Boolean variable (say $x$) or its negation (denoted $\bar x$). A {\em clause} is a logical disjunction of literals. A {\em formula} is in {\em Conjunctive Normal Form (CNF)} if it is a logical conjunction of clauses.
 
 A {\em truth assignment} is a mapping that maps each variable in its domain to true or false. A truth assignment {\em satisfies a clause} if it maps at least one of its literals to true; the assignment {\em satisfies a formula} if and only if it satisfies each of its clauses. A formula is called {\em satisfiable} if it is satisfied by at least one truth assignment; otherwise it is called {\em unsatisfiable}. The problem of recognizing satisfiable formulas is known as {\em the satisfiability problem}, or SAT for short.
 
-\subsection{Encoding Rado numbers as SAT problems:}
+\subsection{Encoding Rado numbers as SAT problems}
+
 Given positive integers $n$ and $k$, let $F_n^k({\cal E})$ denote a formula that is 
 satisfiable if and only if there exists a $k$-colouring of $[1,n]$ avoiding monochromatic solutions of ${\cal E}$. Therefore, $F_n^k({\cal E})$ is satisfiable if  
 $R_k({\cal E})>n$ and unsatisfiable if $R_k({\cal E})\leq n$.
@@ -340,18 +346,19 @@ Note this gives $|\mathcal{S}_{\mathcal{E}, n}|\leq n^{m-1}$, since \( \mathbf{1
 %\]
 %\CB{I don't understand either one of your equations here. What is being summed and where does the upper bound come from?  Also, don't use eqnarray.}
 
-		\item {\em Permutation symmetry of colours is partially broken:} For \( 1 \leq j \leq k \), the clauses  
+		\item {\em Permutation symmetry of colours is partially broken:} For \( 1 \leq j < k \), the clauses  
 \[
 (v_{0,j} \vee v_{1, j} \vee \cdots \vee v_{j-1,j})
 \]
-ensure that only the first \( j \) colours can appear at position \( j \). This constraint prevents the introduction of higher-indexed colours before lower-indexed ones have appeared. However, it does not enforce a strict order on the first occurrences of each colour. The last clause, for \( j = k \), is redundant as it is already included to ensure at least one colour is assigned to each integer.
+ensure that only the first \( j \) colours can appear at position \( j \). This constraint prevents the introduction of higher-indexed colours before lower-indexed ones have appeared. However, it does not enforce a strict order on the first occurrences of each colour.
+%The last clause, for \( j = k \), is redundant as it is already included to ensure at least one colour is assigned to each integer.
 %\CB{It is a shame we never discussed your symmetry breaking, as I'd estimate your search space is 50\% larger than it needs to be.
 %The clauses $v_{0,0}$ and $\bar v_{0,1}\lor\bar v_{2,2}$, $\bar v_{0,1}\lor\bar v_{0,2}\lor\bar v_{2,3}$, $\dotsc$, $\bigvee_{i=1}^{n-1}\bar v_{0,i}\lor\bar v_{2,n}$
 %where $n=R_1(\cal E)$ should remove all symmetry in your cases and we should add this to the final version of the paper.}
 	}
 }
 
-\subsection{Efficient generation of integer solutions:}
+\subsection{Efficient generation of integer solutions}
 To efficiently generate all integer solutions $(x, y, z)$ within the interval \([1, n]\) for
 $ax + by = cz$,
 we iterate \( i \) from \( 1 \) to \( n \) and construct three linear Diophantine equations
@@ -391,23 +398,26 @@ solve for \( x \) and \( y \) at each step, adding (\( x \), \( y \), \( i \)) t
 Finally, we repeat these steps for the first two equations.
 %\CB{What happened to the other two equations?}
 
-\subsection{SAT solvers and computation resources:}
-For this work, we utilized two state-of-the-art \textit{SAT solvers}: \textbf{CaDiCaL} \cite{biere2018} and \textbf{Kissat} \cite{biere2021}. Initially, we used CaDiCaL due to its ease of integration with the \textbf{PySAT} library and its efficiency in proving exact values for Rado numbers. As our computations scaled and required increasing amounts of memory, we transitioned to writing clauses in \textit{DIMACS CNF format} instead of directly adding them to the solver. This approach allowed CaDiCaL to better manage memory usage while solving complex formulas.  
+\subsection{SAT solvers and computation resources}
+For this work, we utilized two state-of-the-art \textit{SAT solvers}: \textbf{CaDiCaL} \cite{biere2018} and \textbf{Kissat} \cite{biere2021}. Initially, we used CaDiCaL integrated with \textbf{PySAT} due to its incremental solving capabilities and its efficiency in proving exact values for new Rado numbers. 
+
+Incremental SAT solving enables the solver to reuse learned information across instances. Our approach starts with a counter \(n = 1\). For each \(n\), we add the corresponding clauses to the solver. If the instance is satisfiable, then we increment \(n\) and continue. This process repeats until we encounter the first unsatisfiable instance, at which point the corresponding \(n\) is identified as the Rado number.
+
+As our computations scaled and required increasing amounts of memory, we transitioned to writing clauses in \textit{DIMACS CNF format} instead of directly adding them to the solver. This approach allowed CaDiCaL to better manage memory usage while solving complex formulas.  
 
 However, Kissat proved to be even more efficient in terms of memory management. For instance, solving \( R_3(\mathcal{E}(3, 0; 13, 13, 25)) = 54925 \) required approximately \textbf{27 GB} of memory using CaDiCaL, whereas Kissat completed the task with only \textbf{16 GB}. This demonstrated Kissat's superior handling of large-scale instances, making it our preferred solver for memory-intensive computations.  
 
 Our computations were performed on the Compute Canada cluster, \href{https://docs.alliancecan.ca/wiki/Cedar}{\texttt{Cedar}}, utilizing Intel E5-2683 v4 Broadwell processors running at 2.1 GHz.
 %\CB{Give the specifications of e.g., the CPUs used.}
 
-\CB{There are no details about how you determined the value of $n$ to use in your instances or the difference between SAT/UNSAT cases.
-My understanding was that PySAT was crucial for this because you called the solver incrementally until reaching UNSAT.}
+%\CB{There are no details about how you determined the value of $n$ to use in your instances or the difference between SAT/UNSAT cases. My understanding was that PySAT was crucial for this because you called the solver incrementally until reaching UNSAT.}
 
-\subsection{Some new exact values of $R_3({\cal E}(3,0;a,b,b))$:}
+\subsection{Some new exact values of $R_3({\cal E}(3,0;a,b,b))$}
 We have computed $R_3({\cal E}(3,0;a,b,b))$ for $1\leq b\leq 15$ and $1\leq a\leq 30$.
 By Rado's theorem \ref{th-rado}, all elements in Table~\ref{tab:a-ab} are finite.
 We have computed several previously unknown values presented as boldface entries in the table. The underlined entries correspond to equations whose coefficients are not coprime. 
 
-\subsection{Some new exact values of $R_3({\cal E}(3,0;a,a,b))$:}
+\subsection{Some new exact values of $R_3({\cal E}(3,0;a,a,b))$}
 By Theorem \ref{th:chang2022}, $R_3({\cal E}(3, 0;a, a, 1))$ is infinite for $a\geq 2$ and $R_3({\cal E}(3, 0;1, 1, b))$ is infinite for $b\geq 4$. Also, $R_3({\cal E}(3, 0;a, a, b))$ is infinite
 if $2a \leq a^2/b$ or $2a \leq \sqrt{ab}$.
 Chang et al.~\cite{chang2022} provided the values of $R_3({\cal E}(3,0;a,a,b))$ for $1\leq a, b\leq 10$ and also for $3\leq a\leq 6, 11\leq b\leq 20$. 
@@ -466,18 +476,20 @@ Hence, $R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1.$
 \noindent
 We intend to formulate general properties of $R_3({\cal E}(3, 0; a, b, b))$ for $a\geq b\geq 3$. 
 
-\subsection{Automating case-based analysis:}
-As suggested by Shallit \cite{shallit2021}, rather than relying on a traditional case-by-case analysis, we employ an automated proving approach (using our tool \texttt{AutoCase}\footnote{Link to GitHub Repo}) as follows:
+\subsection{Automating case-based analysis}
+As suggested by Shallit \cite{shallit2021}, rather than relying on a traditional case-by-case analysis, we employ an automated proving approach (using our tool \texttt{AutoCase}\footnote{\href{https://anonymous.4open.science/r/RadoNumbers-24FA}{https://anonymous.4open.science/r/RadoNumbers-24FA}}). This approach systematically generates and verifies cases, reducing manual effort while ensuring completeness. 
 \myitemize{11pt}{
-\item We define a Python class \texttt{IntervalChecker} that compares bounds and checks for set-membership both symbolically and numerically. 
-\item A program (the Prover) automates the case-based reasoning process that is traditionally facilitated by a colouring theorem.
-\CB{I also don't know what ``facilitated by a colouring theorem'' means.  Shallit's point is that \emph{the program itself} replaces a proof.  But I don't know what it means to ``facilitate a theorem''.}
+\item We define a Python class \texttt{IntervalChecker} that compares bounds and checks for set membership both symbolically and numerically. 
+\item A program (the Prover) automates the case-based reasoning process that would traditionally be handled manually in combinatorial proofs.
+%\CB{I also don't know what ``facilitated by a colouring theorem'' means.  Shallit's point is that \emph{the program itself} replaces a proof.  But I don't know what it means to ``facilitate a theorem''.}
 %\item A program (the Prover) replaces the colouring theorem.
 %\CB{What does it mean to ``replace the colouring theorem''?}
 Specifically, the Prover takes as input:
 \myitemize{11pt}{
 \item A set of intervals covering a desired range of values.
-\item {\em Filtered sets}, which are subsets of the domain \CB{What is the domain in this context?} that satisfy specific constraints and/or {\em Conditional sets}, which consist of values satisfying additional logical conditions imposed by the problem statement. 
+\item {\em Filtered sets}, which are subsets of the integer domain \([1,n]\) 
+%\CB{What is the domain in this context?} 
+that satisfy specific constraints and/or {\em Conditional sets}, which consist of values satisfying additional logical conditions imposed by the problem statement. 
 %\CB{Clarified: These are preselected subsets of values based on conditions that make them relevant to the proof.}
 %\CB{Clarified: These are defined in terms of other variables or constraints, rather than being explicitly enumerated.}
 \item A {\em colouring function}, which assigns different labels or values to elements within the intervals or filtered sets according to predefined rules.
@@ -487,14 +499,16 @@ Specifically, the Prover takes as input:
 
 This program performs the following tasks:  
 	\myitemize{11pt}{
-	\item Generates all possible cases. \CB{What is a case?} %\CB{Of what? What is a feasible case?}
+	\item Generates all possible cases where each case contains a set \(X\) such that \(x\in X\), a set \(Y\) such that \(y\in Y\), and a list \(L\) of sets that \(z\) must avoid to avoid a monochromatic solution to $ax+by=cz$. 
+%\CB{What is a case?} %\CB{Of what? What is a feasible case?}
 	\item Analyzes each case while maintaining a structured log of human-readable arguments that lead to contradictions. If every case results in a contradiction, then the theorem is proven by contradiction.
 	%\CB{What is the ``assumption of the theorem''? Is this a proof by contradiction?}
 	}
-The Prover effectively replaces manual case analysis when the number of cases is large and the reasoning process follows a repetitive, rule-based pattern. Although the Prover automates the proof generation, the correctness of the proof still depends on validating its logic and implementation, just as one would check a formal proof.
-\CB{You are kind of selling yourself short by not considering your program itself the justification for the correctness of the claim---an empirical proof which should be even easier to check for correctness than a traditional proof.
-On the other hand, unless you have a certificate verifier, it is not so useful (and somewhat dubious to even claim) that your program ``generates a proof''.}
+The Prover effectively replaces manual case analysis when the number of cases is large and the reasoning process follows a repetitive, rule-based pattern. Even though the general structure of the Prover program may remain the same, it may require customization depending on the specific theorem being analyzed. Aditionally, the Prover assumes that the partition intervals and the colouring function, which are derived from SAT certificates, are correctly formulated.
+
+%\CB{You are kind of selling yourself short by not considering your program itself the justification for the correctness of the claim---an empirical proof which should be even easier to check for correctness than a traditional proof. On the other hand, unless you have a certificate verifier, it is not so useful (and somewhat dubious to even claim) that your program ``generates a proof''.}
 %The Prover replaces the case analysis when there are many cases and the analysis process is mechanical. Note that the generated arguments require verification for a proven theorem. \CB{They do?  Why?}
+
 }
  
 \subsection{Proving lower bounds by construction}
@@ -623,18 +637,27 @@ Proof:
 }
 Theorem proven: True
 \end{verbatim}
+Since all interval bounds are defined by polynomials in \( a \) and increase as \( a \) grows, the relative positioning of intervals remains unchanged for all \( a \geq 1 \).  
+Thus, the proof structure that holds at any particular value of \( a \) extends to all \( a \geq 1 \).  Moreover, because the bounds grow strictly with \( a \), the contradiction logic—where \( z \) is forced outside the monochromatic partition—remains valid for larger values of \( a \).
+
+\begin{comment}
 Since all interval bounds are defined by polynomials in \(a\) and grow as \(a\) increases, the relative positioning of intervals remains unchanged.
 This means the proof structure that holds for any \(a\geq 1\) will hold for all \(a\geq 1\).
 \CB{The word ``any'' can be ambiguous, but in this context it seemingly just means ``for all''.  So, this sounds like a tautological claim.}
 Since the bounds increase strictly with \(a\), the contradiction logic (i.e., \(z\) being forced outside the monochromatic partition) does not change for larger \(a\).
+\end{comment}
 
-The term ``proof" here refers to a computational verification of cases.
-As with any formal proof, external validation—either by a human or an independent automated verifier—is necessary to ensure correctness.
-\CB{This sounds like you don't believe in the argument that Jeff put forward.
-Essentially, he is saying that a program should \emph{replace} a proof because that is a preferable and less error-prone way to check its correctness.
-Now, in principle it would be possible to convert a program into a traditional proof.
-But, unless the proof can be formally checked, how useful is it really?}
-The complete proof is available in the GitHub repository for AutoCase. Since every case results in a contradiction to the assumption that a monochromatic solution exists, the theorem is established.
+%The term ``proof" here refers to a computational verification of cases. As with any formal proof, external validation—either by a human or an independent automated verifier—is necessary to ensure correctness.
+
+The term ``proof” here refers to a \textbf{computationally verified case analysis} conducted by AutoCase. As argued by Shallit \cite{shallit2021}, an automated proof verification system is often preferable to traditional, manually written proofs because it minimizes human error and ensures completeness in case-based reasoning.
+
+Unlike a traditional proof, which relies on symbolic manipulation and logical inference steps, AutoCase systematically checks all cases in an exhaustive and verifiable manner. Since every case results in a contradiction to the assumption that a monochromatic solution exists, the theorem is established. This computational verification \textbf{serves as a proof in its own right}, as it provides a level of rigor that is often impractical in human-driven case analysis.
+
+Furthermore, while in principle one could convert the program’s output into a traditional proof, its primary strength lies in the fact that \textbf{the computational approach itself serves as a more reliable and exhaustive form of verification}. The correctness of AutoCase’s results does not require external validation in the same way that a manually written proof does—it is already \textbf{systematically checked against all cases}. The complete proof, in its computational form, is available in the GitHub repository for AutoCase.
+
+Thus, AutoCase is not merely a tool that aids in proving but rather an alternative paradigm for rigorous verification, ensuring correctness through exhaustive computational case analysis.
+
+%\CB{This sounds like you don't believe in the argument that Jeff put forward. Essentially, he is saying that a program should \emph{replace} a proof because that is a preferable and less error-prone way to check its correctness. Now, in principle it would be possible to convert a program into a traditional proof. But, unless the proof can be formally checked, how useful is it really?} 
 
 \begin{comment}
 \CB{I don't understand this format, but it is also not clear to me why it is a proof.  Using the term ``proof'' implies that what you have is a collection of logical propositions, with each proposition either a premise or following from previous propositions by a rule of logic.}
