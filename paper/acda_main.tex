@@ -598,6 +598,7 @@ The generated colour-cases are:
  2: [['P3', 'P3', ['P3']]]}
 \end{verbatim}
 
+\begin{example}\label{example:colour-0-constraints}
 Consider the first entry for \textbf{colour 0}: [`P0', `P0', [`P0', `P2', `P4', `P6']].
 We check a case where both \( x \in P_0 \) and \( y \in P_0 \).
 The computed \( z = ax + y \) must not belong to any of \( P_0, P_2, P_4, P_6 \).
@@ -617,7 +618,8 @@ The reasons why \( z \) cannot belong to any of \( P_0, P_2, P_4, P_6 \) are as 
 
 	}
 }
-Since \(z\) is forced outside the monochromatic partitions, we conclude that no monochromatic solution exists in colour 0. 
+Since \(z\) is forced outside the monochromatic partitions, we conclude that no monochromatic solution exists in colour 0.
+\end{example} 
 The same type of analysis applies to all other colour cases, ensuring that the generated constraints exhaustively eliminate any monochromatic solution.
 
 The Prover then systematically verifies whether \(z\) belongs to any of the forbidden sets for all generated cases. If \(z\) remains outside these sets in every case, then the colouring successfully avoids monochromatic solutions to \(ax+y=z\), establishing the validity of the lower bound.
@@ -630,6 +632,14 @@ In each of the above cases, $x$ belongs to the first interval, $y$ belongs to th
 \CB{Where did these cases come from?}
 \end{comment}
 
+
+Each case in the AutoCase verification process is structured in the following format:
+\myitemize{11pt}{
+\item `c': A list of constraints proving that \( z \) does not belong to any forbidden partition (as described in Example \ref{example:colour-0-constraints}).
+\item `x': The chosen partition for \( x \) and its valid range.
+\item `y': The chosen partition for \( y \) and its valid range.
+\item `z': The computed range for \( z \) and a verification of whether it belongs to any of the forbidden partitions.
+}
 \begin{verbatim}
 Proof:
 {0: [{'c': ['z not in P0: z >= a + 1 > 
@@ -668,8 +678,7 @@ Proof:
 }
 Theorem proven: True
 \end{verbatim}
-\CB{There's no description of this format.  It may not even be necessary to have it directly in the paper,
-but certainly if you do have it you should explain what it means (e.g., by going over a case in detail).}
+%\CB{There's no description of this format.  It may not even be necessary to have it directly in the paper, but certainly if you do have it you should explain what it means (e.g., by going over a case in detail).}
 
 Since all interval bounds are defined by polynomials in \( a \) and increase as \( a \) grows, the relative positioning of intervals remains unchanged for all \( a \geq 1 \).  
 Thus, the proof structure that holds at any particular value of \( a \) extends to all \( a \geq 1 \).  Moreover, because the bounds grow strictly with \( a \), the contradiction logic—where \( z \) is forced outside the monochromatic partition—remains valid for larger values of \( a \).
