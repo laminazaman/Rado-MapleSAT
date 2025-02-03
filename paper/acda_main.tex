@@ -567,7 +567,7 @@ To achieve this, AutoCase automates the verification process by taking the parti
 %\noindent
 Each entry follows this format:
 \[
-\{\text{Colour}: [ [\text{P}_i, \text{P}_j, \text{Forbidden Colour Set}], \dots ] \}
+\{\text{Colour:} [ [\text{P}_i, \text{P}_j, \text{Forbidden Colour Set}], \dots ] \}
 \]
 where each pair \((P_i, P_j)\) represents a case where values from partition \( P_i \) and partition \( P_j \) are chosen. The third element in each entry is the \textbf{forbidden set}—the set of partitions where \( z \) must not belong for the given colour.
 This ensures that no monochromatic solutions exist in the generated cases.
@@ -601,6 +601,7 @@ Consider the first entry for \textbf{colour 0}: [`P0', `P0', [`P0', `P2', `P4', 
 We check a case where both \( x \in P_0 \) and \( y \in P_0 \).
 The computed \( z = ax + y \) must not belong to any of \( P_0, P_2, P_4, P_6 \).
 This restriction ensures that a monochromatic solution in colour 0 is impossible, as every possible case is covered by similar constraints.
+\CB{What similar constraints?  I would explain why $z$ cannot belong to any of $P_0, P_2, P_4, P_6$; right now it's just asserted.}
 
 Since this process is repeated for every possible pair of partitions across all colours, the approach exhaustively covers all cases that could potentially lead to a monochromatic solution.
 
@@ -653,6 +654,9 @@ Proof:
 }
 Theorem proven: True
 \end{verbatim}
+\CB{There's no description of this format.  It may not even be necessary to have it directly in the paper,
+but certainly if you do have it you should explain what it means (e.g., by going over a case in detail).}
+
 Since all interval bounds are defined by polynomials in \( a \) and increase as \( a \) grows, the relative positioning of intervals remains unchanged for all \( a \geq 1 \).  
 Thus, the proof structure that holds at any particular value of \( a \) extends to all \( a \geq 1 \).  Moreover, because the bounds grow strictly with \( a \), the contradiction logic—where \( z \) is forced outside the monochromatic partition—remains valid for larger values of \( a \).
 
@@ -665,13 +669,15 @@ Since the bounds increase strictly with \(a\), the contradiction logic (i.e., \(
 
 %The term ``proof" here refers to a computational verification of cases. As with any formal proof, external validation—either by a human or an independent automated verifier—is necessary to ensure correctness.
 
-The term ``proof” here refers to a \textbf{computationally verified case analysis} conducted by AutoCase. As argued by Shallit \cite{shallit2021}, an automated proof verification system is often preferable to traditional, manually written proofs because it minimizes human error and ensures completeness in case-based reasoning.
+The term ``proof'' here refers to a {computationally verified case analysis} conducted by AutoCase. As argued by Shallit \cite{shallit2021}, an exhaustive search algorithm is often preferable to traditional, manually written proofs when the number of cases to check is large, because an algorithm minimizes human error and is easier to check for correctness.
 
-Unlike a traditional proof, which relies on symbolic manipulation and logical inference steps, AutoCase systematically checks all cases in an exhaustive and verifiable manner. Since every case results in a contradiction to the assumption that a monochromatic solution exists, the theorem is established. This computational verification \textbf{serves as a proof in its own right}, as it provides a level of rigor that is often impractical in human-driven case analysis.
+Unlike a traditional proof, which relies on logical inference steps, AutoCase systematically checks all cases in an exhaustive and verifiable manner. Since every case results in a contradiction to the assumption that a monochromatic solution exists, the theorem is established. This computational verification {serves as a proof in its own right}, and provides a level of rigor that is often impractical in human-driven case analysis.
 
-Furthermore, while in principle one could convert the program’s output into a traditional proof, its primary strength lies in the fact that \textbf{the computational approach itself serves as a more reliable and exhaustive form of verification}. The correctness of AutoCase’s results does not require external validation in the same way that a manually written proof does—it is already \textbf{systematically checked against all cases}. The complete proof, in its computational form, is available in the GitHub repository for AutoCase.
+In principle, one could convert AutoCase's exhaustive search into a traditional proof, but it is simpler to check the algorithm itself for correctness than the long case-based argument that would be generated (in which cases are easily overlooked).
+%The correctness of AutoCase’s results does not require external validation in the same way that a manually written proof does—it is already \textbf{systematically checked against all cases}. The complete proof, in its computational form, is available in the GitHub repository for AutoCase.
+The implementation of AutoCase's exhaustive search algorithm is available in the GitHub repository for Auto\-Case.
 
-Thus, AutoCase is not merely a tool that aids in proving but rather an alternative paradigm for rigorous verification, ensuring correctness through exhaustive computational case analysis.
+%Thus, AutoCase is not merely a tool that aids in proving but rather an alternative paradigm for rigorous verification, ensuring correctness through exhaustive computational case analysis.
 
 %\CB{This sounds like you don't believe in the argument that Jeff put forward. Essentially, he is saying that a program should \emph{replace} a proof because that is a preferable and less error-prone way to check its correctness. Now, in principle it would be possible to convert a program into a traditional proof. But, unless the proof can be formally checked, how useful is it really?} 
 
