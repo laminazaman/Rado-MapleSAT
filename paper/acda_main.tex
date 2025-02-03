@@ -121,6 +121,7 @@
 
 \DeclareMathOperator{\dor}{dor}
 
+\newcommand{\AC}{AutoCase}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\CB}[1]{\textcolor{red}{{\bf CB:} #1}}
 
@@ -176,13 +177,13 @@ Given a linear equation $\cal E$ of the form $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ i
 \end{abstract}
 
 \section{Introduction}
-Given $a$, $b \in {\mathbb Z}$, let $[a,b]$ denote the interval $\set{x: a\leq x\leq b}$. 
-Given a positive integer $k\geq 2$, a system of linear equations ${\cal L}$ is \emph{$k$-regular} if and only if there exists a positive integer $n$ such that for every $k$-colouring of 
+For integers $a$, $b$, let $[a,b]$ denote the set of integers $\set{x: a\leq x\leq b}$. 
+For a positive integer $k\geq 2$, a system of linear equations ${\cal L}$ is \emph{$k$-regular} if and only if there exists a positive integer $n$ such that for every $k$-colouring of 
 $[1,n]$, there exists a monochromatic solution to the system ${\cal L}$.
 A system ${\cal L}$ is \emph{regular} if and only if it is $k$-regular for every integer $k\geq 2$. The following theorem by Rado \cite{rado1933} gives necessary and sufficient conditions for when a linear equation is regular:
 
 \begin{theorem}[Rado \cite{rado1933}]\label{th-rado}
-Given nonzero integers $a_1$, $a_2$, $\dotsc$, $a_m$ and integer $c$, 
+For nonzero integers $a_1$, $a_2$, $\dotsc$, $a_m$ and integer $c$, 
 %let ${\cal E}(m,c)$ represent the equation $\sum_{i=1}^ma_ix_i=c,$
 let $s=\sum_{i=1}^ma_i$. Then:
 \begin{itemize}
@@ -196,14 +197,14 @@ $(b)$ ${c\over s}\in {\mathbb Z}^-$ and $\sum_{i=1}^ma_ix_i=0$ is regular.
 \end{itemize}
 \end{theorem}
 
-Given $a_1, a_2, \ldots, a_m \in {\mathbb Z}\setminus\set{0}$ and $c \in {\mathbb Z}$, let the linear equation $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ be represented by
+For nonzero integers $a_1$, $a_2$, $\dotsc$, $a_m$ and integer~$c$, let the linear equation $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ be represented by
 ${\cal E}(m, c; a_1,a_2,\ldots,a_m)$. For simplicity, we write ${\cal E}(m, c; a_1,a_2,\ldots,a_m)$ as ${\cal E}(m,c)$ and $R_k({\cal E}(m,c))$ as $R_k(m,c)$
 if $a_i=1$ for $1\leq i\leq m$ in the equation. 
 
 For a given linear equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ and a positive integer $k$, the $k$-colour
 \emph{Rado number} $R_k({\cal E}(m,c; a_1,a_2,\ldots,a_m))$ is defined as the smallest positive integer
-$N$ such that the equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ is $k$-regular. Also,
-$R_k({\cal E}(m,c; a_1,a_2,\ldots,a_m))$ is infinite if there is a $k$-colouring of ${\mathbb N}$ with no monochromatic solution to ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$. 
+$n$ such that the equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ is $k$-regular.  We say that
+$R_k({\cal E}(m,c; a_1,a_2,\ldots,a_m))$ is infinite if there is a $k$-colouring of the positive integers ${\mathbb N}$ with no monochromatic solution to ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$. 
 
 \begin{comment}
 Note that non-regular equations may have finite Rado numbers for small $k$. 
@@ -213,9 +214,10 @@ If a linear equation ${\cal E}$ is regular, then $\dor({\cal E})=\infty$.
 \CB{Comment: Perhaps there is a reason, but it is strange to me to use the third paragraph of your paper to define a term that appears only a single time.}
 \end{comment}
 
-In this paper, we have investigated the values and bounds of the Rado numbers for the equations ${\cal E}(3,0; a,a,b)$ and ${\cal E}(3,0; a,b,b)$.
-We have computed several previously unknown exact values using SAT solvers.
+In this paper, we have investigated values and bounds of Rado numbers for the equations ${\cal E}(3,0; a,a,b)$ and ${\cal E}(3,0; a,b,b)$.
+We compute a number of previously unknown exact values using SAT solvers.
 Based on computational data, we have formulated conjectures and have proven some general lower bounds.
+The lower bounds are automatically verified using a new exhaustive search tool we developed called \AC.
 
 \section{Background and Our Contributions}
 Surprisingly, not much is known about the properties of Rado numbers for $k=3$.
@@ -299,6 +301,7 @@ R_3({\cal E}(3, 0; a, a, b)) = a^3b.
 \[
 {R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1).
 \]
+These bounds are verified by our new search tool AutoCase.
 }
 }
 \vspace{-1em}
@@ -477,7 +480,7 @@ Hence, $R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1.$
 We intend to formulate general properties of $R_3({\cal E}(3, 0; a, b, b))$ for $a\geq b\geq 3$. 
 
 \subsection{Automating case-based analysis}
-As suggested by Shallit \cite{shallit2021}, rather than relying on a traditional case-by-case analysis, we employ an automated proving approach (using our tool \texttt{AutoCase}\footnote{\href{https://anonymous.4open.science/r/RadoNumbers-24FA}{https://anonymous.4open.science/r/RadoNumbers-24FA}}). This approach systematically generates and verifies cases, reducing manual effort while ensuring completeness. 
+As suggested by Shallit \cite{shallit2021}, rather than relying on a traditional case-by-case analysis, we employ an automated proving approach (using our tool \AC\footnote{\href{https://anonymous.4open.science/r/RadoNumbers-24FA}{https://anonymous.4open.science/r/RadoNumbers-24FA}}). This approach systematically generates and verifies cases, reducing manual effort while ensuring completeness. 
 \myitemize{11pt}{
 \item We define a Python class \texttt{IntervalChecker} that compares bounds and checks for set membership both symbolically and numerically. 
 \item A program (the Prover) automates the case-based reasoning process that would traditionally be handled manually in combinatorial proofs.
