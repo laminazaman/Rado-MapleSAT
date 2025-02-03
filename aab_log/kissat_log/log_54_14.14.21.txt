@@ -1,0 +1,94 @@
+c ---- [ banner ] ------------------------------------------------------------
+c
+c Kissat SAT Solver
+c 
+c Copyright (c) 2021-2024 Armin Biere University of Freiburg
+c Copyright (c) 2019-2021 Armin Biere Johannes Kepler University Linz
+c 
+c Version 4.0.2 f7e57764c19cf35198830575492dc9d80e872b55
+c gcc (Gentoo 12.3.1_p20230526 p2) 12.3.1 20230526 -W -Wall -O3 -DNDEBUG
+c Sat Feb 1 14:27:31 PST 2025 Linux cedar1.int.cedar.computecanada.ca 5.14.0-362.24.2.el9_3.x86_64 x86_64
+c
+c ---- [ parsing ] -----------------------------------------------------------
+c
+c opened and reading DIMACS file:
+c
+c   /home/zamanl/scratch/clauses_54_14.14.21.cnf
+c
+c parsed 'p cnf 162 2189' header
+c closing input after reading 32098 bytes (31 KB)
+c finished parsing after 0.00 seconds
+c
+c ---- [ solving ] -----------------------------------------------------------
+c
+c seconds switched rate     size/glue tier1 binary      remaining
+c        MB reductions conflicts size  tier2  irredundant
+c         level restarts redundant glue  trail      variables
+c
+c *  0.00  3 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 449 1626 155 96%
+c (  0.00  3 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 449 1626 155 96%
+c .  0.00  3 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 448 1624 155 96%
+c c  0.00  3 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 298 1622 154 95%
+c d  0.00  3 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 296 1622 154 95%
+c f  0.04  4 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 444 1380 236 146%
+c e  0.05  4 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 296 1431 157 97%
+c )  0.05  4 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 296 1431 157 97%
+c {  0.05  4 0 0 0  0 0   0   0 0.0 0 0 2 6 0% 296 1431 157 97%
+c i  0.05  4 5 0 0  0 1 145 105 1.7 5 3 2 6 48% 302 1431 156 96%
+c i  0.05  4 5 0 0  0 1 184 122 1.8 5 3 2 6 48% 311 1431 150 93%
+c i  0.05  4 5 0 0  0 1 211 138 1.8 5 3 3 4 47% 316 1431 142 88%
+c i  0.05  4 5 0 0  0 1 212 138 1.8 5 3 3 4 47% 316 1431 141 87%
+c i  0.05  4 5 0 0  0 1 213 138 1.8 5 3 3 4 47% 316 1431 136 84%
+c }  0.05  4 5 0 0  0 1 219 138 1.8 5 3 3 4 47% 320 1431 69 43%
+c 0  0.05  4 5 0 0  0 1 219 138 1.8 5 3 3 4 47% 320 1431 69 43%
+c
+c ---- [ result ] ------------------------------------------------------------
+c
+s UNSATISFIABLE
+c
+c ---- [ profiling ] ---------------------------------------------------------
+c
+c           0.04   89.70 %  preprocess
+c           0.04   81.81 %  probe
+c           0.03   68.39 %  sweep
+c           0.01   11.37 %  factor
+c           0.00    7.12 %  fastel
+c           0.00    4.54 %  search
+c           0.00    4.46 %  focused
+c           0.00    2.87 %  parse
+c           0.00    1.26 %  congruence
+c           0.00    0.59 %  lucky
+c           0.00    0.40 %  substitute
+c           0.00    0.04 %  backbone
+c           0.00    0.00 %  simplify
+c =============================================
+c           0.05  100.00 %  total
+c
+c ---- [ statistics ] --------------------------------------------------------
+c
+c conflicts:                              219             4386.93 per second
+c congruent:                                1                1 %  variables
+c decisions:                              242                1.11 per conflict
+c eliminated:                              79               49 %  variables
+c factored:                                82               51 %  variables
+c fast_eliminated:                         79              100 %  eliminated
+c fast_subsumed:                          120              100 %  per subsumed
+c iterations:                               6                4 %  variables
+c propagations:                          9996           200236    per second
+c substituted:                              1                1 %  variables
+c subsumed:                               120                0 %  checks
+c switched:                                 0                0    interval
+c
+c ---- [ glue usage ] --------------------------------------------------------
+c
+c focused glue 3 used 74 clauses 27.41% accumulated 76.67% tier1
+c focused glue 4 used 40 clauses 14.81% accumulated 91.48% tier2
+c
+c ---- [ resources ] ---------------------------------------------------------
+c
+c maximum-resident-set-size:          4112384 bytes          4 MB
+c process-time:                                              0.05 seconds
+c
+c ---- [ shutting down ] -----------------------------------------------------
+c
+c exit 20
