@@ -647,13 +647,17 @@ This means the proof structure that holds for any \(a\geq 1\) will hold for all 
 Since the bounds increase strictly with \(a\), the contradiction logic (i.e., \(z\) being forced outside the monochromatic partition) does not change for larger \(a\).
 \end{comment}
 
-The term ``proof" here refers to a computational verification of cases.
-As with any formal proof, external validation—either by a human or an independent automated verifier—is necessary to ensure correctness.
-\CB{This sounds like you don't believe in the argument that Jeff put forward.
-Essentially, he is saying that a program should \emph{replace} a proof because that is a preferable and less error-prone way to check its correctness.
-Now, in principle it would be possible to convert a program into a traditional proof.
-But, unless the proof can be formally checked, how useful is it really?}
-The complete proof is available in the GitHub repository for AutoCase. Since every case results in a contradiction to the assumption that a monochromatic solution exists, the theorem is established.
+%The term ``proof" here refers to a computational verification of cases. As with any formal proof, external validation—either by a human or an independent automated verifier—is necessary to ensure correctness.
+
+The term ``proof” here refers to a \textbf{computationally verified case analysis} conducted by AutoCase. As argued by Shallit \cite{shallit2021}, an automated proof verification system is often preferable to traditional, manually written proofs because it minimizes human error and ensures completeness in case-based reasoning.
+
+Unlike a traditional proof, which relies on symbolic manipulation and logical inference steps, AutoCase systematically checks all cases in an exhaustive and verifiable manner. Since every case results in a contradiction to the assumption that a monochromatic solution exists, the theorem is established. This computational verification \textbf{serves as a proof in its own right}, as it provides a level of rigor that is often impractical in human-driven case analysis.
+
+Furthermore, while in principle one could convert the program’s output into a traditional proof, its primary strength lies in the fact that \textbf{the computational approach itself serves as a more reliable and exhaustive form of verification}. The correctness of AutoCase’s results does not require external validation in the same way that a manually written proof does—it is already \textbf{systematically checked against all cases}. The complete proof, in its computational form, is available in the GitHub repository for AutoCase.
+
+Thus, AutoCase is not merely a tool that aids in proving but rather an alternative paradigm for rigorous verification, ensuring correctness through exhaustive computational case analysis.
+
+%\CB{This sounds like you don't believe in the argument that Jeff put forward. Essentially, he is saying that a program should \emph{replace} a proof because that is a preferable and less error-prone way to check its correctness. Now, in principle it would be possible to convert a program into a traditional proof. But, unless the proof can be formally checked, how useful is it really?} 
 
 \begin{comment}
 \CB{I don't understand this format, but it is also not clear to me why it is a proof.  Using the term ``proof'' implies that what you have is a collection of logical propositions, with each proposition either a premise or following from previous propositions by a rule of logic.}
