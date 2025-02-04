@@ -100,8 +100,7 @@ def symmetry_breaking_clauses(k, n):
         clauses.append(colour_c_cannot_appear_before_integer_c(c))
     
     for j in range(2, n+1):
-        clasues.append(colour_2_cannot_appear_before_colours_0_1(j))
-    
+        clasues.append(colour_3_cannot_appear_before_colours_1_2(j))
     return clauses
 
 # extended Euclidean algorithm
