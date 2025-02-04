@@ -84,11 +84,11 @@ def colour_c_cannot_appear_before_integer_c(c):
         clause.append(-mapped_variable(c, i))
     return clause
 
-def colour_2_cannot_appear_before_colours_0_1(n):
+def colour_3_cannot_appear_before_colours_1_2(n):
     clause = []
     for j in range(1, n):
         clause.append(-mapped_variable(1, j))
-    clause.append(-mapped_variable(2, n))
+    clause.append(-mapped_variable(3, n))
     return clause
 
 # avoid different permutations of the same colouring 
@@ -98,7 +98,7 @@ def symmetry_breaking_clauses(k, n):
 
     for c in range(2, k+1):
         clauses.append(colour_c_cannot_appear_before_integer_c(c))
-
+    
     for j in range(2, n+1):
         clasues.append(colour_2_cannot_appear_before_colours_0_1(j))
     
