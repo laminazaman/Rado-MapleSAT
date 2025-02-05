@@ -209,6 +209,6 @@ with Cadical153(use_timer = True) as s:
 
 cnf_file.close()
 
-time_file = open(f"aab_log/generation_time/time_{result}_{a}.{b}.{c}.txt", "w")
+time_file = open(f"time_{result}_{a}.{b}.{c}.txt", "w")
 time_file.write("%.2f\n" % (end_time - start_time))
 time_file.close()

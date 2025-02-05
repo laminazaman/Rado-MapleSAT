@@ -74,9 +74,7 @@ def optional_clause(col, pos):
     clause = [-i for i in clause]
     return clause
 
-##########################################################
-# Symmetry breaking clauses
-# Colour i 
+# symmetry breaking clauses (colour i)
 
 def colour_c_cannot_appear_before_integer_c(c):
     clause = []
@@ -96,11 +94,12 @@ def symmetry_breaking_clauses(k, n):
     clauses = []
     clauses.append([mapped_variable(1, 1)])
 
-    for c in range(2, k+1):
+    for c in range(2, k + 1):
         clauses.append(colour_c_cannot_appear_before_integer_c(c))
     
-    for j in range(2, n+1):
-        clasues.append(colour_3_cannot_appear_before_colours_1_2(j))
+    for j in range(2, n + 1):
+        clauses.append(colour_3_cannot_appear_before_colours_1_2(j))
+
     return clauses
 
 # extended Euclidean algorithm
