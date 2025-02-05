@@ -74,13 +74,16 @@ def optional_clause(col, pos):
     clause = [-i for i in clause]
     return clause
 
-# symmetry breaking clauses (colour i)
+##########################################################
+# Symmetry breaking clauses
+# Colour i 
 
-def colour_c_cannot_appear_before_integer_c(c):
-    clause = []
-    for i in range(1, c):
-        clause.append(-mapped_variable(c, i))
-    return clause
+def colour_c_cannot_appear_before_integer_cplus1():
+    clauses = []
+    clauses.append([mapped_variable(1,1)])
+    clauses.append([mapped_variable(1,2), mapped_variable(2,2)])
+    return clauses
+
 
 def colour_3_cannot_appear_before_colours_1_2(n):
     clause = []
@@ -88,19 +91,6 @@ def colour_3_cannot_appear_before_colours_1_2(n):
         clause.append(-mapped_variable(1, j))
     clause.append(-mapped_variable(3, n))
     return clause
-
-# avoid different permutations of the same colouring 
-def symmetry_breaking_clauses(k, n):
-    clauses = []
-    clauses.append([mapped_variable(1, 1)])
-
-    for c in range(2, k + 1):
-        clauses.append(colour_c_cannot_appear_before_integer_c(c))
-    
-    for j in range(2, n + 1):
-        clauses.append(colour_3_cannot_appear_before_colours_1_2(j))
-
-    return clauses
 
 # extended Euclidean algorithm
 def eea(a, b):
@@ -236,7 +226,7 @@ if theorems():
 with Cadical153(use_timer = True) as s:
     
     # generate symmetry breaking clauses
-    sb_clauses = symmetry_breaking_clauses(k, n)
+    sb_clauses = colour_c_cannot_appear_before_integer_cplus1()
     for sb_clause in sb_clauses:
         s.add_clause(sb_clause)
 
@@ -248,6 +238,7 @@ with Cadical153(use_timer = True) as s:
 
         # generate positive clauses
         s.add_clause(positive_clause(n))
+        s.add_clause(colour_3_cannot_appear_before_colours_1_2(n))
 
         # list of x, y, z values that satisfy ax + by = cz
         equation_solutions = solve_equation(n)
