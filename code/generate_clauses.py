@@ -59,6 +59,21 @@ def optional_clause(col, pos):
     clause = [-i for i in clause]
     return clause
 
+# symmetry breaking clauses
+
+def colour_c_cannot_appear_before_integer_cplus1():
+    clauses = []
+    clauses.append([mapped_variable(1, 1)])
+    clauses.append([mapped_variable(1, 2), mapped_variable(2, 2)])
+    return clauses
+
+def colour_3_cannot_appear_before_colours_1_2(n):
+    clause = []
+    for j in range(1, n):
+        clause.append(-mapped_variable(1, j))
+    clause.append(-mapped_variable(3, n))
+    return clause
+
 # extended Euclidean algorithm
 def eea(a, b):
     r1, r2 = a, b
@@ -153,7 +168,7 @@ with Cadical153(use_timer = True) as s:
     # count clauses
     while n <= result:
 
-        clause_count += (k + 1)
+        clause_count += (k + 2)
 
         equation_solutions = solve_equation(n)
         for i in range(len(equation_solutions)):
@@ -168,13 +183,15 @@ with Cadical153(use_timer = True) as s:
     # start timer
     start_time = time.time()
 
+    # generate symmetry breaking clauses
+    sb_clauses = colour_c_cannot_appear_before_integer_cplus1()
+    for sb_clause in sb_clauses:
+        write_clause(sb_clause, cnf_file)
+
     while True:
 
         # generate symmetry breaking clauses
-        if n == 1:
-            write_clause([mapped_variable(1, n)], cnf_file)
-        elif n == 2:
-            write_clause([mapped_variable(1, n), mapped_variable(2, n)], cnf_file)
+        write_clause(colour_3_cannot_appear_before_colours_1_2(n), cnf_file)
 
         # generate positive clauses
         write_clause(positive_clause(n), cnf_file)
@@ -209,6 +226,6 @@ with Cadical153(use_timer = True) as s:
 
 cnf_file.close()
 
-time_file = open(f"time_{result}_{a}.{b}.{c}.txt", "w")
+time_file = open(f"abb_log/generation_time/time_{result}_{a}.{b}.{c}.txt", "w")
 time_file.write("%.2f\n" % (end_time - start_time))
 time_file.close()

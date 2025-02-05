@@ -1,0 +1,97 @@
+c ---- [ banner ] ------------------------------------------------------------
+c
+c Kissat SAT Solver
+c 
+c Copyright (c) 2021-2024 Armin Biere University of Freiburg
+c Copyright (c) 2019-2021 Armin Biere Johannes Kepler University Linz
+c 
+c Version 4.0.1 da2b0641996913cbc18c2e08cc3945367c395143
+c Apple clang version 13.1.6 (clang-1316.0.21.2.5) -W -Wall -O3 -DNDEBUG
+c Thu Nov 21 20:01:39 EST 2024 Darwin Laminas-MacBook-Air-2.local 21.6.0 arm64
+c
+c ---- [ parsing ] -----------------------------------------------------------
+c
+c opened and reading DIMACS file:
+c
+c   clauses_241_5.6.6.cnf
+c
+c parsed 'p cnf 723 17947' header
+c closing input after reading 426347 bytes (416 KB)
+c finished parsing after 0.00 seconds
+c
+c ---- [ solving ] -----------------------------------------------------------
+c
+c  seconds switched rate     size/glue tier1  binary       remaining
+c         MB reductions conflicts size  tier2    irredundant
+c          level restarts redundant glue  trail        variables
+c
+c *  0.00  5 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 1050 16251 718 99%
+c (  0.00  5 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 1050 16251 718 99%
+c .  0.00  5 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 1051 16250 718 99%
+c c  0.00  5 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 935 16248 716 99%
+c d  0.00  5 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 931 16248 716 99%
+c f  0.09  5 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 1219 15792 864 120%
+c e  0.11  5 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 935 16173 718 99%
+c )  0.11  5 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 935 16173 718 99%
+c {  0.11  5 0 0 0  0 0   0   0 0.0 0 0 2 6 0% 935 16173 718 99%
+c i  0.11  5 7 0 0  0 1 249 206 2.1 7 3 3 5 16% 944 16172 717 99%
+c i  0.11  5 7 0 0  0 1 323 259 2.1 7 3 3 4 15% 946 16172 716 99%
+c i  0.11  5 7 0 0  0 1 373 284 2.0 6 3 3 4 15% 952 16172 713 99%
+c i  0.11  5 6 0 0  0 1 399 298 2.0 6 3 3 4 15% 957 16172 712 98%
+c i  0.11  5 6 0 0  0 1 425 308 2.0 6 3 3 4 15% 962 16172 708 98%
+c i  0.11  5 6 0 0  0 1 439 311 2.0 6 3 3 4 15% 966 16172 699 97%
+c i  0.11  5 6 0 0  0 1 440 310 2.0 6 3 3 4 15% 966 16172 698 97%
+c i  0.11  5 6 0 0  0 1 441 310 2.0 6 3 3 4 15% 966 16172 687 95%
+c }  0.11  5 6 0 0  0 1 443 310 2.0 6 3 3 4 15% 966 16172 598 83%
+c 0  0.11  5 6 0 0  0 1 443 310 2.0 6 3 3 4 15% 966 16172 598 83%
+c
+c ---- [ result ] ------------------------------------------------------------
+c
+s UNSATISFIABLE
+c
+c ---- [ profiling ] ---------------------------------------------------------
+c
+c           0.10   95.62 %  preprocess
+c           0.09   83.80 %  probe
+c           0.07   63.53 %  factor
+c           0.02   18.03 %  sweep
+c           0.01   11.47 %  fastel
+c           0.00    2.11 %  search
+c           0.00    2.11 %  focused
+c           0.00    1.86 %  parse
+c           0.00    1.56 %  congruence
+c           0.00    0.64 %  substitute
+c           0.00    0.30 %  lucky
+c           0.00    0.03 %  backbone
+c           0.00    0.00 %  simplify
+c =============================================
+c           0.11  100.00 %  total
+c
+c ---- [ statistics ] --------------------------------------------------------
+c
+c conflicts:                              443             4024.27 per second
+c congruent:                                2                0 %  variables
+c decisions:                              515                1.16 per conflict
+c eliminated:                             146               20 %  variables
+c factored:                               148               20 %  variables
+c fast_eliminated:                        146              100 %  eliminated
+c fast_subsumed:                           65              100 %  per subsumed
+c iterations:                               9                1 %  variables
+c propagations:                         26816           243600    per second
+c substituted:                              2                0 %  variables
+c subsumed:                                65                0 %  checks
+c switched:                                 0                0    interval
+c
+c ---- [ glue usage ] --------------------------------------------------------
+c
+c focused glue 3 used 191 clauses 32.15% accumulated 78.96% tier1
+c focused glue 4 used  81 clauses 13.64% accumulated 92.59% tier2
+c
+c ---- [ resources ] ---------------------------------------------------------
+c
+c maximum-resident-set-size:       5502926848 bytes       5248 MB
+c process-time:                                              0.11 seconds
+c
+c ---- [ shutting down ] -----------------------------------------------------
+c
+c exit 20
