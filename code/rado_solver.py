@@ -234,11 +234,18 @@ with Cadical153(use_timer = True) as s:
     for i in range(n_fixed):
         s.add_clause([mapped_variable(fixed[i], i + 2)])
 
+    if b == c:
+        nr1 = max(a+1, b)
+    elif a == b:
+        nr1 = max(a, math.ceil(b/2))
+    else:
+        nr1 = 30 
     while True:
 
         # generate positive clauses
         s.add_clause(positive_clause(n))
-        s.add_clause(colour_3_cannot_appear_before_colours_1_2(n))
+        if n <= nr1:
+            s.add_clause(colour_3_cannot_appear_before_colours_1_2(n))
 
         # list of x, y, z values that satisfy ax + by = cz
         equation_solutions = solve_equation(n)
