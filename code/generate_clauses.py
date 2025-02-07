@@ -8,7 +8,7 @@ k = 3 # number of colours
 n = 1 # counter
 
 result = int(sys.argv[1]) # expected result
-clause_count = 2
+clause_count = 0
 
 # equation: ax + by = cz
 a = int(sys.argv[2])
@@ -173,22 +173,26 @@ while n <= result:
 
     n += 1
 
-cnf_file.write("p cnf %d %d\n" % (result * 3, clause_count))
-
-n = 1
-
 # start timer
 start_time = time.time()
 
 # generate symmetry breaking clauses
 sb_clauses = colour_c_cannot_appear_before_integer_cplus1()
+n = 1
+while solve_equation(n) == [] and n < result:
+    n += 1
+    sb_clauses += [colour_3_cannot_appear_before_colours_1_2(n)]
+
+clause_count += len(sb_clauses)
+
+cnf_file.write("p cnf %d %d\n" % (result * 3, clause_count))
+
 for sb_clause in sb_clauses:
     write_clause(sb_clause, cnf_file)
 
-while True:
+n = 1
 
-    # generate symmetry breaking clauses
-    write_clause(colour_3_cannot_appear_before_colours_1_2(n), cnf_file)
+while True:
 
     # generate positive clauses
     write_clause(positive_clause(n), cnf_file)
