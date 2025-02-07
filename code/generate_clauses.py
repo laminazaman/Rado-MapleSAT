@@ -1,6 +1,5 @@
 # multiple colours, ax + by = cz
 
-from pysat.solvers import Solver, Cadical153
 import math
 import sys
 import time
@@ -163,68 +162,66 @@ def write_clause(clause, file):
 
 cnf_file = open(f"clauses_{result}_{a}.{b}.{c}.cnf", "w")
 
-with Cadical153(use_timer = True) as s:
+# count clauses
+while n <= result:
 
-    # count clauses
-    while n <= result:
+    clause_count += (k + 2)
 
-        clause_count += (k + 2)
+    equation_solutions = solve_equation(n)
+    for i in range(len(equation_solutions)):
+        clause_count += k
 
-        equation_solutions = solve_equation(n)
-        for i in range(len(equation_solutions)):
-            clause_count += k
+    n += 1
 
-        n += 1
+cnf_file.write("p cnf %d %d\n" % (result * 3, clause_count))
 
-    cnf_file.write("p cnf %d %d\n" % (result * 3, clause_count))
+n = 1
 
-    n = 1
+# start timer
+start_time = time.time()
 
-    # start timer
-    start_time = time.time()
+# generate symmetry breaking clauses
+sb_clauses = colour_c_cannot_appear_before_integer_cplus1()
+for sb_clause in sb_clauses:
+    write_clause(sb_clause, cnf_file)
+
+while True:
 
     # generate symmetry breaking clauses
-    sb_clauses = colour_c_cannot_appear_before_integer_cplus1()
-    for sb_clause in sb_clauses:
-        write_clause(sb_clause, cnf_file)
+    write_clause(colour_3_cannot_appear_before_colours_1_2(n), cnf_file)
 
-    while True:
+    # generate positive clauses
+    write_clause(positive_clause(n), cnf_file)
 
-        # generate symmetry breaking clauses
-        write_clause(colour_3_cannot_appear_before_colours_1_2(n), cnf_file)
+    # list of x, y, z values that satisfy ax + by = cz
+    equation_solutions = solve_equation(n)
 
-        # generate positive clauses
-        write_clause(positive_clause(n), cnf_file)
+    # generate negative clauses
+    for i in range(len(equation_solutions)):
+        x = equation_solutions[i][0]
+        y = equation_solutions[i][1]
+        z = equation_solutions[i][2]
 
-        # list of x, y, z values that satisfy ax + by = cz
-        equation_solutions = solve_equation(n)
+        for j in range(1, k + 1):
+            write_clause(negative_clause(j, x, y, z), cnf_file)
 
-        # generate negative clauses
-        for i in range(len(equation_solutions)):
-            x = equation_solutions[i][0]
-            y = equation_solutions[i][1]
-            z = equation_solutions[i][2]
+    # generate optional clauses
+    for i in range(1, k + 1):
+        write_clause(optional_clause(i, n), cnf_file)
 
-            for j in range(1, k + 1):
-                write_clause(negative_clause(j, x, y, z), cnf_file)
+    # print results
+    if n == result:
+        print("%d %d %d %d" % (a, b, c, n))
+        break
+    else:
+        print("%d" % (n))
 
-        # generate optional clauses
-        for i in range(1, k + 1):
-            write_clause(optional_clause(i, n), cnf_file)
-
-        # end timer
-        end_time = time.time()
-
-        # print results
-        if n == result:
-            print("%d %d %d %d" % (a, b, c, n))
-            break
-        else:
-            print("%d" % (n))
-
-        n += 1
+    n += 1
 
 cnf_file.close()
+
+# end timer
+end_time = time.time()
 
 time_file = open(f"abb_log/generation_time/time_{result}_{a}.{b}.{c}.txt", "w")
 time_file.write("%.2f\n" % (end_time - start_time))
