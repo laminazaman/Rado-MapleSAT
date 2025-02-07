@@ -165,7 +165,7 @@ cnf_file = open(f"clauses_{result}_{a}.{b}.{c}.cnf", "w")
 # count clauses
 while n <= result:
 
-    clause_count += (k + 2)
+    clause_count += (k*(k-1)//2 + 1)
 
     equation_solutions = solve_equation(n)
     for i in range(len(equation_solutions)):
