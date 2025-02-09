@@ -6,9 +6,9 @@ from interval import Interval
 from colour_case_prover import ColorCaseProver
 
 # Define variables
-a, b, v, k = sp.symbols('a b v k', integer=True, positive=True)
+a, b = sp.symbols('a b', integer=True, positive=True)
 
-# Define P_0, P_1, P_2, P_3, and P_4 as an interval
+# Define P_0, P_1, ..., P_4 as Sympy intervals
 P0 = sp.Interval(1, a * b)
 P1 = sp.Interval(b*a + 1, b**2 * a)
 P2 = sp.Interval(b**2 * a + 1, b * a**2 + b * a)
@@ -20,6 +20,7 @@ P1UP2 = sp.Interval(b*a + 1, b * a**2 + b * a)
 
 substitution = {a: 4, b: 3}
 
+# Define the filtered sets as custom-defined intervals
 R1 = Interval([a,b], P0, DivItems([(b, False)]), substitution)
 R2 = Interval([a,b], P0UP1, DivItems([(b**2, True)]), substitution)
 R3 = Interval([a,b], P4, DivItems([]), substitution)
