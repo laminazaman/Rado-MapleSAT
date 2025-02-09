@@ -160,12 +160,12 @@ def solve_equation(n):
 def write_clause(clause, file):
     file.write(" ".join(map(str, clause)) + " 0\n")
 
-cnf_file = open(f"clauses_{result}_{a}.{b}.{c}.cnf", "w")
+cnf_file = open(f"logs/cnf_files/clauses_{result}_{a}.{b}.{c}.cnf", "w")
 
 # count clauses
 while n <= result:
 
-    clause_count += (k*(k-1)//2 + 1)
+    clause_count += (k * (k - 1) // 2 + 1)
 
     equation_solutions = solve_equation(n)
     for i in range(len(equation_solutions)):
@@ -178,11 +178,12 @@ start_time = time.time()
 
 # generate symmetry breaking clauses
 sb_clauses = colour_c_cannot_appear_before_integer_cplus1()
+
 n = 1
 while solve_equation(n) == [] and n < result:
     n += 1
     sb_clauses += [colour_3_cannot_appear_before_colours_1_2(n)]
-
+    
 clause_count += len(sb_clauses)
 
 cnf_file.write("p cnf %d %d\n" % (result * 3, clause_count))
@@ -227,6 +228,6 @@ cnf_file.close()
 # end timer
 end_time = time.time()
 
-time_file = open(f"abb_log/generation_time/time_{result}_{a}.{b}.{c}.txt", "w")
+time_file = open(f"logs/generation_time/time_{result}_{a}.{b}.{c}.txt", "w")
 time_file.write("%.2f\n" % (end_time - start_time))
 time_file.close()

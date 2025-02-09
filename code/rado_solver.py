@@ -21,11 +21,11 @@ s = ".".join(map(str, fixed))
 
 # filenames
 if n_fixed == 0:
-    log_name = f"log_{a}.{b}.{c}_{n_fixed}.txt"
-    sat_name = f"sat_{a}.{b}.{c}_{n_fixed}.txt"
+    log_name = f"cadical_log/log/log_{a}.{b}.{c}_{n_fixed}.txt"
+    sat_name = f"cadical_log/sat/sat_{a}.{b}.{c}_{n_fixed}.txt"
 else:
-    log_name = f"log_{a}.{b}.{c}_{n_fixed}_{s}.txt"
-    sat_name = f"sat_{a}.{b}.{c}_{n_fixed}_{s}.txt"
+    log_name = f"cadical_log/log/log_{a}.{b}.{c}_{n_fixed}_{s}.txt"
+    sat_name = f"cadical_log/sat/sat_{a}.{b}.{c}_{n_fixed}_{s}.txt"
 
 start_time = time.time()
 number_colouring = "None"
@@ -74,16 +74,13 @@ def optional_clause(col, pos):
     clause = [-i for i in clause]
     return clause
 
-##########################################################
-# Symmetry breaking clauses
-# Colour i 
+# symmetry breaking clauses
 
 def colour_c_cannot_appear_before_integer_cplus1():
     clauses = []
-    clauses.append([mapped_variable(1,1)])
-    clauses.append([mapped_variable(1,2), mapped_variable(2,2)])
+    clauses.append([mapped_variable(1, 1)])
+    clauses.append([mapped_variable(1, 2), mapped_variable(2, 2)])
     return clauses
-
 
 def colour_3_cannot_appear_before_colours_1_2(n):
     clause = []
@@ -235,11 +232,12 @@ with Cadical153(use_timer = True) as s:
         s.add_clause([mapped_variable(fixed[i], i + 2)])
 
     if b == c:
-        nr1 = max(a+1, b)
+        nr1 = max(a + 1, b)
     elif a == b:
-        nr1 = max(a, math.ceil(b/2))
+        nr1 = max(a, math.ceil(b / 2))
     else:
         nr1 = 30 
+
     while True:
 
         # generate positive clauses
