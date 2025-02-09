@@ -144,7 +144,7 @@ class ColorCaseProver:
                 output[colour_case].append(subcase)
 
         pprint.pprint(output)
-        
+        print(f"All cases led to contradiction to the assumption that a monochromatic solution exists: {output_verified}")
 
 
     
