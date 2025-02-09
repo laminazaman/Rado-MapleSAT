@@ -5,6 +5,8 @@ Paper
 Repository
 Tables
 
+grep "^v"
+
 rado_solver.py
 generate_clauses.py
 
