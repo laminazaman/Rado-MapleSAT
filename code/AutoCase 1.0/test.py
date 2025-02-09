@@ -1,0 +1,53 @@
+import sympy as sp
+
+import pprint
+from divitems import DivItems
+from interval import Interval
+from colour_case_prover import ColorCaseProver
+
+# Define variables
+a, b, v, k = sp.symbols('a b v k', integer=True, positive=True)
+
+# Define P_0, P_1, P_2, P_3, and P_4 as an interval
+P0 = sp.Interval(1, a * b)
+P1 = sp.Interval(b*a + 1, b**2 * a)
+P2 = sp.Interval(b**2 * a + 1, b * a**2 + b * a)
+P3 = sp.Interval(b * a**2 + b * a + 1, a**3 + a**2 + (b + 1) * a)
+P4 = sp.Interval(a**3 + a**2 + (b + 1) * a + 1, a**3 + a**2 + (2 * b + 1) * a)
+
+P0UP1 = sp.Interval(1, b**2 * a)
+P1UP2 = sp.Interval(b*a + 1, b * a**2 + b * a)
+
+substitution = {a: 4, b: 3}
+
+R1 = Interval([a,b], P0, DivItems([(b, False)]), substitution)
+R2 = Interval([a,b], P0UP1, DivItems([(b**2, True)]), substitution)
+R3 = Interval([a,b], P4, DivItems([]), substitution)
+
+B1 = Interval([a,b], P0UP1, DivItems([(b, True), (b**2, False)]), substitution)
+B2 = Interval([a,b], P2, DivItems([(b, True)]), substitution)
+
+D1 = Interval([a,b], P1UP2, DivItems([(b, False)]), substitution)
+D2 = Interval([a,b], P3, DivItems([]), substitution)
+
+ccp = ColorCaseProver()
+
+ccp.set_equation([a/b, 1, 1])
+
+ccp.add_interval("R1", R1)
+ccp.add_interval("R2", R2)
+ccp.add_interval("R3", R3)
+ccp.add_interval("B1", B1)
+ccp.add_interval("B2", B2)
+ccp.add_interval("D1", D1)
+ccp.add_interval("D2", D2)
+
+ccp.add_intervals_to_colour(0, ["D1", "D2"])
+ccp.add_intervals_to_colour(1, ["R1", "R2", "R3"])
+ccp.add_intervals_to_colour(2, ["B1", "B2"])
+pprint.pprint(ccp.get())
+
+cases = ccp.generate_cases()
+print(cases)
+
+ccp.generate_proof(cases)
