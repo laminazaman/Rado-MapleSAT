@@ -153,9 +153,9 @@ class ColorCaseProver:
                 
                 output[colour_case].append(subcase)
 
-        print(f"\n{self.statement}\n")
+        print(f"{self.statement}\n")
         pprint.pprint(output)
-        print(f"All cases led to contradiction?: {output_verified}")
+        print(f"\nAll cases led to contradiction?: {output_verified}")
 
 
     
