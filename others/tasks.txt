@@ -1,14 +1,12 @@
 To-Do:
 
-Jobs
 Paper
 Repository
 Tables
 
+Optional Clauses
+Driver Scripts
+Check
+
+15: 8 (79709+), 11, 13, 17, 19, 22, 23
 grep "^v"
-
-rado_solver.py
-generate_clauses.py
-
-15: 8, 11, 13, 17, 19, 22, 23
-15 15 8: 79709+

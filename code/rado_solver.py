@@ -172,6 +172,14 @@ def solve_equation(n):
             solutions.append((x, y, z))
 
     return solutions
+
+# check satisfiable instances
+def check(model, sols):
+    for sol in sols:
+        x, y, z = sol[0], sol[1], sol[2]
+        if model[x - 1] == model[y - 1] and model[y - 1] == model[z - 1]:
+            return "Monochromatic Solution Found"
+    return ""
     
 # converts model to numbers (0, 1, 2)
 def toNumbers(model):
@@ -227,10 +235,6 @@ with Cadical153(use_timer = True) as s:
     for sb_clause in sb_clauses:
         s.add_clause(sb_clause)
 
-    # generate fixed colours for variable constraints
-    for i in range(n_fixed):
-        s.add_clause([mapped_variable(fixed[i], i + 2)])
-
     if b == c:
         nr1 = max(a + 1, b)
     elif a == b:
@@ -238,10 +242,16 @@ with Cadical153(use_timer = True) as s:
     else:
         nr1 = 30 
 
+    # generate fixed colours for variable constraints
+    for i in range(n_fixed):
+        s.add_clause([mapped_variable(fixed[i], i + 2)])
+
     while True:
 
         # generate positive clauses
         s.add_clause(positive_clause(n))
+
+        # generate symmetry breaking clauses
         if n <= nr1:
             s.add_clause(colour_3_cannot_appear_before_colours_1_2(n))
 
@@ -273,6 +283,7 @@ with Cadical153(use_timer = True) as s:
 
                 number_colouring = toNumbers(s.get_model())
                 exponent_colouring = toExponents(s.get_model())
+                print("%d %s" % (n, check(number_colouring, equation_solutions)))
 
             else:
                 print("%d %d %d %d" % (a, b, c, n))
