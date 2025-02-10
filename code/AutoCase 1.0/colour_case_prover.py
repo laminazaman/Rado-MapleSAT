@@ -9,7 +9,9 @@ class ColorCaseProver:
         self.intervals = dict()
         self.colouring = dict()
         self.equation = list()
-        self.divisibility = Divisibility()
+        self.substitution = {}
+        self.divisibility = Divisibility({})
+        self.statement = ""
 
     def clear(self):
         self.intervals.clear()
@@ -38,6 +40,12 @@ class ColorCaseProver:
 
     def set_equation(self, eq):
         self.equation = eq
+
+    def set_substitution(self, subs):
+        self.substitution = subs
+
+    def set_statement(self, statement):
+        self.statement = statement
 
     def generate_variable_containments(self, m, t):
         # Generate all possible containments of (m-1) variables among t sets
@@ -125,29 +133,15 @@ class ColorCaseProver:
                     solution_exists = solution_exists & (not z_max_below_the_lower_bound)
 
                     case2_divitems = self.intervals[case2].get_divitems()
-                    z_min_divisible_by = True
-                    for item in case2_divitems:
-                        if item[1] == True and sp.simplify(sp.Mod(z_min, item[0])) != 0:
-                            z_min_divisible_by = False
-                            divby = item[0]
-                            argument = f"x_{len(lhs_intervals)+1} not in {case2}: {z_min} is not divisible by {divby}"
-                            subcase['a'].append(argument)
 
-                    solution_exists = solution_exists & (z_min_divisible_by)            
+                    satisfies = self.divisibility.satisfies(z_min, case2_divitems)
+                    if satisfies[0] == False:
+                        argument = f"x_{len(lhs_intervals)+1} not in {case2}: {z_min} is not divisible by {satisfies[1][0]}"
+                        subcase['a'].append(argument)
 
-                    z_min_not_divisible_by = True
-                    for item in case2_divitems:
-                        if item[1] == False and sp.simplify(sp.Mod(z_min, item[0])) == 0:
-                            z_min_not_divisible_by = False
-                            divby = item[0]
-                            argument = f"x_{len(lhs_intervals)+1} not in {case2}: {z_min} is divisible by {divby}"
-                            subcase['a'].append(argument)
-
-                    solution_exists = solution_exists & (z_min_not_divisible_by)
-
+                    solution_exists = solution_exists & (satisfies[0])
 
                     rhs_is_integer = self.divisibility.rhs_is_integral(self.equation[-1], case2_divitems)
-
                     if rhs_is_integer == False:
                         argument = f"The RHS is not an integer"
                         subcase['a'].append(argument)
@@ -159,8 +153,9 @@ class ColorCaseProver:
                 
                 output[colour_case].append(subcase)
 
+        print(f"\n{self.statement}\n")
         pprint.pprint(output)
-        print(f"All cases led to contradiction to the assumption that a monochromatic solution exists: {output_verified}")
+        print(f"All cases led to contradiction?: {output_verified}")
 
 
     

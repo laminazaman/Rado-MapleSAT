@@ -34,6 +34,8 @@ D2 = Interval([a,b], P3, DivItems([(b, True)]), substitution)
 ccp = ColorCaseProver()
 
 ccp.set_equation([a/b, 1, 1])
+ccp.set_substitution(substitution)
+ccp.set_statement("Theorem: Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\\geq b\\geq 3$, if $\\gcd(a, b)=1$, then \\[{R_3}({\\cal E}(3, 0; a, b, b)) \\geq a^3 + a^2 + (2b+1)a + 1.\\]")
 
 ccp.add_interval("R1", R1)
 ccp.add_interval("R2", R2)
