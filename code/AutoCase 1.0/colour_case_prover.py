@@ -1,6 +1,7 @@
 import sympy as sp
 from itertools import product
 from interval import Interval
+from divisibility import Divisibility
 import pprint
 
 class ColorCaseProver:
@@ -8,6 +9,12 @@ class ColorCaseProver:
         self.intervals = dict()
         self.colouring = dict()
         self.equation = list()
+        self.divisibility = Divisibility()
+
+    def clear(self):
+        self.intervals.clear()
+        self.colouring.clear()
+        self.equation.clear()
 
     def add_interval(self, name, interval):
         self.intervals[name] = interval
@@ -65,8 +72,9 @@ class ColorCaseProver:
         colours = list(self.colouring.keys())
         cases = {
             i : self.generate_colour_cases(colours[i]) for i in range(len(colours))
-        }
+        }        
         return cases
+
 
     def generate_proof(self, colour_cases):
         output = dict()
@@ -122,7 +130,7 @@ class ColorCaseProver:
                         if item[1] == True and sp.simplify(sp.Mod(z_min, item[0])) != 0:
                             z_min_divisible_by = False
                             divby = item[0]
-                            argument = f"z not in {case2}: {z_min} is not divisible by {divby}"
+                            argument = f"x_{len(lhs_intervals)+1} not in {case2}: {z_min} is not divisible by {divby}"
                             subcase['a'].append(argument)
 
                     solution_exists = solution_exists & (z_min_divisible_by)            
@@ -132,11 +140,19 @@ class ColorCaseProver:
                         if item[1] == False and sp.simplify(sp.Mod(z_min, item[0])) == 0:
                             z_min_not_divisible_by = False
                             divby = item[0]
-                            argument = f"z not in {case2}: {z_min} is divisible by {divby}"
+                            argument = f"x_{len(lhs_intervals)+1} not in {case2}: {z_min} is divisible by {divby}"
                             subcase['a'].append(argument)
 
                     solution_exists = solution_exists & (z_min_not_divisible_by)
 
+
+                    rhs_is_integer = self.divisibility.rhs_is_integral(self.equation[-1], case2_divitems)
+
+                    if rhs_is_integer == False:
+                        argument = f"The RHS is not an integer"
+                        subcase['a'].append(argument)
+                    solution_exists = solution_exists & (rhs_is_integer)
+         
                     subcase[f'x_{len(lhs_intervals)+1}']['in'][case2] = solution_exists
                     if subcase[f'x_{len(lhs_intervals)+1}']['in'][case2] == True:
                         output_verified = False
