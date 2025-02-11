@@ -235,6 +235,8 @@ with Cadical153(use_timer = True) as s:
 
     if b == c:
         nr1 = max(a + 1, b)
+    elif a == b and c == 1:
+        nr1 = 2*a
     elif a == b:
         nr1 = max(a, math.ceil(b / 2))
     else:
