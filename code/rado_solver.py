@@ -196,7 +196,7 @@ def toNumbers(model):
     for m in model:
         if m > 0:
             assert(cols[(m-1)//k] == "?")
-            cols[(m-1)//k] = str(m % k)
+            cols[(m-1)//k] = str((m-1) % k)
     return "".join(cols)
 
 # converts model to exponents (form: k^{n})
