@@ -171,12 +171,22 @@ def solve_equation(n):
 
     return solutions
 
-# check satisfiable instances
-def check(model, sols):
-    for sol in sols:
-        x, y, z = sol[0], sol[1], sol[2]
-        if model[x - 1] == model[y - 1] and model[y - 1] == model[z - 1]:
-            return "Monochromatic Solution Found"
+# check satisfying assignment for correctness
+def check(model):
+    n = len(model)
+    # an exhaustive search for monochromatic solutions of ax + by = cz
+    for i in range(1,n+1):
+        for j in range(1,n+1):
+            if model[i-1] == model[j-1]:
+                zc = a*i + b*j
+                yb = c*j - a*i
+                xa = c*j - b*i
+                if zc//c in range(1,n+1) and zc % c == 0 and model[zc//c-1] == model[i-1]:
+                    return f"Monochromatic Solution ({i}, {j}, {zc//c}) Found"
+                if yb//b in range(1,n+1) and yb % b == 0 and model[yb//b-1] == model[i-1]:
+                    return f"Monochromatic Solution ({i}, {yb//b}, {j}) Found"
+                if xa//a in range(1,n+1) and xa % a == 0 and model[xa//a-1] == model[i-1]:
+                    return f"Monochromatic Solution ({xa//a}, {i}, {j}) Found"
     return ""
     
 # converts model to numbers (0, 1, 2)
@@ -284,7 +294,7 @@ with Cadical153(use_timer = True) as s:
 
                 number_colouring = toNumbers(s.get_model())
                 exponent_colouring = toExponents(s.get_model())
-                print("%d %s" % (n, check(number_colouring, equation_solutions)))
+                print("%d %s %s" % (n, number_colouring, check(number_colouring)))
 
             else:
                 print("%d %d %d %d" % (a, b, c, n))
