@@ -286,6 +286,7 @@ with Cadical153(use_timer = True) as s:
 
         # track results
         if n >= start:
+            t = time.time()
             result = s.solve()
             end_time = time.time()
 
@@ -296,8 +297,7 @@ with Cadical153(use_timer = True) as s:
 
                 number_colouring = toNumbers(s.get_model())
                 exponent_colouring = toExponents(s.get_model())
-                print("%d %s %s" % (n, number_colouring, check(number_colouring)))
-
+                print("%d %.5f s %.5f s" % (n, end_time-t, end_time-start_time))
             else:
                 print("%d %d %d %d" % (a, b, c, n))
                 break
@@ -323,3 +323,9 @@ for i in range(n_fixed):
 f.write("U %d\n" % (n))
 f.write("T %.2f\n" % (end_time - start_time))
 f.close()
+
+# perform verification on last colouring found
+t = time.time()
+print("%d %s %s" % (n, number_colouring, check(number_colouring)))
+print("Check time: %.2f sec" % (time.time() - t))
+print("Solve time: %.2f sec" % (end_time - start_time))
