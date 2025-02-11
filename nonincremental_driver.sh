@@ -79,4 +79,5 @@ c=$4
 run_generate_clauses "$result" "$a" "$b" "$c"
 solve_cnf "$result" "$a" "$b" "$c"
 
+grep "^s" logs/kissat_log/log_${result}_${a}.${b}.${c}.txt
 echo "Complete."
