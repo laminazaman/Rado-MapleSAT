@@ -1134,13 +1134,15 @@ P_{\ell}(a, i) &=& \set{x \in A(a, i) : x\not\equiv{0}\pmod{a}} \\
 P_{\ell}(a) &=& \bigcup_{i=1}^{a^2}P_{\ell}(a,i) \\
 P_{r}(a) &=& \bigcup_{i=1}^{a^2}P_r(a,i) \\
 B_{\ell}(a,1) &=& \set{x \in P_{\ell}(a,1) : \begin{array}{l}
-					x = a(i-1)+j,  \\ 
-					j\leq 2\left\lfloor{i-1\over 2}\right\rfloor
+					x = a(r-1)+c,  \\ 
+					1 \leq r \leq a+1, \\
+					1\leq c\leq 2\left\lfloor{r-1\over 2}\right\rfloor
 					\end{array}
 			}\\
 R_{\ell}(a,1) &=& \set{x \in P_{\ell}(a,1) : \begin{array}{l}
-					x = a(i-1)+j,  \\ 
-					j > 2\left\lfloor{i-1\over 2}\right\rfloor
+					x = a(r-1)+c,  \\ 
+					1 \leq r \leq a+1, \\
+					a-1 \geq c > 2\left\lfloor{r-1\over 2}\right\rfloor
 					\end{array}
 			}
 \end{eqnarray*}
