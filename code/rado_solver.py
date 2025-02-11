@@ -191,11 +191,13 @@ def check(model):
     
 # converts model to numbers (0, 1, 2)
 def toNumbers(model):
-    cols = ""
+    assert(len(model) % k == 0)
+    cols = ["?"] * (len(model)//k)
     for m in model:
         if m > 0:
-            cols += str(m % k)
-    return cols
+            assert(cols[(m-1)//k] == "?")
+            cols[(m-1)//k] = str(m % k)
+    return "".join(cols)
 
 # converts model to exponents (form: k^{n})
 def toExponents(model):
