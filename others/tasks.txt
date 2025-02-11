@@ -3,8 +3,6 @@ To-Do:
 Paper
 Repository
 Tables
-
-Optional Clauses
 Driver Scripts
 Check
 

@@ -65,12 +65,11 @@ def negative_clause(col, x, y, z):
     clause = [-i for i in clause]
     return clause
 
-# one position can't be a specified colour
-def optional_clause(col, pos):
+# one position is assigned at most one colour
+def optional_clause(i, j, pos):
     clause = []
-    for i in range(1, k + 1):
-        if i != col:
-            clause.append(mapped_variable(i, pos))
+    clause.append(mapped_variable(i, pos))
+    clause.append(mapped_variable(j, pos))
     clause = [-i for i in clause]
     return clause
 
@@ -269,7 +268,8 @@ with Cadical153(use_timer = True) as s:
 
         # generate optional clauses
         for i in range(1, k + 1):
-            s.add_clause(optional_clause(i, n))
+            for j in range(i + 1, k + 1):
+                s.add_clause(optional_clause(i, j, n))
 
         # track results
         if n >= start:
