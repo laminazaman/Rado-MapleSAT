@@ -32,11 +32,6 @@ ensure_directories() {
 
 run_rado_solver() {
 
-    if [ $# -ne 3 ]; then
-        echo "Usage: $0 <a> <b> <c>"
-        exit 1
-    fi
-
     python code/rado_solver.py "$1" "$2" "$3"
 
 }
@@ -47,6 +42,11 @@ ensure_directories
 a=$1
 b=$2
 c=$3
+
+if [ $# -ne 3 ]; then
+    echo "Usage: $0 <a> <b> <c>"
+    exit 1
+fi
 
 run_rado_solver "$a" "$b" "$c"
 

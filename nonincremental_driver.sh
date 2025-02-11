@@ -40,11 +40,6 @@ ensure_directories() {
 
 run_generate_clauses() {
 
-    if [ $# -ne 4 ]; then
-        echo "Usage: $0 <result> <a> <b> <c>"
-        exit 1
-    fi
-
     python code/generate_clauses.py "$1" "$2" "$3" "$4"
 
 }
@@ -75,6 +70,11 @@ result=$1
 a=$2
 b=$3
 c=$4
+
+if [ $# -ne 4 ]; then
+    echo "Usage: $0 <result> <a> <b> <c>"
+    exit 1
+fi
 
 run_generate_clauses "$result" "$a" "$b" "$c"
 solve_cnf "$result" "$a" "$b" "$c"
