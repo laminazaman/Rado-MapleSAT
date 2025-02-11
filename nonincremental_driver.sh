@@ -7,7 +7,7 @@ install_dependencies() {
         brew install python
     fi
 
-    if ! command -v "kissat" &> /dev/null; then
+    if [ ! -f kissat/build/kissat ]; then
         echo "Kissat is not installed. Installing..."
         git clone https://github.com/arminbiere/kissat.git
         cd kissat
@@ -64,7 +64,7 @@ solve_cnf() {
     fi
 
     echo "Running Kissat..."
-    kissat "$cnf_file" > "logs/kissat_log/log_${result}_${a}.${b}.${c}.txt"
+    kissat/build/kissat "$cnf_file" > "logs/kissat_log/log_${result}_${a}.${b}.${c}.txt"
 
 }
 
