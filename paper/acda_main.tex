@@ -1256,7 +1256,7 @@ Given $x,y\in B_r(a)$, assume that $z={ax+ay \over a+1}$ and $z\in B_r(a)$. Let
 $x=k_1a^2$ and $y=k_2a^2$ for positive integers $k_1$ and $k_2$. Substituting for $z$, we get the numerator to be $a^3(k_1+k_2)$. Since $a$ is a prime, $a^3$ shares no factor with $a+1$. Hence, if
 $a+1$ does not divide $k_1+k_2$, then $z\not\in {\mathbb Z}$, a contradiction.  
 Assume that $k_1+k_2=m(a+1)$ for some positive integer $m$. Then, $z=a^3m$ and assume $z\in B_r(a)$. For $1\leq i\leq a-1$, $a^4+ia^2$ is not an integer multiple of $a^3$.
-So, $z\not\in S_0(a)$. Similarly, due to the bounds of $i$ and $j$, $ia^3+ja^2$ is not a multiple of $a^3$. Hence, $z\not\in B_r(a)$.
+So, $z\not\in S_0(a)$. Similarly, due to the bounds of $i$ and $j$, $ia^3+ja^2$ is not an integer multiple of $a^3$ in $S_2(a)$. Hence, $z\not\in B_r(a)$.
 
 Therefore,  the set $A^{r}_2(a)$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
 \end{proof}
@@ -1342,51 +1342,8 @@ Future work involves extending these results to larger values, refining our conj
 
 % CB comment: For consistency and convenience, you shouldn't be manually adding references: use BibTeX.
 
-\begin{thebibliography}{99}
-\bibitem{adhikari2015} S. D. Adhikari, L. Boza, S. Eliahou, J. M. Marin, M. P. Revuelta, and M. I. Sanz, {\em On the $n$-color Rado Number for the equation $x_1+x_2+\cdots+x_k+c=x_{k+1}$}, Mathematics of Computation, 85 (300) (2015), pp.~2047--2064.
-
-\bibitem{ahmed2009} T. Ahmed, 
-{\em Some new van der Waerden numbers and some van der Waerden-type numbers}, Integers, 9 (2009), pp.~65--76, A06.
-
-\bibitem{ahmed2010} T. Ahmed, 
-{\em Two new van der Waerden numbers: $w(2; 3, 17)$ and $w(2; 3, 18)$}, Integers, 10 (2010), pp.~369--377, A32.
-
-\bibitem{ahmed2011} T. Ahmed, {\em On computation of exact van der Waerden numbers},
-Integers, 12(3) (2012), pp.~417--425, A71.
-
-\bibitem{ahmed2013} T. Ahmed, {\em Some more van der Waerden numbers},
-Journal of Integer Sequences, 16 (2013), Article 13.4.4.
-
-\bibitem{abrs2023a} T. Ahmed, L. Boza, M. P. Revuelta, and M. I. Sanz, {\em Exact values and lower bounds on the $n$-color weak Schur numbers for $n=2,3$},
-The Ramanujan Journal, 62 (2) (2023), pp.~347--363. 
-
-\bibitem{aks2014} T. Ahmed, O. Kullmann, H, Snevily, {\em On the van der Waerden numbers $w(2;3,t)$}, Discrete Applied Math., 174 (2014), pp.~27--51.
-
-\bibitem{as2015} T. Ahmed, D. J. Schaal, {\em On Generalized Schur Numbers},
-Experimental Mathematics, 25 (2) (2016), pp.~213--218.
-
-\bibitem{biere2018} A. Biere, {\em CaDiCaL, Lingeling, Plingeling, Treengeling, YalSAT Entering the SAT Competition 2018}, Proceedings of SAT Competition 2018, (2018) pp.~13--14. \href{https://github.com/arminbiere/cadical}{Available here}.
-
-\bibitem{biere2021} A. Biere, {\em The SAT Solver Kissat}, Proceedings of SAT 2021, (2021) pp.~138--146. \href{https://github.com/arminbiere/kissat}{Available here}.
-
-\bibitem{chang2022} Y. Chang, J. A. De Loera, W. J. Wesley, {\em Rado Numbers and SAT Computations}, ISAAC,  (2022), Villeneuve-d'Ascq, France.
-
-\bibitem{herwig2007} P. R. Herwig, M. J. H. Heule, P. M. van Lambalgen, H. van Maaren, {\em A NewMethod to Construct Lower Bounds for Van der Waerden Numbers}, The Electronic Journal of Combinatorics, 14 (2007), \#R6.
-
-\bibitem{heules5} M. J. H. Heule, {\em Schur number five}, Proceedings of AAAI-18,  (2018) pp.~6598--6606.
-
-\bibitem{kouril2006} M. Kouril, J. L. Paul, {\em The van der Waerden number $W(2,6)$ is 1132}, Experimental Mathematics, 17(1) (2008), pp.~53--61.
-
-\bibitem{myers2015} K. Myers. 2015. {\em Computational advances in Rado numbers.} ProQuest LLC, Ann Arbor, MI. 133 pages. Thesis (Ph.D.)–Rutgers The State University of New
-Jersey - New Brunswick.
-
-\bibitem{rado1933} R. Rado, {\em Studien zur Kombinatorik}, 
-Math Zeit, 36 (1933), pp.~242--280.
-
-\bibitem{schaal1995} D. Schaal, {\em A Family of 3-Color Rado Numbers}, Congr. Numer., 111 (1995), pp.~150--160.
-
-\bibitem{shallit2021} J. Shallit, {\em Say No to Case Analysis: Automating the Drudgery of Case-Based Proofs}, CIAA 2021, LNCS 12803, pp.~14--24.
-\end{thebibliography}
+\bibliographystyle{plain}  
+\bibliography{references}  
 
 \begin{comment}
 \begin{proof}[Traditional proof of Lemma \ref{lemma:a11:lb}]
