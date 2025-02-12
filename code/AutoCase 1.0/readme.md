@@ -157,8 +157,100 @@ This confirms that **AutoCase successfully verifies the statement**.
 
 ---
 
-## **8. Conclusion**
-AutoCase is a powerful framework for:
+## **8. Understanding the Proof Output**
+
+The proof output is verifying that **for all possible cases**, the equation:
+
+\[
+R_3(E(3, 0; a, 1, 1)) >= a^3 + 5a^2 + 7a + 1
+\]
+
+**holds for all values of \( a >= 1 \)** by **case analysis**.
+
+---
+
+### **8.1. Understanding the Structure of the Proof Output**
+The output is structured into cases, where for each case:
+- The values of x_1, x_2, x_3 are assigned **intervals** (i.e., which set Di they belong to).
+- The proof checks whether **x_3 can exist in any of the defined sets D1, D2, D3, D4**.
+- If a contradiction is found (i.e., x_3 cannot be in any Di), that case is ruled out.
+
+### **8.2. Case Structure**
+Each case is structured as:
+```python
+{'a': [
+    'x_3 not in D1: ...', 
+    'x_3 not in D2: ...', 
+    'x_3 not in D3: ...', 
+    'x_3 not in D4: ...'],
+ 'x_1': {'in': 'D1', 'range': [...]},
+ 'x_2': {'in': 'D2', 'range': [...]},
+ 'x_3': {
+    '<=': ..., 
+    '>=': ..., 
+    'in': {'D1': False, 'D2': False, 'D3': False, 'D4': False}}}
+```
+- **Key Observations**:
+  - x_3 is checked against all defined sets D1, D2, D3, D4.
+  - If all possible locations for x_3 lead to a contradiction, the case is **eliminated**.
+
+---
+
+### **8.3. Step-by-Step Explanation of a Case**
+Let's analyze **one case** in detail:
+
+### **Case 1**
+```python
+{'a': ['x_3 not in D1: x_3 >= a + 1 > a = max(D1)',
+       'x_3 not in D2: x_3 <= a*(a + 1) < a**2 + 2*a + 1 = min(D2)',
+       'x_3 not in D3: x_3 <= a*(a + 1) < a**3 + 4*a**2 + 4*a + 1 = min(D3)',
+       'x_3 not in D4: x_3 <= a*(a + 1) < a**3 + 5*a**2 + 6*a + 1 = min(D4)'],
+ 'x_1': {'in': 'D1', 'range': [1, a]},
+ 'x_2': {'in': 'D1', 'range': [1, a]},
+ 'x_3': {'<=': a*(a + 1),
+         '>=': a + 1,
+         'in': {'D1': False, 'D2': False, 'D3': False, 'D4': False}}}
+```
+### **Breaking It Down**
+- **x_1 and x_2 belong to D_1** with the range **1 <= x_1, x_2 <= a**.
+- **x_3 is expected to be in D1, D2, D3, or D4**.
+- The proof checks whether **x_3 can belong to any D_i**:
+  - **x_3 not in D1:** Because x_3 >= a+1 > a, which contradicts the maximum of D1.
+  - **x_3 not in D2:** Because x_3 <= a(a+1), which is smaller than the minimum of D2.
+  - **x_3 not in D3:** Similarly, x_3 does not fit within D3's range.
+  - **x_3 not in D4:** Again, x_3 is too small.
+
+**Conclusion for this case**: **x_3 cannot exist in any defined Di, so this case leads to contradiction.**
+
+---
+
+
+### **8.4. Final Conclusion**
+At the end of the proof, the system reports:
+
+```
+All cases led to contradiction?: True
+```
+
+✔ **This means that in every possible case, the assumptions lead to a contradiction**.  
+✔ **Thus, no valid solutions exist**, proving that:
+
+```
+R_3(E(3, 0; a, 1, 1)) >= a^3 + 5a^2 + 7a + 1.
+```
+
+✔ **The bound is correct for all a >= 1**.
+
+---
+
+### **8.5. Key Takeaways**
+- The proof **systematically considers all cases**.
+- Each case is tested by assigning x_1, x_2, x_3 **to different interval sets**.
+- If x_3 **cannot fit in any allowed range**, the case is ruled out.
+- Since **every case** leads to a contradiction, the claim **is proven**.
+
+## **9. Conclusion**
+AutoCase is a useful framework for:
 ✔ **Symbolic interval arithmetic**.  
 ✔ **Divisibility-based filtering**.  
 ✔ **Case-by-case proof verification**.  
