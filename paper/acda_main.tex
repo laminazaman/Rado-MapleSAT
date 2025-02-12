@@ -349,13 +349,17 @@ Note this gives $|\mathcal{S}_{\mathcal{E}, n}|\leq n^{m-1}$, since \( \mathbf{1
 %\]
 %\CB{I don't understand either one of your equations here. What is being summed and where does the upper bound come from?  Also, don't use eqnarray.}
 
-		\item {\em Breaking permutation symmetry of colours:} For \( 1 \leq j < k \), the clauses  
-\[
-(v_{0,j} \vee v_{1, j} \vee \cdots \vee v_{j-1,j})
-\]
-ensure that only the first \( j \) colours can appear at position \( j \) and
-in particular that the first position is assigned colour~0.
-However, it does not enforce a strict order on the first occurrences of each colour.
+		\item {\em Breaking permutation symmetry of colours:}
+%
+%For \( 1 \leq j < k \), the clauses  
+%\[
+%(v_{0,j} \vee v_{1, j} \vee \cdots \vee v_{j-1,j})
+%\]
+%ensure that only the first \( j \) colours can appear at position \( j \) and
+%in particular that the first position is assigned colour~0.
+%However, it does not enforce a strict order on the first occurrences of each colour.
+%
+To ensure that colour~0 appears in the first position, we add the unit clause $v_{0,1}$.
 To ensure that colour~1 appears before colour~2 in a 3-colouring, we use
 %For the case $k=3$, and for integers $2\leq j\leq R_1({\cal E})$, we add
 the clauses $\bigvee_{i=1}^{j-1}\bar v_{0,i}\lor\bar v_{2,j}$
