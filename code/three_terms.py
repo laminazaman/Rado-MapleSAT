@@ -164,6 +164,14 @@ def solve_equation(n):
             solutions.append((x, y, z))
 
     return solutions
+
+# check satisfiable instances
+def check(model, sols):
+    for sol in sols:
+        x, y, z = sol[0], sol[1], sol[2]
+        if model[x - 1] == model[y - 1] and model[y - 1] == model[z - 1]:
+            return "Monochromatic Solution Found"
+    return ""
     
 # converts model to numbers (0, 1, 2)
 def toNumbers(model):

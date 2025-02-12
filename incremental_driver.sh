@@ -2,11 +2,6 @@
 
 install_dependencies() {
 
-    if ! command -v "python" &> /dev/null; then
-        echo "Python is not installed. Installing..."
-        brew install python
-    fi
-
     if ! python -c "import pysat" &> /dev/null; then
         echo "PySAT is not installed. Installing..."
         pip install python-sat

@@ -13,10 +13,10 @@ c ---- [ parsing ] -----------------------------------------------------------
 c
 c opened and reading DIMACS file:
 c
-c   clauses_14_1.1.1.cnf
+c   logs/cnf_files/clauses_14_1.1.1.cnf
 c
-c parsed 'p cnf 42 345' header
-c closing input after reading 4576 bytes (4 KB)
+c parsed 'p cnf 42 332' header
+c closing input after reading 4175 bytes (4 KB)
 c finished parsing after 0.00 seconds
 c
 c ---- [ solving ] -----------------------------------------------------------
@@ -31,17 +31,16 @@ c .  0.00  2 0 0 0  0 0   0   0 0.0 0 0 0 0 0%  89 117 35 83%
 c c  0.00  2 0 0 0  0 0   0   0 0.0 0 0 0 0 0%  69 103 34 81%
 c d  0.00  2 0 0 0  0 0   0   0 0.0 0 0 0 0 0%  67 103 34 81%
 c f  0.00  2 0 0 0  0 0   0   0 0.0 0 0 0 0 0%  69 99 36 86%
-c e  0.00  2 0 0 0  0 0   0   0 0.0 0 0 0 0 0%  31 76 23 55%
-c )  0.00  2 0 0 0  0 0   0   0 0.0 0 0 0 0 0%  31 76 23 55%
-c {  0.00  2 0 0 0  0 0   0   0 0.0 0 0 2 6 0%  31 76 23 55%
-c i  0.00  2 3 0 0  0 1  20   6 1.6 3 2 2 6 84%  34 76 22 52%
-c i  0.00  2 3 0 0  0 1  30   7 1.6 3 2 2 6 84%  37 76 21 50%
-c i  0.00  2 3 0 0  0 1  38   9 1.7 3 2 2 3 82%  38 76 19 45%
-c i  0.00  2 3 0 0  0 1  39   9 1.7 3 2 2 3 82%  38 76 18 43%
-c i  0.00  2 3 0 0  0 1  41   9 1.7 3 2 2 3 81%  39 76 16 38%
-c i  0.00  2 3 0 0  0 1  43   9 1.7 3 2 2 3 81%  40 76 15 36%
-c }  0.00  2 3 0 0  0 1  45   9 1.8 3 2 2 3 81%  40 76  7 17%
-c 0  0.00  2 3 0 0  0 1  45   9 1.8 3 2 2 3 81%  40 76  7 17%
+c e  0.00  2 0 0 0  0 0   0   0 0.0 0 0 0 0 0%  29 81 23 55%
+c )  0.00  2 0 0 0  0 0   0   0 0.0 0 0 0 0 0%  29 81 23 55%
+c {  0.00  2 0 0 0  0 0   0   0 0.0 0 0 2 6 0%  29 81 23 55%
+c i  0.00  2 4 0 0  0 1  20   9 1.7 4 2 2 6 83%  32 81 22 52%
+c i  0.00  2 3 0 0  0 1  31  13 1.7 3 2 2 3 79%  35 81 21 50%
+c i  0.00  2 3 0 0  0 1  33  13 1.7 3 2 2 3 78%  36 81 19 45%
+c i  0.00  2 3 0 0  0 1  37  14 1.8 3 2 2 3 77%  36 81 18 43%
+c i  0.00  2 3 0 0  0 1  43  15 1.8 3 2 2 3 76%  38 81 15 36%
+c }  0.00  2 3 0 0  0 1  45  15 1.8 3 2 2 3 75%  38 81  6 14%
+c 0  0.00  2 3 0 0  0 1  45  15 1.8 3 2 2 3 75%  38 81  6 14%
 c
 c ---- [ result ] ------------------------------------------------------------
 c
@@ -49,45 +48,45 @@ s UNSATISFIABLE
 c
 c ---- [ profiling ] ---------------------------------------------------------
 c
-c           0.00   80.15 %  preprocess
-c           0.00   67.71 %  probe
-c           0.00   54.45 %  sweep
-c           0.00   10.06 %  fastel
-c           0.00    7.68 %  search
-c           0.00    7.61 %  focused
-c           0.00    6.80 %  factor
-c           0.00    4.49 %  congruence
-c           0.00    3.40 %  parse
-c           0.00    1.43 %  substitute
-c           0.00    1.43 %  lucky
-c           0.00    0.34 %  backbone
+c           0.00   71.03 %  preprocess
+c           0.00   58.99 %  probe
+c           0.00   47.31 %  sweep
+c           0.00   11.28 %  search
+c           0.00   11.14 %  focused
+c           0.00    9.27 %  fastel
+c           0.00    7.94 %  parse
+c           0.00    6.75 %  factor
+c           0.00    3.46 %  congruence
+c           0.00    1.39 %  lucky
+c           0.00    0.99 %  substitute
+c           0.00    0.17 %  backbone
 c           0.00    0.00 %  simplify
 c =============================================
 c           0.00  100.00 %  total
 c
 c ---- [ statistics ] --------------------------------------------------------
 c
-c conflicts:                               45            19876.33 per second
+c conflicts:                               45             8868.74 per second
 c congruent:                                1                2 %  variables
-c decisions:                               47                1.04 per conflict
+c decisions:                               46                1.02 per conflict
 c eliminated:                              13               31 %  variables
 c factored:                                 2                5 %  variables
 c fast_eliminated:                         13              100 %  eliminated
-c fast_subsumed:                           28              100 %  per subsumed
-c iterations:                               7               17 %  variables
-c propagations:                           799           352915    per second
+c fast_subsumed:                           25              100 %  per subsumed
+c iterations:                               6               14 %  variables
+c propagations:                           770           151754    per second
 c substituted:                              1                2 %  variables
-c subsumed:                                28                0 %  checks
+c subsumed:                                25                0 %  checks
 c switched:                                 0                0    interval
 c
 c ---- [ glue usage ] --------------------------------------------------------
 c
-c focused glue 2 used 26 clauses 65.00% accumulated 80.00% tier1
-c focused glue 3 used  7 clauses 17.50% accumulated 97.50% tier2
+c focused glue 2 used 23 clauses 67.65% accumulated 79.41% tier1
+c focused glue 3 used  6 clauses 17.65% accumulated 97.06% tier2
 c
 c ---- [ resources ] ---------------------------------------------------------
 c
-c maximum-resident-set-size:       1845493760 bytes       1760 MB
+c maximum-resident-set-size:       2164260864 bytes       2064 MB
 c process-time:                                              0.00 seconds
 c
 c ---- [ shutting down ] -----------------------------------------------------

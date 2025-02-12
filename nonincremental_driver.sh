@@ -2,11 +2,6 @@
 
 install_dependencies() {
 
-    if ! command -v "python" &> /dev/null; then
-        echo "Python is not installed. Installing..."
-        brew install python
-    fi
-
     if [ ! -f kissat/build/kissat ]; then
         echo "Kissat is not installed. Installing..."
         git clone https://github.com/arminbiere/kissat.git
@@ -32,34 +27,74 @@ ensure_directories() {
         mkdir logs/generation_time
     fi
 
-    if [ ! -d "logs/kissat_log" ]; then
-        mkdir logs/kissat_log
+    if [ ! -d "logs/sb_log" ]; then
+        mkdir logs/sb_log
+    fi
+
+    if [ ! -d "logs/sb_sat" ]; then
+        mkdir logs/sb_sat
     fi
 
 }
 
 run_generate_clauses() {
 
+    python code/generate_clauses.py $(( $1 - 1 )) "$2" "$3" "$4"
     python code/generate_clauses.py "$1" "$2" "$3" "$4"
 
 }
 
 solve_cnf() {
 
-    result=$1
-    a=$2
-    b=$3
-    c=$4
+    sat_file="logs/cnf_files/clauses_$(( $1 - 1 ))_${2}.${3}.${4}.cnf"
+    log_file="logs/cnf_files/clauses_${1}_${2}.${3}.${4}.cnf"
 
-    cnf_file="logs/cnf_files/clauses_${result}_${a}.${b}.${c}.cnf"
-
-    if [ ! -f "$cnf_file" ]; then
+    if [[ ! -f "$sat_file" || ! -f "$log_file" ]]; then
         echo "CNF file does not exist."
         exit 1
     fi
 
     echo "Running Kissat..."
-    kissat/build/kissat "$cnf_file" > "logs/kissat_log/log_${result}_${a}.${b}.${c}.txt"
+    kissat/build/kissat "$sat_file" > "logs/sb_sat/sat_$(( $1 - 1 ))_${2}.${3}.${4}.txt"
+    kissat/build/kissat "$log_file" > "logs/sb_log/log_${1}_${2}.${3}.${4}.txt"
+
+}
+
+check() {
+    model=$1
+    a=$2
+    b=$3
+    c=$4
+    n=${#model[@]}
+    
+    for ((i=1; i<=n; i++)); do
+        for ((j=1; j<=n; j++)); do
+
+            if [[ "${model[$((i - 1))]}" == "${model[$((j - 1))]}" ]]; then
+                zc=$((a * i + b * j))
+                yb=$((c * j - a * i))
+                xa=$((c * j - b * i))
+                
+                if ((zc % c == 0)) && ((zc / c >= 1 && zc / c <= n)) && [[ "${model[$((zc / c - 1))]}" == "${model[$((i - 1))]}" ]]; then
+                    echo "Monochromatic Solution ($i, $j, $((zc / c))) Found"
+                    return
+                fi
+                
+                if ((yb % b == 0)) && ((yb / b >= 1 && yb / b <= n)) && [[ "${model[$((yb / b - 1))]}" == "${model[$((i - 1))]}" ]]; then
+                    echo "Monochromatic Solution ($i, $((yb / b)), $j) Found"
+                    return
+                fi
+                
+                if ((xa % a == 0)) && ((xa / a >= 1 && xa / a <= n)) && [[ "${model[$((xa / a - 1))]}" == "${model[$((i - 1))]}" ]]; then
+                    echo "Monochromatic Solution ($((xa / a)), $i, $j) Found"
+                    return
+                fi
+            fi
+
+        done
+    done
+
+    echo ""
 
 }
 
@@ -79,5 +114,10 @@ fi
 run_generate_clauses "$result" "$a" "$b" "$c"
 solve_cnf "$result" "$a" "$b" "$c"
 
-grep "^s" logs/kissat_log/log_${result}_${a}.${b}.${c}.txt
+model=$(grep "^v" logs/sb_sat/sat_$(( result - 1 ))_${a}.${b}.${c}.txt)
+check "$model" "$a" "$b" "$c"
+
+grep "^s" logs/sb_sat/sat_$(( result - 1 ))_${a}.${b}.${c}.txt
+grep "^s" logs/sb_log/log_${result}_${a}.${b}.${c}.txt
+
 echo "Complete."
