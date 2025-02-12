@@ -362,7 +362,7 @@ Note this gives $|\mathcal{S}_{\mathcal{E}, n}|\leq n^{m-1}$, since \( \mathbf{1
 To ensure that colour~0 appears in the first position, we add the unit clause $v_{0,1}$.
 To ensure that colour~1 appears before colour~2 in a 3-colouring, we use
 %For the case $k=3$, and for integers $2\leq j\leq R_1({\cal E})$, we add
-the clauses $\bigwedge_{i=1}^{j-1}(\bar v_{0,i}\lor\bar v_{2,j})$
+the clauses $\bigvee_{i=1}^{j-1}\bar v_{0,i}\lor\bar v_{2,j}$
 for $2\leq j\leq R_1(\cal E)$.  These say that
 colour 2 cannot immediately follow an initial colouring
 consisting only of colour 0s, and thus the first colour other than 0
