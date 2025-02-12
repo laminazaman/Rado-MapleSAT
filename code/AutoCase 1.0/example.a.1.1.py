@@ -35,7 +35,7 @@ ccp = ColorCaseProver()
 
 ccp.set_equation([a, 1, 1])
 ccp.set_substitution(substitution)
-ccp.set_statement("Example: For $a\\geq 1$, $$R_3({\\cal E}(3, 0; a, 1, 1)) \\geq a^3+5a^2+7a+1.$$")
+ccp.set_statement("Example: For a >= 1, R_3(E(3, 0; a, 1, 1)) >= a^3+5a^2+7a+1.")
 
 ccp.add_interval("D1", D1)
 ccp.add_interval("D2", D2)

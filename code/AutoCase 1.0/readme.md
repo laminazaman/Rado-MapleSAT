@@ -1,4 +1,4 @@
-### **Documentation on AutoCase**
+### **AutoCase**
 
 ## **1. Introduction**
 AutoCase is an automated case prover designed for handling **symbolic interval arithmetic, divisibility constraints, and modular proof generation** in mathematical and combinatorial structures. It utilizes **SymPy** for symbolic computations and implements a structured approach to generating and verifying cases based on interval properties and colour-based partitioning.
@@ -42,47 +42,20 @@ class ColorCaseProver:
 - `substitution`: Tracks symbolic substitutions.
 
 #### **Interval & Colour Management**
-```python
-def add_interval(self, name, interval):
-    self.intervals[name] = interval
-
-def add_intervals_to_colour(self, c, names):
-    for name in names:
-        self.add_interval_to_colour(c, name)
-```
-- Assigns named **interval objects**.
-- Groups intervals under **colour categories**.
+- `add_interval(name, interval)`: Assigns named **interval objects**.
+- `add_intervals_to_colour(c, names)`: Groups intervals under **colour categories**.
 
 #### **Equation & Proof Generation**
-```python
-def generate_cases(self):
-    colours = list(self.colouring.keys())
-    cases = {colours[i]: self.generate_colour_cases(colours[i]) for i in range(len(colours))}
-    return cases
-
-def generate_proof(self, colour_cases):
-    output = dict()
-    output_verified = True
-    for colour_case in colour_cases:
-        output[colour_case] = []
-        for case in colour_cases[colour_case]:
-            lhs_intervals = case[0]
-            z_min_array = [self.intervals[lhs_intervals[i]].get_min() * self.equation[i] for i in range(len(lhs_intervals))]
-            z_min = sp.simplify(sp.Add(*z_min_array) / self.equation[-1])
-
-            z_max_array = [self.intervals[lhs_intervals[i]].get_max() * self.equation[i] for i in range(len(lhs_intervals))]
-            z_max = sp.simplify(sp.Add(*z_max_array) / self.equation[-1])
-```
 - `generate_cases()`: Produces structured cases based on colour categories.
-- `generate_proof()`: Checks interval containment and divisibility constraints, ensuring contradictions.
+- `generate_proof(colour_cases)`: Checks interval containment and divisibility constraints, ensuring contradictions.
 
 ---
 
 ## **4. `interval.py` - Symbolic Interval Representation**
 This module defines **interval objects** that store:
-- **Symbolic bounds** using `sympy.Interval`.
-- **Divisibility properties** (e.g., multiples of \( a^2 \) but not \( a^3 \)).
-- **Membership checking** for symbolic values.
+- *Symbolic bounds* using `sympy.Interval`.
+- *Divisibility properties* (e.g., multiples of \( a^2 \) but not \( a^3 \)).
+- *Membership checking* for symbolic values.
 
 ### **Key Functions**
 #### **Interval Initialization**
@@ -95,24 +68,11 @@ class Interval:
         self.subs = subs
         self.min, self.max = self.get_min_max()
 ```
-- Defines an **interval with divisibility conditions**.
-- **Computes min/max values** while respecting constraints.
+- Defines an *interval with divisibility conditions*.
+- *Computes min/max values* while respecting constraints.
 
 #### **Membership Checking**
-```python
-def contains(self, z):
-    in_range = sp.And(
-        sp.Not(self.below_the_lower_bound(z)), 
-        sp.Not(self.above_the_upper_bound(z))
-    )
-
-    div_conditions = [sp.Mod(z, d) == 0 for d in self.get_divitems()]
-    nondiv_conditions = [sp.Mod(z, n) != 0 for n in self.get_divitems()]
-
-    return sp.simplify(sp.And(in_range, *div_conditions, *nondiv_conditions))
-```
-- **Ensures \( z \) is inside the interval**.
-- **Checks required divisibility constraints**.
+- `contains(z):` Ensures \( z \) is inside the interval and checks required divisibility constraints.
 
 ---
 
@@ -121,53 +81,22 @@ This module ensures values **satisfy required or forbidden divisibility**.
 
 ### **Key Functions**
 #### **Check If Expression is Integral**
-```python
-def rhs_is_integral(self, exp, divitems=[]):
-    texp = sp.simplify(exp)
-    if texp.is_integer:
-        return True
-    else:
-        for item in divitems:
-            if item[1]:  # Must be divisible
-                texp *= item[0]
-                if texp.is_integer:
-                    return True
-        return False
-```
-- Ensures expressions are **integer values** when needed.
+
+- `rhs_is_integral(exp, divitems=[]):`: Ensures expressions are **integer values** when needed.
 
 #### **Validate Modulo Constraints**
-```python
-def satisfies(self, exp, divitems=[]):
-    for item in divitems:
-        r = sp.simplify(sp.Mod(exp, item[0]))
-        if item[1] and r != 0:
-            return False, item
-        elif not item[1] and r == 0:
-            return False, item
-    return True, None
-```
-- **Confirms valid divisibility properties** for interval members.
+
+- `satisfies(exp, divitems=[]):`: **Confirms valid divisibility properties** for interval members.
 
 ---
 
 ## **6. `divitems.py` - Storing Divisibility Constraints**
 Defines **divisibility rules** to check for:
-- **Must be divisible by** \( n \).
-- **Must NOT be divisible by** \( n \).
+- *Must be divisible by* \( n \).
+- *Must NOT be divisible by* \( n \).
 
 ### **Example**
-```python
-class DivItems:
-    def __init__(self, divitems=None):
-        self.divitems = [DivItem(item[0], item[1]) for item in divitems] if divitems else []
 
-    def add(self, divitem):
-        self.divitems.append(DivItem(divitem[0], divitem[1]))
-
-    def get(self):
-        return [item.get() for item in self.divitems]
-```
 - `DivItem(exp, divides)`: Represents divisibility conditions.
 
 ---
@@ -175,15 +104,53 @@ class DivItems:
 ## **7. Example: Applying AutoCase**
 ### **Running `example.a.1.1.py`**
 This script:
-1. **Defines symbolic intervals \( P_0, P_1, \dots, P_6 \)**.
-2. **Assigns them to sets \( D1, D2, R1, B1, \dots \)**.
-3. **Initializes the prover** and assigns **colour categories**.
-4. **Generates and verifies cases** for an equation.
+1. *Defines symbolic intervals \( P_0, P_1, ..., P_6 \)*.
+2. *Assigns them to sets \( D1, D2, R1, B1, ... \)*.
+3. *Initializes the prover* and assigns *colour categories*.
+4. *Generates and verifies cases* for an equation.
 
 ### **Example Output**
 ```
-Example: For a ≥ 1, R_3(E(3, 0; a, 1, 1)) ≥ a^3+5a^2+7a+1.
+Example: For a >= 1, R_3(E(3, 0; a, 1, 1)) >= a^3+5a^2+7a+1.
 
+{0: [{'a': ['x_3 not in D1: x_3 >= a + 1 > a = max(D1)',
+            'x_3 not in D2: x_3 <= a*(a + 1) < a**2 + 2*a + 1 = min(D2)',
+            'x_3 not in D3: x_3 <= a*(a + 1) < a**3 + 4*a**2 + 4*a + 1 = '
+            'min(D3)',
+            'x_3 not in D4: x_3 <= a*(a + 1) < a**3 + 5*a**2 + 6*a + 1 = '
+            'min(D4)'],
+      'x_1': {'in': 'D1', 'range': [1, a]},
+      'x_2': {'in': 'D1', 'range': [1, a]},
+      'x_3': {'<=': a*(a + 1),
+              '>=': a + 1,
+              'in': {'D1': False, 'D2': False, 'D3': False, 'D4': False}}},
+     {'a': ['x_3 not in D1: x_3 >= a**2 + 3*a + 1 > a = max(D1)',
+            'x_3 not in D2: x_3 >= a**2 + 3*a + 1 > a*(a + 3) = max(D2)',
+            'x_3 not in D3: x_3 <= a*(2*a + 3) < a**3 + 4*a**2 + 4*a + 1 = '
+            'min(D3)',
+            'x_3 not in D4: x_3 <= a*(2*a + 3) < a**3 + 5*a**2 + 6*a + 1 = '
+            'min(D4)'],
+      'x_1': {'in': 'D1', 'range': [1, a]},
+      'x_2': {'in': 'D2', 'range': [a**2 + 2*a + 1, a**2 + 3*a]},
+      'x_3': {'<=': a*(2*a + 3),
+              '>=': a**2 + 3*a + 1,
+              'in': {'D1': False, 'D2': False, 'D3': False, 'D4': False}}},
+     {'a': ['x_3 not in D1: x_3 >= a**3 + 4*a**2 + 5*a + 1 > a = max(D1)',
+            'x_3 not in D2: x_3 >= a**3 + 4*a**2 + 5*a + 1 > a*(a + 3) = '
+            'max(D2)',
+            'x_3 not in D3: x_3 >= a**3 + 4*a**2 + 5*a + 1 > a*(a**2 + 4*a + '
+            '5) = max(D3)',
+            'x_3 not in D4: x_3 <= a*(a**2 + 5*a + 5) < a**3 + 5*a**2 + 6*a + '
+            '1 = min(D4)'],
+      'x_1': {'in': 'D1', 'range': [1, a]},
+      'x_2': {'in': 'D3',
+              'range': [a**3 + 4*a**2 + 4*a + 1, a**3 + 4*a**2 + 5*a]},
+      'x_3': {'<=': a*(a**2 + 5*a + 5),
+              '>=': a**3 + 4*a**2 + 5*a + 1,
+              'in': {'D1': False, 'D2': False, 'D3': False, 'D4': False}}},
+
+...
+...
 All cases led to contradiction?: True
 ```
 This confirms that **AutoCase successfully verifies the statement**.
