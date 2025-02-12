@@ -72,7 +72,7 @@ class ColorCaseProver:
             lhs_intervals = [self.colouring[col][c[i]] for i in range(len(c))]
             earliest_interval = sorted(lhs_intervals)[0]
             z_intervals = [self.colouring[col][i] for i in range(len(self.colouring[col])) if self.colouring[col][i]>=earliest_interval]
-            case = [lhs_intervals, z_intervals]
+            case = [tuple(lhs_intervals), z_intervals]
             cases.append(case)
         return cases
 
