@@ -242,16 +242,3 @@ R_3(E(3, 0; a, 1, 1)) >= a^3 + 5a^2 + 7a + 1.
 ✔ **The bound is correct for all a >= 1**.
 
 ---
-
-### **8.5. Key Takeaways**
-- The proof **systematically considers all cases**.
-- Each case is tested by assigning x_1, x_2, x_3 **to different interval sets**.
-- If x_3 **cannot fit in any allowed range**, the case is ruled out.
-- Since **every case** leads to a contradiction, the claim **is proven**.
-
-## **9. Conclusion**
-AutoCase is a useful framework for:
-✔ **Symbolic interval arithmetic**.  
-✔ **Divisibility-based filtering**.  
-✔ **Case-by-case proof verification**.  
-✔ **Handling modular constraints using SymPy**.  
