@@ -429,6 +429,12 @@ Our computations were performed on the Compute Canada cluster, \href{https://doc
 
 %\CB{There are no details about how you determined the value of $n$ to use in your instances or the difference between SAT/UNSAT cases. My understanding was that PySAT was crucial for this because you called the solver incrementally until reaching UNSAT.}
 
+\setlength{\extrarowheight}{2pt}
+
+\input{sections/computational_results_a-ab.tex}
+
+\input{sections/computational_results_aab.tex}
+
 \subsection{Some new exact values of $R_3({\cal E}(3,0;a,b,b))$}
 We have computed $R_3({\cal E}(3,0;a,b,b))$ for $1\leq b\leq 15$ and $1\leq a\leq 30$.
 By Rado's theorem \ref{th-rado}, all elements in Table~\ref{tab:a-ab} are finite.
@@ -444,13 +450,6 @@ Like before, the underlined entries correspond to equations whose coefficients a
 Some values are marked as `?' to indicate that the computation was not completed by the time we wrote this manuscript.
 We leave them open for the readers.
 %\CB{It's strange to reference a table that doesn't appear until Section~5, many pages later. Ideally any table or figure that is linked by number should appear in the same section it is referenced.}
-
-\setlength{\extrarowheight}{2pt}
-
-\input{sections/computational_results_a-ab.tex}
-
-\input{sections/computational_results_aab.tex}
-
 
 \section{General Results}\label{sec:general-results}
 In Section~\ref{sec:computational-results}, we extended the known numerical values of Rado numbers corresponding to the equations ${\cal E}(3, 0; a, -a, b)$ and ${\cal E}(3, 0; a, b, b)$. We observed several previously unknown bounds for these numbers. In this section, we discuss and prove some of those bounds.
