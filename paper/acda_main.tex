@@ -512,37 +512,6 @@ For a linear equation $\sum_{i=1}^{m-1}a_ix_i=a_mx_m$ and $t\geq 1$ intervals, t
 }
 }
 
-\begin{comment}
-\myitemize{11pt}{
-\item We define a Python class \texttt{IntervalChecker} that compares bounds and checks for set membership both symbolically and numerically. 
-\item A program (the Prover) automates the case-based reasoning process that would traditionally be handled manually in combinatorial proofs.
-%\CB{I also don't know what ``facilitated by a colouring theorem'' means.  Shallit's point is that \emph{the program itself} replaces a proof.  But I don't know what it means to ``facilitate a theorem''.}
-%\item A program (the Prover) replaces the colouring theorem.
-%\CB{What does it mean to ``replace the colouring theorem''?}
-Specifically, the Prover takes as input:
-\myitemize{11pt}{
-\item A set of intervals covering a desired range of values.
-\item {\em Filtered sets}, which are subsets of the integer domain \([1,n]\) 
-%\CB{What is the domain in this context?} 
-that satisfy specific constraints and/or {\em Conditional sets}, which consist of values satisfying additional logical conditions imposed by the problem statement. 
-%\CB{Clarified: These are preselected subsets of values based on conditions that make them relevant to the proof.}
-%\CB{Clarified: These are defined in terms of other variables or constraints, rather than being explicitly enumerated.}
-\item A {\em colouring function}, which assigns different labels or values to elements within the intervals or filtered sets according to predefined rules.
-}
-%It takes a set of intervals covering a desired range, filtered sets such as conditional sets covering those intervals, \CB{What are filtered sets and conditional sets?} and a colouring using the intervals and/or the filtered sets. 
-
-\noindent
-For a linear equation $\sum_{i=1}^{m-1}a_ix_i=a_mx_m$, this program performs the following tasks:  
-	\myitemize{11pt}{
-	\item Generates all possible cases where each case contains a set \(X\) such that \(x\in X\), a set \(Y\) such that \(y\in Y\), and a list \(L\) of sets that \(z\) must avoid to avoid a monochromatic solution to $ax+by=cz$. 
-%\CB{What is a case?} %\CB{Of what? What is a feasible case?}
-	\item Analyzes each case while maintaining a structured log of human-readable arguments that lead to contradictions. If every case results in a contradiction, then the theorem is proven by contradiction.
-	%\CB{What is the ``assumption of the theorem''? Is this a proof by contradiction?}
-	}
-\end{comment}
-
-
-
 The Prover effectively replaces manual case analysis when the number of cases is large and the reasoning process follows a repetitive, rule-based pattern. Even though the general structure of the Prover program may remain the same, it may require customization depending on the specific theorem being analyzed. Additionally, the Prover assumes that the partition intervals and the colouring function, which are derived from SAT certificates, are correctly formulated.
 
 %\CB{You are kind of selling yourself short by not considering your program itself the justification for the correctness of the claim---an empirical proof which should be even easier to check for correctness than a traditional proof. On the other hand, unless you have a certificate verifier, it is not so useful (and somewhat dubious to even claim) that your program ``generates a proof''.}
