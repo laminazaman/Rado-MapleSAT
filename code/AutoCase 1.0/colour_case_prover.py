@@ -136,7 +136,9 @@ class ColorCaseProver:
 
                     satisfies = self.divisibility.satisfies(z_min, case2_divitems)
                     if satisfies[0] == False:
-                        argument = f"x_{len(lhs_intervals)+1} not in {case2}: {z_min} is not divisible by {satisfies[1][0]}"
+                        item = satisfies[1]
+                        text = "not divisible" if item[1]==True else "divisible"
+                        argument = f"x_{len(lhs_intervals)+1} not in {case2}: {z_min} is {text} by {satisfies[1][0]}"
                         subcase['a'].append(argument)
 
                     solution_exists = solution_exists & (satisfies[0])
