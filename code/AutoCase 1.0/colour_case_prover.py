@@ -79,7 +79,7 @@ class ColorCaseProver:
     def generate_cases(self):
         colours = list(self.colouring.keys())
         cases = {
-            i : self.generate_colour_cases(colours[i]) for i in range(len(colours))
+            colours[i] : self.generate_colour_cases(colours[i]) for i in range(len(colours))
         }        
         return cases
 

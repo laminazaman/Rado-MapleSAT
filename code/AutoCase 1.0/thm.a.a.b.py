@@ -53,7 +53,4 @@ ccp.add_intervals_to_colour(2, ["PL2"])
 
 cases = ccp.generate_cases()
 
-#pprint.pprint(ccp.get())
-#print(cases)
-
 ccp.generate_proof(cases)
