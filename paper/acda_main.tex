@@ -173,14 +173,16 @@ Unauthorized reproduction of this article is prohibited}}
 %\setcounter{page}{1}%Leave this line commented out.
 
 \begin{abstract} \small\baselineskip=9pt 
-Given a linear equation $\cal E$ of the form $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ in unknowns $x_1,x_2,\dotsc,x_m$ where $a_1,a_2,\ldots,a_m \in {\mathbb Z}\setminus\set{0}$ and $c\in {\mathbb Z}$, the $k$-colour \emph{Rado number} $R_k({\cal E})$ is the smallest positive integer $n$, if it exists, such that every $k$-colouring of the integers $1,2,\ldots,n$ contains a monochromatic solution to ${\cal E}$. If no such finite $n$ exists, we define $R_k({\cal E})=\infty$. This occurs when it is possible to construct a $k$-colouring of the positive integers ${\mathbb N}$ avoiding a monochromatic solution to the equation. In this paper, we consider $k=3$ and the linear equations $ax+by=bz$ and $ax+ay=bz$. We have computed several previously unknown Rado numbers corresponding to these equations using SAT solvers. Based on computational data, we have formulated conjectures and proven some general lower bounds. Additionally, we have developed an automated approach to case-based analysis to prove the lower bounds. 
+Given a linear equation $\cal E$ of the form $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ in unknowns $x_1$, $x_2$, $\dotsc$, $x_m$ where $a_1$, $a_2$, $\dotsc$, $a_m \in {\mathbb Z}\setminus\set{0}$ and $c\in {\mathbb Z}$, the $k$-colour \emph{Rado number} $R_k({\cal E})$ is the smallest positive integer $n$, if it exists, such that every $k$-colouring of the integers $1$, $2$, $\dotsc$, $n$ contains a monochromatic solution to ${\cal E}$. If no such finite $n$ exists, we define $R_k({\cal E})=\infty$. This occurs when it is possible to construct a $k$-colouring of the positive integers ${\mathbb N}$ avoiding a monochromatic solution to the equation. In this paper, we consider $k=3$ and the linear equations $ax+by=bz$ and $ax+ay=bz$. We have computed several previously unknown Rado numbers corresponding to these equations using SAT solvers. Based on computational data, we have formulated conjectures and proven some general lower bounds. Additionally, we have developed an automated approach to case-based analysis to prove the lower bounds. 
 \end{abstract}
 
 \section{Introduction}
 For integers $a$, $b$, let $[a,b]$ denote the set of integers $\set{x: a\leq x\leq b}$. 
-For a positive integer $k\geq 2$, a system of linear equations ${\cal L}$ is \emph{$k$-regular} if and only if there exists a positive integer $n$ such that for every $k$-colouring of 
+For a positive integer $k\geq 2$, a system of linear equations ${\cal L}$ is \emph{$k$-regular}
+if there exists a positive integer $n$ such that for every $k$-colouring of 
 $[1,n]$, there exists a monochromatic solution to the system ${\cal L}$.
-A system ${\cal L}$ is \emph{regular} if and only if it is $k$-regular for every integer $k\geq 2$. The following theorem by Rado \cite{rado1933} gives necessary and sufficient conditions for when a linear equation is regular:
+A system ${\cal L}$ is \emph{regular} if it is $k$-regular for every integer $k\geq 2$.
+The following theorem by Rado \cite{rado1933} gives necessary and sufficient conditions for when a linear equation is regular:
 
 \begin{theorem}[Rado \cite{rado1933}]\label{th-rado}
 For nonzero integers $a_1$, $a_2$, $\dotsc$, $a_m$ and integer $c$, 
@@ -203,8 +205,8 @@ if $a_i=1$ for $1\leq i\leq m$ in the equation.
 
 For a given linear equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ and a positive integer $k$, the $k$-colour
 \emph{Rado number} $R_k({\cal E}(m,c; a_1,a_2,\ldots,a_m))$ is defined as the smallest positive integer
-$n$ such that the equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ is $k$-regular.  We say that
-$R_k({\cal E}(m,c; a_1,a_2,\ldots,a_m))$ is infinite if there is a $k$-colouring of the positive integers ${\mathbb N}$ with no monochromatic solution to ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$. 
+$n$, if it exists, from the definition of $k$-regularity demonstrating that the equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ is $k$-regular.  Otherwise, we say that
+$R_k({\cal E}(m,c; a_1,a_2,\ldots,a_m))$ is infinite if there is a $k$-colouring of the positive integers with no monochromatic solution to ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$.  
 
 \begin{comment}
 Note that non-regular equations may have finite Rado numbers for small $k$. 
