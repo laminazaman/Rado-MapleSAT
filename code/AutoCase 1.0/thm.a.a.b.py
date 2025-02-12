@@ -25,7 +25,7 @@ D_1 = Interval([a], A0, DivItems([(a, True), (a**2, False)]), substitution)
 
 # Define filtered intervals for {A^r}_2(a)
 B_1 = Interval([a], S0, DivItems([(a**2, True)]), substitution)
-B_2 = Interval([a], S1, DivItems([(a**2, True)]), substitution)
+B_2 = Interval([a], S1, DivItems([(a**2, True), (a**3, True)]), substitution)
 B_3 = Interval([a], S2, DivItems([(a**2, True), (a**3, False)]), substitution)
 
 # Define filtered intervals for {A^l}_2(a)
