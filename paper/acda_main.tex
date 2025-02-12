@@ -353,10 +353,16 @@ Note this gives $|\mathcal{S}_{\mathcal{E}, n}|\leq n^{m-1}$, since \( \mathbf{1
 \[
 (v_{0,j} \vee v_{1, j} \vee \cdots \vee v_{j-1,j})
 \]
-ensure that only the first \( j \) colours can appear at position \( j \). 
+ensure that only the first \( j \) colours can appear at position \( j \) and
+in particular that the first position is assigned colour~0.
 However, it does not enforce a strict order on the first occurrences of each colour.
-For the case $k=3$, and for integers $2\leq j\leq R_1({\cal E})$, we add
-the clauses $\bigvee_{i=1}^{j-1}\bar v_{0,i}\lor\bar v_{2,j}$.
+To ensure that colour~1 appears before colour~2 in a 3-colouring, we use
+%For the case $k=3$, and for integers $2\leq j\leq R_1({\cal E})$, we add
+the clauses $\bigvee_{i=1}^{j-1}\bar v_{0,i}\lor\bar v_{2,j}$
+for $2\leq j\leq R_1(\cal E)$.  These say that
+colour 2 cannot immediately follow an initial colouring
+consisting only of colour 0s, and thus the first colour other than 0
+must be 1.
 %where $n=R_1(\cal E)$ should remove all symmetry
 %The last clause, for \( j = k \), is redundant as it is already included to ensure at least one colour is assigned to each integer.
 %\CB{It is a shame we never discussed your symmetry breaking, as I'd estimate your search space is 50\% larger than it needs to be.
