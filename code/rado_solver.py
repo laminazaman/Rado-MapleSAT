@@ -201,7 +201,7 @@ def toNumbers(model):
 
 # converts model to exponents (form: k^{n})
 def toExponents(model):
-    model = [m % k for m in model if m > 0]
+    model = [(m-1) % k for m in model if m > 0]
     cols = []
     
     current = model[0]
