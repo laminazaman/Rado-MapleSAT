@@ -486,7 +486,7 @@ Hence, $R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1.$
 \end{proof}
 \end{corollary}
 
-\noindent
+%\noindent
 We intend to formulate general properties of $R_3({\cal E}(3, 0; a, b, b))$ for $a\geq b\geq 3$. 
 
 \subsection{Automating case-based analysis}
@@ -503,11 +503,15 @@ that satisfy specific constraints which consist of values that satisfy additiona
 	\item A {\em colouring function}, which assigns different labels or values to elements within the intervals or filtered sets according to predefined rules.
 	}
 
-\noindent
+%\noindent
 For a linear equation $\sum_{i=1}^{m-1}a_ix_i=a_mx_m$ and $t\geq 1$ intervals, this program performs the following tasks:  
 	\myitemize{11pt}{
 	\item Generates all possible ways to assign the \(m-1\) left-hand-side (LHS) variables across \(t\) sets using Cartesian products.
-	\item Iterates over all valid variable assignments for a colour category, selecting feasible cases ensuring that denominators in the equation do not conflict with divisibility constraints in the assigned intervals. For example, for the equation \(ax+by=bz\), if \(gcd(a,b)=1\), then for \(z\) to be an integer, \(x\) must be a multiple of \(b\). In that case, a set with elements that must not divide \(b\) is not a valid input set for \(x\). For all defined colour categories, it generates a structured mapping of valid cases for proof verification.
+	\item Iterates over all valid variable assignments for a colour category, selecting feasible cases ensuring that denominators in the equation do not conflict with divisibility constraints in the assigned intervals. For example, for the equation \(ax+by=bz\), if \(gcd(a,b)=1\), then for \(z\) to be an integer, \(x\) must be a multiple of \(b\). In that case, a set with elements that must not divide \(b\) is not a valid input set for \(x\). For all defined colour categories, it generates a structured mapping of valid cases for proof verification. For the linear equation \(\sum_{i=1}^{m-1}a_ix_i=a_mx_m\), the colour-case entry has the following format:
+\[
+\set{\text{Colour}: [ [\text{Input Sets}, \text{Forbidden Sets}], \dots ]}.
+\]
+where the {\em Input Sets} is a tuple with \(m-1\) elements and the {\em Forbidden Sets} is a List that \(x_m\) must avoid.
 	\item Analyzes each case while maintaining a structured log of human-readable arguments that lead to contradictions. If every case results in a contradiction, then the theorem is proven by contradiction.
 }
 }
@@ -567,43 +571,45 @@ colour_cases = {
 \CB{The above environment abruptly comes with no context. What is it?}
 \end{comment}
 
+\begin{comment}
 To achieve this, AutoCase automates the verification process by taking the partition intervals and the colouring function as input. It systematically generates all possible pairs of partitions and determines which sets each computed value \(z\) must avoid.
 % CB: you should avoid \noindent
 %\noindent
-Each entry follows this format:
+For each colour \(c\), the colour-case entry has the following format:
 \[
-\{\text{Colour:} [ [\text{P}_i, \text{P}_j, \text{Forbidden Colour Set}], \dots ] \}
+\{c: [ [\text{Input Colour Sets}, \text{Forbidden Colour Sets}], \dots ] \}
 \]
 where each pair \((P_i, P_j)\) represents a case where values from partition \( P_i \) and partition \( P_j \) are chosen. The third element in each entry is the \textbf{forbidden set}—the set of partitions where \( z \) must not belong for the given colour.
 This ensures that no monochromatic solutions exist in the generated cases.
+\end{comment}
 
 The generated colour-cases are:
 \begin{verbatim}
-{0: [['P0', 'P0', ['P0', 'P2', 'P4', 'P6']],
-     ['P0', 'P2', ['P0', 'P2', 'P4', 'P6']],
-     ['P0', 'P4', ['P0', 'P2', 'P4', 'P6']],
-     ['P0', 'P6', ['P0', 'P2', 'P4', 'P6']],
-     ['P2', 'P0', ['P0', 'P2', 'P4', 'P6']],
-     ['P2', 'P2', ['P2', 'P4', 'P6']],
-     ['P2', 'P4', ['P2', 'P4', 'P6']],
-     ['P2', 'P6', ['P2', 'P4', 'P6']],
-     ['P4', 'P0', ['P0', 'P2', 'P4', 'P6']],
-     ['P4', 'P2', ['P2', 'P4', 'P6']],
-     ['P4', 'P4', ['P4', 'P6']],
-     ['P4', 'P6', ['P4', 'P6']],
-     ['P6', 'P0', ['P0', 'P2', 'P4', 'P6']],
-     ['P6', 'P2', ['P2', 'P4', 'P6']],
-     ['P6', 'P4', ['P4', 'P6']],
-     ['P6', 'P6', ['P6']]],
- 1: [['P1', 'P1', ['P1', 'P5']],
-     ['P1', 'P5', ['P1', 'P5']],
-     ['P5', 'P1', ['P1', 'P5']],
-     ['P5', 'P5', ['P5']]],
- 2: [['P3', 'P3', ['P3']]]}
+{0: [[('P0', 'P0'), ['P0', 'P2', 'P4', 'P6']],
+     [('P0', 'P2'), ['P0', 'P2', 'P4', 'P6']],
+     [('P0', 'P4'), ['P0', 'P2', 'P4', 'P6']],
+     [('P0', 'P6'), ['P0', 'P2', 'P4', 'P6']],
+     [('P2', 'P0'), ['P0', 'P2', 'P4', 'P6']],
+     [('P2', 'P2'), ['P2', 'P4', 'P6']],
+     [('P2', 'P4'), ['P2', 'P4', 'P6']],
+     [('P2', 'P6'), ['P2', 'P4', 'P6']],
+     [('P4', 'P0'), ['P0', 'P2', 'P4', 'P6']],
+     [('P4', 'P2'), ['P2', 'P4', 'P6']],
+     [('P4', 'P4'), ['P4', 'P6']],
+     [('P4', 'P6'), ['P4', 'P6']],
+     [('P6', 'P0'), ['P0', 'P2', 'P4', 'P6']],
+     [('P6', 'P2'), ['P2', 'P4', 'P6']],
+     [('P6', 'P4'), ['P4', 'P6']],
+     [('P6', 'P6'), ['P6']]],
+ 1: [[('P1', 'P1'), ['P1', 'P5']],
+     [('P1', 'P5'), ['P1', 'P5']],
+     [('P5', 'P1'), ['P1', 'P5']],
+     [('P5', 'P5'), ['P5']]],
+ 2: [[('P3', 'P3'), ['P3']]]}
 \end{verbatim}
 
 \begin{example}\label{example:colour-0-constraints}
-Consider the first entry for \textbf{colour 0}: [`P0', `P0', [`P0', `P2', `P4', `P6']].
+Consider the first entry for \textbf{colour 0}: [(`P0', `P0'), [`P0', `P2', `P4', `P6']].
 We check a case where both \( x \in P_0 \) and \( y \in P_0 \).
 The computed \( z = ax + y \) must not belong to any of \( P_0, P_2, P_4, P_6 \).
 The reasons why \( z \) cannot belong to any of \( P_0, P_2, P_4, P_6 \) are as follows:
@@ -639,11 +645,13 @@ In each of the above cases, $x$ belongs to the first interval, $y$ belongs to th
 
 Each case in the AutoCase verification process is structured in the following format:
 \myitemize{11pt}{
-\item `c': A list of constraints proving that \( z \) does not belong to any forbidden partition (as described in Example \ref{example:colour-0-constraints}).
+\item `a': A list of (assertion, reasons) pairs proving that \( z \) does not belong to any forbidden partition (as described in Example \ref{example:colour-0-constraints}).
 \item `x': The chosen partition for \( x \) and its valid range.
 \item `y': The chosen partition for \( y \) and its valid range.
 \item `z': The computed range for \( z \) and a verification of whether it belongs to any of the forbidden partitions.
 }
+
+\begin{comment}
 \begin{verbatim}
 Proof:
 {0: [{'c': ['z not in P0: z >= a + 1 > 
@@ -682,6 +690,8 @@ Proof:
 }
 Theorem proven: True
 \end{verbatim}
+\end{comment}
+
 %\CB{There's no description of this format.  It may not even be necessary to have it directly in the paper, but certainly if you do have it you should explain what it means (e.g., by going over a case in detail).}
 
 Since all interval bounds are defined by polynomials in \( a \) and increase as \( a \) grows, the relative positioning of intervals remains unchanged for all \( a \geq 1 \).  
