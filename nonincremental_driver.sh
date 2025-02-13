@@ -70,6 +70,8 @@ check() {
     for ((i=1; i<=n; i++)); do
         for ((j=1; j<=n; j++)); do
 
+            echo "${model[$((i - 1))]}"
+
             if [[ "${model[$((i - 1))]}" == "${model[$((j - 1))]}" ]]; then
                 zc=$((a * i + b * j))
                 yb=$((c * j - a * i))
@@ -114,7 +116,7 @@ fi
 run_generate_clauses "$result" "$a" "$b" "$c"
 solve_cnf "$result" "$a" "$b" "$c"
 
-model=$(grep "^v" logs/sb_sat/sat_$(( result - 1 ))_${a}.${b}.${c}.txt)
+model=($(grep "^v" logs/sb_sat/sat_$(( result - 1 ))_${a}.${b}.${c}.txt | tr -d 'v'))
 check "$model" "$a" "$b" "$c"
 
 grep "^s" logs/sb_sat/sat_$(( result - 1 ))_${a}.${b}.${c}.txt

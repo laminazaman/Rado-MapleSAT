@@ -3,6 +3,5 @@ To-Do:
 Paper
 Repository
 Tables
-v
 
 15: 8 (79709+), 11, 13, 17, 19, 22, 23
