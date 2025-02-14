@@ -70,8 +70,6 @@ check() {
     for ((i=1; i<=n; i++)); do
         for ((j=1; j<=n; j++)); do
 
-            echo "${model[$((i - 1))]}"
-
             if [[ "${model[$((i - 1))]}" == "${model[$((j - 1))]}" ]]; then
                 zc=$((a * i + b * j))
                 yb=$((c * j - a * i))
