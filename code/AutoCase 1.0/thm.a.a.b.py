@@ -15,7 +15,7 @@ substitution = {a : 7}
 A0 = sp.Interval(1, a**3 * (a + 1)-1)
 S0 = sp.Interval(a**4 + a**2, a**4 + a**3 - a**2)
 S1 = sp.Interval(a**3, a**2 * (a**2 - 3) / 2)
-S2 = sp.Interval(a**3 * (a+1) / 2 + a**2, a**4 - a**2)
+S2 = sp.Interval(a**3 * (a+1) / 2, a**4 - a**2)
 PL = sp.Interval(1, a**3 * (a + 1)-1)
 
 # Define the filtered sets as custom-defined intervals
@@ -25,8 +25,8 @@ D_1 = Interval([a], A0, DivItems([(a, True), (a**2, False)]), substitution)
 
 # Define filtered intervals for {A^r}_2(a)
 B_1 = Interval([a], S0, DivItems([(a**2, True)]), substitution)
-B_2 = Interval([a], S1, DivItems([(a**2, True), (a**3, True)]), substitution)
-B_3 = Interval([a], S2, DivItems([(a**2, True), (a**3, False)]), substitution)
+B_2 = Interval([a], S1, DivItems([(a**2, True)]), substitution)
+B_3 = Interval([a], S2, DivItems([(a**2, True)]), substitution)
 
 # Define filtered intervals for {A^l}_2(a)
 PL2 = Interval([a], PL, DivItems([(a, False)]), substitution)
