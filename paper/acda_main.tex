@@ -86,6 +86,7 @@
 \usepackage{microtype}
 \usepackage{multicol}
 \usepackage{upquote}
+\usepackage{cite}
 \usetikzlibrary{fit, backgrounds}
 
 
@@ -310,7 +311,7 @@ These bounds are verified by our new search tool AutoCase.
 
 \section{Computational Results}\label{sec:computational-results}
 
-One of the key challenges in Ramsey theory on the integers is the scarcity of data, as generating individual data points is an exceptionally difficult task. However, modern computational tools, including SAT solvers, have significantly alleviated these computational challenges. During the last two decades, SAT solvers have been employed to compute Ramsey-type numbers at different scales and capacities. Some examples are the computation of the values and bounds of van der Waerden numbers (Kouril and Paul \cite{kouril2006}, Herwig et al.~\cite{herwig2007}, Ahmed \cite{ahmed2009, ahmed2010, ahmed2011, ahmed2013}, Ahmed et al.~\cite{aks2014}) and Schur numbers (Ahmed and Schaal \cite{as2015}, Ahmed et al.~\cite{abrs2023a}).  A notable success of SAT solvers in this area of mathematics is the computation of the fifth Schur number by Heule~\cite{heule2018}. 
+One of the key challenges in Ramsey theory on the integers is the scarcity of data, as generating individual data points is an exceptionally difficult task. However, modern computational tools, including SAT solvers, have significantly alleviated these computational challenges. During the last two decades, SAT solvers have been employed to compute Ramsey-type numbers at different scales and capacities. Some examples are the computation of the values and bounds of van der Waerden numbers (Kouril and Paul~\cite{kouril2006}, Herwig et al.~\cite{herwig2007}, Ahmed~\cite{ahmed2009, ahmed2010, ahmed2011, ahmed2013}, Ahmed et al.~\cite{aks2014}) and Schur numbers (Ahmed and Schaal~\cite{as2015}, Ahmed et al.~\cite{abrs2023a}).  A notable success of SAT solvers in this area of mathematics is the computation of the fifth Schur number by Heule~\cite{heule2018}. 
 
 Recently, Chang et al.~\cite{chang2022} applied SAT solvers to compute Rado numbers. Building on this progress, we have utilized SAT solvers to determine new exact values of Rado numbers and to uncover patterns in the colourings that avoid monochromatic solutions to the linear equation under investigation. Additionally, we employed symbolic computation to automate certain case-based analyses to automate the verification of our lower bounds. %, further enhancing the efficiency and precision of our study.
 
@@ -416,7 +417,7 @@ Finally, we repeat these steps for the first two equations.
 %\CB{What happened to the other two equations?}
 
 \subsection{SAT solvers and computation resources}
-For this work, we utilized two state-of-the-art \textit{SAT solvers}: \textbf{CaDiCaL} \cite{biere2018} and \textbf{Kissat} \cite{biere2021}. Initially, we used CaDiCaL integrated with \textbf{PySAT} due to its incremental solving capabilities and its efficiency in proving exact values for new Rado numbers. 
+For this work, we utilized the state-of-the-art SAT solvers CaDiCaL~\cite{biere2018} and Kissat~\cite{biere2021}. Initially, we used CaDiCaL integrated with PySAT~\cite{imms-sat18} due to its incremental solving capabilities and its efficiency in proving exact values for new Rado numbers. 
 
 Incremental SAT solving enables the solver to reuse learned information across instances. Our approach starts with a counter \(n = 1\). For each \(n\), we add the corresponding clauses to the solver. If the instance is satisfiable, then we increment \(n\) and continue incrementally. This process repeats until we encounter the first unsatisfiable instance, at which point the corresponding \(n\) is identified as the Rado number.
 
