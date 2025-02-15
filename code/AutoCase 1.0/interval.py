@@ -1,14 +1,19 @@
 from divitems import DivItems
 from divisibility import Divisibility
+from constraint import Constraint
 import sympy as sp
 
 class Interval:
-    def __init__(self, symbols, interval, divitems, subs):
+    def __init__(self, symbols, interval, divitems, subs, constraint=None):
         self.interval = interval
         self.divitems = divitems
         self.symbols = symbols
         self.subs = subs
         self.min, self.max = self.get_min_max()
+        self.constraint = constraint
+
+    def set_constraint(self, function, ranges):
+        self.constraint = Constraint(function, ranges)
 
     def get_interval(self):
         return [self.interval.start, self.interval.end]
@@ -20,6 +25,7 @@ class Interval:
         return {
             'interval': self.get_interval(),
             'divitems': self.get_divitems(),
+            'constraint': None if self.constraint == None else self.constraint.get(),
             'monotonic': 
                 self.is_lb_monotonic_increasing(self.symbols) 
                 and self.is_ub_monotonic_increasing(self.symbols),

@@ -143,12 +143,25 @@ class ColorCaseProver:
 
                     solution_exists = solution_exists & (satisfies[0])
 
+                    if self.intervals[case2].constraint != None:    
+                        constraint = self.intervals[case2].constraint
+                        if constraint.to_be_satisfied == True:
+                            if not constraint.satisfied(z_min):
+                                text = f"not an element of the format {constraint.function}"
+                                argument = f"x_{len(lhs_intervals)+1} not in {case2}: {z_min} is {text}"
+                                subcase['a'].append(argument)
+                        else:
+                            if constraint.satisfied(z_min):
+                                text = f"an element of the format {constraint.function}"
+                                argument = f"x_{len(lhs_intervals)+1} not in {case2}: {z_min} is {text}"
+                                subcase['a'].append(argument)
+
                     rhs_is_integer = self.divisibility.rhs_is_integral(self.equation[-1], case2_divitems)
                     if rhs_is_integer == False:
                         argument = f"The RHS is not an integer"
                         subcase['a'].append(argument)
                     solution_exists = solution_exists & (rhs_is_integer)
-         
+
                     subcase[f'x_{len(lhs_intervals)+1}']['in'][case2] = solution_exists
                     if subcase[f'x_{len(lhs_intervals)+1}']['in'][case2] == True:
                         output_verified = False
