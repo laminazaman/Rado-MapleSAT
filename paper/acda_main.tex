@@ -617,7 +617,7 @@ that satisfy specific constraints which consist of values that satisfy additiona
 For a linear equation $\sum_{i=1}^{m-1}a_ix_i=a_mx_m$ and $t\geq 1$ intervals, this program performs the following tasks:  
 	\myitemize{11pt}{
 	\item Generates all possible ways to assign the \(m-1\) left-hand-side (LHS) variables across \(t\) sets using Cartesian products.
-	\item Iterates over all valid variable assignments for a colour category, selecting feasible cases ensuring that denominators in the equation do not conflict with divisibility constraints in the assigned intervals. For example, for the equation \(ax+by=bz\), if \(gcd(a,b)=1\), then for \(z\) to be an integer, \(x\) must be a multiple of \(b\). In that case, a set with elements that must not divide \(b\) is not a valid input set for \(x\). For all defined colour categories, it generates a structured mapping of valid cases for proof verification. For the linear equation \(\sum_{i=1}^{m-1}a_ix_i=a_mx_m\), the colour-case entry has the following format:
+	\item Iterates over all valid variable assignments for a colour category, selecting feasible cases ensuring that denominators in the equation do not conflict with divisibility constraints in the assigned intervals. For example, for the equation \(ax+by=bz\), if \(\gcd(a,b)=1\), then for \(z\) to be an integer, \(x\) must be a multiple of \(b\). In that case, a set with elements that must not divide \(b\) is not a valid input set for \(x\). For all defined colour categories, it generates a structured mapping of valid cases for proof verification. For the linear equation \(\sum_{i=1}^{m-1}a_ix_i=a_mx_m\), the colour-case entry has the following format:
 \[
 \set{\text{Colour}: [ [\text{Input Sets}, \text{Forbidden Sets}], \dots ]}.
 \]
