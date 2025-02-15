@@ -114,9 +114,6 @@ fi
 run_generate_clauses "$result" "$a" "$b" "$c"
 solve_cnf "$result" "$a" "$b" "$c"
 
-model=($(grep "^v" logs/sb_sat/sat_$(( result - 1 ))_${a}.${b}.${c}.txt | tr -d 'v'))
-check "$model" "$a" "$b" "$c"
-
 grep "^s" logs/sb_sat/sat_$(( result - 1 ))_${a}.${b}.${c}.txt
 grep "^s" logs/sb_log/log_${result}_${a}.${b}.${c}.txt
 

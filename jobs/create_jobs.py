@@ -11,8 +11,8 @@ for line in lines:
     result = int(line.strip().split(",")[3])
     results.append((a, b, c, result))
 
-startIndex = 0
-endIndex = 49
+startIndex = 50
+endIndex = 56
 i = 0
 
 for i in range(startIndex, endIndex + 1):
@@ -29,7 +29,7 @@ for i in range(startIndex, endIndex + 1):
 #SBATCH --job-name=rado{i}
 #SBATCH --output=output{i}.txt
 #SBATCH --account=rrg-cbright
-#SBATCH --time=72:00:00
+#SBATCH --time=240:00:00
 #SBATCH --mem={mem}G
 #SBATCH --mail-user=zamanl@uwindsor.ca
 #SBATCH --mail-type=ALL

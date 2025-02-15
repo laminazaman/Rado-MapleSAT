@@ -2,7 +2,7 @@
 #SBATCH --job-name=rado40
 #SBATCH --output=output40.txt
 #SBATCH --account=rrg-cbright
-#SBATCH --time=72:00:00
+#SBATCH --time=240:00:00
 #SBATCH --mem=16G
 #SBATCH --mail-user=zamanl@uwindsor.ca
 #SBATCH --mail-type=ALL

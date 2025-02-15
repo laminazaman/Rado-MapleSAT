@@ -3,5 +3,5 @@ To-Do:
 Paper
 Repository
 Tables
-
-15: 8, 11, 13, 17, 19, 22, 23
+Check
+Modular
