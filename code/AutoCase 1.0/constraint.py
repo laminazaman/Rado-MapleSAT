@@ -53,7 +53,7 @@ class Constraint:
                             bound[0].subs(current_subs) if not isinstance(bound[0], int) else bound[0], 
                             sp.simplify(bound[1]).subs(current_subs)
                             ]
-                        current_subs = {coeff_exp: coeff}
+                        current_subs.update({coeff_exp: coeff})
                         if not (bound_subs[0] <= coeff <= bound_subs[1]):
                             return False
         return True

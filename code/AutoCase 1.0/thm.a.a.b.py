@@ -8,7 +8,7 @@ from constraint import Constraint
 from colour_case_prover import ColorCaseProver
 
 # Define variables
-a, i, j = sp.symbols('a i j', integer=True, positive=True)
+a, i, j, k = sp.symbols('a i j k', integer=True, positive=True)
 
 substitution = {a : 7}
 
@@ -45,11 +45,13 @@ R_2 = Interval([a], S1, DivItems([(a**2, True)]), substitution, C_R2)
 C_R3 = Constraint({'a**3': i, 'a**2': j}, {i:[(a+1)/2, a-1], j:[0,i]}, False, substitution)
 R_3 = Interval([a], S2, DivItems([(a**2, True)]), substitution, C_R3)
 
-
-
 # Define filtered intervals for {A^l}_2(a)
-PL2 = Interval([a], PL, DivItems([(a, False)]), substitution)
+C_B4 = Constraint({'a*(a+1)': i, 'a': j, '1': k}, {i: [0, a**2-1], j:[0, a], k:[1,2*sp.floor(j/2)]}, True, substitution)
+B_4 = Interval([a], PL, DivItems([(a, False)]), substitution, C_B4)
 
+# Define filtered intervals for {A^l}_1(a)
+C_R4 = Constraint({'a*(a+1)': i, 'a': j, '1': k}, {i: [0, a**2-1], j:[0, a], k:[2*sp.floor(j/2)+1, a-1]}, False, substitution)
+R_4 = Interval([a], PL, DivItems([(a, False)]), substitution, C_R4)
 
 ccp = ColorCaseProver()
 ccp.set_statement("Theorem for E(3, 0; a, a, a+ 1).")
@@ -59,12 +61,12 @@ ccp.add_interval("D_1", D_1)
 ccp.add_interval("B_1", B_1)
 ccp.add_interval("B_2", B_2)
 ccp.add_interval("B_3", B_3)
+ccp.add_interval("B_4", B_4)
 
 ccp.add_interval("R_1", R_1)
 ccp.add_interval("R_2", R_2)
 ccp.add_interval("R_3", R_3)
-
-ccp.add_interval("PL2", PL2)
+ccp.add_interval("R_4", R_4)
 
 ccp.set_equation([1, 1, (1+1/a)])
 ccp.set_substitution(substitution)
@@ -73,14 +75,12 @@ ccp.add_intervals_to_colour(0, ["D_1"])
 ccp.add_intervals_to_colour(2, ["B_1"])
 ccp.add_intervals_to_colour(2, ["B_2"])
 ccp.add_intervals_to_colour(2, ["B_3"])
-
-ccp.add_intervals_to_colour(2, ["PL2"])
+ccp.add_intervals_to_colour(2, ["B_4"])
 
 ccp.add_intervals_to_colour(1, ["R_1"])
 ccp.add_intervals_to_colour(1, ["R_2"])
 ccp.add_intervals_to_colour(1, ["R_3"])
-
+ccp.add_intervals_to_colour(1, ["R_4"])
 
 cases = ccp.generate_cases()
-pprint.pprint(cases)
 ccp.generate_proof(cases)
