@@ -1,0 +1,76 @@
+c ---- [ banner ] ------------------------------------------------------------
+c
+c Kissat SAT Solver
+c 
+c Copyright (c) 2021-2024 Armin Biere University of Freiburg
+c Copyright (c) 2019-2021 Armin Biere Johannes Kepler University Linz
+c 
+c Version 4.0.2 f7e57764c19cf35198830575492dc9d80e872b55
+c gcc (Gentoo 12.3.1_p20230526 p2) 12.3.1 20230526 -W -Wall -O3 -DNDEBUG
+c Sat Feb 1 14:27:31 PST 2025 Linux cedar1.int.cedar.computecanada.ca 5.14.0-362.24.2.el9_3.x86_64 x86_64
+c
+c ---- [ parsing ] -----------------------------------------------------------
+c
+c opened and reading DIMACS file:
+c
+c   logs/cnf_files/clauses_43_30.15.15.cnf
+c
+c parsed 'p cnf 129 1499' header
+c closing input after reading 20470 bytes (20 KB)
+c finished parsing after 0.00 seconds
+c
+c ---- [ solving ] -----------------------------------------------------------
+c
+c seconds switched rate     size/glue tier1 binary      remaining
+c        MB reductions conflicts size  tier2  irredundant
+c         level restarts redundant glue  trail      variables
+c
+c *  0.00  3 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 220 1034 124 96%
+c (  0.00  3 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 220 1034 124 96%
+c .  0.00  3 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 221 1033 124 96%
+c c  0.00  3 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 220 1033 122 95%
+c d  0.00  3 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 216 1033 122 95%
+c =  0.04  3 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 326 280 53 41%
+c )  0.04  3 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 326 280 75 58%
+c 0  0.04  3 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 326 280 75 58%
+c
+c ---- [ result ] ------------------------------------------------------------
+c
+s UNSATISFIABLE
+c
+c ---- [ profiling ] ---------------------------------------------------------
+c
+c           0.04   95.55 %  preprocess
+c           0.04   95.12 %  probe
+c           0.04   93.39 %  sweep
+c           0.00    2.80 %  parse
+c           0.00    1.21 %  congruence
+c           0.00    0.39 %  substitute
+c           0.00    0.37 %  lucky
+c           0.00    0.05 %  backbone
+c           0.00    0.00 %  search
+c           0.00    0.00 %  simplify
+c =============================================
+c           0.04  100.00 %  total
+c
+c ---- [ statistics ] --------------------------------------------------------
+c
+c conflicts:                                0                0.00 per second
+c congruent:                                2                2 %  variables
+c decisions:                                0                0.00 per conflict
+c propagations:                          1002            25003    per second
+c substituted:                              2                2 %  variables
+c switched:                                 0                0    interval
+c
+c ---- [ glue usage ] --------------------------------------------------------
+c
+c no clauses used at all
+c
+c ---- [ resources ] ---------------------------------------------------------
+c
+c maximum-resident-set-size:          3596288 bytes          3 MB
+c process-time:                                              0.04 seconds
+c
+c ---- [ shutting down ] -----------------------------------------------------
+c
+c exit 20

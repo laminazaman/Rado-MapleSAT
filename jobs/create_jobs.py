@@ -11,11 +11,10 @@ for line in lines:
     result = int(line.strip().split(",")[3])
     results.append((a, b, c, result))
 
-startIndex = 50
-endIndex = 56
-i = 0
+startIndex = 51
+endIndex = 200
 
-for i in range(startIndex, endIndex + 1):
+for i in range(startIndex - 1, endIndex):
     
     a, b, c, result = results[i]
 
@@ -26,8 +25,8 @@ for i in range(startIndex, endIndex + 1):
         mem = 16
 
     content = f"""#!/bin/bash
-#SBATCH --job-name=rado{i}
-#SBATCH --output=output{i}.txt
+#SBATCH --job-name=rado{i + 1}
+#SBATCH --output=output{i + 1}.txt
 #SBATCH --account=rrg-cbright
 #SBATCH --time=240:00:00
 #SBATCH --mem={mem}G
@@ -40,6 +39,6 @@ pip install python-sat
 chmod +x cedar_driver.sh
 ./cedar_driver.sh {result} {a} {b} {c}"""
     
-    f = open(f"jobs/job{i}.sh", "w")
+    f = open(f"jobs/job{i + 1}.sh", "w")
     f.write(content)
     f.close()
