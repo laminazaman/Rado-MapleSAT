@@ -19,6 +19,7 @@ S1 = sp.Interval(a**3, a**2 * (a**2 - 3) / 2)
 S2 = sp.Interval(a**3 * (a+1) / 2, a**4 - a**2)
 PL = sp.Interval(1, a**3 * (a + 1)-1)
 
+n = a**3 * (a + 1)-1
 # Define the filtered sets as custom-defined intervals
 
 # Define filtered intervals for {A}_0(a)
@@ -82,5 +83,5 @@ ccp.add_intervals_to_colour(1, ["R_2"])
 ccp.add_intervals_to_colour(1, ["R_3"])
 ccp.add_intervals_to_colour(1, ["R_4"])
 
-cases = ccp.generate_cases()
+cases = ccp.generate_cases(n)
 ccp.generate_proof(cases)

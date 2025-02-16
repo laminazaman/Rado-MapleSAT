@@ -43,6 +43,7 @@ class ColorCaseProver:
 
     def set_substitution(self, subs):
         self.substitution = subs
+        self.divisibility.set_subs(subs)
 
     def set_statement(self, statement):
         self.statement = statement
@@ -76,7 +77,13 @@ class ColorCaseProver:
             cases.append(case)
         return cases
 
-    def generate_cases(self):
+    def generate_cases(self, n):
+        if self.covers_the_overall_interval(n) == False:
+            print("Partition does not seem to be correct!")
+            exit(0)
+        else:
+            print("Partition seem to be correct!")
+
         colours = list(self.colouring.keys())
         cases = {
             colours[i] : self.generate_colour_cases(colours[i]) for i in range(len(colours))
@@ -155,6 +162,13 @@ class ColorCaseProver:
                                 text = f"an element of the format {constraint.function}"
                                 argument = f"x_{len(lhs_intervals)+1} not in {case2}: {z_min} is {text}"
                                 subcase['a'].append(argument)
+                    #solution_exists = solution_exists & (rhs_is_integer)
+
+                    z_is_integer = self.divisibility.is_integral(z_min)
+                    if z_is_integer == False:
+                        argument = f"z is not an integer"
+                        subcase['a'].append(argument)
+                    solution_exists = solution_exists & (z_is_integer)
 
                     rhs_is_integer = self.divisibility.rhs_is_integral(self.equation[-1], case2_divitems)
                     if rhs_is_integer == False:
@@ -171,6 +185,35 @@ class ColorCaseProver:
         print(f"{self.statement}\n")
         pprint.pprint(output)
         print(f"\nAll cases led to contradiction?: {output_verified}")
+    
+    def covers_the_overall_interval(self, n_exp):
+        n = n_exp.subs(self.substitution)
+        colours = list(self.colouring.keys())
+        colour_sets = dict()
+        size = 0
+        global_set = set()
+        for i in range(len(colours)):
+            colour_sets[colours[i]] = set()
+            for j in range(len(self.colouring[i])):
+                interval = self.intervals[self.colouring[i][j]]
+                start = interval.get_min().subs(self.substitution)
+                end = interval.get_max().subs(self.substitution)
+                divitems = interval.get_divitems()
+                constraint = interval.constraint
+    
+                for k in range(start, end+1):
+                    satisfies_divisibility, item_ = self.divisibility.satisfies(k, divitems)
+                    satisfies_constraint = True
+                    if constraint != None:
+                        satisfies_constraint = constraint.satisfied(k)
+                    
+                    if satisfies_divisibility and satisfies_constraint:
+                        colour_sets[colours[i]].add(k)
+                        global_set.add(k)
+                #print(sorted(colour_sets[colours[i]]))
+            size += len(colour_sets[colours[i]])    
+        partition_verified = (n == size) and (n == len(global_set))
+        return partition_verified
 
 
     
