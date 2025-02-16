@@ -1163,31 +1163,39 @@ Given a prime $a \geq 7$, we have
 
 Before we prove the lower bound, we construct a partition of the set $[1,N]$ where $N = a^3(a+1)-1$ with $a\geq 7$ being a prime. We define the sets $P_r$, $P_{\ell}$, $B_{r}$, $B_{\ell}$, $R_{r}$, and $R_{\ell}$; explore their properties, and then define a $3$-colouring $\delta$ of $[1,N]$. The insight about the structure of these sets arises from the certificates produced by a SAT solver on the instances corresponding to prime values of $a\geq 7$. 
 
-For $1\leq i \leq a^2$:
+For $0\leq i \leq a^2-1$:
 \begin{eqnarray*}
 f(a, i) &=& a(a+1)i \\
-A(a,1) &=& \set{x: 1 \leq x \leq f(a,i)}\\
-A(a,a^2) &=& \set{x: f(a,i-1) \leq x \leq f(a,i)-1}\\
-A(a,i) &=& \set{x: f(a,i-1) \leq x \leq f(a,i)} \\
+%A(a,1) &=& \set{x: 1 \leq x \leq f(a,i)}\\
+%A(a,a^2) &=& \set{x: f(a,i-1) \leq x \leq f(a,i)-1}\\
+A(a,i) &=& \set{x: f(a,i)+1 \leq x \leq f(a,i+1)} \\
 P_{r}(a, i) &=& \set{x \in A(a, i): x\equiv{0}\pmod{a}} \\
 P_{\ell}(a, i) &=& \set{x \in A(a, i) : x\not\equiv{0}\pmod{a}} \\
-P_{\ell}(a) &=& \bigcup_{i=1}^{a^2}P_{\ell}(a,i) \\
-P_{r}(a) &=& \bigcup_{i=1}^{a^2}P_r(a,i) \\
-B_{\ell}(a,1) &=& \set{x \in P_{\ell}(a,1) : \begin{array}{l}
-					x = ar+c,  \\ 
+B_{\ell}(a,i) &=& \set{x \in P_{\ell}(a,i) : \begin{array}{l}
+					x = f(a,i)+ar+c,  \\ 
 					0 \leq r \leq a, \\
 					1\leq c\leq 2\left\lfloor{r\over 2}\right\rfloor
 					\end{array}
 			}\\
-R_{\ell}(a,1) &=& \set{x \in P_{\ell}(a,1) : \begin{array}{l}
-					x = ar+c,  \\ 
+R_{\ell}(a,i) &=& \set{x \in P_{\ell}(a,i) : \begin{array}{l}
+					x = f(a,i)+ar+c,  \\ 
 					0 \leq r \leq a, \\
-					a-1 \geq c > 2\left\lfloor{r\over 2}\right\rfloor
+					2\left\lfloor{r\over 2}\right\rfloor+1 \leq c \leq a-1
 					\end{array}
-			}
+			}\\
 \end{eqnarray*}
+Now, define the sets:
+\begin{eqnarray*}
+P_{\ell}(a) &=& \bigcup_{i=0}^{a^2-1}P_{\ell}(a,i) \\
+B_{\ell}(a) &=& \bigcup_{i=0}^{a^2-1}B_{\ell}(a,i) \\
+R_{\ell}(a) &=& \bigcup_{i=0}^{a^2-1}R_{\ell}(a,i) \\
+P_{r}(a) &=& \bigcup_{i=0}^{a^2-1}P_r(a,i). \\
+\end{eqnarray*}
+By definition, we have \[P_{\ell}(a) = B_{\ell}(a) \cup R_{\ell}(a).\] We observe colouring patterns in \(P_{\ell}(a)\) and \(P_r(a)\), as revealed by SAT-generated certificates for \(a\geq 7\).  
 
+\begin{comment}
 Note that the structure of $P_{\ell}(a)$ appears to be consistent \CB{What does consistent mean?} for all odd $a\geq 5$ that we have computed. But we have found consistent certificates for both $P_{\ell}(a)$ and $P_r(a)$ for the prime values of $a\geq 7$. 
+\end{comment}
 
 \begin{lemma}\label{lem:A_1.or.A_2}
 Let\/ $a$ be a positive integer and\/ $X = P_{\ell}(a)$. Then the set\/ $X$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
@@ -1267,9 +1275,9 @@ R_r(7) &=& \begin{array}{l}\{
 Define the sets:
 \begin{eqnarray*}
 A_0(a) &=& \set{v \in P_r(a): v\not\in S(a)}\\
-A^{\ell}_{1}(a) &=& \set{v \in P_{\ell}(a): v\mod{a(a+1)} \in{R_{\ell}(a,1)}}\\
+A^{\ell}_{1}(a) &=& \set{v \in P_{\ell}(a): v \in{R_{\ell}(a)}}\\
 A^r_{1}(a) &=& \set{v\in P_r(a): v \in S(a), v \in R_r(a)}\\ 
-A^{\ell}_{2}(a) &=& \set{v \in P_{\ell}(a): v\mod{a(a+1)} \in{B_{\ell}(a,1)}}\\
+A^{\ell}_{2}(a) &=& \set{v \in P_{\ell}(a): v \in{B_{\ell}(a)}}\\
 A^r_{2}(a) &=& \set{v\in P_r(a): v \in S(a), v \in B_r(a)}
 \end{eqnarray*}
 
