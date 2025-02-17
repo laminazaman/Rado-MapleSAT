@@ -865,54 +865,54 @@ P_4 &= [a^3+a^2+(b+1)a+1, a^3+a^2+(2b+1)a].
 Clearly, $[1,a^3+a^2+(2b+1)a]=P_0\,\cup\,P_1\,\cup\,P_2\,\cup\,P_3\,\cup\,P_4$; and
 $P_i\cap P_j=\emptyset$ for $i\neq j$. Define the following sets to
 filter the above sets for colouring in Dark Gray (0), Red (1), and Blue (2):
-\begin{eqnarray*}
-R_1 &=& \set{v \in P_0: v\not\equiv 0\pmod{b}} \\
-R_2 &=& \set{v \in P_0\cup P_1: v\equiv 0\pmod{b^2}}\\
-R_3 &=& P_4 \\
-B_1 &=& \set{v \in P_0\cup P_1 : \begin{array}{l}
+\begin{align*}
+R_1 &= \set{v \in P_0: v\not\equiv 0\pmod{b}} \\
+R_2 &= \set{v \in P_0\cup P_1: v\equiv 0\pmod{b^2}}\\
+R_3 &= P_4 \\
+B_1 &= \set{v \in P_0\cup P_1 : \begin{array}{l}
 						v\equiv 0\pmod{b}, \\ 
                                                         v\not\equiv 0\pmod{b^2}
 					\end{array}}\\
-B_2 &=& \set{v \in P_2: v\equiv 0\pmod{b}}\\
-D_1 &=& \set{v \in P_1\cup P_2: v\not\equiv 0\pmod{b}}\\
-D_2 &=& P_3
-\end{eqnarray*}
+B_2 &= \set{v \in P_2: v\equiv 0\pmod{b}}\\
+D_1 &= \set{v \in P_1\cup P_2: v\not\equiv 0\pmod{b}}\\
+D_2 &= P_3
+\end{align*}
 
 \begin{comment}
-\begin{eqnarray*}
-Rb &=& \set{1,2,\ldots,b-1} \\
-Rb2 &=& \set{b,2b,\ldots,b(b-1)} \\
-A_1 &=& \set{v \in P_0: v\equiv Rb\pmod{b}} \\
-A_2 &=& \set{v \in P_0 \cup P_1: v\equiv{0}\pmod{b^2}} \\
-A_3 &=& P_4 \\
-B_1 &=& \set{v \in P_1 \cup P_2 : v\equiv Rb\pmod{b}}\\
-B_2 &=& P_3 \\
-C_1 &=& \set{v \in P_0 \cup P_1: v\equiv Rb2\pmod{b^2}}\\
-C_2 &=& \set{v \in P_2: v\equiv{0}\pmod{b}}
-\end{eqnarray*}
+\begin{align*}
+Rb &= \set{1,2,\ldots,b-1} \\
+Rb2 &= \set{b,2b,\ldots,b(b-1)} \\
+A_1 &= \set{v \in P_0: v\equiv Rb\pmod{b}} \\
+A_2 &= \set{v \in P_0 \cup P_1: v\equiv{0}\pmod{b^2}} \\
+A_3 &= P_4 \\
+B_1 &= \set{v \in P_1 \cup P_2 : v\equiv Rb\pmod{b}}\\
+B_2 &= P_3 \\
+C_1 &= \set{v \in P_0 \cup P_1: v\equiv Rb2\pmod{b^2}}\\
+C_2 &= \set{v \in P_2: v\equiv{0}\pmod{b}}
+\end{align*}
 \end{comment}
 
 See Example~\ref{example:abb} for a demonstration of the above arrangement. Now, consider the colouring $\delta\colon [1, a^3+a^2+(2b+1)a] \rightarrow [0,1,2]$ defined as:
-\begin{eqnarray*}
-\delta(i) &=& \left\{
+\begin{align*}
+\delta(i) &= \left\{
 	\begin{array}{ll}
 	0, & \text{if $i\in D_1 \cup D_2$;} \\ 
 	1, & \text{if $i\in R_1 \cup R_2 \cup R_3$;} \\
 	2, & \text{if $i\in B_1 \cup B_2$;} \\
 	\end{array}
 \right.
-\end{eqnarray*}
+\end{align*}
 
 \begin{comment}
-\begin{eqnarray*}
-\delta(i) &=& \left\{
+\begin{align*}
+\delta(i) &= \left\{
 	\begin{array}{ll}
 	0, & \text{if $i\in A_1 \cup A_2 \cup A_3$;} \\
 	1, & \text{if $i\in B_1 \cup B_2$;} \\
 	2, & \text{if $i\in C_1 \cup C_2$;} \\ 
 	\end{array}
 \right.
-\end{eqnarray*}
+\end{align*}
 \end{comment}
 
 The generated colour cases are:
@@ -1003,10 +1003,10 @@ $baw+y \not\equiv{0}\pmod{b^2}$. Hence $baw+y \not\in A_2$. If $baw+y \in A_1$, 
 since $w\geq 1$ and $y\geq 1$, we have $baw+y > ba = \max{(A_1)}$, a contradiction.
 
 	\item [(b)] $x\in A_2$ and $y\in A_2$:  We have 
-\begin{eqnarray*}
-z &\leq& a(b^2a)/b+b^2a = ba^2+b^2a \\ 
-  &\leq& a^3+a^2+(b+1)a < \min(A_3)
-\end{eqnarray*} 
+\begin{align*}
+z &\leq a(b^2a)/b+b^2a = ba^2+b^2a \\ 
+  &\leq a^3+a^2+(b+1)a < \min(A_3)
+\end{align*} 
 when $a^2+a+b > b^2 + ba$. Hence, $\delta(z)\neq 0$, a contradiction.
 	\item [(c)] $x\in A_3$ and $y\in A_1$:  
 Consider the condition, with $a^3+a^2+(b+1)a + c$ being the smallest integer in $A_3$ which is divisible by $b$. Then, we have $a^2+a+b > ba+b^2$ which can be re-written as
@@ -1021,10 +1021,10 @@ $\delta(z)\neq 0$, a contradiction.
 Suppose there is a solution to $ax+by=bz$ monochromatic in colour $2$. Then we have the following cases:
 \begin{itemize}
 \item [(i)] If $x, y \in C_2$, then 
-\begin{eqnarray*}
-z&=&{ax\over b}+y\geq {a(b^2a+b)\over b}+(b^2a+b) \\ 
-  &=& ba^2+b^2a+a+b > \max(C_2),
-\end{eqnarray*}
+\begin{align*}
+z&={ax\over b}+y\geq {a(b^2a+b)\over b}+(b^2a+b) \\ 
+  &= ba^2+b^2a+a+b > \max(C_2),
+\end{align*}
 which results a contradiction since integers beyond $\max(C_2)$ are coloured in either colour $0$ or in colour $1$.
 
 \item [(ii)] If $x, y \in C_1$, then in the equation $z={ax\over b}+y$, we have ${x\over b} \equiv 1,2,\ldots,b-1\pmod{b}$. Since $\gcd(a,b)=1$, we have ${ax\over b}\not\equiv{0}\pmod{b}$. Hence, $z={ax\over b}+y\not\equiv{b,2b,\ldots,b(b-1)}\pmod{b^2}$ and $z\not\equiv{0}\pmod{b}$ implying $\delta(z)\neq 2$, a contradiction.
@@ -1164,33 +1164,33 @@ Given a prime $a \geq 7$, we have
 Before we prove the lower bound, we construct a partition of the set $[1,N]$ where $N = a^3(a+1)-1$ with $a\geq 7$ being a prime. We define the sets $P_r$, $P_{\ell}$, $B_{r}$, $B_{\ell}$, $R_{r}$, and $R_{\ell}$; explore their properties, and then define a $3$-colouring $\delta$ of $[1,N]$. The insight about the structure of these sets arises from the certificates produced by a SAT solver on the instances corresponding to prime values of $a\geq 7$. 
 
 For $0\leq i \leq a^2-1$:
-\begin{eqnarray*}
-f(a, i) &=& a(a+1)i \\
-%A(a,1) &=& \set{x: 1 \leq x \leq f(a,i)}\\
-%A(a,a^2) &=& \set{x: f(a,i-1) \leq x \leq f(a,i)-1}\\
-A(a,i) &=& \set{x: f(a,i)+1 \leq x \leq f(a,i+1)} \\
-P_{r}(a, i) &=& \set{x \in A(a, i): x\equiv{0}\pmod{a}} \\
-P_{\ell}(a, i) &=& \set{x \in A(a, i) : x\not\equiv{0}\pmod{a}} \\
-B_{\ell}(a,i) &=& \set{x \in P_{\ell}(a,i) : \begin{array}{l}
+\begin{align*}
+f(a, i) &= a(a+1)i \\
+%A(a,1) &= \set{x: 1 \leq x \leq f(a,i)}\\
+%A(a,a^2) &= \set{x: f(a,i-1) \leq x \leq f(a,i)-1}\\
+A(a,i) &= \set{x: f(a,i)+1 \leq x \leq f(a,i+1)} \\
+P_{r}(a, i) &= \set{x \in A(a, i): x\equiv{0}\pmod{a}} \\
+P_{\ell}(a, i) &= \set{x \in A(a, i) : x\not\equiv{0}\pmod{a}} \\
+B_{\ell}(a,i) &= \set{x \in P_{\ell}(a,i) : \begin{array}{l}
 					x = f(a,i)+ar+c,  \\ 
 					0 \leq r \leq a, \\
 					1\leq c\leq 2\left\lfloor{r\over 2}\right\rfloor
 					\end{array}
 			}\\
-R_{\ell}(a,i) &=& \set{x \in P_{\ell}(a,i) : \begin{array}{l}
+R_{\ell}(a,i) &= \set{x \in P_{\ell}(a,i) : \begin{array}{l}
 					x = f(a,i)+ar+c,  \\ 
 					0 \leq r \leq a, \\
 					2\left\lfloor{r\over 2}\right\rfloor+1 \leq c \leq a-1
 					\end{array}
 			}\\
-\end{eqnarray*}
+\end{align*}
 Now, define the sets:
-\begin{eqnarray*}
-P_{\ell}(a) &=& \bigcup_{i=0}^{a^2-1}P_{\ell}(a,i) \\
-B_{\ell}(a) &=& \bigcup_{i=0}^{a^2-1}B_{\ell}(a,i) \\
-R_{\ell}(a) &=& \bigcup_{i=0}^{a^2-1}R_{\ell}(a,i) \\
-P_{r}(a) &=& \bigcup_{i=0}^{a^2-1}P_r(a,i). \\
-\end{eqnarray*}
+\begin{align*}
+P_{\ell}(a) &= \bigcup_{i=0}^{a^2-1}P_{\ell}(a,i) \\
+B_{\ell}(a) &= \bigcup_{i=0}^{a^2-1}B_{\ell}(a,i) \\
+R_{\ell}(a) &= \bigcup_{i=0}^{a^2-1}R_{\ell}(a,i) \\
+P_{r}(a) &= \bigcup_{i=0}^{a^2-1}P_r(a,i). \\
+\end{align*}
 By definition, we have \[P_{\ell}(a) = B_{\ell}(a) \cup R_{\ell}(a).\] We observe colouring patterns in \(P_{\ell}(a)\) and \(P_r(a)\), as revealed by SAT-generated certificates for \(a\geq 7\).  
 
 \begin{comment}
@@ -1224,35 +1224,35 @@ and $B_{\ell}(a,1)\subset P_{\ell}(a,1)$ with range ${a(a-3)\over 2}+1 \leq B_{\
 \end{comment}
 
 Then consider the integers in $P_r(a)$ that are multiples of $a^2$: 
-\begin{eqnarray*}
-S(a) &=& \set{x \in P_{r}(a) : x \equiv{0}\pmod{a^2}}\\
-S_0(a) &=& \set{x \in S(a): x = a^4+ia^2, 1\leq i\leq (a-1) }\\
-          &=& \set{a^4 + a^2 \leq x \leq a^4 + a^3 - a^2: x \in a^2\Z^{\geq 1}}\\
-S_1(a) &=& \set{x \in S(a): 
+\begin{align*}
+S(a) &= \set{x \in P_{r}(a) : x \equiv{0}\pmod{a^2}}\\
+S_0(a) &= \set{x \in S(a): x = a^4+ia^2, 1\leq i\leq (a-1) }\\
+          &= \set{a^4 + a^2 \leq x \leq a^4 + a^3 - a^2: x \in a^2\Z^{\geq 1}}\\
+S_1(a) &= \set{x \in S(a): 
 \begin{array}{l}
 x=ia^3+ja^2, \\ 
 1\leq i \leq {a+1\over 2}-1, \\
 0\leq j\leq i-1
 \end{array}
 }\\
-S_2(a) &=& \set{x \in S(a): 
+S_2(a) &= \set{x \in S(a): 
 \begin{array}{l}
 x=ia^3+ja^2, \\ 
 {a+1\over 2}\leq i \leq a-1, \\ 
 0\leq j\leq i
 \end{array}
 }\\
-B_r(a) &=& S_0(a) \cup S_1(a) \cup S_2(a) \\
-R_{r}(a) &=& S(a)\setminus B_r(a)
-\end{eqnarray*}
+B_r(a) &= S_0(a) \cup S_1(a) \cup S_2(a) \\
+R_{r}(a) &= S(a)\setminus B_r(a)
+\end{align*}
 
 By their definition, the sets $S_0(a)$, $S_1(a)$, and $S_2(a)$ are disjoint.
 Consider $a=7$ for an example:
-\begin{eqnarray*}
-S(7) &=& \set{49,98,147,196,245,294,\ldots,2695} \\
-S_0(7) &=& \set{2450, 2499, 2548, 2597, 2646, 2695} \\
-S_1(7) &=& \set{343, 686, 735, 1029, 1078, 1127} \\
-S_2(7) &=& \begin{array}{l}\{
+\begin{align*}
+S(7) &= \set{49,98,147,196,245,294,\ldots,2695} \\
+S_0(7) &= \set{2450, 2499, 2548, 2597, 2646, 2695} \\
+S_1(7) &= \set{343, 686, 735, 1029, 1078, 1127} \\
+S_2(7) &= \begin{array}{l}\{
 1372, 1421, 1470, 1519, 1568, 1715, \\
 1764, 1813, 1862, 1911, 1960, 2058, \\
 2107, 2156, 2205, 2254, 2303, 2352\}
@@ -1260,7 +1260,7 @@ S_2(7) &=& \begin{array}{l}\{
 %1813, 1862, 1911, 1960, 2107, \\
 %2156, 2205, 2254, 2303, 2352\} 
 \end{array}\\
-R_r(7) &=& \begin{array}{l}\{
+R_r(7) &= \begin{array}{l}\{
 49, 98, 147, 196, 245, 294, 392, 441, 490, \\ 
 539, 588, 637, 784, 833, 882, 931, 980, 1176, \\
 1225, 1274, 1323, 1617, 1666, 2009, 2401\}
@@ -1268,18 +1268,18 @@ R_r(7) &=& \begin{array}{l}\{
 %490, 539, 588, 637, 784, 833, 882, 931, \\ 
 %980, 1176, 1225, 1274, 1323, 1372, \\ 
 %1617, 1666, 1715, 2009, 2058, 2401\}
-
+%
 \end{array}
-\end{eqnarray*}
-
+\end{align*}
+%
 Define the sets:
-\begin{eqnarray*}
-A_0(a) &=& \set{v \in P_r(a): v\not\in S(a)}\\
-A^{\ell}_{1}(a) &=& \set{v \in P_{\ell}(a): v \in{R_{\ell}(a)}}\\
-A^r_{1}(a) &=& \set{v\in P_r(a): v \in S(a), v \in R_r(a)}\\ 
-A^{\ell}_{2}(a) &=& \set{v \in P_{\ell}(a): v \in{B_{\ell}(a)}}\\
-A^r_{2}(a) &=& \set{v\in P_r(a): v \in S(a), v \in B_r(a)}
-\end{eqnarray*}
+\begin{align*}
+A_0(a) &= \set{v \in P_r(a): v\not\in S(a)}\\
+A^{\ell}_{1}(a) &= \set{v \in P_{\ell}(a): v \in{R_{\ell}(a)}}\\
+A^r_{1}(a) &= \set{v\in P_r(a): v \in S(a), v \in R_r(a)}\\ 
+A^{\ell}_{2}(a) &= \set{v \in P_{\ell}(a): v \in{B_{\ell}(a)}}\\
+A^r_{2}(a) &= \set{v\in P_r(a): v \in S(a), v \in B_r(a)}
+\end{align*}
 
 Consider the colouring $\delta\colon [1, a^3(a+1)-1] \rightarrow [0,1,2]$ defined as:
 
