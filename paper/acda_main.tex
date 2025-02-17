@@ -610,6 +610,9 @@ divisibility-based filtering, and case-by-case proof verification, leveraging th
 \myitemize{11pt}{
 \item The module \texttt{interval.py} implements the class \texttt{Interval} and stores symbolic bounds using \texttt{sympy.Interval}, divisibility properties (e.g., elements to be multiples of \( a^2 \) but not of \( a^3 \)), and membership checking for symbolic values. 
 \item The module \texttt{divitems.py} implements the class \texttt{DivItems} and stores the divisibility constraints. The module \texttt{divisibility.py} implements the class \texttt{Divisibility} and is responsible for ensuring expressions and values satisfy the required or forbidden divisibility conditions.
+
+\item The module \texttt{constraint.py} implements the class \texttt{Constraint}, which defines and enforces constraints on expressions based on variable ranges and substitution rules. It stores a function representation, valid variable ranges, a satisfaction flag, and a substitution dictionary.
+
 \item The module \texttt{colour\_case\_prover.py} implements the class \texttt{ColourCaseProver} and is responsible for automating the case-based reasoning process that is traditionally handled manually in combinatorial proofs.
 Specifically, the Prover takes as input:
 \myitemize{11pt}{
