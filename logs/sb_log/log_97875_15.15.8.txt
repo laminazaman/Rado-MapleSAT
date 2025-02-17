@@ -1,0 +1,30 @@
+c ---- [ banner ] ------------------------------------------------------------
+c
+c Kissat SAT Solver
+c 
+c Copyright (c) 2021-2024 Armin Biere University of Freiburg
+c Copyright (c) 2019-2021 Armin Biere Johannes Kepler University Linz
+c 
+c Version 4.0.2 f7e57764c19cf35198830575492dc9d80e872b55
+c gcc (Gentoo 12.3.1_p20230526 p2) 12.3.1 20230526 -W -Wall -O3 -DNDEBUG
+c Sat Feb 1 14:27:31 PST 2025 Linux cedar1.int.cedar.computecanada.ca 5.14.0-362.24.2.el9_3.x86_64 x86_64
+c
+c ---- [ parsing ] -----------------------------------------------------------
+c
+c opened and reading DIMACS file:
+c
+c   logs/cnf_files/clauses_97875_15.15.8.cnf
+c
+c parsed 'p cnf 293625 511357741' header
+c closing input after reading 12203321116 bytes (11 GB)
+c finished parsing after 222.86 seconds
+c
+c ---- [ solving ] -----------------------------------------------------------
+c
+c seconds     switched rate     size/glue tier1   binary               remaining
+c            MB reductions conflicts size  tier2        irredundant
+c             level restarts redundant glue  trail               variables
+c
+c * 222.86 23812 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 326248 510992335 293621 100%
+c ( 245.54 25355 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 326248 510992335 293621 100%
+c . 331.62 25355 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 326248 510992335 293621 100%

@@ -48,25 +48,25 @@ s UNSATISFIABLE
 c
 c ---- [ profiling ] ---------------------------------------------------------
 c
-c           0.00   62.36 %  preprocess
-c           0.00   50.48 %  probe
-c           0.00   39.91 %  sweep
-c           0.00   16.55 %  parse
-c           0.00    9.14 %  fastel
-c           0.00    7.34 %  search
-c           0.00    6.89 %  focused
-c           0.00    5.17 %  factor
-c           0.00    3.41 %  congruence
-c           0.00    1.48 %  lucky
-c           0.00    1.10 %  substitute
-c           0.00    0.22 %  backbone
+c           0.00   62.91 %  preprocess
+c           0.00   50.90 %  probe
+c           0.00   40.28 %  sweep
+c           0.00   17.10 %  parse
+c           0.00    9.25 %  fastel
+c           0.00    7.58 %  search
+c           0.00    7.03 %  focused
+c           0.00    5.22 %  factor
+c           0.00    3.44 %  congruence
+c           0.00    1.45 %  lucky
+c           0.00    1.15 %  substitute
+c           0.00    0.23 %  backbone
 c           0.00    0.00 %  simplify
 c =============================================
 c           0.00  100.00 %  total
 c
 c ---- [ statistics ] --------------------------------------------------------
 c
-c conflicts:                               45             7800.31 per second
+c conflicts:                               45             8138.90 per second
 c congruent:                                1                2 %  variables
 c decisions:                               46                1.02 per conflict
 c eliminated:                              13               31 %  variables
@@ -74,7 +74,7 @@ c factored:                                 2                5 %  variables
 c fast_eliminated:                         13              100 %  eliminated
 c fast_subsumed:                           25              100 %  per subsumed
 c iterations:                               6               14 %  variables
-c propagations:                           770           133472    per second
+c propagations:                           770           139266    per second
 c substituted:                              1                2 %  variables
 c subsumed:                                25                0 %  checks
 c switched:                                 0                0    interval
@@ -86,7 +86,7 @@ c focused glue 3 used  6 clauses 17.65% accumulated 97.06% tier2
 c
 c ---- [ resources ] ---------------------------------------------------------
 c
-c maximum-resident-set-size:          3358720 bytes          3 MB
+c maximum-resident-set-size:          3334144 bytes          3 MB
 c process-time:                                              0.00 seconds
 c
 c ---- [ shutting down ] -----------------------------------------------------

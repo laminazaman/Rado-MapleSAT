@@ -1,7 +1,4 @@
 To-Do:
 
-Paper
-Repository
 Tables
 Check
-Modular

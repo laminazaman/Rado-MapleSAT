@@ -1,0 +1,123 @@
+c ---- [ banner ] ------------------------------------------------------------
+c
+c Kissat SAT Solver
+c 
+c Copyright (c) 2021-2024 Armin Biere University of Freiburg
+c Copyright (c) 2019-2021 Armin Biere Johannes Kepler University Linz
+c 
+c Version 4.0.2 f7e57764c19cf35198830575492dc9d80e872b55
+c gcc (Gentoo 12.3.1_p20230526 p2) 12.3.1 20230526 -W -Wall -O3 -DNDEBUG
+c Sat Feb 1 14:27:31 PST 2025 Linux cedar1.int.cedar.computecanada.ca 5.14.0-362.24.2.el9_3.x86_64 x86_64
+c
+c ---- [ parsing ] -----------------------------------------------------------
+c
+c opened and reading DIMACS file:
+c
+c   logs/cnf_files/clauses_109_4.3.3.cnf
+c
+c parsed 'p cnf 327 4735' header
+c closing input after reading 72227 bytes (71 KB)
+c finished parsing after 0.00 seconds
+c
+c ---- [ solving ] -----------------------------------------------------------
+c
+c seconds switched rate     size/glue tier1 binary      remaining
+c        MB reductions conflicts size  tier2  irredundant
+c         level restarts redundant glue  trail      variables
+c
+c *  0.00  4 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 397 4250 323 99%
+c (  0.00  4 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 397 4250 323 99%
+c .  0.00  4 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 397 4250 323 99%
+c c  0.01  4 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 396 4250 322 98%
+c d  0.01  4 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 394 4250 322 98%
+c f  0.07  4 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 413 4221 332 102%
+c e  0.08  4 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 394 4205 322 98%
+c )  0.08  4 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 394 4205 322 98%
+c {  0.08  4 0 0 0  0 0   0   0 0.0 0 0 2 6 0% 394 4205 322 98%
+c i  0.08  4 11 0 0  1 1 557 445 1.6 7 4 2 6 32% 403 4205 321 98%
+c -  0.09  4 10 0 1 65 2 1000 532 1.6 7 4 4 6 31% 395 4205 321 98%
+c }  0.09  4 10 1 1 65 2 1000 532 1.6 7 4 4 6 31% 395 4205 321 98%
+c [  0.09  4 0 1 1 65 0 1000 532 0.0 0 0 2 6 0% 395 4205 321 98%
+c B  0.09  4 43 1 1 65 41 1001 533 1.4 10 7 2 6 58% 395 4205 321 98%
+c i  0.10  4 7 1 1 65 1 1757 1125 1.7 7 4 3 6 27% 402 4205 320 98%
+c ]  0.10  4 7 2 1 65 1 1882 1237 1.8 7 4 3 6 27% 402 4205 320 98%
+c {  0.10  4 10 2 1 65 2 1882 1237 1.6 7 4 4 6 31% 402 4205 320 98%
+c -  0.10  4 9 2 2 65 2 2000 920 1.6 7 4 3 6 31% 395 4205 320 98%
+c i  0.11  4 9 2 2 65 1 2132 998 1.6 7 4 3 6 30% 404 4205 316 97%
+c i  0.11  4 8 2 2 65 1 2268 1070 1.6 7 4 3 6 30% 410 4205 315 96%
+c
+c seconds switched rate       size/glue tier1  binary      remaining
+c        MB reductions conflicts   size  tier2   irredundant
+c         level restarts redundant   glue   trail      variables
+c
+c i  0.11  4 8 2 2 65 1 2339 1097 1.6 6 4 3 6 29% 417 4205 314 96%
+c i  0.11  4 8 2 2 65 1 2349 1098 1.6 6 4 3 6 29% 422 4205 313 96%
+c i  0.11  4 8 2 2 65 1 2369 1102 1.6 6 4 3 6 29% 425 4205 309 94%
+c i  0.11  4 8 2 2 65 1 2380 1106 1.6 6 4 3 6 29% 428 4205 307 94%
+c i  0.11  4 8 2 2 65 1 2385 1107 1.6 6 4 3 6 29% 430 4205 301 92%
+c i  0.11  4 8 2 2 65 1 2386 1107 1.6 6 4 3 6 29% 430 4205 295 90%
+c i  0.11  4 8 2 2 65 1 2387 1107 1.6 6 4 3 6 29% 430 4205 294 90%
+c }  0.11  4 8 2 2 65 1 2391 1107 1.6 6 4 3 6 29% 432 4205 276 84%
+c 0  0.11  4 8 2 2 65 1 2391 1107 1.6 6 4 3 6 29% 432 4205 276 84%
+c
+c ---- [ result ] ------------------------------------------------------------
+c
+s UNSATISFIABLE
+c
+c ---- [ profiling ] ---------------------------------------------------------
+c
+c           0.07   66.32 %  preprocess
+c           0.06   58.07 %  probe
+c           0.04   40.62 %  sweep
+c           0.03   30.24 %  search
+c           0.02   19.16 %  focused
+c           0.02   15.65 %  factor
+c           0.01   11.05 %  stable
+c           0.01    7.91 %  fastel
+c           0.00    2.24 %  parse
+c           0.00    1.32 %  congruence
+c           0.00    0.49 %  reduce
+c           0.00    0.42 %  lucky
+c           0.00    0.41 %  substitute
+c           0.00    0.03 %  backbone
+c           0.00    0.00 %  simplify
+c =============================================
+c           0.11  100.00 %  total
+c
+c ---- [ statistics ] --------------------------------------------------------
+c
+c conflicts:                             2391            21486.53 per second
+c congruent:                                1                0 %  variables
+c decisions:                             3087                1.29 per conflict
+c eliminated:                              10                3 %  variables
+c factored:                                10                3 %  variables
+c fast_eliminated:                         10              100 %  eliminated
+c fast_subsumed:                           45              100 %  per subsumed
+c iterations:                              12                4 %  variables
+c propagations:                        100884           906586    per second
+c reductions:                               2             1196    interval
+c rephased:                                 1             2391    interval
+c restarts:                                65               37    interval
+c substituted:                              1                0 %  variables
+c subsumed:                                45                0 %  checks
+c switched:                                 2             1196    interval
+c
+c ---- [ glue usage ] --------------------------------------------------------
+c
+c focused glue 3 used 617 clauses 28.83% accumulated 61.21% tier1
+c focused glue 4 used 393 clauses 18.36% accumulated 79.58%
+c focused glue 5 used 241 clauses 11.26% accumulated 90.84% tier2
+c
+c stable glue 3 used 388 clauses 26.83% accumulated 58.64% tier1
+c stable glue 4 used 236 clauses 16.32% accumulated 74.97%
+c stable glue 5 used 203 clauses 14.04% accumulated 89.00%
+c stable glue 6 used 104 clauses  7.19% accumulated 96.20% tier2
+c
+c ---- [ resources ] ---------------------------------------------------------
+c
+c maximum-resident-set-size:          4546560 bytes          4 MB
+c process-time:                                              0.11 seconds
+c
+c ---- [ shutting down ] -----------------------------------------------------
+c
+c exit 20
