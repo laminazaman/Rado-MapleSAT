@@ -12,7 +12,8 @@ AutoCase consists of the following major components:
 2. **`interval.py`** - Handles symbolic interval definitions, constraints, and divisibility conditions.
 3. **`divisibility.py`** - Implements divisibility logic, ensuring valid number properties in intervals.
 4. **`divitems.py`** - Defines `DivItems`, a class to track required and forbidden divisibility constraints.
-5. **Example Files** (`example.a.1.1.py` and `example.a.1.1.proof.txt`) - Demonstrate how AutoCase applies its logic to specific cases.
+5. **`constraint.py`** - Defines `Constraint`, a class to define constraints on symbolic expressions to support filtered interval structures.
+6. **Example Files** (`example.a.1.1.py` and `example.a.1.1.proof.txt`) - Demonstrate how AutoCase applies its logic to specific cases.
 
 ---
 
