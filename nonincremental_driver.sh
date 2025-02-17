@@ -39,6 +39,7 @@ ensure_directories() {
 
 run_generate_clauses() {
 
+    echo "Generating CNF files..."
     python code/generate_clauses.py $(( $1 - 1 )) "$2" "$3" "$4"
     python code/generate_clauses.py "$1" "$2" "$3" "$4"
 
@@ -105,14 +106,24 @@ result=$1
 a=$2
 b=$3
 c=$4
+mode=$5
 
-if [ $# -ne 4 ]; then
-    echo "Usage: $0 <result> <a> <b> <c>"
+if [ $# -ne 5 ]; then
+    echo "Usage: $0 <result> <a> <b> <c> <mode>"
+    echo "Modes: generate | solve | both"
     exit 1
 fi
 
-run_generate_clauses "$result" "$a" "$b" "$c"
-solve_cnf "$result" "$a" "$b" "$c"
+if [ "$mode" = "generate" ]; then
+    run_generate_clauses "$result" "$a" "$b" "$c"
+elif [ "$mode" = "solve" ]; then
+    solve_cnf "$result" "$a" "$b" "$c"
+elif [ "$mode" = "both" ]; then
+    run_generate_clauses "$result" "$a" "$b" "$c"
+    solve_cnf "$result" "$a" "$b" "$c"
+else
+    echo ""
+fi
 
 grep "^s" logs/sb_sat/sat_$(( result - 1 ))_${a}.${b}.${c}.txt
 grep "^s" logs/sb_log/log_${result}_${a}.${b}.${c}.txt
