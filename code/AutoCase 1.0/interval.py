@@ -4,13 +4,14 @@ from constraint import Constraint
 import sympy as sp
 
 class Interval:
-    def __init__(self, symbols, interval, divitems, subs, constraint=None):
+    def __init__(self, symbols, interval, divitems, subs, constraint=None, constraints=None):
         self.interval = interval
         self.divitems = divitems
         self.symbols = symbols
         self.subs = subs
         self.min, self.max = self.get_min_max()
         self.constraint = constraint
+        self.constraints = constraints
 
     def set_constraint(self, function, ranges):
         self.constraint = Constraint(function, ranges)
@@ -121,6 +122,8 @@ class Interval:
 
         # Combine all conditions
         membership_condition = sp.And(in_range, *div_conditions, *nondiv_conditions)
+
+        constraint_satisfied = self.constraint.satisfied(z.subs(self.subs))        
 
         # Simplify the logical expression
         return sp.simplify(membership_condition)

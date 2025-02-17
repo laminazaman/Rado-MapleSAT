@@ -78,12 +78,13 @@ class ColorCaseProver:
         return cases
 
     def generate_cases(self, n):
+        
         if self.covers_the_overall_interval(n) == False:
             print("Partition does not seem to be correct!")
             exit(0)
         else:
-            print("Partition seem to be correct!")
-
+            print("Partition is correct!")
+            
         colours = list(self.colouring.keys())
         cases = {
             colours[i] : self.generate_colour_cases(colours[i]) for i in range(len(colours))
@@ -162,6 +163,18 @@ class ColorCaseProver:
                                 text = f"an element of the format {constraint.function}"
                                 argument = f"x_{len(lhs_intervals)+1} not in {case2}: {z_min} is {text}"
                                 subcase['a'].append(argument)
+
+                    elif self.intervals[case2].constraints != None:
+                        constraints = self.intervals[case2].constraints
+                        satisfies_constraint = True
+                        if constraints != None:
+                            for c in range(len(constraints)):
+                                satisfies_constraint = satisfies_constraint and constraints[c].satisfied(z_min)
+                        if satisfies_constraint == False:
+                            text = f"does not satisfy constraints"
+                            argument = f"x_{len(lhs_intervals)+1} not in {case2}: {z_min} {text}"
+                            subcase['a'].append(argument)
+
                     #solution_exists = solution_exists & (rhs_is_integer)
 
                     z_is_integer = self.divisibility.is_integral(z_min)
@@ -190,8 +203,12 @@ class ColorCaseProver:
         n = n_exp.subs(self.substitution)
         colours = list(self.colouring.keys())
         colour_sets = dict()
-        size = 0
-        global_set = set()
+    
+        union_set = set()
+        counter = {i : 0 for i in range(1, n+1)}
+        contained = {i : [] for i in range(1, n+1)}
+        at_most_one_colour_per_integer = True
+
         for i in range(len(colours)):
             colour_sets[colours[i]] = set()
             for j in range(len(self.colouring[i])):
@@ -200,19 +217,26 @@ class ColorCaseProver:
                 end = interval.get_max().subs(self.substitution)
                 divitems = interval.get_divitems()
                 constraint = interval.constraint
+                constraints = interval.constraints
     
                 for k in range(start, end+1):
                     satisfies_divisibility, item_ = self.divisibility.satisfies(k, divitems)
                     satisfies_constraint = True
                     if constraint != None:
-                        satisfies_constraint = constraint.satisfied(k)
-                    
+                        satisfies_constraint = constraint.satisfied(k)                        
+                    elif constraints != None:
+                        for c in range(len(constraints)):
+                            satisfies_constraint = satisfies_constraint and constraints[c].satisfied(k)
+
                     if satisfies_divisibility and satisfies_constraint:
                         colour_sets[colours[i]].add(k)
-                        global_set.add(k)
-                #print(sorted(colour_sets[colours[i]]))
-            size += len(colour_sets[colours[i]])    
-        partition_verified = (n == size) and (n == len(global_set))
+                        contained[k].append(colours[i])
+                        counter[k] += 1
+                        if counter[k] > 1:
+                            at_most_one_colour_per_integer = False
+                        union_set.add(k)
+                        
+        partition_verified = (n == len(union_set)) and at_most_one_colour_per_integer
         return partition_verified
 
 
