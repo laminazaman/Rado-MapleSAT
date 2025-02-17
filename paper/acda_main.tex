@@ -380,19 +380,19 @@ must be 1.
 To efficiently generate all integer solutions $(x, y, z)$ within the interval \([1, n]\) for
 $ax + by = cz$,
 we iterate \( i \) from \( 1 \) to \( n \) and construct three linear Diophantine equations
-\begin{align}
-a i &= cz - by \quad \text{where } x = i, \label{eq1} \\
-b i &= cz - ax \quad \text{where } y = i, \label{eq2} \\
-c i &= ax + by \quad \text{where } z = i. \label{eq3}
-\end{align}  
+\begin{align*}
+a x &= cz - by \quad \text{where } x = i, \\
+b y &= cz - ax \quad \text{where } y = i, \\
+c z &= ax + by \quad \text{where } z = i.
+\end{align*}
 %
 The goal is to independently find solutions for each equation.  
 %\CB{Your description makes it sound like the same $x$, $y$, $z$ needs to solve all equations simultaneously.}
 
 \myitemize{11pt}{
 \item Step 1 (Solving a linear Diophantine equation).
-To begin, we solve equation \ref{eq3}) using the Extended Euclidean Algorithm, which provides a particular integer solution \((x_0, y_0)\).  
-The general solution to this equation is
+To begin, we solve one of the above equations (say $ax+by=ci$) for unknowns $(x,y)$ using the Extended Euclidean Algorithm, providing a particular integer solution \((x_0, y_0)\).
+The general solution is
 \[
 x = x_0 + \frac{b k}{\gcd(a, b)} \quad\text{and}\quad y = y_0 - \frac{a k}{\gcd(a, b)},
 \]
