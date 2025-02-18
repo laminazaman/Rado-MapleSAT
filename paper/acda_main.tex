@@ -928,6 +928,7 @@ See Example~\ref{example:abb} for a demonstration of the above arrangement. Now,
 \end{align*}
 \end{comment}
 
+\begin{comment}
 The generated colour cases are:
 
 \begin{verbatim}
@@ -953,6 +954,7 @@ We observe the following key points:
 
 \item Since \( \gcd(a, b) = 1 \), the variable \( x \) must be a multiple of \( b \) for \( z \) to be an integer.
 }
+\end{comment}
 
 \begin{comment}
 \noindent
@@ -1005,12 +1007,11 @@ Proof:
 Theorem proven: True
 \end{verbatim}
 \end{comment}
-The complete proof is available under the GitHub repository for AutoCase.
-\end{proof}
-\end{theorem}
 
-\begin{comment}
-=====CURRENTLY, replacing the rest of the proof.====== 
+%The complete proof is available under the GitHub repository for AutoCase.
+
+%\begin{comment}
+%=====CURRENTLY, replacing the rest of the proof.====== 
 
 Suppose there is a solution to $ax+by=bz$ monochromatic in colour $1$.
 Since there is no multiple of $b$ in $B_1$, the variable $x$ must be in $B_2$. Taking $x=ba^2+ba+b$ and $y=\min(B_1)=ba+1$ as smallest possible values, we get $z = a^3+a^2+(b+1)a+1$, but $\delta(z)=0$ for $z \geq a^3+a^2+(b+1)a+1$, a contradiction.
@@ -1061,7 +1062,9 @@ Also, since $z\not\equiv{0}\pmod{b}$, we have $z\not\in C_2$. Hence, $\delta(z)\
 \end{itemize}
 Hence, $$R_3({\cal E}(3, 0; a, b, b)) \geq a^3+a^2+(2b+1)a+1$$
 if $a^2+a+b > b^2 + ba$. 
-\end{comment}
+%\end{comment}
+\end{proof}
+\end{theorem}
 
 
 \begin{example}\label{example:abb}
