@@ -160,6 +160,11 @@ def write_clause(clause, file):
 
 cnf_file = open(f"logs/cnf_files/clauses_{result}_{a}.{b}.{c}.cnf", "w")
 
+if result == 0:
+    cnf_file.write("p cnf 0 0\n")
+    cnf_file.close()
+    exit()
+
 # count clauses
 while n <= result:
 
