@@ -59,10 +59,9 @@ def optional_clause(i, j, pos):
 
 # symmetry breaking clauses
 
-def colour_c_cannot_appear_before_integer_cplus1():
+def integer_1_is_colour_1():
     clauses = []
     clauses.append([mapped_variable(1, 1)])
-    clauses.append([mapped_variable(1, 2), mapped_variable(2, 2)])
     return clauses
 
 def colour_3_cannot_appear_before_colours_1_2(n):
@@ -176,7 +175,7 @@ while n <= result:
 start_time = time.time()
 
 # generate symmetry breaking clauses
-sb_clauses = colour_c_cannot_appear_before_integer_cplus1()
+sb_clauses = integer_1_is_colour_1()
 
 n = 1
 while solve_equation(n) == [] and n < result:
