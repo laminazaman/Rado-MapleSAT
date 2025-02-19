@@ -606,24 +606,13 @@ Hence, $R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1.$
 We intend to formulate general properties of $R_3({\cal E}(3, 0; a, b, b))$ for $a\geq b\geq 3$. 
 
 \subsection{Automating case-based analysis}
-As suggested by Shallit \cite{shallit2021}, rather than relying on a traditional case-by-case analysis, we employ an automated proving approach (using our tool \AC\footnote{\href{https://anonymous.4open.science/r/RadoNumbers-24FA}{https://anonymous.4open.science/r/RadoNumbers-24FA}}). This approach systematically generates and verifies cases, reducing manual effort while ensuring completeness. More precisely, it performs interval checking, 
-%\CB{interval arithmetic is a technique for computing real functions up to provable error bounds, which I don't think is what you mean}, 
-divisibility-based filtering, and case-by-case proof verification, leveraging the SymPy library in Python for symbolic computation. AutoCase has the following key components:
-\myitemize{11pt}{
-\item The module \texttt{interval.py} implements the class \texttt{Interval} and stores symbolic bounds using \texttt{sympy.Interval}, divisibility properties (e.g., elements to be multiples of \( a^2 \) but not of \( a^3 \)), and membership checking for symbolic values. 
-\item The module \texttt{divitems.py} implements the class \texttt{DivItems} and stores the divisibility constraints. The module \texttt{divisibility.py} implements the class \texttt{Divisibility} and is responsible for ensuring expressions and values satisfy the required or forbidden divisibility conditions.
-
-\item The module \texttt{constraint.py} implements the class \texttt{Constraint}, which defines and enforces constraints on expressions based on variable ranges and substitution rules. It stores a function representation, valid variable ranges, a satisfaction flag, and a substitution dictionary.
-
-\item The module \texttt{colour\_case\_prover.py} implements the class \texttt{ColourCaseProver} and is responsible for automating the case-based reasoning process that is traditionally handled manually in combinatorial proofs.
-Specifically, the Prover takes as input:
+Shallit \cite{shallit2021} suggested that the traditional case-by-case analysis may be replaced by automated search algorithms to enhance both efficiency and correctness. In that direction, we employ an automated verification approach (using our tool \AC\footnote{\href{https://anonymous.4open.science/r/RadoNumbers-24FA}{https://anonymous.4open.science/r/RadoNumbers-24FA}}) to verify our theorems for specific numerical cases. The tool takes as input:
 \myitemize{11pt}{
 	\item A set of intervals covering a desired range of values.
 	\item {\em Filtered sets}, which are subsets of the integer domain \([1,n]\) 
 that satisfy specific constraints which consist of values that satisfy additional logical conditions imposed by the problem statement. 
 	\item A {\em colouring function}, which assigns different labels or values to elements within the intervals or filtered sets according to predefined rules.
 	}
-
 %\noindent
 For a linear equation $\sum_{i=1}^{m-1}a_ix_i=a_mx_m$ and $t\geq 1$ intervals, this program performs the following tasks:  
 	\myitemize{11pt}{
@@ -635,11 +624,8 @@ For a linear equation $\sum_{i=1}^{m-1}a_ix_i=a_mx_m$ and $t\geq 1$ intervals, t
 \set{\text{Colour}: [ [\text{Input Sets}, \text{Forbidden Sets}], \dots ]}.
 \]
 where the {\em Input Sets} is a tuple with \(m-1\) elements and the {\em Forbidden Sets} is a list that \(x_m\) must avoid.
-	\item Analyzes each case while maintaining a structured log of human-readable arguments that lead to contradictions. If every case results in a contradiction, then the theorem is proven by contradiction.
+	\item Analyzes each case while maintaining a structured log of human-readable arguments that lead to contradictions. If every case results in a contradiction, then the theorem is verified for a specific numerical instance by contradiction.
 }
-}
-
-The Prover effectively replaces manual case analysis when the number of cases is large and the reasoning process follows a repetitive, rule-based pattern. Even though the general structure of the Prover program may remain the same, it may require customization depending on the specific theorem being analyzed. Additionally, the Prover assumes that the partition intervals and the colouring function, which are derived from SAT certificates, are correctly formulated.
 
 %\CB{You are kind of selling yourself short by not considering your program itself the justification for the correctness of the claim---an empirical proof which should be even easier to check for correctness than a traditional proof. On the other hand, unless you have a certificate verifier, it is not so useful (and somewhat dubious to even claim) that your program ``generates a proof''.}
 %The Prover replaces the case analysis when there are many cases and the analysis process is mechanical. Note that the generated arguments require verification for a proven theorem. \CB{They do?  Why?}
@@ -755,7 +741,7 @@ Since \(z\) is forced outside the monochromatic partitions, we conclude that no 
 \end{example} 
 The same type of analysis applies to all other colour cases, ensuring that the generated constraints exhaustively eliminate any monochromatic solution.
 
-The Prover then systematically verifies whether \(z\) belongs to any of the forbidden sets for all generated cases. If \(z\) remains outside these sets in every case, then the colouring successfully avoids monochromatic solutions to \(ax+y=z\), establishing the validity of the lower bound.
+The verifier then systematically verifies whether \(z\) belongs to any of the forbidden sets for all generated cases. If \(z\) remains outside these sets in every case, then the colouring successfully avoids monochromatic solutions to \(ax+y=z\), establishing the validity of the lower bound.
 
 %\CB{There should be some kind of introduction that explains the format you are using before giving a chunk of code. I would suggest giving an example in one case why the colour cases generated are exhaustive.}
 %\CB{This also appears suddenly without an explanation of what it is.}
@@ -824,7 +810,9 @@ Thus, the proof structure that holds at any particular value of \( a \) extends 
 Moreover, because the bounds grow strictly with \( a \), the contradiction logic—where \( z \) is forced outside the monochromatic partition—remains valid for larger values of \( a \).
 \end{comment}
 
+\begin{comment}
 Since all interval bounds are defined by polynomials in \( a \) and increase as \( a \) grows, their relative positioning remains unchanged for all \( a \geq 1 \). Consequently, the proof structure remains valid uniformly for all \( a \geq 1 \). Moreover, because the bounds grow strictly with \( a \), the contradiction logic—where \( z \) is forced outside the monochromatic partition—continues to hold as \( a \) increases.
+\end{comment}
 
 \begin{comment}
 Since all interval bounds are defined by polynomials in \(a\) and grow as \(a\) increases, the relative positioning of intervals remains unchanged.
