@@ -174,7 +174,7 @@ Unauthorized reproduction of this article is prohibited}}
 %\setcounter{page}{1}%Leave this line commented out.
 
 \begin{abstract} \small\baselineskip=9pt 
-Given a linear equation $\cal E$ of the form $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ in unknowns $x_1$, $x_2$, $\dotsc$, $x_m$ where $a_1$, $a_2$, $\dotsc$, $a_m \in {\mathbb Z}\setminus\set{0}$ and $c\in {\mathbb Z}$, the $k$-colour \emph{Rado number} $R_k({\cal E})$ is the smallest positive integer $n$, if it exists, such that every $k$-colouring of the integers $1$, $2$, $\dotsc$, $n$ contains a monochromatic solution to ${\cal E}$. If no such finite $n$ exists, we define $R_k({\cal E})=\infty$. This occurs when it is possible to construct a $k$-colouring of the positive integers ${\mathbb N}$ avoiding a monochromatic solution to the equation. In this paper, we consider $k=3$ and the linear equations $ax+by=bz$ and $ax+ay=bz$. We have computed several previously unknown Rado numbers corresponding to these equations using SAT solvers. Based on computational data, we have formulated conjectures and proven some general lower bounds. Additionally, we have developed an automated approach to case-based analysis to prove the lower bounds. 
+Given a linear equation $\cal E$ of the form $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ in unknowns $x_1$, $x_2$, $\dotsc$, $x_m$ where $a_1$, $a_2$, $\dotsc$, $a_m \in {\mathbb Z}\setminus\set{0}$ and $c\in {\mathbb Z}$, the $k$-colour \emph{Rado number} $R_k({\cal E})$ is the smallest positive integer $n$, if it exists, such that every $k$-colouring of the integers $1$, $2$, $\dotsc$, $n$ contains a monochromatic solution to ${\cal E}$. If no such finite $n$ exists, we define $R_k({\cal E})=\infty$. This occurs when it is possible to construct a $k$-colouring of the positive integers ${\mathbb N}$ avoiding a monochromatic solution to the equation. In this paper, we consider $k=3$ and the linear equations $ax+by=bz$ and $ax+ay=bz$. We have computed several previously unknown Rado numbers corresponding to these equations using SAT solvers. Based on computational data, we have formulated conjectures and proven some general lower bounds. %Additionally, we have developed an automated approach to case-based analysis to verify specific cases of the lower bounds. 
 \end{abstract}
 
 \section{Introduction}
@@ -220,7 +220,7 @@ If a linear equation ${\cal E}$ is regular, then $\dor({\cal E})=\infty$.
 In this paper, we have investigated values and bounds of Rado numbers for the equations ${\cal E}(3,0; a,a,b)$ and ${\cal E}(3,0; a,b,b)$.
 We compute a number of previously unknown exact values using SAT solvers.
 Based on computational data, we have formulated conjectures and have proven some general lower bounds.
-The lower bounds are automatically verified using a new exhaustive search tool we developed called \AC.
+%The lower bounds are automatically verified using a new exhaustive search tool we developed called \AC.
 
 \section{Background and Our Contributions}
 Surprisingly, not much is known about the properties of Rado numbers for $k=3$.
@@ -304,7 +304,7 @@ R_3({\cal E}(3, 0; a, a, b)) = a^3b.
 \[
 {R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1).
 \]
-These bounds are verified by our new search tool AutoCase.
+%These bounds are verified by our new search tool AutoCase.
 }
 }
 \vspace{-1em}
