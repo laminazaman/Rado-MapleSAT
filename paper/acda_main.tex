@@ -823,13 +823,17 @@ Since the bounds increase strictly with \(a\), the contradiction logic (i.e., \(
 
 %The term ``proof" here refers to a computational verification of cases. As with any formal proof, external validation—either by a human or an independent automated verifier—is necessary to ensure correctness.
 
+To increase confidence in the colouring provided in the proof, the program verifies the cases needing to be checked for specific values of \(a\). If it works in enough cases, that increases our confidence in the correctness of the theorem.
+The implementation of AutoCase's exhaustive search algorithm is available in the GitHub repository for Auto\-Case.
+
+\begin{comment}
 The term ``proof'' here refers to a {computationally verified case analysis} conducted by AutoCase. As argued by Shallit \cite{shallit2021}, an exhaustive search algorithm is often preferable to traditional, manually written proofs when the number of cases to check is large, because an algorithm minimizes human error and is easier to check for correctness.
 
-Unlike a traditional proof, which relies on logical inference steps, AutoCase systematically checks all cases in an exhaustive and verifiable manner. Since every case results in a contradiction to the assumption that a monochromatic solution exists, the theorem is established. This computational verification {serves as a proof in its own right}, and provides a level of rigor that is often impractical in human-driven case analysis.
+Unlike a traditional proof, which relies on logical inference steps, AutoCase systematically checks all cases in an exhaustive and verifiable manner. Since every case results in a contradiction to the assumption that a monochromatic solution exists, a numerical instance of the theorem is established. %This computational verification {serves as a proof in its own right}, and provides a level of rigor that is often impractical in human-driven case analysis.
 
 In principle, one could convert AutoCase's exhaustive search into a traditional proof, but it is simpler to check the algorithm itself for correctness than the long case-based argument that would be generated (in which cases are easily overlooked).
 %The correctness of AutoCase’s results does not require external validation in the same way that a manually written proof does—it is already \textbf{systematically checked against all cases}. The complete proof, in its computational form, is available in the GitHub repository for AutoCase.
-The implementation of AutoCase's exhaustive search algorithm is available in the GitHub repository for Auto\-Case.
+\end{comment}
 
 %Thus, AutoCase is not merely a tool that aids in proving but rather an alternative paradigm for rigorous verification, ensuring correctness through exhaustive computational case analysis.
 
@@ -1406,7 +1410,7 @@ In this work, we explored the computation of 3-colour Rado numbers for specific 
 
 Through case analysis, automated reasoning, and symbolic computation, we proved general lower bounds, including \( R_3({\cal E}(3,0;a,b,b)) \geq a^3 + a^2 + (2b+1)a + 1 \) and \( R_3({\cal E}(3,0;a,a,a+1)) \geq a^3(a+1) \) for prime \( a \). Our results suggest a structured behavior of Rado numbers for these equations, providing insights into their growth and dependency on the coefficients.
 
-Future work involves extending these results to larger values, refining our conjectures, and leveraging more advanced combinatorial optimization techniques to prove exact values. Additionally, the automation of case-based proofs may further be enhanced for the verification of complex mathematical statements in Ramsey theory and combinatorics.
+Future work involves extending these results to larger values, refining our conjectures, and leveraging more advanced combinatorial optimization techniques to prove exact values. Additionally, the automation of case-based proofs may further be enhanced for checking the theorems symbolically.
 
 % CB comment: For consistency and convenience, you shouldn't be manually adding references: use BibTeX.
 
