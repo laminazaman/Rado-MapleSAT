@@ -122,7 +122,7 @@
 
 \DeclareMathOperator{\dor}{dor}
 
-\newcommand{\AC}{AutoCase}
+\newcommand{\AC}{Auto\-Case}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\CB}[1]{\textcolor{red}{{\bf CB:} #1}}
 
@@ -174,7 +174,7 @@ Unauthorized reproduction of this article is prohibited}}
 %\setcounter{page}{1}%Leave this line commented out.
 
 \begin{abstract} \small\baselineskip=9pt 
-Given a linear equation $\cal E$ of the form $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ in unknowns $x_1$, $x_2$, $\dotsc$, $x_m$ where $a_1$, $a_2$, $\dotsc$, $a_m \in {\mathbb Z}\setminus\set{0}$ and $c\in {\mathbb Z}$, the $k$-colour \emph{Rado number} $R_k({\cal E})$ is the smallest positive integer $n$, if it exists, such that every $k$-colouring of the integers $1$, $2$, $\dotsc$, $n$ contains a monochromatic solution to ${\cal E}$. If no such finite $n$ exists, we define $R_k({\cal E})=\infty$. This occurs when it is possible to construct a $k$-colouring of the positive integers ${\mathbb N}$ avoiding a monochromatic solution to the equation. In this paper, we consider $k=3$ and the linear equations $ax+by=bz$ and $ax+ay=bz$. We have computed several previously unknown Rado numbers corresponding to these equations using SAT solvers. Based on computational data, we have formulated conjectures and proven some general lower bounds. %Additionally, we have developed an automated approach to case-based analysis to verify specific cases of the lower bounds. 
+Given a linear equation $\cal E$ of the form $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ in unknowns $x_1$, $x_2$, $\dotsc$, $x_m$ where $a_1$, $a_2$, $\dotsc$, $a_m \in {\mathbb Z}\setminus\set{0}$ and $c\in {\mathbb Z}$, the $k$-colour \emph{Rado number} $R_k({\cal E})$ is the smallest positive integer $n$, if it exists, such that every $k$-colouring of the integers $1$, $2$, $\dotsc$, $n$ contains a monochromatic solution to ${\cal E}$. If no such finite $n$ exists, we define $R_k({\cal E})=\infty$. This occurs when it is possible to construct a $k$-colouring of the positive integers ${\mathbb N}$ avoiding a monochromatic solution to the equation. In this paper, we consider $k=3$ and the linear equations $ax+by=bz$ and $ax+ay=bz$. We have computed several previously unknown Rado numbers corresponding to these equations using SAT solvers. Based on computational data, we have formulated conjectures and proven some general lower bounds. Additionally, we developed an automated approach to case-based analysis to experimentally verify specific cases of the lower bounds. 
 \end{abstract}
 
 \section{Introduction}
@@ -823,8 +823,14 @@ Since the bounds increase strictly with \(a\), the contradiction logic (i.e., \(
 
 %The term ``proof" here refers to a computational verification of cases. As with any formal proof, external validation—either by a human or an independent automated verifier—is necessary to ensure correctness.
 
-To increase confidence in the colouring provided in the proof, the program verifies the cases needing to be checked for specific values of \(a\). If it works in enough cases, that increases our confidence in the correctness of the theorem.
-The implementation of AutoCase's exhaustive search algorithm is available in the GitHub repository for Auto\-Case.
+%To increase confidence in the colouring provided in the proof, the program verifies the cases needing to be checked for specific values of \(a\). If it works in enough cases, that increases our confidence in the correctness of the theorem.
+We use \AC\ to experimentally verify the colourings used in the proofs of Theorem~\ref{th:lb-abb} and Theorem~\ref{th:lb-aaap1}
+for small values of $a$ and $b$ which satisfy the conditions in the theorems.  In detail, \AC\ performs an exhaustive search verifying
+the provided colourings avoid monochromatic solutions for the equation under consideration (and thus prove a lower bound on the corresponding Rado number).
+Essentially, \AC\ automatically enumerates and checks all cases (for specific values of $a$ and $b$) in the intricate case-based proofs that
+we provide for Theorem~\ref{th:lb-abb} and Theorem~\ref{th:lb-aaap1}.  While this does not provide a guarantee of correctness of the theorems,
+it provides some additional assurance that no cases were overlooked in our proofs.
+The implementation of AutoCase's exhaustive search algorithm is available in the GitHub repository for \AC.
 
 \begin{comment}
 The term ``proof'' here refers to a {computationally verified case analysis} conducted by AutoCase. As argued by Shallit \cite{shallit2021}, an exhaustive search algorithm is often preferable to traditional, manually written proofs when the number of cases to check is large, because an algorithm minimizes human error and is easier to check for correctness.
@@ -942,7 +948,7 @@ Colour Cases:
 \noindent
 We observe the following key points:
 \myitemize{11pt}{
-\item The endpoints of the intervals are given by polynomial functions in \( a \) and \( b \). Under the conditions of Theorem \(\ref{th:lb-abb}\), these polynomials are strictly increasing for \( a, b \geq 3 \), ensuring that the relative arrangement of partitions and filtered sets remains unchanged as \( a \) and \( b \) grow. Moreover, since the inequality \( a^2 + a + b > b^2 + ba \) holds for sufficiently large \( a, b \), it remains valid for increasing values of \( a, b \). As a result, the contradiction logic—where \( z \) is forced outside the monochromatic partition—continues to be applicable preserving the proof structure.
+\item The endpoints of the intervals are given by polynomial functions in \( a \) and \( b \). Under the conditions of Theorem~\ref{th:lb-abb}, these polynomials are strictly increasing for \( a, b \geq 3 \), ensuring that the relative arrangement of partitions and filtered sets remains unchanged as \( a \) and \( b \) grow. Moreover, since the inequality \( a^2 + a + b > b^2 + ba \) holds for sufficiently large \( a, b \), it remains valid for increasing values of \( a, b \). As a result, the contradiction logic—where \( z \) is forced outside the monochromatic partition—continues to be applicable preserving the proof structure.
 
 \item Since \( \gcd(a, b) = 1 \), the variable \( x \) must be a multiple of \( b \) for \( z \) to be an integer.
 }
@@ -1060,7 +1066,7 @@ if $a^2+a+b > b^2 + ba$.
 
 
 \begin{example}\label{example:abb}
-Here is an example of the colouring used in Theorem \ref{th:lb-abb} to prove that $R_3({\cal E}(3,0;4,3,3))\geq 109$:
+Here is an example of the colouring used in Theorem~\ref{th:lb-abb} to prove that $R_3({\cal E}(3,0;4,3,3))\geq 109$:
 
 \begin{center}
 \begin{tabular}{cc}
