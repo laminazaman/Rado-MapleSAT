@@ -1,4 +1,4 @@
-.DS_Store
+
 *.aux
 *.log
 *.out
@@ -20,3 +20,4 @@ paper/acda_main.bbl
 paper/acda_main.blg
 code/AutoCase 1.0/test2.py
 code/AutoCase 1.0/tmp.txt
+.DS_Store
