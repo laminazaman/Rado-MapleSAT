@@ -25,7 +25,9 @@ for a in range(1, 31):
 		pattern = f"logs/kissat_log/log_*_{a//g}.{b//g}.{b//g}.txt"
 		files = glob.glob(pattern)
 		assert(len(files) <= 1)
-		if len(files) == 1:
+		command = f"grep \"cedar.computecanada.ca\" -q logs/kissat_log/log_*_{a//g}.{b//g}.{b//g}.txt 2> /dev/null"
+		result = subprocess.run(command, shell=True)
+		if len(files) == 1 and result.returncode == 0:
 			n = int(re.search(f"logs/kissat_log/log_(.*)_{a//g}\\.{b//g}\\.{b//g}.txt", files[0]).group(1))
 			command = f"grep \"c process-time\" {pattern} | rev | cut -d' ' -f2 | rev"
 			result = subprocess.run(command, shell=True, capture_output=True, text=True)
