@@ -1,10 +1,25 @@
 #!/bin/bash
 
+python_binary=python
+
 install_dependencies() {
+
+    # Check if PySAT was installed to a local virtual environment
+    if myenv/bin/python -c "import pysat" &> /dev/null; then
+        python_binary=myenv/bin/python
+        return
+    fi
 
     if ! python -c "import pysat" &> /dev/null; then
         echo "PySAT is not installed. Installing..."
         pip install python-sat
+
+        # If PySAT did not get globally installed, install to a virtual environment
+        if ! python -c "import pysat" &> /dev/null; then
+            python -m venv myenv
+            myenv/bin/pip install python-sat
+            python_binary=myenv/bin/python
+        fi
     fi
 
 }
@@ -28,7 +43,7 @@ ensure_directories() {
 run_rado_solver() {
 
     echo "Running..."
-    python code/rado_solver.py "$1" "$2" "$3"
+    $python_binary code/rado_solver.py "$1" "$2" "$3"
 
 }
 
