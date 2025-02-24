@@ -479,3 +479,86 @@ c O 11940.40 2051 16 45 145 48917 1 1167142 55194 2.1 23 11 3 11 18% 23696 21221
 c - 12021.10 2051 16 45 146 48919 1 1170870 47581 2.1 23 11 3 11 18% 23696 21221488 34278 70%
 c - 12182.24 2051 15 45 147 48926 1 1182954 47275 2.1 22 11 3 11 17% 23699 21221488 34278 70%
 c i 12248.76 2051 15 45 147 48928 1 1185575 49027 2.1 22 11 3 11 17% 23706 21221488 34277 70%
+c - 12432.37 2051 15 45 148 48931 1 1195078 37320 2.1 22 11 3 11 17% 23696 21221488 34277 70%
+c - 12773.47 2053 15 45 149 48937 1 1207246 41969 2.1 22 11 3 11 17% 23696 21221488 34277 70%
+c ] 12869.64 2053 15 46 149 48938 1 1212206 45995 2.1 22 11 3 11 17% 23697 21221488 34277 70%
+c { 12869.64 2053 21 46 149 48938 4 1212206 45995 1.7 14 8 3 9 5% 23697 21221488 34277 70%
+c i 12941.59 2053 21 46 149 49062 4 1217602 49960 1.7 14 8 3 9 5% 23709 21221488 34276 70%
+c i 12948.15 2053 21 46 149 49077 4 1217935 50159 1.7 14 8 3 9 5% 23719 21221488 34275 70%
+c - 12963.02 2053 20 46 150 49119 4 1219453 40405 1.7 14 8 3 9 5% 23698 21221488 34275 70%
+c i 13006.45 2053 20 46 150 49161 4 1221468 41880 1.7 14 8 3 9 5% 23709 21221488 34274 70%
+c } 13022.87 2053 20 46 150 49161 4 1222167 42382 1.7 14 8 3 9 5% 23714 21221488 34251 70%
+c 0 13022.87 2053 20 46 150 49161 4 1222167 42382 1.7 14 8 3 9 5% 23714 21221488 34251 70%
+c
+c ---- [ result ] ------------------------------------------------------------
+c
+s UNSATISFIABLE
+c
+c ---- [ profiling ] ---------------------------------------------------------
+c
+c       10817.06   83.06 %  search
+c        5662.47   43.48 %  focused
+c        5154.59   39.58 %  stable
+c        2143.22   16.46 %  simplify
+c        1453.44   11.16 %  probe
+c        1018.74    7.82 %  vivify
+c         666.37    5.12 %  eliminate
+c         421.19    3.23 %  subsume
+c         271.81    2.09 %  factor
+c          97.48    0.75 %  substitute
+c          65.80    0.51 %  walking
+c          50.48    0.39 %  preprocess
+c          33.58    0.26 %  congruence
+c          27.90    0.21 %  sweep
+c          20.29    0.16 %  reduce
+c           7.73    0.06 %  parse
+c           5.78    0.04 %  fastel
+c           4.39    0.03 %  lucky
+c           3.45    0.03 %  transitive
+c           0.46    0.00 %  backbone
+c =============================================
+c       13022.87  100.00 %  total
+c
+c ---- [ statistics ] --------------------------------------------------------
+c
+c chronological:                          234                0 %  conflicts
+c conflicts:                          1222167               93.85 per second
+c congruent:                                1                0 %  variables
+c decisions:                          4098252                3.35 per conflict
+c eliminated:                           14943               30 %  variables
+c factored:                                35                0 %  variables
+c fast_eliminated:                         33                0 %  eliminated
+c iterations:                               5                0 %  variables
+c propagations:                    1936132353           148672    per second
+c reductions:                             150             8148    interval
+c reordered:                               15            81478    interval
+c rephased:                                24            50924    interval
+c restarts:                             49161               25    interval
+c substituted:                              1                0 %  variables
+c subsumed:                               321                0 %  checks
+c switched:                                46            26569    interval
+c vivified:                            198691               64 %  checks
+c walks:                                    8           152771    interval
+c
+c ---- [ glue usage ] --------------------------------------------------------
+c
+c focused glue 3   used 221008 clauses 10.22% accumulated 51.15% tier1
+c focused glue 4   used 172154 clauses  7.96% accumulated 59.11%
+c focused glue 5-7 used 458406 clauses 21.20% accumulated 80.31%
+c focused glue 8   used 131235 clauses  6.07% accumulated 86.38%
+c focused glue 9   used  99453 clauses  4.60% accumulated 90.98% tier2
+c
+c stable glue 3   used 148753 clauses 10.47% accumulated 60.27% tier1
+c stable glue 4   used  99623 clauses  7.01% accumulated 67.28%
+c stable glue 5-9 used 278699 clauses 19.61% accumulated 86.89%
+c stable glue 10  used  37752 clauses  2.66% accumulated 89.55%
+c stable glue 11  used  32213 clauses  2.27% accumulated 91.82% tier2
+c
+c ---- [ resources ] ---------------------------------------------------------
+c
+c maximum-resident-set-size:       2405236736 bytes       2294 MB
+c process-time:                      3h 37m 3s           13022.87 seconds
+c
+c ---- [ shutting down ] -----------------------------------------------------
+c
+c exit 20

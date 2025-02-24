@@ -1,14 +1,5 @@
 To-Do:
 
 Tables
-Check
-
-log_74250_15.15.22.txt
-log_77625_15.15.23.txt
+create_jobs.py
 log_54925_13.13.7.txt
-log_16397_5.5.19.txt
-log_97875_15.15.8.txt
-
-sat_74249_15.15.22.txt
-sat_97874_15.15.8.txt
-sat_77624_15.15.23.txt
