@@ -21,48 +21,68 @@ print("")
 
 for b in range(1, 26):
 	print("%10d" % b, end="")
+
 	for a in range(1, 16):
 		if 2 <= a/b or 2 <= math.sqrt(b/a):
 			print("%10s" % "inf", end="")
 			continue
+
 		g = math.gcd(a, b)
 		pattern = f"logs/sb_log/log_*_{a//g}.{a//g}.{b//g}.txt"
 		files = glob.glob(pattern)
+
 		assert(len(files) <= 1)
+
 		command = f"grep \"cedar.computecanada.ca\" -q logs/sb_log/log_*_{a//g}.{a//g}.{b//g}.txt 2> /dev/null"
 		result = subprocess.run(command, shell=True)
+
 		if len(files) > 0 and result.returncode != 0:
 			warnings += f"Warning: Log logs/sb_log/log_*_{a//g}.{a//g}.{b//g}.txt was not run on Cedar\n"
+
 		if len(files) == 1:
 			n = int(re.search(f"logs/sb_log/log_(.*)_{a//g}\\.{a//g}\\.{b//g}.txt", files[0]).group(1))
 			command = f"grep \"c process-time\" {pattern} | rev | cut -d' ' -f2 | rev"
 			result = subprocess.run(command, shell=True, capture_output=True, text=True)
+
 			if result.stdout[:-1] != "":
 				command = f"grep \"s UNSAT\" -q logs/sb_log/log_{n}_{a//g}.{a//g}.{b//g}.txt"
+
 				if subprocess.run(command, shell=True).returncode != 0:
 					warnings += f"Warning: Log logs/sb_log/log_{n}_{a//g}.{a//g}.{b//g}.txt was not shown UNSAT\n"
+					
 				total_time_unsat += float(result.stdout[:-1])
+
 				if "-t" in sys.argv: print("%10s" % result.stdout[:-1], end="")
 				else: print("%10d" % n, end="")
+
 			else:
 				print("%10s" % "?", end="")
 				continue
+
 			satfile = f"logs/sb_sat/sat_{n-1}_{a//g}.{a//g}.{b//g}.txt"
+
 			if os.path.exists(satfile):
 				command = f"grep \"s SAT\" -q logs/sb_sat/sat_{n-1}_{a//g}.{a//g}.{b//g}.txt"
+
 				if subprocess.run(command, shell=True).returncode != 0:
 					warnings += f"Warning: Log logs/sb_sat/sat_{n-1}_{a//g}.{a//g}.{b//g}.txt was not shown SAT\n"
 					continue
+
 				command = f"grep \"c process-time\" {satfile} | rev | cut -d' ' -f2 | rev"
 				result = subprocess.run(command, shell=True, capture_output=True, text=True)
+
 				if result.stdout[:-1] != "":
 					total_time_sat += float(result.stdout[:-1])
+
 				else:
 					warnings += f"Warning: Log logs/sb_sat/sat_{n-1}_{a//g}.{a//g}.{b//g}.txt did not record a process time\n"
+
 			else:
 				warnings += f"Warning: Log logs/sb_sat/sat_{n-1}_{a//g}.{a//g}.{b//g}.txt is missing\n"
+
 		else:
 			print("%10s" % "?", end="")
+
 	print("")
 
 print("Total UNSAT time: %.2f sec" % total_time_unsat)
