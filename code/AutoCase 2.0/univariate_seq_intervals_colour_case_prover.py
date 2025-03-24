@@ -11,11 +11,15 @@ class UnivariateSeqIntervalsColorCaseProver:
         self.equation = list()
         self.divisibility = Divisibility({})
         self.statement = ""
+        self.conditions = None 
 
     def clear(self):
         self.intervals.clear()
         self.colouring.clear()
         self.equation.clear()
+
+    def add_condition(self, condition):
+        self.condition = condition
 
     def add_interval(self, name, interval):
         self.intervals[name] = interval
@@ -191,7 +195,7 @@ class UnivariateSeqIntervalsColorCaseProver:
 
     def covers_the_overall_interval(self, n):
         a = sp.Symbol('a', integer=True)
-        condition = a >= 1
+        condition = self.condition 
 
         colours = list(self.colouring.keys())
         colour_sets = dict()
@@ -204,25 +208,19 @@ class UnivariateSeqIntervalsColorCaseProver:
                 start = interval.get_min()
                 end = interval.get_max()
                 symbolic_range = sp.Interval(start, end)
-
-                # Only add the full symbolic interval — no iteration
                 colour_set = colour_set.union(symbolic_range)
 
             colour_sets[colour] = colour_set
             all_sets.append(colour_set)
-
-        #full_coverage = sp.Union(*all_sets)
-        # Since full_coverage is a union of intervals
-    
+   
         covers_all = True
-        #if all_sets[0][0].start != 1 or all_sets[0][len(all_sets)-1].end != n:
-        #    covers_all = False
         intervals = [self.intervals[x].get_interval() for x in self.intervals]
         intervals = sorted(intervals, key=lambda item: sp.simplify(item[0]))
-  
+        if intervals[0][0] != 1 or intervals[len(intervals)-1][1] != n:
+            covers_all = False
+        
         for i in range(len(intervals)-1):
             if intervals[i+1][0] != intervals[i][1] + 1:
-                print(intervals[i], intervals[i+1])
                 covers_all = False
 
         # Check pairwise disjointness (symbolically)

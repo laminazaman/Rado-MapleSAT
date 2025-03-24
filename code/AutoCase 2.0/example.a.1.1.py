@@ -8,6 +8,9 @@ from univariate_seq_intervals_colour_case_prover import UnivariateSeqIntervalsCo
 # Define variables
 a = sp.symbols('a', integer=True, positive=True)
 
+# Define condition
+condition = a >= 1
+
 # Define P_0, P_1, ..., P_6 as Sympy intervals
 P0 = sp.Interval(1, a)
 P1 = sp.Interval(a+1, a**2 + 2*a)
@@ -34,6 +37,7 @@ B1 = Interval([a], P3, DivItems([]))
 ccp = UnivariateSeqIntervalsColorCaseProver()
 
 ccp.set_equation([a, 1, 1])
+ccp.add_condition(condition)
 ccp.set_statement("Example: For a >= 1, R_3(E(3, 0; a, 1, 1)) >= a^3+5a^2+7a+1.")
 
 ccp.add_interval("D1", D1)
