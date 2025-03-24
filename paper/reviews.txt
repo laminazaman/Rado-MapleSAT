@@ -1,0 +1,88 @@
+----------------------- REVIEW 1 ---------------------
+SUBMISSION: 15
+TITLE: New Values and Bounds of $3$-Colour Rado Numbers
+AUTHORS: Tanbir Ahmed, Curtis Bright and Lamina Zaman
+
+----------- Overall evaluation -----------
+SCORE: -3 (strong reject)
+----- TEXT:
+Given a linear equation of x, y, and z of the form
+either ax + by = bz or ax + ay = bz,
+with a, b nonzero integers,
+the k-colour Rado number is the smallest positive integer n such that
+every k-colouring of {1,\ldots,n} contains a monochromatic solution to the equation.
+
+This manuscript explores the computation of these Rado numbers for various values of
+a and b. A SAT solver is employed to obtain results that establish new lower bounds, improving upon existing knowledge in this area.
+
+However, the reviewer found limited relevance to the conference's topics and audience. A venue focused on discrete mathematics or pure combinatorics may be more suitable for reaching an audience that would fully appreciate the paper's contributions.
+
+
+----------------------- REVIEW 2 ---------------------
+SUBMISSION: 15
+TITLE: New Values and Bounds of $3$-Colour Rado Numbers
+AUTHORS: Tanbir Ahmed, Curtis Bright and Lamina Zaman
+
+----------- Overall evaluation -----------
+SCORE: -1 (weak reject)
+----- TEXT:
+This paper deals with Rado numbers, numbers defined based on colorings of sets similar to Ramsey theory.  In particular, this paper looks for bounds on the smallest n such that every 3-coloring of [n] contains a monochomatic solution to ax + by = bz for a given a,b; or a monochromatic solution to ax + ay = bz for a given a,b.
+
+The authors give two types of results.  First, they use a SAT solver to give bounds on n for a range of small a and b.  Then, they extrapolate these results (using, in part, software for curve fitting) into conjectured equations for the values of n based on a and b.  Finally, they give proofs of lower bounds that match these conjectures.
+
+In terms of contributions, the idea of using a SAT solver to bound specific Rado numbers has been looked at in the past.  The authors do some minor optimizations that are often used in similar settings: namely, symmetry breaking and trying different solvers.
+
+The lower bounds are new and fairly clean, and seem to have been made possible largely through the computational results.
+
+Overall I recommend weak reject.  The results are perfectly fine, but the algorithmic contribution is not very strong: the algorithmic/computational parts of the paper are standard techniques, and most of the results consist of either putting in the work to get the bounds, or the lower bounds (which are mathematical in nature).  I believe this paper would be better suited at a conference that focuses on the mathematical (rather than computational) results, as that is where the techniques are most novel.
+
+
+----------------------- REVIEW 3 ---------------------
+SUBMISSION: 15
+TITLE: New Values and Bounds of $3$-Colour Rado Numbers
+AUTHORS: Tanbir Ahmed, Curtis Bright and Lamina Zaman
+
+----------- Overall evaluation -----------
+SCORE: -1 (weak reject)
+----- TEXT:
+Summary of contributions:
+
+This paper explores a mathematical problem related to Rado numbers, which are values that determine when a certain type of equation will always have a solution within a given number range, regardless of how the numbers are colored. Specifically, the authors study these numbers for two types of equations that involve three variables and three colors.
+
+The authors use computational techniques to determine previously unknown Rado numbers for these equations. They apply modern SAT solvers, a type of computer algorithm designed to solve logical problems efficiently. The results significantly expand the list of known values for three-color Rado numbers. Additionally, based on patterns in their findings, the authors propose general formulas that may describe these numbers for a broader set of cases. Alongside the computational work, they also prove some new mathematical lower limits for these Rado numbers, providing both experimental and theoretical contributions.
+
+This paper combines computer-based methods with traditional mathematical proofs to tackle a difficult problem in combinatorial number theory. It introduces new exact values, offers conjectures for general formulas, and provides formal mathematical proofs for lower limits.
+
+Main contributions:
+
+1) New Exact Rado Numbers: The authors compute many previously unknown values of Rado numbers for the two types of equations they study. They provide a detailed list of these new values, which significantly extends what was previously known.
+
+2) By analyzing their computed results, the authors propose two general formulas that could predict Rado numbers in specific cases. If proven correct, these formulas would simplify the process of determining Rado numbers for a large range of values.
+
+3) In addition to the computational results, the paper establishes new mathematical lower limits for these numbers. This means that for certain cases, the Rado number must be at least a specific value. These lower bounds support the patterns the authors observed in their computations.
+
+4) The authors employ advanced SAT solvers to explore possible solutions and detect the smallest values where a solution must exist. This approach allows them to tackle cases that would be too complex to compute manually. They also introduce an automated method to verify their results, making the process more reliable.
+
+Paper Strengths:
+
+1) This paper makes a significant contribution by expanding the known values of Rado numbers, proposing new conjectures, and proving lower bounds. While previous research had focused on a limited set of values, this work extends that knowledge considerably.
+
+2) The authors apply both computational and mathematical techniques effectively. Their use of SAT solvers is well-explained, and their mathematical proofs are carefully constructed. The combination of these approaches adds credibility to their findings.
+
+3) This research helps advance the understanding of Rado numbers and their role in combinatorial mathematics. The new computed values provide a solid foundation for future research, while the conjectured formulas and proven lower bounds add deeper theoretical insights.
+
+4) This paper will likely inspire further studies on Rado numbers and related mathematical problems. The computational methods introduced may also be useful for solving similar challenges in combinatorics.
+
+Paper Weaknesses:
+
+1) While the authors successfully compute many new values, their approach relies on SAT solvers, which have practical limits. For more complex cases, the computations could become infeasible.
+Unproven Conjectures: Although the authors propose general formulas based on their observations, these formulas are still unproven. Future work will be needed to confirm whether they hold for all cases.
+
+2) Rado numbers is a problem occurring in combinatorics that may not have widespread appeal to the ACDA community.
+
+Summary:
+
+This paper makes an important contribution to the study of Rado numbers by computing new values, introducing conjectured formulas, and proving lower bounds. The combination of computational and mathematical techniques is a strength, and the paper is well-written and organized. However, my main concern is whether the scope and the problem studied in the paper is relevant to the ACDA community.
+
+
+------------------------------------------------------
