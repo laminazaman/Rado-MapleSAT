@@ -57,13 +57,13 @@ class FilteredIntervalsColorCaseProver:
         return cases
 
     def generate_cases(self, n):
-        """
+        
         if not self.covers_the_overall_interval(n):
             print("Partition does not seem to be correct!")
             exit(0)
         else:
             print("Partition is correct!")
-        """
+        
         return {c: self.generate_colour_cases(c) for c in self.colouring}
 
     def generate_proof(self, colour_cases):
@@ -106,15 +106,6 @@ class FilteredIntervalsColorCaseProver:
                     if violates_upper: subcase['a'].append(f"{umsg} ⇒ z ∉ {case2}")
                     
                     solution_exists = not violates_lower and not violates_upper
-                    """
-                    if solution_exists == True:
-                        print(case2, sp.expand(z_min), self.intervals[case2].get_bounds()[1])
-                        a = sp.Symbol('a', integer=True, positive=True)
-                        expr = a**4 + 3*a**3 - a**2 - 6*a + 1
-                        print(sp.solveset(expr > 0, a, domain=sp.S.Integers))
-                    """
-                    if solution_exists:
-                        print(sp.expand(z_min), sp.expand(interval.get_bounds()[1]), interval.violates_upper(z_min))
 
 
 
@@ -159,5 +150,5 @@ class FilteredIntervalsColorCaseProver:
             if sp.simplify(b1 + 1 != a2):
                 disjoint = False
                 print(f"Overlap or gap between {interval_bounds[i][0]} and {interval_bounds[i+1][0]}")
-
-        return sp.simplify(total_size == n) and disjoint
+        
+        return (sp.simplify(total_size) == sp.simplify(n)) and disjoint
