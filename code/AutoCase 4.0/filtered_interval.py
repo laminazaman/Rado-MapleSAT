@@ -2,20 +2,18 @@ import sympy as sp
 
 class FilteredInterval:
     def __init__(
-        self, symbols, assumptions=[], bounds=[None, None],
-        must_divide=[], must_not_divide=[], format_expr=None,
-        constraints=[]
+        self, symbols, assumptions=[], bounds=[None, None]
     ):
         self.symbols = symbols
         self.assumptions = assumptions
         self.lower = bounds[0]
         self.upper = bounds[1]
-        self.must_divide = must_divide
-        self.must_not_divide = must_not_divide
-        self.format_expr = format_expr
+        self.must_divide = []
+        self.must_not_divide = []
+        self.format_expr = None
         self.format_vars = []
         self.format_ranges = {}
-        self.constraints = constraints
+        self.constraints = []
 
     # ------------------------ Setup ------------------------
 
@@ -183,6 +181,27 @@ class FilteredInterval:
 
         return False, ""
 
+    # ------------------------- Disjointness -----------------------------
+    def is_disjoint(self, other):
+        z = sp.Symbol('z', integer=True)
+
+        # Combine logical assumptions from both intervals
+        combined_assumptions = list(set(self.assumptions + other.assumptions))
+        condition_self = self.contains(z)
+        condition_other = other.contains(z)
+
+        print(condition_self)
+        print(condition_other)
+
+        overlap_condition = sp.And(condition_self, condition_other)
+
+        with sp.assuming(*combined_assumptions):
+            result = sp.satisfiable(overlap_condition, algorithm='dpll2')
+            print(result)
+        return result is False  # If unsatisfiable ⇒ intervals are disjoint
+    
+
+
     # ------------------------ Combined Condition ------------------------
 
     def contains(self, z):
@@ -203,14 +222,17 @@ class FilteredInterval:
         base = sp.ceiling(self.lower)
         top = sp.floor(self.upper)
 
-        if self.must_divide:
+        total_count = top - base + 1
+        
+        if len(self.must_divide)>0:
             lcm = sp.lcm(self.must_divide)
-            count_div = sp.floor(top / lcm) - sp.ceiling(base / lcm) + 1
+            count_div = sp.floor(top / lcm) - sp.floor((base - 1) / lcm)
         else:
-            count_div = top - base + 1
+            count_div = total_count
 
         count_excluded = 0
         for n in self.must_not_divide:
-            count_excluded += sp.floor(top / n) - sp.ceiling(base / n) + 1
+            count_excluded += sp.floor(top / n) - sp.floor((base - 1) / n)
 
+        # Return simplified size
         return sp.simplify(count_div - count_excluded)

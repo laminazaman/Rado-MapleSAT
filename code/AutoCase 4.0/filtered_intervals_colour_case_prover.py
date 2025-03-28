@@ -137,18 +137,25 @@ class FilteredIntervalsColorCaseProver:
         pprint.pprint(output)
         print(f"\nAll cases led to contradiction?: {output_verified}")
 
+
+
     def covers_the_overall_interval(self, n):
         total_size = sum(self.intervals[name].symbolic_size() for name in self.intervals)
+
+        # Check symbolic disjointness using FilteredInterval.is_disjoint
         disjoint = True
+        names = list(self.intervals.keys())
 
-        interval_bounds = [(name, self.intervals[name].get_bounds()) for name in self.intervals]
-        interval_bounds = sorted(interval_bounds, key=lambda x: x[1][0])
-
-        for i in range(len(interval_bounds) - 1):
-            _, (a1, b1) = interval_bounds[i]
-            _, (a2, b2) = interval_bounds[i + 1]
-            if sp.simplify(b1 + 1 != a2):
-                disjoint = False
-                print(f"Overlap or gap between {interval_bounds[i][0]} and {interval_bounds[i+1][0]}")
+        for i in range(len(names)):
+            for j in range(i + 1, len(names)):
+                iv1 = self.intervals[names[i]]
+                iv2 = self.intervals[names[j]]
+                if not iv1.is_disjoint(iv2):
+                    disjoint = False
+                    print(f"{names[i]} and {names[j]} are not disjoint.")
         
-        return (sp.simplify(total_size) == sp.simplify(n)) and disjoint
+        matches = sp.simplify(total_size) == sp.simplify(n)
+        if not matches:
+            print(f"Total symbolic size = {total_size}, expected = {n}")
+        
+        return matches and disjoint
