@@ -1,4 +1,6 @@
 import sympy as sp
+import z3 as z3
+from z3_solver import Z3Solver
 
 class FilteredInterval:
     def __init__(self, symbols, assumptions=[], bounds=[None, None], filters=[]):
@@ -56,109 +58,197 @@ class FilteredInterval:
     def add_constraint(self, condition):
         self.constraints.append(sp.sympify(condition))
 
+    # ------------------------ Check relations -------------------------
+    def get_z3_constraints(self):
+        import z3 as z3
+
+        # Collect all symbolic names: main interval variables + format variables
+        all_syms = set(self.symbols)
+        if self.format_vars:
+            all_syms.update(sp.Symbol(v) for v in self.format_vars)
+
+        # Create Z3 integer variables for all symbolic names
+        z3_vars = {str(sym): z3.Int(str(sym)) for sym in all_syms}
+        constraints = []
+
+        # Determine a primary symbol if available (used for bounds/div)
+        primary = str(self.symbols[0]) if self.symbols else None
+        z = z3_vars[primary] if primary is not None and primary in z3_vars else None
+
+        def to_z3(expr):
+            import sympy as sp
+            from z3 import IntVal
+
+            # If expr is already a number (SymPy or Python), return Z3 integer
+            if isinstance(expr, (int, float)):
+                return IntVal(int(expr))
+            if isinstance(expr, sp.Integer):
+                return IntVal(int(expr))
+            if isinstance(expr, sp.Basic) and expr.is_number:
+                return IntVal(int(expr.evalf()))
+            
+            # Otherwise evaluate using Z3 variable context
+            return eval(str(expr), {}, z3_vars)
+
+        # Bounds on the primary variable
+        if z is not None and self.lower is not None:
+            constraints.append(z >= to_z3(self.lower))
+        if z is not None and self.upper is not None:
+            constraints.append(z <= to_z3(self.upper))
+
+        # Divisibility constraints
+        if z is not None:
+            for d in self.must_divide:
+                d_z3 = to_z3(d)
+                if not z3.is_int(d_z3) and not z3.is_int_value(d_z3):
+                    raise TypeError(f"Expected Z3 integer divisor, got: {d} → {d_z3}")
+                constraints.append(z % d_z3 == 0)
+
+            for n in self.must_not_divide:
+                n_z3 = to_z3(n)
+                if not z3.is_int(n_z3) and not z3.is_int_value(n_z3):
+                    raise TypeError(f"Expected Z3 integer divisor, got: {n} → {n_z3}")
+                constraints.append(z % n_z3 != 0)
+
+        # Format expression + ranges on format variables
+        if self.format_expr and self.format_vars and self.format_ranges and z is not None:
+            fmt_subs = {sp.Symbol(v): z3_vars[v] for v in self.format_vars}
+            fmt_expr = self.format_expr.subs(fmt_subs)
+            constraints.append(z == eval(str(fmt_expr), {}, z3_vars))
+            for v in self.format_vars:
+                lo, hi = self.format_ranges[v]
+                constraints.append(z3_vars[v] >= int(lo))
+                constraints.append(z3_vars[v] <= int(hi))
+
+        # Symbolic assumptions and additional constraints
+        for c in self.constraints + self.assumptions:
+            constraints.append(eval(str(c), {}, z3_vars))
+
+        return constraints, z3_vars
+
 
     # ------------------------ Violation Checks ------------------------
+    ####################################################################
+    def has_integer_solution_for_expr(self, z_expr, extra_constraints=[]):
+        # Clean numerator and denominator
+        z_simplified = sp.together(z_expr)
+        num = sp.simplify(sp.numer(z_simplified))
+        denom = sp.simplify(sp.denom(z_simplified))
+
+        # Core constraints
+        z = sp.Symbol("z", integer=True)
+        constraints = []
+
+        # Equation: z = num / denom
+        constraints.append(sp.Eq(z, z_expr))
+
+        # Integrality: num % denom == 0
+        constraints.append(sp.Eq(sp.Mod(num, denom), 0))
+
+        # Bounds
+        if self.lower is not None:
+            constraints.append(z >= self.lower)
+        if self.upper is not None:
+            constraints.append(z <= self.upper)
+
+        # Add assumptions, constraints, and optional extras
+        constraints.extend(self.assumptions)
+        constraints.extend(self.constraints)
+        constraints.extend(extra_constraints)
+
+        # Collect all variables
+        all_vars = list(set(self.symbols + list(z_expr.free_symbols) + [z]))
+
+        solver = Z3Solver(vars=all_vars, constraints=constraints)
+        return solver.check() == z3.sat, solver.model()
 
     def violates_integrality(self, z):
-        with sp.assuming(*self.assumptions):
-            is_int = sp.ask(sp.Q.integer(z))
-        if is_int is False:
+        res, model = self.has_integer_solution_for_expr(z)
+        if res == False:
             return True, f"z = {z} is not an integer"
-        elif is_int is None:
-            return True, f"Cannot determine whether z = {z} is integral"
-        return False, ""
+        elif res == True:
+            return False, ""
+    ####################################################################
 
-    def inequality_true_under_assumptions(self, inequality, assumptions, symbols):
-        for sym in symbols:
-            try:
-                domains = [sp.solveset(cond, sym, domain=sp.S.Reals) for cond in assumptions]
-                assumption_domain = sp.Intersection(*domains)
+    ####################################################################
+    def can_satisfy_divisibility_constraint(self, z_expr, d, input_intervals):
+        z_expr = sp.simplify(sp.together(z_expr))
+        num, den = sp.fraction(z_expr)  # get numerator and denominator
 
-                inequality_domain = sp.solveset(inequality, sym, domain=sp.S.Reals)
-                if assumption_domain.is_subset(inequality_domain):
-                    return True
-            except Exception:
-                continue
-        return None  # Undecidable
+        assumptions = []
+        symbols = list(z_expr.free_symbols)
+        for interval in input_intervals:
+            xi = interval['symbol']
+            for div in interval.get('must_divide', []):
+                assumptions.append(sp.Mod(xi, div) == 0)
 
+        # Final constraint: numerator must be divisible by d * den
+        div_constraint = sp.Mod(num, d * den) == 0
+        all_constraints = assumptions + [div_constraint]
 
+        z3_vars = {str(s): z3.Int(str(s)) for s in symbols}
+        solver = Z3Solver(vars=z3_vars, constraints=all_constraints)
+
+        if solver.check() == z3.sat:
+            return True, solver.model()
+        else:
+            return False, None
+
+    def can_avoid_divisibility_constraint(self, z_expr, d, input_intervals):
+        z_expr = sp.together(z_expr)
+        num = sp.simplify(sp.numer(z_expr))
+        den = sp.simplify(sp.denom(z_expr))
+        combined_divisor = sp.simplify(d * den)
+
+        # Add assumptions from input intervals
+        assumptions = []
+        symbols = list(z_expr.free_symbols)
+        for interval in input_intervals:
+            xi = interval['symbol']
+            for div in interval.get('must_divide', []):
+                assumptions.append(sp.Eq(sp.Mod(xi, div), 0))
+
+        # Safe: numerator % (d * denom) ≠ 0
+        constraint = sp.Ne(sp.Mod(num, combined_divisor), 0)
+        all_constraints = assumptions + [constraint]
+
+        # Convert variables to Z3 Ints
+        z3_vars = {str(s): z3.Int(str(s)) for s in symbols}
+        solver = Z3Solver(vars=z3_vars, constraints=all_constraints)
+
+        if solver.check() == z3.sat:
+            return True, solver.model()
+        else:
+            return False, None
+    ####################################################################
+
+    ####################################################################
     def violates_lower(self, z):
-        expr = sp.simplify(self.lower - z)  
-        inequality = expr > 0 
+        inequality = sp.StrictLessThan(z, self.lower)
+        all_vars = list(set(self.symbols + [z]))
+        constraints = list(self.assumptions)
+        constraints.append(inequality)
 
-        # First attempt: use sympy.ask directly with assumptions
-        try:
-            result = sp.ask(inequality, self.assumptions)
-            if result is True:
-                return True, f"z ≤ {z} < {self.lower}"
-            elif result is False:
-                return False, ""
-        except:
-            pass
-
-        # Second attempt: reduce inequalities under assumptions
-        try:
-            # Try reduce_inequalities directly under assumptions
-            result = sp.reduce_inequalities([inequality, *self.assumptions])
-            if result is True:
-                return True, f"z ≤ {z} < {self.lower}"
-            elif result is False:
-                return False, ""
-        except:
-            pass
-
-        # Third attempt: solve inequality symbolically and compare domains
-        result = self.inequality_true_under_assumptions(inequality, self.assumptions, self.symbols)
-        if result:
-            return True, f"(solve) z ≤ {z} < {self.lower}"
-
-        return False, ""
-
+        solver = Z3Solver(vars=all_vars, constraints=constraints)
+        check = solver.check()
+        if check == z3.unsat:
+            return False, ""  # It's not possible that z < lower
+        else:
+            return True, f"z <= {z} < {self.lower}"
 
     def violates_upper(self, z):
-        expr = sp.simplify(z - self.upper)
-        inequality = expr > 0  # Equivalent to: z > upper
+        inequality = sp.StrictGreaterThan(z, self.upper)
+        all_vars = list(set(self.symbols + [z]))
+        constraints = list(self.assumptions)
+        constraints.append(inequality)
 
-        # First attempt: use sympy.ask directly with assumptions
-        try:
-            result = sp.ask(inequality, self.assumptions)
-            if result is True:
-                return True, f"z ≥ {z} > {self.upper}"
-            elif result is False:
-                return False, ""
-        except:
-            pass
-
-        # Second attempt: reduce inequalities under assumptions
-        try:
-            result = sp.reduce_inequalities([inequality, *self.assumptions])
-            if result is True:
-                return True, f"z ≥ {z} > {self.upper}"
-            elif result is False:
-                return False, ""
-        except:
-            pass
-
-        # Third attempt: solve inequality symbolically and compare domains
-        result = self.inequality_true_under_assumptions(inequality, self.assumptions, self.symbols)
-        if result:
-            return True, f"(solve) z ≥ {z} > {self.upper}"
-
-        return False, ""
-
-    def violates_must_divide(self, z):
-        for d in self.must_divide:
-            with sp.assuming(*self.assumptions):
-                if sp.ask(sp.Mod(z, d) != 0):
-                    return True, f"z = {z} is not divisible by {d}"
-        return False, ""
-
-    def violates_must_not_divide(self, z):
-        for n in self.must_not_divide:
-            with sp.assuming(*self.assumptions):
-                if sp.ask(sp.Mod(z, n) == 0):
-                    return True, f"z = {z} is divisible by forbidden {n}"
-        return False, ""
+        solver = Z3Solver(vars=all_vars, constraints=constraints)
+        check = solver.check()
+        if check == z3.unsat:
+            return False, ""  # It's not possible that z > upper
+        else:
+            return True, f"z ≥ {z} > {self.upper}"
+    ####################################################################
 
     def violates_constraints(self, z):
         for c in self.constraints:
@@ -224,34 +314,28 @@ class FilteredInterval:
 
     def is_disjoint(self, other):
         z = sp.Symbol('z', integer=True)
-        combined_assumptions = list(set(self.assumptions + other.assumptions))
+        vars = list(set(self.symbols + other.symbols))
+        vars.extend([z])
+        
+        constraints = list(self.assumptions + other.assumptions)
+        constraints.extend([z >= self.lower, z <= self.upper])
+        constraints.extend([z >= other.lower, z <= other.upper])
+        for d in self.must_divide:
+            constraints.append(sp.Mod(z, d) == 0)
+        for n in self.must_not_divide:
+            constraints.append(sp.Mod(z, n) != 0)
 
-        condition_self = self.contains(z)
-        condition_other = other.contains(z)
-        overlap_condition = sp.And(condition_self, condition_other)
+        # Other divisibility: must_divide
+        for d in other.must_divide:
+            constraints.append(sp.Mod(z, d) == 0)
+        for n in other.must_not_divide:
+            constraints.append(sp.Mod(z, n) != 0)
+        
+        res = Z3Solver(vars, constraints).model()
 
-        lower_bounds = []
-        upper_bounds = []
-
-        if self.lower is not None: lower_bounds.append(self.lower)
-        if other.lower is not None: lower_bounds.append(other.lower)
-        if self.upper is not None: upper_bounds.append(self.upper)
-        if other.upper is not None: upper_bounds.append(other.upper)
-
-        if lower_bounds and upper_bounds:
-            max_lower = sp.Max(*lower_bounds)
-            min_upper = sp.Min(*upper_bounds)
-
-            with sp.assuming(*combined_assumptions):
-                bound_result = sp.ask(max_lower <= min_upper)
-
-            if bound_result is False:
-                return True 
-
-        with sp.assuming(*combined_assumptions):
-            result = sp.satisfiable(overlap_condition, algorithm='dpll2')
-            
-        return result is False  # If unsatisfiable, they are disjoint
+        if res == None: return True
+        else: 
+            return False
 
     # ------------------------- Symbolic Size ----------------------------
 

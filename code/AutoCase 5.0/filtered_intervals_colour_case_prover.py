@@ -64,6 +64,16 @@ class FilteredIntervalsColorCaseProver:
         
         return {c: self.generate_colour_cases(c) for c in self.colouring}
 
+    def get_z_expr(self, var_names=None):
+        import sympy as sp
+        n = len(self.equation)
+        if var_names is None:
+            var_names = [f'x{i+1}' for i in range(n)]
+        vars = sp.symbols(var_names)
+        lhs = sum(self.equation[i] * vars[i] for i in range(n - 1))
+        z = vars[-1]
+        return sp.solve(lhs + self.equation[-1] * z, z)[0]
+
     def generate_proof(self, colour_cases):
         output = {}
         output_verified = True
@@ -101,10 +111,6 @@ class FilteredIntervalsColorCaseProver:
                 for case2 in case[1]:
                     interval = self.intervals[case2]
 
-                    violates_integrality, msg = interval.violates_integrality(z_min)
-                    if violates_integrality:
-                        subcase['a'].append(f"{msg} ⇒ z ∉ {case2}")
-
                     violates_lower, lmsg = interval.violates_lower(z_max)
                     if violates_lower:
                         subcase['a'].append(f"{lmsg} ⇒ z ∉ {case2}")
@@ -112,8 +118,38 @@ class FilteredIntervalsColorCaseProver:
                     violates_upper, umsg = interval.violates_upper(z_min)
                     if violates_upper:
                         subcase['a'].append(f"{umsg} ⇒ z ∉ {case2}")
-
+                    
+                    z_expr = self.get_z_expr()
+                    violates_integrality, msg = interval.violates_integrality(z_expr)
+                    if violates_integrality:
+                        subcase['a'].append(f"{msg} ⇒ z ∉ {case2}")
+                    
+                    can_sat_divide = True
+                    for d in interval.must_divide:
+                        input_intervals = [
+                            {'symbol': sp.Symbol(f'x{i+1}'), 'must_divide': self.intervals[name].must_divide}
+                            for i, name in enumerate(lhs_intervals)
+                        ]
+                        can_satisfy, model = interval.can_satisfy_divisibility_constraint(z_expr, d, input_intervals)
+                        if not can_satisfy:
+                            subcase['a'].append(f"z ≡ 0 mod {d} cannot be satisfied symbolically ⇒ z ∉ {case2}")
+                            can_sat_divide = False
+                    
+                    can_avoid_divide = True
+                    
+                    for d in interval.must_divide:
+                        input_intervals = [
+                            {'symbol': sp.Symbol(f'x{i+1}'), 'must_divide': self.intervals[name].must_divide}
+                            for i, name in enumerate(lhs_intervals)
+                        ]
+                        
+                        can_avoid, model = interval.can_avoid_divisibility_constraint(z_expr, d, input_intervals)
+                        if not can_avoid:
+                            subcase['a'].append(f"z ≡ 0 mod {d} cannot be satisfied symbolically ⇒ z ∉ {case2}")
+                            can_avoid_divide = False
+                        
                     solution_exists = not violates_lower and not violates_upper
+                    solution_exists = not violates_integrality and not can_sat_divide and not can_avoid_divide
                     subcase[f"x_{len(lhs_intervals)+1}"]['in'][case2] = solution_exists
 
                     if solution_exists:
@@ -138,7 +174,7 @@ class FilteredIntervalsColorCaseProver:
                 if not iv1.is_disjoint(iv2):
                     disjoint = False
                     print(f"{names[i]} and {names[j]} are not disjoint.")
-
+                
         matches = sp.simplify(total_size) == sp.simplify(n)
         if not matches:
             print(f"Total symbolic size = {total_size}, expected = {n}")
