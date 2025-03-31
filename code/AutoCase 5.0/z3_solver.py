@@ -28,9 +28,6 @@ class Z3Solver:
             else: 
                 raise NotImplementedError(f"Unknown rel_op: {op}")
 
-        elif expr.is_Symbol:
-            return z3_vars[str(expr)]
-
         elif expr.is_Integer:
             return z3.IntVal(int(expr))
 
@@ -74,17 +71,31 @@ class Z3Solver:
         elif expr.is_number:
             return z3.IntVal(int(expr))
 
+        elif isinstance(expr, sp.And):
+            return z3.And(*[self.sp_to_z3_expr(arg, z3_vars) for arg in expr.args])
+        elif isinstance(expr, sp.Or):
+            return z3.Or(*[self.sp_to_z3_expr(arg, z3_vars) for arg in expr.args])
+        elif isinstance(expr, sp.Not):
+            return z3.Not(self.sp_to_z3_expr(expr.args[0], z3_vars))
+
+        elif expr.is_Symbol:
+            name = str(expr)
+            if name in z3_vars:
+                return z3_vars[name]
+            else:
+                raise ValueError(f"Symbol '{name}' not found in Z3 variables: {list(z3_vars.keys())}")
+
+
     def to_z3_constraints(self, constraints):
         z3_constraints = []
         for c in constraints:
             if c in [True, False]:
-                if c: 
-                    continue  # True adds nothing
-                else: 
-                    z3_constraints.append(False)  # Unsatisfiable
+                if c: continue  # True adds nothing
+                else: z3_constraints.append(False)  # Unsatisfiable
                 continue
             try:
-                z3_c = self.sp_to_z3_expr(c, self.vars) #eval(str(c), {}, self.vars)
+                z3_c = self.sp_to_z3_expr(c, self.vars) 
+                if z3_c is None: raise ValueError(f"Expression converted to None: {c}")
                 z3_constraints.append(z3_c)
             except Exception as e:
                 raise ValueError(f"Failed to convert constraint: {c}\nError: {e}")

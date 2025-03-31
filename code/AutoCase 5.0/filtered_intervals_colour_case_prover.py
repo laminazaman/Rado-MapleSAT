@@ -174,7 +174,9 @@ class FilteredIntervalsColorCaseProver:
                 if not iv1.is_disjoint(iv2):
                     disjoint = False
                     print(f"{names[i]} and {names[j]} are not disjoint.")
-                
+                else:
+                    pass
+                    #print(f"{names[i]} and {names[j]} are disjoint.")
         matches = sp.simplify(total_size) == sp.simplify(n)
         if not matches:
             print(f"Total symbolic size = {total_size}, expected = {n}")
