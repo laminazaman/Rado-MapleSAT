@@ -380,22 +380,39 @@ class FilteredInterval:
         solver = Z3Solver(vars=all_vars, constraints=constraints)
         return solver.model() is None
 
-
-
-
-
     # ------------------------- Symbolic Size ----------------------------
-
     def symbolic_size(self):
         if self.format_expr and self.format_vars and self.format_ranges:
-            size = 1
-            for v in self.format_vars:
-                lo, hi = self.format_ranges[v]
-                # Only allow if lo, hi don't depend on any format variables
-                if any(var.name in str(hi) + str(lo) for var in self.format_vars if var != v):
-                    return sp.Symbol(f"unknown_{self.format_expr}")  # fallback symbolic
-                size *= sp.Max(0, hi - lo + 1)
-            return sp.simplify(size)
+            # Step 1: build nested symbolic Sum expressions
+            index_order = list(self.format_vars)
+            index_ranges = self.format_ranges
+
+            def build_nested_sum(depth=0):
+                if depth == len(index_order):
+                    return 1  # Base case: product of counts
+
+                var = index_order[depth]
+                lo, hi = index_ranges[var]
+                lo = sp.sympify(lo)
+                hi = sp.sympify(hi)
+
+                # Simplify floor if present
+                if hasattr(lo, 'has') and lo.has(sp.floor):
+                    lo = lo.replace(sp.floor, lambda x: x)
+                if hasattr(hi, 'has') and hi.has(sp.floor):
+                    hi = hi.replace(sp.floor, lambda x: x)
+
+                return sp.Sum(build_nested_sum(depth + 1), (var, lo, hi))
+
+            sum_expr = build_nested_sum()
+            try:
+                simplified = sp.simplify(sum_expr.doit())
+            except Exception:
+                simplified = sum_expr
+
+            return simplified
+
+        # ------------------ Regular Interval Case ------------------
 
         if self.lower is None or self.upper is None:
             return None
@@ -415,4 +432,5 @@ class FilteredInterval:
             count_excluded += sp.floor(top / n) - sp.floor((base - 1) / n)
 
         return sp.simplify(count_div - count_excluded)
+
 
