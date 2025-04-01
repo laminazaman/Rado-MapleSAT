@@ -4,7 +4,7 @@ from filtered_intervals_colour_case_prover import FilteredIntervalsColorCaseProv
 
 # Define symbolic variables
 a, i, j, k = sp.symbols('a i j k', integer=True, positive=True)
-assumptions = [a >= 7]  # You may add more if needed
+assumptions = [a >= 7, sp.Mod(a, 2) == 1]  # You may add more if needed
 
 # Define the target endpoint
 n = a**3 * (a + 1) - 1
@@ -54,8 +54,8 @@ R_1.set_bounds(1, n)
 R_1.add_must_divide(a**2)
 R_1.set_format_expression(i * a**3 + j * a**2, [i, j])
 R_1.set_format_ranges({
-    i: (1, a - 1),  # Full range of S(a) = all i in 1..a-1
-    j: (0, a)       # Allow j from 0 up to a (we'll filter below)
+    i: (1, a - 1),  
+    j: (0, a)       
 })
 
 # --- Exclude B_1 (S_0) ---
@@ -89,7 +89,7 @@ B_4 = FilteredInterval([a])
 B_4.set_bounds(1, n)
 B_4.add_must_not_divide(a)
 # Adjusted format expression to match SAT-based theorem structure
-B_4.set_format_expression(i * a * (a + 1) + j + k, [i, j, k])
+B_4.set_format_expression(i * a * (a + 1) + a * j + k, [i, j, k])
 B_4.set_format_ranges({
     i: (0, a**2 - 2),
     j: (0, a),
@@ -101,7 +101,7 @@ ccp.add_interval("B_4", B_4)
 B_4e = FilteredInterval([a])
 B_4e.set_bounds(1, n)
 B_4e.add_must_not_divide(a)
-B_4e.set_format_expression(i * a * (a + 1) - 1 + j + k, [i, j, k])
+B_4e.set_format_expression(i * a * (a + 1) - 1 + a * j + k, [i, j, k])
 B_4e.set_format_ranges({
     i: (a**2 - 1, a**2 - 1),
     j: (0, a),
@@ -113,7 +113,7 @@ ccp.add_interval("B_4e", B_4e)
 R_2 = FilteredInterval([a])
 R_2.set_bounds(1, n)
 R_2.add_must_not_divide(a)
-R_2.set_format_expression(i * a * (a + 1) + j + k, [i, j, k])
+R_2.set_format_expression(i * a * (a + 1) + a * j + k, [i, j, k])
 R_2.set_format_ranges({
     i: (0, a**2 - 2),
     j: (0, a),
@@ -125,7 +125,7 @@ ccp.add_interval("R_2", R_2)
 R_2e = FilteredInterval([a])
 R_2e.set_bounds(1, n)
 R_2e.add_must_not_divide(a)
-R_2e.set_format_expression(i * a * (a + 1) - 1 + j + k, [i, j, k])
+R_2e.set_format_expression(i * a * (a + 1) - 1 + a * j + k, [i, j, k])
 R_2e.set_format_ranges({
     i: (a**2 - 1, a**2 - 1),
     j: (0, a),
