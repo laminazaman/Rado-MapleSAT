@@ -97,14 +97,16 @@ class FilteredIntervalsColorCaseProver:
                 subcase = {
                     f"x_{i+1}": {
                         'in': name,
-                        'range': self.intervals[name].get_bounds()
+                        'range': self.intervals[name].get_bounds(),
+                        'divisible_by': [str(d) for d in self.intervals[name].must_divide],
+                        'not_divisible_by': [str(d) for d in self.intervals[name].must_not_divide],
                     } for i, name in enumerate(lhs_intervals)
                 }
 
                 subcase[f"x_{len(lhs_intervals)+1}"] = {
                     '>=': z_min,
                     '<=': z_max,
-                    'in': {}
+                    'in': {},
                 }
 
                 subcase['a'] = []
@@ -132,7 +134,7 @@ class FilteredIntervalsColorCaseProver:
                         ]
                         can_satisfy, model = interval.can_satisfy_divisibility_constraint(z_expr, d, input_intervals)
                         if not can_satisfy:
-                            subcase['a'].append(f"z ≡ 0 mod {d} cannot be satisfied symbolically ⇒ z ∉ {case2}")
+                            subcase['a'].append(f"z is not a multiple of {d} ⇒ z ∉ {case2}")
                             can_sat_divide = False
                     
                     can_avoid_divide = True
@@ -145,13 +147,13 @@ class FilteredIntervalsColorCaseProver:
                         
                         can_avoid, model = interval.can_avoid_divisibility_constraint(z_expr, d, input_intervals)
                         if not can_avoid:
-                            subcase['a'].append(f"z ≡ 0 mod {d} cannot be satisfied symbolically ⇒ z ∉ {case2}")
+                            subcase['a'].append(f"z is a multiple of {d} ⇒ z ∉ {case2}")
                             can_avoid_divide = False
                         
                     solution_exists = not violates_lower and not violates_upper
                     solution_exists = not violates_integrality and not can_sat_divide and not can_avoid_divide
                     subcase[f"x_{len(lhs_intervals)+1}"]['in'][case2] = solution_exists
-
+                    
                     if solution_exists:
                         output_verified = False
 

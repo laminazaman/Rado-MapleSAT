@@ -55,16 +55,6 @@ R_1.add_must_divide(a**2)
 R_1.set_format_expression(i * a**3 + j * a**2, [i, j])
 
 R_1.set_excluded_intervals([B_1, B_2, B_3])
-"""
-# --- Exclude B_1 (S_0) --- 
-R_1.add_constraint(j != 0)  
-
-# --- Exclude B_2 (S_1) --- 
-R_1.add_constraint(sp.Or(i > (a - 1) / 2, j >= i))
-
-# --- Exclude B_3 (S_2) --- 
-R_1.add_constraint(sp.Or(i < (a + 1) / 2, j > i))
-"""
 
 ccp.add_interval("R_1", R_1)
 
