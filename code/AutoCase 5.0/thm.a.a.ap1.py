@@ -53,34 +53,19 @@ R_1 = FilteredInterval([a])
 R_1.set_bounds(1, n)
 R_1.add_must_divide(a**2)
 R_1.set_format_expression(i * a**3 + j * a**2, [i, j])
-R_1.set_format_ranges({
-    i: (1, a - 1),  
-    j: (0, a)       
-})
 
-# --- Exclude B_1 (S_0) ---
-# B_1 has j = 0 and i in [1, a - 1]
-R_1.add_constraint(sp.Or(
-    j != 0,
-    i < 1,
-    i >= a
-))
+R_1.set_excluded_intervals([B_1, B_2, B_3])
+"""
+# --- Exclude B_1 (S_0) --- 
+R_1.add_constraint(j != 0)  
 
-# --- Exclude B_2 (S_1) ---
-# i in [1, (a - 1)//2], j in [0, i - 1]
-R_1.add_constraint(sp.Or(
-    i > (a - 1) // 2,
-    j >= i
-))
+# --- Exclude B_2 (S_1) --- 
+R_1.add_constraint(sp.Or(i > (a - 1) / 2, j >= i))
 
-# --- Exclude B_3 (S_2) ---
-# i in [(a + 1)//2, a - 1], j in [0, i]
-R_1.add_constraint(sp.Or(
-    i < (a + 1) // 2,
-    j > i
-))
+# --- Exclude B_3 (S_2) --- 
+R_1.add_constraint(sp.Or(i < (a + 1) / 2, j > i))
+"""
 
-# Add to prover
 ccp.add_interval("R_1", R_1)
 
 
@@ -88,7 +73,6 @@ ccp.add_interval("R_1", R_1)
 B_4 = FilteredInterval([a])
 B_4.set_bounds(1, n)
 B_4.add_must_not_divide(a)
-# Adjusted format expression to match SAT-based theorem structure
 B_4.set_format_expression(i * a * (a + 1) + a * j + k, [i, j, k])
 B_4.set_format_ranges({
     i: (0, a**2 - 2),
@@ -97,7 +81,8 @@ B_4.set_format_ranges({
 })
 ccp.add_interval("B_4", B_4)
 
-# B_4 edge block: when i = a^2 - 1 → we subtract 1 from base
+
+# --- Edge Case for i = a^2 - 1 in B_4 ---
 B_4e = FilteredInterval([a])
 B_4e.set_bounds(1, n)
 B_4e.add_must_not_divide(a)
@@ -107,6 +92,7 @@ B_4e.set_format_ranges({
     j: (0, a),
     k: (1, 2 * (j // 2))
 })
+
 ccp.add_interval("B_4e", B_4e)
 
 # R_2: A^l_1(a) → R_ℓ
@@ -121,7 +107,7 @@ R_2.set_format_ranges({
 })
 ccp.add_interval("R_2", R_2)
 
-# R_2 edge block: when i = a^2 - 1
+# --- Edge Case for i = a^2 - 1 in R_2 ---
 R_2e = FilteredInterval([a])
 R_2e.set_bounds(1, n)
 R_2e.add_must_not_divide(a)
@@ -131,6 +117,7 @@ R_2e.set_format_ranges({
     j: (0, a),
     k: (2 * (j // 2) + 1, a - 1)
 })
+
 ccp.add_interval("R_2e", R_2e)
 
 # -- Colouring --

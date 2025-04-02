@@ -3,7 +3,7 @@ import z3 as z3
 from z3_solver import Z3Solver
 
 class FilteredInterval:
-    def __init__(self, symbols, assumptions=[], bounds=[None, None], filters=[]):
+    def __init__(self, symbols, assumptions=[], bounds=[None, None], filters=[], excluded_intervals=[]):
         self.symbols = symbols
         self.assumptions = assumptions
         self.lower = bounds[0]
@@ -14,6 +14,7 @@ class FilteredInterval:
         self.format_vars = []
         self.format_ranges = {}
         self.constraints = []
+        self.excluded_intervals = excluded_intervals
 
         # Concise lambda-style filters
         z = sp.Symbol('z', integer=True)
@@ -57,6 +58,12 @@ class FilteredInterval:
 
     def add_constraint(self, condition):
         self.constraints.append(sp.sympify(condition))
+
+    def add_excluded_interval(self, interval):
+        self.excluded_intervals.append(interval)
+
+    def set_excluded_intervals(self, intervals):
+        self.excluded_intervals = intervals
 
     # ------------------------ Check relations -------------------------
     def get_z3_constraints(self):
@@ -382,6 +389,70 @@ class FilteredInterval:
 
     # ------------------------- Symbolic Size ----------------------------
     def symbolic_size(self):
+        base_size = None
+
+        if self.format_expr and self.format_vars and self.format_ranges:
+            # ------------------ Format-based Interval ------------------
+            index_order = list(self.format_vars)
+            index_ranges = self.format_ranges
+
+            def build_nested_sum(depth=0):
+                if depth == len(index_order):
+                    return 1  # Base case: product of counts
+
+                var = index_order[depth]
+                lo, hi = index_ranges[var]
+                lo = sp.sympify(lo)
+                hi = sp.sympify(hi)
+
+                # Simplify floor if present
+                if hasattr(lo, 'has') and lo.has(sp.floor):
+                    lo = lo.replace(sp.floor, lambda x: x)
+                if hasattr(hi, 'has') and hi.has(sp.floor):
+                    hi = hi.replace(sp.floor, lambda x: x)
+
+                return sp.Sum(build_nested_sum(depth + 1), (var, lo, hi))
+
+            sum_expr = build_nested_sum()
+            try:
+                base_size = sp.simplify(sum_expr.doit())
+            except Exception:
+                base_size = sum_expr
+
+        else:
+            # ------------------ Regular Interval Case ------------------
+            if self.lower is None or self.upper is None:
+                return None
+
+            base = sp.ceiling(self.lower)
+            top = sp.floor(self.upper)
+            total_count = top - base + 1
+
+            if len(self.must_divide) > 0:
+                lcm = sp.lcm(self.must_divide)
+                count_div = sp.floor(top / lcm) - sp.floor((base - 1) / lcm)
+            else:
+                count_div = total_count
+
+            count_excluded = 0
+            for n in self.must_not_divide:
+                count_excluded += sp.floor(top / n) - sp.floor((base - 1) / n)
+
+            base_size = sp.simplify(count_div - count_excluded)
+
+        # ------------------ Subtract Excluded Intervals ------------------
+        #print(base_size)
+        if hasattr(self, 'excluded_intervals'):
+            for excl in self.excluded_intervals:
+                excl_size = excl.symbolic_size()
+                #print(excl_size)
+                if excl_size is not None:
+                    base_size -= excl_size
+
+        return sp.simplify(base_size)
+
+
+    def symbolic_size_(self):
         if self.format_expr and self.format_vars and self.format_ranges:
             # Step 1: build nested symbolic Sum expressions
             index_order = list(self.format_vars)

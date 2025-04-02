@@ -78,6 +78,15 @@ class Z3Solver:
         elif isinstance(expr, sp.Not):
             return z3.Not(self.sp_to_z3_expr(expr.args[0], z3_vars))
 
+        elif isinstance(expr, sp.Symbol):
+            name = str(expr)
+            if name in z3_vars:
+                return z3_vars[name]
+            else:
+                # If the symbol is not found, add it to the Z3 variables list
+                z3_vars[name] = z3.Int(name)
+                return z3_vars[name]
+
         elif expr.is_Symbol:
             name = str(expr)
             if name in z3_vars:

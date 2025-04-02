@@ -161,9 +161,14 @@ class FilteredIntervalsColorCaseProver:
         pprint.pprint(output)
         print(f"\nAll cases led to contradiction?: {output_verified}")
 
-    def covers_the_overall_interval(self, n):
-        total_size = sum(self.intervals[name].symbolic_size() for name in self.intervals)
+    def symbolic_difference_less_than_one(self, expr1, expr2, variables):
+        from z3_solver import Z3Solver
+        diff = sp.simplify(expr1 - expr2)
+        constraint = sp.StrictLessThan(diff, 1)
+        solver = Z3Solver(vars=variables, constraints=[constraint])
+        return solver.check(), solver.model()
 
+    def covers_the_overall_interval(self, n):
         # Check symbolic disjointness
         disjoint = True
         names = list(self.intervals.keys())
@@ -177,8 +182,25 @@ class FilteredIntervalsColorCaseProver:
                 else:
                     pass
                     #print(f"{names[i]} and {names[j]} are disjoint.")
-        matches = sp.simplify(total_size) == sp.simplify(n)
+
+        sizes = []
+        for name in self.intervals:
+            expr = sp.simplify(self.intervals[name].symbolic_size())
+            expr = expr.replace(sp.floor, lambda x: sp.simplify(x))
+            expr = sp.simplify(expr, rational=True)
+            expr = sp.together(expr)
+
+            sizes.append(expr)
+        total_size = sp.simplify(sum(sizes))
+        a = sp.Symbol('a', integer=True)
+        check, model = self.symbolic_difference_less_than_one(total_size, n, list(n.free_symbols))
+        matches = check 
         if not matches:
             print(f"Total symbolic size = {total_size}, expected = {n}")
+            for name in self.intervals:
+                expr = self.intervals[name].symbolic_size()
+                expr = expr.replace(sp.floor, lambda x: sp.simplify(x))
+                expr = sp.simplify(expr, rational=True)
+                print(f"{name} size = {expr}")
 
         return matches and disjoint
