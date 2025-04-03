@@ -1,7 +1,8 @@
 Partition is correct!
 Theorem for E(3, 0; a, a, a+1).
 
-{0: [{'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ D_1',
+{0: [{'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ D_1',
             'z is not a multiple of a ⇒ z ∉ D_1'],
       'x_1': {'divisible_by': ['a'],
               'in': 'D_1',
@@ -13,11 +14,20 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (1, a**3*(a + 1) - 1)},
       'x_3': {'<=': 2*a*(a**3*(a + 1) - 1)/(a + 1),
               '>=': 2*a/(a + 1),
-              'in': {'D_1': False}}}],
- 1: [{'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ R_1',
+              'divisible_by': {'D_1': [a]},
+              'in': {'D_1': False},
+              'not_divisible_by': {'D_1': [a**2]}}}],
+ 1: [{'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ R_1',
             'z is not a multiple of a**2 ⇒ z ∉ R_1',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ R_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ R_2e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ R_2',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ R_2e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': ['a**2'],
               'in': 'R_1',
               'not_divisible_by': [],
@@ -28,11 +38,20 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (1, a**3*(a + 1) - 1)},
       'x_3': {'<=': 2*a*(a**3*(a + 1) - 1)/(a + 1),
               '>=': 2*a/(a + 1),
-              'in': {'R_1': False, 'R_2': False, 'R_2e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ R_1',
+              'divisible_by': {'R_1': [a**2], 'R_2': [], 'R_2e': []},
+              'in': {'R_1': False, 'R_2': False, 'R_2e': False},
+              'not_divisible_by': {'R_1': [], 'R_2': [a], 'R_2e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ R_1',
             'z is not a multiple of a**2 ⇒ z ∉ R_1',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ R_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ R_2e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ R_2',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ R_2e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': ['a**2'],
               'in': 'R_1',
               'not_divisible_by': [],
@@ -43,11 +62,20 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (1, a**3*(a + 1) - 1)},
       'x_3': {'<=': 2*a*(a**3*(a + 1) - 1)/(a + 1),
               '>=': 2*a/(a + 1),
-              'in': {'R_1': False, 'R_2': False, 'R_2e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ R_1',
+              'divisible_by': {'R_1': [a**2], 'R_2': [], 'R_2e': []},
+              'in': {'R_1': False, 'R_2': False, 'R_2e': False},
+              'not_divisible_by': {'R_1': [], 'R_2': [a], 'R_2e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ R_1',
             'z is not a multiple of a**2 ⇒ z ∉ R_1',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ R_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ R_2e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ R_2',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ R_2e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': ['a**2'],
               'in': 'R_1',
               'not_divisible_by': [],
@@ -58,11 +86,20 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (1, a**3*(a + 1) - 1)},
       'x_3': {'<=': 2*a*(a**3*(a + 1) - 1)/(a + 1),
               '>=': 2*a/(a + 1),
-              'in': {'R_1': False, 'R_2': False, 'R_2e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ R_1',
+              'divisible_by': {'R_1': [a**2], 'R_2': [], 'R_2e': []},
+              'in': {'R_1': False, 'R_2': False, 'R_2e': False},
+              'not_divisible_by': {'R_1': [], 'R_2': [a], 'R_2e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ R_1',
             'z is not a multiple of a**2 ⇒ z ∉ R_1',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ R_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ R_2e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ R_2',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ R_2e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': [],
               'in': 'R_2',
               'not_divisible_by': ['a'],
@@ -73,9 +110,17 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (1, a**3*(a + 1) - 1)},
       'x_3': {'<=': 2*a*(a**3*(a + 1) - 1)/(a + 1),
               '>=': 2*a/(a + 1),
-              'in': {'R_1': False, 'R_2': False, 'R_2e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ R_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ R_2e'],
+              'divisible_by': {'R_1': [a**2], 'R_2': [], 'R_2e': []},
+              'in': {'R_1': False, 'R_2': False, 'R_2e': False},
+              'not_divisible_by': {'R_1': [], 'R_2': [a], 'R_2e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ R_2',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ R_2e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': [],
               'in': 'R_2',
               'not_divisible_by': ['a'],
@@ -86,9 +131,17 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (1, a**3*(a + 1) - 1)},
       'x_3': {'<=': 2*a*(a**3*(a + 1) - 1)/(a + 1),
               '>=': 2*a/(a + 1),
-              'in': {'R_2': False, 'R_2e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ R_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ R_2e'],
+              'divisible_by': {'R_2': [], 'R_2e': []},
+              'in': {'R_2': False, 'R_2e': False},
+              'not_divisible_by': {'R_2': [a], 'R_2e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ R_2',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ R_2e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': [],
               'in': 'R_2',
               'not_divisible_by': ['a'],
@@ -99,11 +152,20 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (1, a**3*(a + 1) - 1)},
       'x_3': {'<=': 2*a*(a**3*(a + 1) - 1)/(a + 1),
               '>=': 2*a/(a + 1),
-              'in': {'R_2': False, 'R_2e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ R_1',
+              'divisible_by': {'R_2': [], 'R_2e': []},
+              'in': {'R_2': False, 'R_2e': False},
+              'not_divisible_by': {'R_2': [a], 'R_2e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ R_1',
             'z is not a multiple of a**2 ⇒ z ∉ R_1',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ R_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ R_2e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ R_2',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ R_2e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': [],
               'in': 'R_2e',
               'not_divisible_by': ['a'],
@@ -114,9 +176,17 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (1, a**3*(a + 1) - 1)},
       'x_3': {'<=': 2*a*(a**3*(a + 1) - 1)/(a + 1),
               '>=': 2*a/(a + 1),
-              'in': {'R_1': False, 'R_2': False, 'R_2e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ R_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ R_2e'],
+              'divisible_by': {'R_1': [a**2], 'R_2': [], 'R_2e': []},
+              'in': {'R_1': False, 'R_2': False, 'R_2e': False},
+              'not_divisible_by': {'R_1': [], 'R_2': [a], 'R_2e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ R_2',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ R_2e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': [],
               'in': 'R_2e',
               'not_divisible_by': ['a'],
@@ -127,8 +197,13 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (1, a**3*(a + 1) - 1)},
       'x_3': {'<=': 2*a*(a**3*(a + 1) - 1)/(a + 1),
               '>=': 2*a/(a + 1),
-              'in': {'R_2': False, 'R_2e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ R_2e'],
+              'divisible_by': {'R_2': [], 'R_2e': []},
+              'in': {'R_2': False, 'R_2e': False},
+              'not_divisible_by': {'R_2': [a], 'R_2e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ R_2e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': [],
               'in': 'R_2e',
               'not_divisible_by': ['a'],
@@ -139,15 +214,26 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (1, a**3*(a + 1) - 1)},
       'x_3': {'<=': 2*a*(a**3*(a + 1) - 1)/(a + 1),
               '>=': 2*a/(a + 1),
-              'in': {'R_2e': False}}}],
- 2: [{'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_1',
+              'divisible_by': {'R_2e': []},
+              'in': {'R_2e': False},
+              'not_divisible_by': {'R_2e': [a]}}}],
+ 2: [{'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_1',
             'z is not a multiple of a**2 ⇒ z ∉ B_1',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_2',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_2',
             'z is not a multiple of a**2 ⇒ z ∉ B_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_3',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_3',
             'z is not a multiple of a**2 ⇒ z ∉ B_3',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': ['a**2'],
               'in': 'B_1',
               'not_divisible_by': [],
@@ -158,19 +244,38 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (a**4 + a**2, a**4 + a**3 - a**2)},
       'x_3': {'<=': 2*a**3*(a**2 + a - 1)/(a + 1),
               '>=': 2*a**3*(a**2 + 1)/(a + 1),
+              'divisible_by': {'B_1': [a**2],
+                               'B_2': [a**2],
+                               'B_3': [a**2],
+                               'B_4': [],
+                               'B_4e': []},
               'in': {'B_1': False,
                      'B_2': False,
                      'B_3': False,
                      'B_4': False,
-                     'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_1',
+                     'B_4e': False},
+              'not_divisible_by': {'B_1': [],
+                                   'B_2': [],
+                                   'B_3': [],
+                                   'B_4': [a],
+                                   'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_1',
             'z is not a multiple of a**2 ⇒ z ∉ B_1',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_2',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_2',
             'z is not a multiple of a**2 ⇒ z ∉ B_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_3',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_3',
             'z is not a multiple of a**2 ⇒ z ∉ B_3',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': ['a**2'],
               'in': 'B_1',
               'not_divisible_by': [],
@@ -181,19 +286,38 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (a**3, a**2*(a**2 - 3)/2)},
       'x_3': {'<=': a**3*(3*a**2 + 2*a - 5)/(2*(a + 1)),
               '>=': a**3*(a**2 + a + 1)/(a + 1),
+              'divisible_by': {'B_1': [a**2],
+                               'B_2': [a**2],
+                               'B_3': [a**2],
+                               'B_4': [],
+                               'B_4e': []},
               'in': {'B_1': False,
                      'B_2': False,
                      'B_3': False,
                      'B_4': False,
-                     'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_1',
+                     'B_4e': False},
+              'not_divisible_by': {'B_1': [],
+                                   'B_2': [],
+                                   'B_3': [],
+                                   'B_4': [a],
+                                   'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_1',
             'z is not a multiple of a**2 ⇒ z ∉ B_1',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_2',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_2',
             'z is not a multiple of a**2 ⇒ z ∉ B_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_3',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_3',
             'z is not a multiple of a**2 ⇒ z ∉ B_3',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': ['a**2'],
               'in': 'B_1',
               'not_divisible_by': [],
@@ -204,19 +328,38 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (a**3*(a + 1)/2, a**4 - a**2)},
       'x_3': {'<=': a**3*(2*a**2 + a - 2)/(a + 1),
               '>=': a**3*(3*a**2 + a + 2)/(2*(a + 1)),
+              'divisible_by': {'B_1': [a**2],
+                               'B_2': [a**2],
+                               'B_3': [a**2],
+                               'B_4': [],
+                               'B_4e': []},
               'in': {'B_1': False,
                      'B_2': False,
                      'B_3': False,
                      'B_4': False,
-                     'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_1',
+                     'B_4e': False},
+              'not_divisible_by': {'B_1': [],
+                                   'B_2': [],
+                                   'B_3': [],
+                                   'B_4': [a],
+                                   'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_1',
             'z is not a multiple of a**2 ⇒ z ∉ B_1',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_2',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_2',
             'z is not a multiple of a**2 ⇒ z ∉ B_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_3',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_3',
             'z is not a multiple of a**2 ⇒ z ∉ B_3',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': ['a**2'],
               'in': 'B_1',
               'not_divisible_by': [],
@@ -227,19 +370,38 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (1, a**3*(a + 1) - 1)},
       'x_3': {'<=': (2*a**5 + 2*a**4 - a**3 - a)/(a + 1),
               '>=': (a**5 + a**3 + a)/(a + 1),
+              'divisible_by': {'B_1': [a**2],
+                               'B_2': [a**2],
+                               'B_3': [a**2],
+                               'B_4': [],
+                               'B_4e': []},
               'in': {'B_1': False,
                      'B_2': False,
                      'B_3': False,
                      'B_4': False,
-                     'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_1',
+                     'B_4e': False},
+              'not_divisible_by': {'B_1': [],
+                                   'B_2': [],
+                                   'B_3': [],
+                                   'B_4': [a],
+                                   'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_1',
             'z is not a multiple of a**2 ⇒ z ∉ B_1',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_2',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_2',
             'z is not a multiple of a**2 ⇒ z ∉ B_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_3',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_3',
             'z is not a multiple of a**2 ⇒ z ∉ B_3',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': ['a**2'],
               'in': 'B_1',
               'not_divisible_by': [],
@@ -250,19 +412,38 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (1, a**3*(a + 1) - 1)},
       'x_3': {'<=': (2*a**5 + 2*a**4 - a**3 - a)/(a + 1),
               '>=': (a**5 + a**3 + a)/(a + 1),
+              'divisible_by': {'B_1': [a**2],
+                               'B_2': [a**2],
+                               'B_3': [a**2],
+                               'B_4': [],
+                               'B_4e': []},
               'in': {'B_1': False,
                      'B_2': False,
                      'B_3': False,
                      'B_4': False,
-                     'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_1',
+                     'B_4e': False},
+              'not_divisible_by': {'B_1': [],
+                                   'B_2': [],
+                                   'B_3': [],
+                                   'B_4': [a],
+                                   'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_1',
             'z is not a multiple of a**2 ⇒ z ∉ B_1',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_2',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_2',
             'z is not a multiple of a**2 ⇒ z ∉ B_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_3',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_3',
             'z is not a multiple of a**2 ⇒ z ∉ B_3',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': ['a**2'],
               'in': 'B_2',
               'not_divisible_by': [],
@@ -273,17 +454,35 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (a**4 + a**2, a**4 + a**3 - a**2)},
       'x_3': {'<=': a**3*(3*a**2 + 2*a - 5)/(2*(a + 1)),
               '>=': a**3*(a**2 + a + 1)/(a + 1),
+              'divisible_by': {'B_1': [a**2],
+                               'B_2': [a**2],
+                               'B_3': [a**2],
+                               'B_4': [],
+                               'B_4e': []},
               'in': {'B_1': False,
                      'B_2': False,
                      'B_3': False,
                      'B_4': False,
-                     'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_2',
+                     'B_4e': False},
+              'not_divisible_by': {'B_1': [],
+                                   'B_2': [],
+                                   'B_3': [],
+                                   'B_4': [a],
+                                   'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_2',
             'z is not a multiple of a**2 ⇒ z ∉ B_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_3',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_3',
             'z is not a multiple of a**2 ⇒ z ∉ B_3',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': ['a**2'],
               'in': 'B_2',
               'not_divisible_by': [],
@@ -294,13 +493,29 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (a**3, a**2*(a**2 - 3)/2)},
       'x_3': {'<=': a**3*(a**2 - 3)/(a + 1),
               '>=': 2*a**4/(a + 1),
-              'in': {'B_2': False, 'B_3': False, 'B_4': False, 'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_2',
+              'divisible_by': {'B_2': [a**2],
+                               'B_3': [a**2],
+                               'B_4': [],
+                               'B_4e': []},
+              'in': {'B_2': False, 'B_3': False, 'B_4': False, 'B_4e': False},
+              'not_divisible_by': {'B_2': [],
+                                   'B_3': [],
+                                   'B_4': [a],
+                                   'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_2',
             'z is not a multiple of a**2 ⇒ z ∉ B_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_3',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_3',
             'z is not a multiple of a**2 ⇒ z ∉ B_3',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': ['a**2'],
               'in': 'B_2',
               'not_divisible_by': [],
@@ -311,13 +526,29 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (a**3*(a + 1)/2, a**4 - a**2)},
       'x_3': {'<=': a**3*(3*a**2 - 5)/(2*(a + 1)),
               '>=': a**4*(a + 3)/(2*(a + 1)),
-              'in': {'B_2': False, 'B_3': False, 'B_4': False, 'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_2',
+              'divisible_by': {'B_2': [a**2],
+                               'B_3': [a**2],
+                               'B_4': [],
+                               'B_4e': []},
+              'in': {'B_2': False, 'B_3': False, 'B_4': False, 'B_4e': False},
+              'not_divisible_by': {'B_2': [],
+                                   'B_3': [],
+                                   'B_4': [a],
+                                   'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_2',
             'z is not a multiple of a**2 ⇒ z ∉ B_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_3',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_3',
             'z is not a multiple of a**2 ⇒ z ∉ B_3',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': ['a**2'],
               'in': 'B_2',
               'not_divisible_by': [],
@@ -328,13 +559,29 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (1, a**3*(a + 1) - 1)},
       'x_3': {'<=': a*(3*a**4 + 2*a**3 - 3*a**2 - 2)/(2*(a + 1)),
               '>=': a*(a**2 - a + 1),
-              'in': {'B_2': False, 'B_3': False, 'B_4': False, 'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_2',
+              'divisible_by': {'B_2': [a**2],
+                               'B_3': [a**2],
+                               'B_4': [],
+                               'B_4e': []},
+              'in': {'B_2': False, 'B_3': False, 'B_4': False, 'B_4e': False},
+              'not_divisible_by': {'B_2': [],
+                                   'B_3': [],
+                                   'B_4': [a],
+                                   'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_2',
             'z is not a multiple of a**2 ⇒ z ∉ B_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_3',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_3',
             'z is not a multiple of a**2 ⇒ z ∉ B_3',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': ['a**2'],
               'in': 'B_2',
               'not_divisible_by': [],
@@ -345,15 +592,32 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (1, a**3*(a + 1) - 1)},
       'x_3': {'<=': a*(3*a**4 + 2*a**3 - 3*a**2 - 2)/(2*(a + 1)),
               '>=': a*(a**2 - a + 1),
-              'in': {'B_2': False, 'B_3': False, 'B_4': False, 'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_1',
+              'divisible_by': {'B_2': [a**2],
+                               'B_3': [a**2],
+                               'B_4': [],
+                               'B_4e': []},
+              'in': {'B_2': False, 'B_3': False, 'B_4': False, 'B_4e': False},
+              'not_divisible_by': {'B_2': [],
+                                   'B_3': [],
+                                   'B_4': [a],
+                                   'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_1',
             'z is not a multiple of a**2 ⇒ z ∉ B_1',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_2',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_2',
             'z is not a multiple of a**2 ⇒ z ∉ B_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_3',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_3',
             'z is not a multiple of a**2 ⇒ z ∉ B_3',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': ['a**2'],
               'in': 'B_3',
               'not_divisible_by': [],
@@ -364,17 +628,35 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (a**4 + a**2, a**4 + a**3 - a**2)},
       'x_3': {'<=': a**3*(2*a**2 + a - 2)/(a + 1),
               '>=': a**3*(3*a**2 + a + 2)/(2*(a + 1)),
+              'divisible_by': {'B_1': [a**2],
+                               'B_2': [a**2],
+                               'B_3': [a**2],
+                               'B_4': [],
+                               'B_4e': []},
               'in': {'B_1': False,
                      'B_2': False,
                      'B_3': False,
                      'B_4': False,
-                     'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_2',
+                     'B_4e': False},
+              'not_divisible_by': {'B_1': [],
+                                   'B_2': [],
+                                   'B_3': [],
+                                   'B_4': [a],
+                                   'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_2',
             'z is not a multiple of a**2 ⇒ z ∉ B_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_3',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_3',
             'z is not a multiple of a**2 ⇒ z ∉ B_3',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': ['a**2'],
               'in': 'B_3',
               'not_divisible_by': [],
@@ -385,11 +667,26 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (a**3, a**2*(a**2 - 3)/2)},
       'x_3': {'<=': a**3*(3*a**2 - 5)/(2*(a + 1)),
               '>=': a**4*(a + 3)/(2*(a + 1)),
-              'in': {'B_2': False, 'B_3': False, 'B_4': False, 'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_3',
+              'divisible_by': {'B_2': [a**2],
+                               'B_3': [a**2],
+                               'B_4': [],
+                               'B_4e': []},
+              'in': {'B_2': False, 'B_3': False, 'B_4': False, 'B_4e': False},
+              'not_divisible_by': {'B_2': [],
+                                   'B_3': [],
+                                   'B_4': [a],
+                                   'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_3',
             'z is not a multiple of a**2 ⇒ z ∉ B_3',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': ['a**2'],
               'in': 'B_3',
               'not_divisible_by': [],
@@ -400,11 +697,20 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (a**3*(a + 1)/2, a**4 - a**2)},
       'x_3': {'<=': 2*a**3*(a - 1),
               '>=': a**4,
-              'in': {'B_3': False, 'B_4': False, 'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_3',
+              'divisible_by': {'B_3': [a**2], 'B_4': [], 'B_4e': []},
+              'in': {'B_3': False, 'B_4': False, 'B_4e': False},
+              'not_divisible_by': {'B_3': [], 'B_4': [a], 'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_3',
             'z is not a multiple of a**2 ⇒ z ∉ B_3',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': ['a**2'],
               'in': 'B_3',
               'not_divisible_by': [],
@@ -415,11 +721,20 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (1, a**3*(a + 1) - 1)},
       'x_3': {'<=': (2*a**5 + a**4 - a**3 - a)/(a + 1),
               '>=': a*(a**3*(a + 1) + 2)/(2*(a + 1)),
-              'in': {'B_3': False, 'B_4': False, 'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_3',
+              'divisible_by': {'B_3': [a**2], 'B_4': [], 'B_4e': []},
+              'in': {'B_3': False, 'B_4': False, 'B_4e': False},
+              'not_divisible_by': {'B_3': [], 'B_4': [a], 'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_3',
             'z is not a multiple of a**2 ⇒ z ∉ B_3',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': ['a**2'],
               'in': 'B_3',
               'not_divisible_by': [],
@@ -430,15 +745,26 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (1, a**3*(a + 1) - 1)},
       'x_3': {'<=': (2*a**5 + a**4 - a**3 - a)/(a + 1),
               '>=': a*(a**3*(a + 1) + 2)/(2*(a + 1)),
-              'in': {'B_3': False, 'B_4': False, 'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_1',
+              'divisible_by': {'B_3': [a**2], 'B_4': [], 'B_4e': []},
+              'in': {'B_3': False, 'B_4': False, 'B_4e': False},
+              'not_divisible_by': {'B_3': [], 'B_4': [a], 'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_1',
             'z is not a multiple of a**2 ⇒ z ∉ B_1',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_2',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_2',
             'z is not a multiple of a**2 ⇒ z ∉ B_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_3',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_3',
             'z is not a multiple of a**2 ⇒ z ∉ B_3',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': [],
               'in': 'B_4',
               'not_divisible_by': ['a'],
@@ -449,17 +775,35 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (a**4 + a**2, a**4 + a**3 - a**2)},
       'x_3': {'<=': (2*a**5 + 2*a**4 - a**3 - a)/(a + 1),
               '>=': (a**5 + a**3 + a)/(a + 1),
+              'divisible_by': {'B_1': [a**2],
+                               'B_2': [a**2],
+                               'B_3': [a**2],
+                               'B_4': [],
+                               'B_4e': []},
               'in': {'B_1': False,
                      'B_2': False,
                      'B_3': False,
                      'B_4': False,
-                     'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_2',
+                     'B_4e': False},
+              'not_divisible_by': {'B_1': [],
+                                   'B_2': [],
+                                   'B_3': [],
+                                   'B_4': [a],
+                                   'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_2',
             'z is not a multiple of a**2 ⇒ z ∉ B_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_3',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_3',
             'z is not a multiple of a**2 ⇒ z ∉ B_3',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': [],
               'in': 'B_4',
               'not_divisible_by': ['a'],
@@ -470,11 +814,26 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (a**3, a**2*(a**2 - 3)/2)},
       'x_3': {'<=': a*(3*a**4 + 2*a**3 - 3*a**2 - 2)/(2*(a + 1)),
               '>=': a*(a**2 - a + 1),
-              'in': {'B_2': False, 'B_3': False, 'B_4': False, 'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_3',
+              'divisible_by': {'B_2': [a**2],
+                               'B_3': [a**2],
+                               'B_4': [],
+                               'B_4e': []},
+              'in': {'B_2': False, 'B_3': False, 'B_4': False, 'B_4e': False},
+              'not_divisible_by': {'B_2': [],
+                                   'B_3': [],
+                                   'B_4': [a],
+                                   'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_3',
             'z is not a multiple of a**2 ⇒ z ∉ B_3',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': [],
               'in': 'B_4',
               'not_divisible_by': ['a'],
@@ -485,9 +844,17 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (a**3*(a + 1)/2, a**4 - a**2)},
       'x_3': {'<=': (2*a**5 + a**4 - a**3 - a)/(a + 1),
               '>=': a*(a**3*(a + 1) + 2)/(2*(a + 1)),
-              'in': {'B_3': False, 'B_4': False, 'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+              'divisible_by': {'B_3': [a**2], 'B_4': [], 'B_4e': []},
+              'in': {'B_3': False, 'B_4': False, 'B_4e': False},
+              'not_divisible_by': {'B_3': [], 'B_4': [a], 'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': [],
               'in': 'B_4',
               'not_divisible_by': ['a'],
@@ -498,9 +865,17 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (1, a**3*(a + 1) - 1)},
       'x_3': {'<=': 2*a*(a**3*(a + 1) - 1)/(a + 1),
               '>=': 2*a/(a + 1),
-              'in': {'B_4': False, 'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+              'divisible_by': {'B_4': [], 'B_4e': []},
+              'in': {'B_4': False, 'B_4e': False},
+              'not_divisible_by': {'B_4': [a], 'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': [],
               'in': 'B_4',
               'not_divisible_by': ['a'],
@@ -511,15 +886,26 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (1, a**3*(a + 1) - 1)},
       'x_3': {'<=': 2*a*(a**3*(a + 1) - 1)/(a + 1),
               '>=': 2*a/(a + 1),
-              'in': {'B_4': False, 'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_1',
+              'divisible_by': {'B_4': [], 'B_4e': []},
+              'in': {'B_4': False, 'B_4e': False},
+              'not_divisible_by': {'B_4': [a], 'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_1',
             'z is not a multiple of a**2 ⇒ z ∉ B_1',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_2',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_2',
             'z is not a multiple of a**2 ⇒ z ∉ B_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_3',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_3',
             'z is not a multiple of a**2 ⇒ z ∉ B_3',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': [],
               'in': 'B_4e',
               'not_divisible_by': ['a'],
@@ -530,17 +916,35 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (a**4 + a**2, a**4 + a**3 - a**2)},
       'x_3': {'<=': (2*a**5 + 2*a**4 - a**3 - a)/(a + 1),
               '>=': (a**5 + a**3 + a)/(a + 1),
+              'divisible_by': {'B_1': [a**2],
+                               'B_2': [a**2],
+                               'B_3': [a**2],
+                               'B_4': [],
+                               'B_4e': []},
               'in': {'B_1': False,
                      'B_2': False,
                      'B_3': False,
                      'B_4': False,
-                     'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_2',
+                     'B_4e': False},
+              'not_divisible_by': {'B_1': [],
+                                   'B_2': [],
+                                   'B_3': [],
+                                   'B_4': [a],
+                                   'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_2',
             'z is not a multiple of a**2 ⇒ z ∉ B_2',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_3',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_3',
             'z is not a multiple of a**2 ⇒ z ∉ B_3',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': [],
               'in': 'B_4e',
               'not_divisible_by': ['a'],
@@ -551,11 +955,26 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (a**3, a**2*(a**2 - 3)/2)},
       'x_3': {'<=': a*(3*a**4 + 2*a**3 - 3*a**2 - 2)/(2*(a + 1)),
               '>=': a*(a**2 - a + 1),
-              'in': {'B_2': False, 'B_3': False, 'B_4': False, 'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_3',
+              'divisible_by': {'B_2': [a**2],
+                               'B_3': [a**2],
+                               'B_4': [],
+                               'B_4e': []},
+              'in': {'B_2': False, 'B_3': False, 'B_4': False, 'B_4e': False},
+              'not_divisible_by': {'B_2': [],
+                                   'B_3': [],
+                                   'B_4': [a],
+                                   'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_3',
             'z is not a multiple of a**2 ⇒ z ∉ B_3',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': [],
               'in': 'B_4e',
               'not_divisible_by': ['a'],
@@ -566,9 +985,17 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (a**3*(a + 1)/2, a**4 - a**2)},
       'x_3': {'<=': (2*a**5 + a**4 - a**3 - a)/(a + 1),
               '>=': a*(a**3*(a + 1) + 2)/(2*(a + 1)),
-              'in': {'B_3': False, 'B_4': False, 'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4',
-            'z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+              'divisible_by': {'B_3': [a**2], 'B_4': [], 'B_4e': []},
+              'in': {'B_3': False, 'B_4': False, 'B_4e': False},
+              'not_divisible_by': {'B_3': [], 'B_4': [a], 'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': [],
               'in': 'B_4e',
               'not_divisible_by': ['a'],
@@ -579,8 +1006,13 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (1, a**3*(a + 1) - 1)},
       'x_3': {'<=': 2*a*(a**3*(a + 1) - 1)/(a + 1),
               '>=': 2*a/(a + 1),
-              'in': {'B_4': False, 'B_4e': False}}},
-     {'a': ['z = a*(-x1 - x2)/(a + 1) is not an integer ⇒ z ∉ B_4e'],
+              'divisible_by': {'B_4': [], 'B_4e': []},
+              'in': {'B_4': False, 'B_4e': False},
+              'not_divisible_by': {'B_4': [a], 'B_4e': [a]}}},
+     {'a': ['z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions ⇒ z ∉ B_4e',
+            'z = -a*(x1 + x2)/(a + 1) is not an integer under current '
+            'assumptions'],
       'x_1': {'divisible_by': [],
               'in': 'B_4e',
               'not_divisible_by': ['a'],
@@ -591,6 +1023,8 @@ Theorem for E(3, 0; a, a, a+1).
               'range': (1, a**3*(a + 1) - 1)},
       'x_3': {'<=': 2*a*(a**3*(a + 1) - 1)/(a + 1),
               '>=': 2*a/(a + 1),
-              'in': {'B_4e': False}}}]}
+              'divisible_by': {'B_4e': []},
+              'in': {'B_4e': False},
+              'not_divisible_by': {'B_4e': [a]}}}]}
 
 All cases led to contradiction?: True

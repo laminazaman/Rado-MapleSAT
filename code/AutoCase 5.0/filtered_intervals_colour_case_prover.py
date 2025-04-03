@@ -107,53 +107,53 @@ class FilteredIntervalsColorCaseProver:
                     '>=': z_min,
                     '<=': z_max,
                     'in': {},
+                    'divisible_by': {},
+                    'not_divisible_by': {}
                 }
 
                 subcase['a'] = []
                 for case2 in case[1]:
                     interval = self.intervals[case2]
 
-                    violates_lower, lmsg = interval.violates_lower(z_max)
+                    violates_lower, lmsg = interval.violates_lower(z_max, case2)
                     if violates_lower:
                         subcase['a'].append(f"{lmsg} ⇒ z ∉ {case2}")
 
-                    violates_upper, umsg = interval.violates_upper(z_min)
+                    violates_upper, umsg = interval.violates_upper(z_min, case2)
                     if violates_upper:
                         subcase['a'].append(f"{umsg} ⇒ z ∉ {case2}")
-                    
+
                     z_expr = self.get_z_expr()
-                    violates_integrality, msg = interval.violates_integrality(z_expr)
+                    violates_integrality, imsg = interval.violates_integrality(z_expr)
                     if violates_integrality:
-                        subcase['a'].append(f"{msg} ⇒ z ∉ {case2}")
+                        subcase['a'].append(f"{imsg} ⇒ z ∉ {case2}")
                     
-                    can_sat_divide = True
+                    input_intervals = [
+                        {'symbol': sp.Symbol(f'x{i+1}'), 'must_divide': self.intervals[name].must_divide}
+                        for i, name in enumerate(lhs_intervals)
+                    ]
+
+                    violates_divisibility = False
                     for d in interval.must_divide:
-                        input_intervals = [
-                            {'symbol': sp.Symbol(f'x{i+1}'), 'must_divide': self.intervals[name].must_divide}
-                            for i, name in enumerate(lhs_intervals)
-                        ]
-                        can_satisfy, model = interval.can_satisfy_divisibility_constraint(z_expr, d, input_intervals)
-                        if not can_satisfy:
-                            subcase['a'].append(f"z is not a multiple of {d} ⇒ z ∉ {case2}")
-                            can_sat_divide = False
+                        res, dmsg = interval.violates_divisibility_constraint(z_expr, d, input_intervals, case2)
+                        if res: violates_divisibility = True
                     
-                    can_avoid_divide = True
-                    
+                    violates_nondiv = False
                     for d in interval.must_divide:
-                        input_intervals = [
-                            {'symbol': sp.Symbol(f'x{i+1}'), 'must_divide': self.intervals[name].must_divide}
-                            for i, name in enumerate(lhs_intervals)
-                        ]
-                        
-                        can_avoid, model = interval.can_avoid_divisibility_constraint(z_expr, d, input_intervals)
-                        if not can_avoid:
-                            subcase['a'].append(f"z is a multiple of {d} ⇒ z ∉ {case2}")
-                            can_avoid_divide = False
-                        
-                    solution_exists = not violates_lower and not violates_upper
-                    solution_exists = not violates_integrality and not can_sat_divide and not can_avoid_divide
+                        res, nmsg = interval.violates_nondivisibility_constraint(z_expr, d, input_intervals, case2)
+                        if res: violates_nondiv = True
+
+                    if violates_divisibility: subcase['a'].append(dmsg)
+                    elif violates_nondiv: subcase['a'].append(nmsg)
+                    elif violates_integrality: subcase['a'].append(imsg)
+                    
+
+                    solution_exists = not violates_lower and not violates_upper and not violates_integrality
+                    solution_exists = solution_exists and not violates_divisibility and not violates_nondiv
+
                     subcase[f"x_{len(lhs_intervals)+1}"]['in'][case2] = solution_exists
-                    
+                    subcase[f"x_{len(lhs_intervals)+1}"]['divisible_by'][case2] = interval.must_divide
+                    subcase[f"x_{len(lhs_intervals)+1}"]['not_divisible_by'][case2] = interval.must_not_divide
                     if solution_exists:
                         output_verified = False
 
@@ -181,9 +181,6 @@ class FilteredIntervalsColorCaseProver:
                 if not iv1.is_disjoint(iv2):
                     disjoint = False
                     print(f"{names[i]} and {names[j]} are not disjoint.")
-                else:
-                    pass
-                    #print(f"{names[i]} and {names[j]} are disjoint.")
 
         sizes = []
         for name in self.intervals:

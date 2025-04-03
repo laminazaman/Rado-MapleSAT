@@ -169,7 +169,49 @@ class FilteredInterval:
         solver = Z3Solver(vars=all_vars, constraints=constraints)
         return solver.check() == z3.sat, solver.model()
 
-    def violates_integrality(self, z):
+    def violates_integrality(self, z_expr, input_intervals=None):
+        z_expr = sp.together(z_expr)
+        num = sp.simplify(sp.numer(z_expr))
+        den = sp.simplify(sp.denom(z_expr))
+
+        if den == 1:
+            return False, None
+
+        constraints = []
+        z = sp.Symbol("z", integer=True)
+
+        # Enforce integrality: num ≡ 0 mod den
+        constraints.append(sp.Mod(num, den) == 0)
+        constraints += self.assumptions
+
+        # Optional: divisibility assumptions from inputs
+        symbolic_explanation = ""
+        if input_intervals:
+            for interval in input_intervals:
+                xi = interval['symbol']
+                for div in interval.get('must_divide', []):
+                    constraints.append(sp.Mod(xi, div) == 0)
+                for div in interval.get('must_not_divide', []):
+                    constraints.append(sp.Mod(xi, div) != 0)
+                    # Special symbolic case: if den == b and xi not ≡ 0 mod b and gcd(a, b) = 1
+                    if sp.gcd(num, div) == 1 and den == div:
+                        symbolic_explanation = (
+                            f"z = {sp.simplify(z_expr)} is not an integer because x is not divisible by {div} "
+                            f"and gcd({num}, {div}) = 1 ⇒ denominator cannot cancel out."
+                        )
+
+        all_vars = list(z_expr.free_symbols)
+        z3_vars = {str(s): z3.Int(str(s)) for s in all_vars}
+        solver = Z3Solver(vars=z3_vars, constraints=constraints)
+
+        if solver.check() != z3.sat:
+            reason = symbolic_explanation or f"z = {sp.simplify(z_expr)} is not an integer under current assumptions"
+            return True, reason
+        else:
+            return False, None
+
+
+    def violates_integrality_(self, z):
         res, model = self.has_integer_solution_for_expr(z)
         if res == False:
             return True, f"z = {z} is not an integer"
@@ -177,73 +219,77 @@ class FilteredInterval:
             return False, ""
     ####################################################################
 
-    ####################################################################
-    def can_satisfy_divisibility_constraint(self, z_expr, d, input_intervals):
-        z_expr = sp.simplify(sp.together(z_expr))
-        num, den = sp.fraction(z_expr)  # get numerator and denominator
-
-        assumptions = []
-        symbols = list(z_expr.free_symbols)
-        for interval in input_intervals:
-            xi = interval['symbol']
-            for div in interval.get('must_divide', []):
-                assumptions.append(sp.Mod(xi, div) == 0)
-
-        # Final constraint: numerator must be divisible by d * den
-        div_constraint = sp.Mod(num, d * den) == 0
-        all_constraints = assumptions + [div_constraint]
-
-        z3_vars = {str(s): z3.Int(str(s)) for s in symbols}
-        solver = Z3Solver(vars=z3_vars, constraints=all_constraints)
-
-        if solver.check() == z3.sat:
-            return True, solver.model()
-        else:
-            return False, None
-
-    def can_avoid_divisibility_constraint(self, z_expr, d, input_intervals):
+    def violates_divisibility_constraint(self, z_expr, d, input_intervals, name):
+        # Return True if z ≡ 0 mod d cannot be satisfied symbolically under given input assumptions.
         z_expr = sp.together(z_expr)
         num = sp.simplify(sp.numer(z_expr))
         den = sp.simplify(sp.denom(z_expr))
         combined_divisor = sp.simplify(d * den)
 
-        # Add assumptions from input intervals
+        # Collect assumptions from input intervals
         assumptions = []
-        symbols = list(z_expr.free_symbols)
+        for interval in input_intervals:
+            xi = interval['symbol']
+            for div in interval.get('must_divide', []):
+                assumptions.append(sp.Mod(xi, div) == 0)
+
+        # Add divisibility constraint and interval's own assumptions
+        div_constraint = sp.Mod(num, combined_divisor) == 0
+        all_constraints = assumptions + [div_constraint] + self.assumptions
+
+        symbols = list(set(z_expr.free_symbols).union(*(set([i['symbol']]) for i in input_intervals)))
+        z3_vars = {str(s): z3.Int(str(s)) for s in symbols}
+
+        solver = Z3Solver(vars=z3_vars, constraints=all_constraints)
+        check = solver.check()
+        if check != z3.sat:
+            return True, f"z is not a multiple of {d} ⇒ z ∉ {name}"
+        else:
+            return False, None
+
+    def violates_nondivisibility_constraint(self, z_expr, d, input_intervals, name):
+        # Return True if z ≠ 0 mod d cannot be guaranteed symbolically under input assumptions.
+        z_expr = sp.together(z_expr)
+        num = sp.simplify(sp.numer(z_expr))
+        den = sp.simplify(sp.denom(z_expr))
+        combined_divisor = sp.simplify(d * den)
+
+        assumptions = []
         for interval in input_intervals:
             xi = interval['symbol']
             for div in interval.get('must_divide', []):
                 assumptions.append(sp.Eq(sp.Mod(xi, div), 0))
 
-        # Safe: numerator % (d * denom) ≠ 0
+        # Try to guarantee that z is not divisible by d
         constraint = sp.Ne(sp.Mod(num, combined_divisor), 0)
-        all_constraints = assumptions + [constraint]
+        all_constraints = assumptions + [constraint] + self.assumptions
 
-        # Convert variables to Z3 Ints
+        symbols = list(set(z_expr.free_symbols).union(*(set([i['symbol']]) for i in input_intervals)))
         z3_vars = {str(s): z3.Int(str(s)) for s in symbols}
-        solver = Z3Solver(vars=z3_vars, constraints=all_constraints)
 
-        if solver.check() == z3.sat:
-            return True, solver.model()
+        solver = Z3Solver(vars=z3_vars, constraints=all_constraints)
+        check = solver.check()
+        if check != z3.sat:
+            return True, f"z is a multiple of {d} ⇒ z ∉ {name}"
         else:
             return False, None
     ####################################################################
 
     ####################################################################
-    def violates_lower(self, z):
+    def violates_lower(self, z, name):
         inequality = sp.StrictLessThan(z, self.lower)
         all_vars = list(set(self.symbols + [z]))
         constraints = list(self.assumptions)
         constraints.append(inequality)
-
+        
         solver = Z3Solver(vars=all_vars, constraints=constraints)
         check = solver.check()
         if check == z3.unsat:
-            return False, ""  # It's not possible that z < lower
+            return False, ""  
         else:
-            return True, f"z <= {z} < {self.lower}"
+            return True, f"z <= {z} < {self.lower} = min({name})"
 
-    def violates_upper(self, z):
+    def violates_upper(self, z, name):
         inequality = sp.StrictGreaterThan(z, self.upper)
         all_vars = list(set(self.symbols + [z]))
         constraints = list(self.assumptions)
@@ -252,73 +298,12 @@ class FilteredInterval:
         solver = Z3Solver(vars=all_vars, constraints=constraints)
         check = solver.check()
         if check == z3.unsat:
-            return False, ""  # It's not possible that z > upper
+            return False, ""  
         else:
-            return True, f"z ≥ {z} > {self.upper}"
+            return True, f"z ≥ {z} > {self.upper} = max({name})"
     ####################################################################
 
-    def violates_constraints(self, z):
-        for c in self.constraints:
-            with sp.assuming(*self.assumptions):
-                if not sp.ask(c.subs('z', z)):
-                    return True, f"z = {z} fails constraint {c}"
-        return False, ""
-
-    def violates_format(self, z):
-        if not (self.format_expr and self.format_vars and self.format_ranges):
-            return False, ""
-
-        i_syms = {v: sp.Symbol(f"_check_{v}", integer=True) for v in self.format_vars}
-        fz = self.format_expr.subs(i_syms)
-        match = sp.Eq(z, fz)
-
-        ranges = []
-        for v in self.format_vars:
-            lo, hi = self.format_ranges[v]
-            ranges.append(sp.And(i_syms[v] >= lo, i_syms[v] <= hi))
-
-        format_condition = sp.And(match, *ranges)
-
-        with sp.assuming(*self.assumptions):
-            if sp.ask(format_condition) is not True:
-                return True, f"z = {z} doesn't match format {self.format_expr} with vars {self.format_vars}"
-
-        return False, ""
-
-
-    # ------------------------ Symbolic Contains ------------------------
-
-    def contains(self, z):
-        conds = []
-
-        if self.lower is not None:
-            conds.append(z >= self.lower)
-        if self.upper is not None:
-            conds.append(z <= self.upper)
-
-        for d in self.must_divide:
-            conds.append(sp.Eq(sp.Mod(z, d), 0))
-
-        for n in self.must_not_divide:
-            conds.append(sp.Ne(sp.Mod(z, n), 0))
-
-        for c in self.constraints:
-            conds.append(c.subs('z', z))
-
-        if self.format_expr and self.format_vars and self.format_ranges:
-            i_syms = {v: sp.Symbol(f"_fmt_{v}", integer=True) for v in self.format_vars}
-            fz = self.format_expr.subs(i_syms)
-            match = sp.Eq(z, fz)
-            ranges = [
-                sp.And(i_syms[v] >= lo, i_syms[v] <= hi)
-                for v, (lo, hi) in self.format_ranges.items()
-            ]
-            conds.append(sp.And(match, *ranges))
-
-        return sp.And(*conds) if conds else True
-
     # ------------------------- Disjointness -----------------------------
-
     def is_disjoint(self, other):
         z = sp.Symbol('z', integer=True)
         all_vars = list(set(self.symbols + other.symbols + [z]))
@@ -335,8 +320,15 @@ class FilteredInterval:
 
         # Start constraints
         constraints = list(self.assumptions + other.assumptions)
-        constraints.extend([z >= self.lower, z <= self.upper])
-        constraints.extend([z >= other.lower, z <= other.upper])
+        if self.lower is not None:
+            constraints.append(z >= self.lower)
+        if self.upper is not None:
+            constraints.append(z <= self.upper)
+
+        if other.lower is not None:
+            constraints.append(z >= other.lower)
+        if other.upper is not None:
+            constraints.append(z <= other.upper)
 
         # Divisibility constraints
         for d in self.must_divide:
@@ -452,56 +444,5 @@ class FilteredInterval:
         return sp.simplify(base_size)
 
 
-    def symbolic_size_(self):
-        if self.format_expr and self.format_vars and self.format_ranges:
-            # Step 1: build nested symbolic Sum expressions
-            index_order = list(self.format_vars)
-            index_ranges = self.format_ranges
-
-            def build_nested_sum(depth=0):
-                if depth == len(index_order):
-                    return 1  # Base case: product of counts
-
-                var = index_order[depth]
-                lo, hi = index_ranges[var]
-                lo = sp.sympify(lo)
-                hi = sp.sympify(hi)
-
-                # Simplify floor if present
-                if hasattr(lo, 'has') and lo.has(sp.floor):
-                    lo = lo.replace(sp.floor, lambda x: x)
-                if hasattr(hi, 'has') and hi.has(sp.floor):
-                    hi = hi.replace(sp.floor, lambda x: x)
-
-                return sp.Sum(build_nested_sum(depth + 1), (var, lo, hi))
-
-            sum_expr = build_nested_sum()
-            try:
-                simplified = sp.simplify(sum_expr.doit())
-            except Exception:
-                simplified = sum_expr
-
-            return simplified
-
-        # ------------------ Regular Interval Case ------------------
-
-        if self.lower is None or self.upper is None:
-            return None
-
-        base = sp.ceiling(self.lower)
-        top = sp.floor(self.upper)
-        total_count = top - base + 1
-
-        if len(self.must_divide) > 0:
-            lcm = sp.lcm(self.must_divide)
-            count_div = sp.floor(top / lcm) - sp.floor((base - 1) / lcm)
-        else:
-            count_div = total_count
-
-        count_excluded = 0
-        for n in self.must_not_divide:
-            count_excluded += sp.floor(top / n) - sp.floor((base - 1) / n)
-
-        return sp.simplify(count_div - count_excluded)
 
 
