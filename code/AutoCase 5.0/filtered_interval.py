@@ -136,39 +136,6 @@ class FilteredInterval:
 
     # ------------------------ Violation Checks ------------------------
     ####################################################################
-    def has_integer_solution_for_expr(self, z_expr, extra_constraints=[]):
-        # Clean numerator and denominator
-        z_simplified = sp.together(z_expr)
-        num = sp.simplify(sp.numer(z_simplified))
-        denom = sp.simplify(sp.denom(z_simplified))
-
-        # Core constraints
-        z = sp.Symbol("z", integer=True)
-        constraints = []
-
-        # Equation: z = num / denom
-        constraints.append(sp.Eq(z, z_expr))
-
-        # Integrality: num % denom == 0
-        constraints.append(sp.Eq(sp.Mod(num, denom), 0))
-
-        # Bounds
-        if self.lower is not None:
-            constraints.append(z >= self.lower)
-        if self.upper is not None:
-            constraints.append(z <= self.upper)
-
-        # Add assumptions, constraints, and optional extras
-        constraints.extend(self.assumptions)
-        constraints.extend(self.constraints)
-        constraints.extend(extra_constraints)
-
-        # Collect all variables
-        all_vars = list(set(self.symbols + list(z_expr.free_symbols) + [z]))
-
-        solver = Z3Solver(vars=all_vars, constraints=constraints)
-        return solver.check() == z3.sat, solver.model()
-
     def violates_integrality(self, z_expr, input_intervals=None):
         z_expr = sp.together(z_expr)
         num = sp.simplify(sp.numer(z_expr))
@@ -209,14 +176,6 @@ class FilteredInterval:
             return True, reason
         else:
             return False, None
-
-
-    def violates_integrality_(self, z):
-        res, model = self.has_integer_solution_for_expr(z)
-        if res == False:
-            return True, f"z = {z} is not an integer"
-        elif res == True:
-            return False, ""
     ####################################################################
 
     def violates_divisibility_constraint(self, z_expr, d, input_intervals, name):

@@ -94,6 +94,13 @@ class Z3Solver:
             else:
                 raise ValueError(f"Symbol '{name}' not found in Z3 variables: {list(z3_vars.keys())}")
 
+    @staticmethod
+    def is_prime_z3(n):
+        k = z3.Int('k')
+        return z3.And(
+            n > 1,
+            z3.ForAll(k, z3.Implies(z3.And(k > 1, k < n), n % k != 0))
+        )
 
     def to_z3_constraints(self, constraints):
         z3_constraints = []
@@ -102,6 +109,16 @@ class Z3Solver:
                 if c: continue  # True adds nothing
                 else: z3_constraints.append(False)  # Unsatisfiable
                 continue
+            
+            if isinstance(c, tuple) and c[0] == 'prime':
+                var = c[1]
+                if isinstance(var, sp.Symbol):
+                    z3_var = self.vars[str(var)]
+                    z3_constraints.append(self.is_prime_z3(z3_var))
+                    continue
+                else:
+                    raise ValueError(f"Expected Symbol in ('prime', sym), got: {var}")
+
             try:
                 z3_c = self.sp_to_z3_expr(c, self.vars) 
                 if z3_c is None: raise ValueError(f"Expression converted to None: {c}")
