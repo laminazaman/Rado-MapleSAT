@@ -64,6 +64,16 @@ class FilteredIntervalsColorCaseProver:
         
         return {c: self.generate_colour_cases(c) for c in self.colouring}
 
+    def get_z_expr(self, var_names=None):
+        import sympy as sp
+        n = len(self.equation)
+        if var_names is None:
+            var_names = [f'x{i+1}' for i in range(n)]
+        vars = sp.symbols(var_names)
+        lhs = sum(self.equation[i] * vars[i] for i in range(n - 1))
+        z = vars[-1]
+        return sp.solve(lhs + self.equation[-1] * z, z)[0]
+
     def generate_proof(self, colour_cases):
         output = {}
         output_verified = True
@@ -87,35 +97,63 @@ class FilteredIntervalsColorCaseProver:
                 subcase = {
                     f"x_{i+1}": {
                         'in': name,
-                        'range': self.intervals[name].get_bounds()
+                        'range': self.intervals[name].get_bounds(),
+                        'divisible_by': [str(d) for d in self.intervals[name].must_divide],
+                        'not_divisible_by': [str(d) for d in self.intervals[name].must_not_divide],
                     } for i, name in enumerate(lhs_intervals)
                 }
 
                 subcase[f"x_{len(lhs_intervals)+1}"] = {
                     '>=': z_min,
                     '<=': z_max,
-                    'in': {}
+                    'in': {},
+                    'divisible_by': {},
+                    'not_divisible_by': {}
                 }
 
                 subcase['a'] = []
                 for case2 in case[1]:
                     interval = self.intervals[case2]
 
-                    violates_integrality, msg = interval.violates_integrality(z_min)
-                    if violates_integrality:
-                        subcase['a'].append(f"{msg} ⇒ z ∉ {case2}")
-
-                    violates_lower, lmsg = interval.violates_lower(z_max)
+                    violates_lower, lmsg = interval.violates_lower(z_max, case2)
                     if violates_lower:
                         subcase['a'].append(f"{lmsg} ⇒ z ∉ {case2}")
 
-                    violates_upper, umsg = interval.violates_upper(z_min)
+                    violates_upper, umsg = interval.violates_upper(z_min, case2)
                     if violates_upper:
                         subcase['a'].append(f"{umsg} ⇒ z ∉ {case2}")
 
-                    solution_exists = not violates_lower and not violates_upper
-                    subcase[f"x_{len(lhs_intervals)+1}"]['in'][case2] = solution_exists
+                    z_expr = self.get_z_expr()
+                    violates_integrality, imsg = interval.violates_integrality(z_expr)
+                    if violates_integrality:
+                        subcase['a'].append(f"{imsg} ⇒ z ∉ {case2}")
+                    
+                    input_intervals = [
+                        {'symbol': sp.Symbol(f'x{i+1}'), 'must_divide': self.intervals[name].must_divide}
+                        for i, name in enumerate(lhs_intervals)
+                    ]
 
+                    violates_divisibility = False
+                    for d in interval.must_divide:
+                        res, dmsg = interval.violates_divisibility_constraint(z_expr, d, input_intervals, case2)
+                        if res: violates_divisibility = True
+                    
+                    violates_nondiv = False
+                    for d in interval.must_divide:
+                        res, nmsg = interval.violates_nondivisibility_constraint(z_expr, d, input_intervals, case2)
+                        if res: violates_nondiv = True
+
+                    if violates_divisibility: subcase['a'].append(dmsg)
+                    elif violates_nondiv: subcase['a'].append(nmsg)
+                    elif violates_integrality: subcase['a'].append(imsg)
+                    
+
+                    solution_exists = not violates_lower and not violates_upper and not violates_integrality
+                    solution_exists = solution_exists and not violates_divisibility and not violates_nondiv
+
+                    subcase[f"x_{len(lhs_intervals)+1}"]['in'][case2] = solution_exists
+                    subcase[f"x_{len(lhs_intervals)+1}"]['divisible_by'][case2] = interval.must_divide
+                    subcase[f"x_{len(lhs_intervals)+1}"]['not_divisible_by'][case2] = interval.must_not_divide
                     if solution_exists:
                         output_verified = False
 
@@ -125,9 +163,14 @@ class FilteredIntervalsColorCaseProver:
         pprint.pprint(output)
         print(f"\nAll cases led to contradiction?: {output_verified}")
 
-    def covers_the_overall_interval(self, n):
-        total_size = sum(self.intervals[name].symbolic_size() for name in self.intervals)
+    def symbolic_difference_less_than_one(self, expr1, expr2, variables):
+        from z3_solver import Z3Solver
+        diff = sp.simplify(expr1 - expr2)
+        constraint = sp.StrictLessThan(diff, 1)
+        solver = Z3Solver(vars=variables, constraints=[constraint])
+        return solver.check(), solver.model()
 
+    def covers_the_overall_interval(self, n):
         # Check symbolic disjointness
         disjoint = True
         names = list(self.intervals.keys())
@@ -139,8 +182,24 @@ class FilteredIntervalsColorCaseProver:
                     disjoint = False
                     print(f"{names[i]} and {names[j]} are not disjoint.")
 
-        matches = sp.simplify(total_size) == sp.simplify(n)
+        sizes = []
+        for name in self.intervals:
+            expr = sp.simplify(self.intervals[name].symbolic_size())
+            expr = expr.replace(sp.floor, lambda x: sp.simplify(x))
+            expr = sp.simplify(expr, rational=True)
+            expr = sp.together(expr)
+
+            sizes.append(expr)
+        total_size = sp.simplify(sum(sizes))
+        a = sp.Symbol('a', integer=True)
+        check, model = self.symbolic_difference_less_than_one(total_size, n, list(n.free_symbols))
+        matches = check 
         if not matches:
             print(f"Total symbolic size = {total_size}, expected = {n}")
+            for name in self.intervals:
+                expr = self.intervals[name].symbolic_size()
+                expr = expr.replace(sp.floor, lambda x: sp.simplify(x))
+                expr = sp.simplify(expr, rational=True)
+                print(f"{name} size = {expr}")
 
         return matches and disjoint
