@@ -1,0 +1,542 @@
+Partition is correct!
+Case 1 — LHS intervals: ('D_1', 'D_1'), RHS interval candidates: ['D_1']
+No Integer solution exists. Diagnosing causes...
+z_min = 2*a/(a + 1), z_max = 2*a*(a**3*(a + 1) - 1)/(a + 1)
+Symbolic contradiction summary:
+x_1 divisible by a forces x_2 ≡ 0 mod a**2, which violates D_1 assumptions ⇒ z ∉ D_1
+x_1 not divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates D_1 assumptions ⇒ z ∉ D_1
+x_2 divisible by a forces x_2 ≡ 0 mod a**2, which violates D_1 assumptions ⇒ z ∉ D_1
+x_2 not divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates D_1 assumptions ⇒ z ∉ D_1
+
+Case 1 — LHS intervals: ('B_1', 'B_1'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = 2*a**3*(a**2 + 1)/(a + 1), z_max = 2*a**3*(a**2 + a - 1)/(a + 1)
+Symbolic contradiction summary:
+Constraint i_0 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a - 1 is incompatible with equation ⇒ z ∉ B_4e
+x_1 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_1 assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a - 1 is incompatible with equation ⇒ z ∉ B_4e
+x_2 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_1 assumptions ⇒ z ∉ B_4e
+
+Case 2 — LHS intervals: ('B_1', 'B_2'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = a**3*(a**2 + a + 1)/(a + 1), z_max = a**3*(3*a**2 + 2*a - 5)/(2*(a + 1))
+Symbolic contradiction summary:
+Constraint i_0 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a - 1 is incompatible with equation ⇒ z ∉ B_4e
+x_1 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_1 assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a/2 - 1/2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 <= i - 1 is incompatible with equation ⇒ z ∉ B_4e
+x_2 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_1 assumptions ⇒ z ∉ B_4e
+
+Case 3 — LHS intervals: ('B_1', 'B_3'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = a**3*(3*a**2 + a + 2)/(2*(a + 1)), z_max = a**3*(2*a**2 + a - 2)/(a + 1)
+Symbolic contradiction summary:
+Constraint i_0 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a - 1 is incompatible with equation ⇒ z ∉ B_4e
+x_1 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_1 assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= a/2 + 1/2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 <= i is incompatible with equation ⇒ z ∉ B_4e
+x_2 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_1 assumptions ⇒ z ∉ B_4e
+
+Case 4 — LHS intervals: ('B_1', 'B_4'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = (a**5 + a**3 + a)/(a + 1), z_max = (2*a**5 + 2*a**4 - a**3 - a)/(a + 1)
+Symbolic contradiction summary:
+Constraint i_0 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a - 1 is incompatible with equation ⇒ z ∉ B_4e
+x_1 divisible by a**2 forces x_2 ≡ 0 mod a, which violates B_1 assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a**2 - 2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 <= a is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_1 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_1 <= j is incompatible with equation ⇒ z ∉ B_4e
+x_2 not divisible by a forces x_2 ≡ 0 mod a, which violates B_1 assumptions ⇒ z ∉ B_4e
+
+Case 5 — LHS intervals: ('B_1', 'B_4e'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = (a**5 + a**3 + a)/(a + 1), z_max = (2*a**5 + 2*a**4 - a**3 - a)/(a + 1)
+Symbolic contradiction summary:
+Constraint i_0 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a - 1 is incompatible with equation ⇒ z ∉ B_4e
+x_1 divisible by a**2 forces x_2 ≡ 0 mod a, which violates B_1 assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= a**2 - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a**2 - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 <= a is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_1 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_1 <= j is incompatible with equation ⇒ z ∉ B_4e
+x_2 not divisible by a forces x_2 ≡ 0 mod a, which violates B_1 assumptions ⇒ z ∉ B_4e
+
+Case 6 — LHS intervals: ('B_2', 'B_1'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = a**3*(a**2 + a + 1)/(a + 1), z_max = a**3*(3*a**2 + 2*a - 5)/(2*(a + 1))
+Symbolic contradiction summary:
+Constraint i_0 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a/2 - 1/2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 <= i - 1 is incompatible with equation ⇒ z ∉ B_4e
+x_1 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_2 assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a - 1 is incompatible with equation ⇒ z ∉ B_4e
+x_2 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_2 assumptions ⇒ z ∉ B_4e
+
+Case 7 — LHS intervals: ('B_2', 'B_2'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = 2*a**4/(a + 1), z_max = a**3*(a**2 - 3)/(a + 1)
+Symbolic contradiction summary:
+Constraint i_0 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a/2 - 1/2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 <= i - 1 is incompatible with equation ⇒ z ∉ B_4e
+x_1 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_2 assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a/2 - 1/2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 <= i - 1 is incompatible with equation ⇒ z ∉ B_4e
+x_2 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_2 assumptions ⇒ z ∉ B_4e
+
+Case 8 — LHS intervals: ('B_2', 'B_3'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = a**4*(a + 3)/(2*(a + 1)), z_max = a**3*(3*a**2 - 5)/(2*(a + 1))
+Symbolic contradiction summary:
+Constraint i_0 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a/2 - 1/2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 <= i - 1 is incompatible with equation ⇒ z ∉ B_4e
+x_1 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_2 assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= a/2 + 1/2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 <= i is incompatible with equation ⇒ z ∉ B_4e
+x_2 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_2 assumptions ⇒ z ∉ B_4e
+
+Case 9 — LHS intervals: ('B_2', 'B_4'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = a*(a**2 - a + 1), z_max = a*(3*a**4 + 2*a**3 - 3*a**2 - 2)/(2*(a + 1))
+Symbolic contradiction summary:
+Constraint i_0 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a/2 - 1/2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 <= i - 1 is incompatible with equation ⇒ z ∉ B_4e
+x_1 divisible by a**2 forces x_2 ≡ 0 mod a, which violates B_2 assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a**2 - 2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 <= a is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_1 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_1 <= j is incompatible with equation ⇒ z ∉ B_4e
+x_2 not divisible by a forces x_2 ≡ 0 mod a, which violates B_2 assumptions ⇒ z ∉ B_4e
+
+Case 10 — LHS intervals: ('B_2', 'B_4e'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = a*(a**2 - a + 1), z_max = a*(3*a**4 + 2*a**3 - 3*a**2 - 2)/(2*(a + 1))
+Symbolic contradiction summary:
+Constraint i_0 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a/2 - 1/2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 <= i - 1 is incompatible with equation ⇒ z ∉ B_4e
+x_1 divisible by a**2 forces x_2 ≡ 0 mod a, which violates B_2 assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= a**2 - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a**2 - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 <= a is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_1 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_1 <= j is incompatible with equation ⇒ z ∉ B_4e
+x_2 not divisible by a forces x_2 ≡ 0 mod a, which violates B_2 assumptions ⇒ z ∉ B_4e
+
+Case 11 — LHS intervals: ('B_3', 'B_1'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = a**3*(3*a**2 + a + 2)/(2*(a + 1)), z_max = a**3*(2*a**2 + a - 2)/(a + 1)
+Symbolic contradiction summary:
+Constraint i_0 >= a/2 + 1/2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 <= i is incompatible with equation ⇒ z ∉ B_4e
+x_1 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_3 assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a - 1 is incompatible with equation ⇒ z ∉ B_4e
+x_2 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_3 assumptions ⇒ z ∉ B_4e
+
+Case 12 — LHS intervals: ('B_3', 'B_2'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = a**4*(a + 3)/(2*(a + 1)), z_max = a**3*(3*a**2 - 5)/(2*(a + 1))
+Symbolic contradiction summary:
+Constraint i_0 >= a/2 + 1/2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 <= i is incompatible with equation ⇒ z ∉ B_4e
+x_1 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_3 assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a/2 - 1/2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 <= i - 1 is incompatible with equation ⇒ z ∉ B_4e
+x_2 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_3 assumptions ⇒ z ∉ B_4e
+
+Case 13 — LHS intervals: ('B_3', 'B_3'), RHS interval candidates: ['B_3', 'B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = a**4, z_max = 2*a**3*(a - 1)
+Symbolic contradiction summary:
+Constraint i_0 >= a/2 + 1/2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 <= i is incompatible with equation ⇒ z ∉ B_4e
+x_1 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_3 assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= a/2 + 1/2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 <= i is incompatible with equation ⇒ z ∉ B_4e
+x_2 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_3 assumptions ⇒ z ∉ B_4e
+
+Case 14 — LHS intervals: ('B_3', 'B_4'), RHS interval candidates: ['B_3', 'B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = a*(a**3*(a + 1) + 2)/(2*(a + 1)), z_max = (2*a**5 + a**4 - a**3 - a)/(a + 1)
+Symbolic contradiction summary:
+Constraint i_0 >= a/2 + 1/2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 <= i is incompatible with equation ⇒ z ∉ B_4e
+x_1 divisible by a**2 forces x_2 ≡ 0 mod a, which violates B_3 assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a**2 - 2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 <= a is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_1 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_1 <= j is incompatible with equation ⇒ z ∉ B_4e
+x_2 not divisible by a forces x_2 ≡ 0 mod a, which violates B_3 assumptions ⇒ z ∉ B_4e
+
+Case 15 — LHS intervals: ('B_3', 'B_4e'), RHS interval candidates: ['B_3', 'B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = a*(a**3*(a + 1) + 2)/(2*(a + 1)), z_max = (2*a**5 + a**4 - a**3 - a)/(a + 1)
+Symbolic contradiction summary:
+Constraint i_0 >= a/2 + 1/2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 <= i is incompatible with equation ⇒ z ∉ B_4e
+x_1 divisible by a**2 forces x_2 ≡ 0 mod a, which violates B_3 assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= a**2 - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a**2 - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 <= a is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_1 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_1 <= j is incompatible with equation ⇒ z ∉ B_4e
+x_2 not divisible by a forces x_2 ≡ 0 mod a, which violates B_3 assumptions ⇒ z ∉ B_4e
+
+Case 16 — LHS intervals: ('B_4', 'B_1'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = (a**5 + a**3 + a)/(a + 1), z_max = (2*a**5 + 2*a**4 - a**3 - a)/(a + 1)
+Symbolic contradiction summary:
+Constraint i_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a**2 - 2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 <= a is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_0 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_0 <= j is incompatible with equation ⇒ z ∉ B_4e
+x_1 not divisible by a forces x_2 ≡ 0 mod a**2, which violates B_4 assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a - 1 is incompatible with equation ⇒ z ∉ B_4e
+x_2 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_4 assumptions ⇒ z ∉ B_4e
+
+Case 17 — LHS intervals: ('B_4', 'B_2'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = a*(a**2 - a + 1), z_max = a*(3*a**4 + 2*a**3 - 3*a**2 - 2)/(2*(a + 1))
+Symbolic contradiction summary:
+Constraint i_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a**2 - 2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 <= a is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_0 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_0 <= j is incompatible with equation ⇒ z ∉ B_4e
+x_1 not divisible by a forces x_2 ≡ 0 mod a**2, which violates B_4 assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a/2 - 1/2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 <= i - 1 is incompatible with equation ⇒ z ∉ B_4e
+x_2 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_4 assumptions ⇒ z ∉ B_4e
+
+Case 18 — LHS intervals: ('B_4', 'B_3'), RHS interval candidates: ['B_3', 'B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = a*(a**3*(a + 1) + 2)/(2*(a + 1)), z_max = (2*a**5 + a**4 - a**3 - a)/(a + 1)
+Symbolic contradiction summary:
+Constraint i_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a**2 - 2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 <= a is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_0 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_0 <= j is incompatible with equation ⇒ z ∉ B_4e
+x_1 not divisible by a forces x_2 ≡ 0 mod a**2, which violates B_4 assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= a/2 + 1/2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 <= i is incompatible with equation ⇒ z ∉ B_4e
+x_2 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_4 assumptions ⇒ z ∉ B_4e
+
+Case 19 — LHS intervals: ('B_4', 'B_4'), RHS interval candidates: ['B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = 2*a/(a + 1), z_max = 2*a*(a**3*(a + 1) - 1)/(a + 1)
+Symbolic contradiction summary:
+Constraint i_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a**2 - 2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 <= a is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_0 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_0 <= j is incompatible with equation ⇒ z ∉ B_4e
+x_1 not divisible by a forces x_2 ≡ 0 mod a, which violates B_4 assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a**2 - 2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 <= a is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_1 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_1 <= j is incompatible with equation ⇒ z ∉ B_4e
+x_2 not divisible by a forces x_2 ≡ 0 mod a, which violates B_4 assumptions ⇒ z ∉ B_4e
+
+Case 20 — LHS intervals: ('B_4', 'B_4e'), RHS interval candidates: ['B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = 2*a/(a + 1), z_max = 2*a*(a**3*(a + 1) - 1)/(a + 1)
+Symbolic contradiction summary:
+Constraint i_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a**2 - 2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 <= a is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_0 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_0 <= j is incompatible with equation ⇒ z ∉ B_4e
+x_1 not divisible by a forces x_2 ≡ 0 mod a, which violates B_4 assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= a**2 - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a**2 - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 <= a is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_1 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_1 <= j is incompatible with equation ⇒ z ∉ B_4e
+x_2 not divisible by a forces x_2 ≡ 0 mod a, which violates B_4 assumptions ⇒ z ∉ B_4e
+
+Case 21 — LHS intervals: ('B_4e', 'B_1'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = (a**5 + a**3 + a)/(a + 1), z_max = (2*a**5 + 2*a**4 - a**3 - a)/(a + 1)
+Symbolic contradiction summary:
+Constraint i_0 >= a**2 - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a**2 - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 <= a is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_0 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_0 <= j is incompatible with equation ⇒ z ∉ B_4e
+x_1 not divisible by a forces x_2 ≡ 0 mod a**2, which violates B_4e assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a - 1 is incompatible with equation ⇒ z ∉ B_4e
+x_2 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_4e assumptions ⇒ z ∉ B_4e
+
+Case 22 — LHS intervals: ('B_4e', 'B_2'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = a*(a**2 - a + 1), z_max = a*(3*a**4 + 2*a**3 - 3*a**2 - 2)/(2*(a + 1))
+Symbolic contradiction summary:
+Constraint i_0 >= a**2 - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a**2 - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 <= a is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_0 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_0 <= j is incompatible with equation ⇒ z ∉ B_4e
+x_1 not divisible by a forces x_2 ≡ 0 mod a**2, which violates B_4e assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a/2 - 1/2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 <= i - 1 is incompatible with equation ⇒ z ∉ B_4e
+x_2 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_4e assumptions ⇒ z ∉ B_4e
+
+Case 23 — LHS intervals: ('B_4e', 'B_3'), RHS interval candidates: ['B_3', 'B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = a*(a**3*(a + 1) + 2)/(2*(a + 1)), z_max = (2*a**5 + a**4 - a**3 - a)/(a + 1)
+Symbolic contradiction summary:
+Constraint i_0 >= a**2 - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a**2 - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 <= a is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_0 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_0 <= j is incompatible with equation ⇒ z ∉ B_4e
+x_1 not divisible by a forces x_2 ≡ 0 mod a**2, which violates B_4e assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= a/2 + 1/2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 <= i is incompatible with equation ⇒ z ∉ B_4e
+x_2 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates B_4e assumptions ⇒ z ∉ B_4e
+
+Case 24 — LHS intervals: ('B_4e', 'B_4'), RHS interval candidates: ['B_4', 'B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = 2*a/(a + 1), z_max = 2*a*(a**3*(a + 1) - 1)/(a + 1)
+Symbolic contradiction summary:
+Constraint i_0 >= a**2 - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a**2 - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 <= a is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_0 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_0 <= j is incompatible with equation ⇒ z ∉ B_4e
+x_1 not divisible by a forces x_2 ≡ 0 mod a, which violates B_4e assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a**2 - 2 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 <= a is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_1 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_1 <= j is incompatible with equation ⇒ z ∉ B_4e
+x_2 not divisible by a forces x_2 ≡ 0 mod a, which violates B_4e assumptions ⇒ z ∉ B_4e
+
+Case 25 — LHS intervals: ('B_4e', 'B_4e'), RHS interval candidates: ['B_4e']
+No Integer solution exists. Diagnosing causes...
+z_min = 2*a/(a + 1), z_max = 2*a*(a**3*(a + 1) - 1)/(a + 1)
+Symbolic contradiction summary:
+Constraint i_0 >= a**2 - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_0 <= a**2 - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_0 <= a is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_0 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_0 <= j is incompatible with equation ⇒ z ∉ B_4e
+x_1 not divisible by a forces x_2 ≡ 0 mod a, which violates B_4e assumptions ⇒ z ∉ B_4e
+Constraint i_1 >= a**2 - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint i_1 <= a**2 - 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ B_4e
+Constraint j_1 <= a is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_1 >= 1 is incompatible with equation ⇒ z ∉ B_4e
+Constraint k_1 <= j is incompatible with equation ⇒ z ∉ B_4e
+x_2 not divisible by a forces x_2 ≡ 0 mod a, which violates B_4e assumptions ⇒ z ∉ B_4e
+
+Case 1 — LHS intervals: ('R_1', 'R_1'), RHS interval candidates: ['R_1', 'R_2', 'R_2e']
+No Integer solution exists. Diagnosing causes...
+z_min = 2*a/(a + 1), z_max = 2*a*(a**3*(a + 1) - 1)/(a + 1)
+Symbolic contradiction summary:
+x_1 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates R_1 assumptions ⇒ z ∉ R_2e
+x_2 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates R_1 assumptions ⇒ z ∉ R_2e
+
+Case 2 — LHS intervals: ('R_1', 'R_2'), RHS interval candidates: ['R_1', 'R_2', 'R_2e']
+No Integer solution exists. Diagnosing causes...
+z_min = 2*a/(a + 1), z_max = 2*a*(a**3*(a + 1) - 1)/(a + 1)
+Symbolic contradiction summary:
+x_1 divisible by a**2 forces x_2 ≡ 0 mod a, which violates R_1 assumptions ⇒ z ∉ R_2e
+Constraint i_1 >= 0 is incompatible with equation ⇒ z ∉ R_2e
+Constraint i_1 <= a**2 - 2 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_1 <= a is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_1 >= j + 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_1 <= a - 1 is incompatible with equation ⇒ z ∉ R_2e
+x_2 not divisible by a forces x_2 ≡ 0 mod a, which violates R_1 assumptions ⇒ z ∉ R_2e
+
+Case 3 — LHS intervals: ('R_1', 'R_2e'), RHS interval candidates: ['R_1', 'R_2', 'R_2e']
+No Integer solution exists. Diagnosing causes...
+z_min = 2*a/(a + 1), z_max = 2*a*(a**3*(a + 1) - 1)/(a + 1)
+Symbolic contradiction summary:
+x_1 divisible by a**2 forces x_2 ≡ 0 mod a, which violates R_1 assumptions ⇒ z ∉ R_2e
+Constraint i_1 >= a**2 - 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint i_1 <= a**2 - 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_1 <= a is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_1 >= j + 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_1 <= a - 1 is incompatible with equation ⇒ z ∉ R_2e
+x_2 not divisible by a forces x_2 ≡ 0 mod a, which violates R_1 assumptions ⇒ z ∉ R_2e
+
+Case 4 — LHS intervals: ('R_2', 'R_1'), RHS interval candidates: ['R_1', 'R_2', 'R_2e']
+No Integer solution exists. Diagnosing causes...
+z_min = 2*a/(a + 1), z_max = 2*a*(a**3*(a + 1) - 1)/(a + 1)
+Symbolic contradiction summary:
+Constraint i_0 >= 0 is incompatible with equation ⇒ z ∉ R_2e
+Constraint i_0 <= a**2 - 2 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_0 <= a is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_0 >= j + 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_0 <= a - 1 is incompatible with equation ⇒ z ∉ R_2e
+x_1 not divisible by a forces x_2 ≡ 0 mod a**2, which violates R_2 assumptions ⇒ z ∉ R_2e
+x_2 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates R_2 assumptions ⇒ z ∉ R_2e
+
+Case 5 — LHS intervals: ('R_2', 'R_2'), RHS interval candidates: ['R_2', 'R_2e']
+No Integer solution exists. Diagnosing causes...
+z_min = 2*a/(a + 1), z_max = 2*a*(a**3*(a + 1) - 1)/(a + 1)
+Symbolic contradiction summary:
+Constraint i_0 >= 0 is incompatible with equation ⇒ z ∉ R_2e
+Constraint i_0 <= a**2 - 2 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_0 <= a is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_0 >= j + 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_0 <= a - 1 is incompatible with equation ⇒ z ∉ R_2e
+x_1 not divisible by a forces x_2 ≡ 0 mod a, which violates R_2 assumptions ⇒ z ∉ R_2e
+Constraint i_1 >= 0 is incompatible with equation ⇒ z ∉ R_2e
+Constraint i_1 <= a**2 - 2 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_1 <= a is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_1 >= j + 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_1 <= a - 1 is incompatible with equation ⇒ z ∉ R_2e
+x_2 not divisible by a forces x_2 ≡ 0 mod a, which violates R_2 assumptions ⇒ z ∉ R_2e
+
+Case 6 — LHS intervals: ('R_2', 'R_2e'), RHS interval candidates: ['R_2', 'R_2e']
+No Integer solution exists. Diagnosing causes...
+z_min = 2*a/(a + 1), z_max = 2*a*(a**3*(a + 1) - 1)/(a + 1)
+Symbolic contradiction summary:
+Constraint i_0 >= 0 is incompatible with equation ⇒ z ∉ R_2e
+Constraint i_0 <= a**2 - 2 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_0 <= a is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_0 >= j + 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_0 <= a - 1 is incompatible with equation ⇒ z ∉ R_2e
+x_1 not divisible by a forces x_2 ≡ 0 mod a, which violates R_2 assumptions ⇒ z ∉ R_2e
+Constraint i_1 >= a**2 - 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint i_1 <= a**2 - 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_1 <= a is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_1 >= j + 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_1 <= a - 1 is incompatible with equation ⇒ z ∉ R_2e
+x_2 not divisible by a forces x_2 ≡ 0 mod a, which violates R_2 assumptions ⇒ z ∉ R_2e
+
+Case 7 — LHS intervals: ('R_2e', 'R_1'), RHS interval candidates: ['R_1', 'R_2', 'R_2e']
+No Integer solution exists. Diagnosing causes...
+z_min = 2*a/(a + 1), z_max = 2*a*(a**3*(a + 1) - 1)/(a + 1)
+Symbolic contradiction summary:
+Constraint i_0 >= a**2 - 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint i_0 <= a**2 - 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_0 <= a is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_0 >= j + 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_0 <= a - 1 is incompatible with equation ⇒ z ∉ R_2e
+x_1 not divisible by a forces x_2 ≡ 0 mod a**2, which violates R_2e assumptions ⇒ z ∉ R_2e
+x_2 divisible by a**2 forces x_2 ≡ 0 mod a**2, which violates R_2e assumptions ⇒ z ∉ R_2e
+
+Case 8 — LHS intervals: ('R_2e', 'R_2'), RHS interval candidates: ['R_2', 'R_2e']
+No Integer solution exists. Diagnosing causes...
+z_min = 2*a/(a + 1), z_max = 2*a*(a**3*(a + 1) - 1)/(a + 1)
+Symbolic contradiction summary:
+Constraint i_0 >= a**2 - 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint i_0 <= a**2 - 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_0 <= a is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_0 >= j + 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_0 <= a - 1 is incompatible with equation ⇒ z ∉ R_2e
+x_1 not divisible by a forces x_2 ≡ 0 mod a, which violates R_2e assumptions ⇒ z ∉ R_2e
+Constraint i_1 >= 0 is incompatible with equation ⇒ z ∉ R_2e
+Constraint i_1 <= a**2 - 2 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_1 <= a is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_1 >= j + 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_1 <= a - 1 is incompatible with equation ⇒ z ∉ R_2e
+x_2 not divisible by a forces x_2 ≡ 0 mod a, which violates R_2e assumptions ⇒ z ∉ R_2e
+
+Case 9 — LHS intervals: ('R_2e', 'R_2e'), RHS interval candidates: ['R_2e']
+No Integer solution exists. Diagnosing causes...
+z_min = 2*a/(a + 1), z_max = 2*a*(a**3*(a + 1) - 1)/(a + 1)
+Symbolic contradiction summary:
+Constraint i_0 >= a**2 - 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint i_0 <= a**2 - 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_0 >= 0 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_0 <= a is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_0 >= j + 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_0 <= a - 1 is incompatible with equation ⇒ z ∉ R_2e
+x_1 not divisible by a forces x_2 ≡ 0 mod a, which violates R_2e assumptions ⇒ z ∉ R_2e
+Constraint i_1 >= a**2 - 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint i_1 <= a**2 - 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_1 >= 0 is incompatible with equation ⇒ z ∉ R_2e
+Constraint j_1 <= a is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_1 >= j + 1 is incompatible with equation ⇒ z ∉ R_2e
+Constraint k_1 <= a - 1 is incompatible with equation ⇒ z ∉ R_2e
+x_2 not divisible by a forces x_2 ≡ 0 mod a, which violates R_2e assumptions ⇒ z ∉ R_2e
+
+
+All cases led to contradiction?: True
