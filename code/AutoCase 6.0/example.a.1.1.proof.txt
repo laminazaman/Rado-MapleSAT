@@ -1,166 +1,103 @@
 Partition is correct!
 Case 1 — LHS intervals: ('D1', 'D1'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
-No Integer solution exists. Diagnosing causes...
-z_min = a + 1, z_max = a*(a + 1)
-Symbolic contradiction summary:
-x_3 >= a + 1 > a = max(D1) ⇒ z ∉ D1
-x_3 <= a*(a + 1) < a**2 + 2*a + 1 = min(D2) ⇒ z ∉ D2
-x_3 <= a*(a + 1) < a**3 + 4*a**2 + 4*a + 1 = min(D3) ⇒ z ∉ D3
-x_3 <= a*(a + 1) < a**3 + 5*a**2 + 6*a + 1 = min(D4) ⇒ z ∉ D4
+x_3 ≥ a + 1 > a = max(D1) ⇒ z ∉ D1
+x_3 ≤ a*(a + 1) < a**2 + 2*a + 1 = min(D2) ⇒ z ∉ D2
+x_3 ≤ a*(a + 1) < a**3 + 4*a**2 + 4*a + 1 = min(D3) ⇒ z ∉ D3
+x_3 ≤ a*(a + 1) < a**3 + 5*a**2 + 6*a + 1 = min(D4) ⇒ z ∉ D4
 
-Case 2 — LHS intervals: ('D1', 'D2'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
-No Integer solution exists. Diagnosing causes...
-z_min = a**2 + 3*a + 1, z_max = a*(2*a + 3)
-Symbolic contradiction summary:
-x_3 >= a**2 + 3*a + 1 > a = max(D1) ⇒ z ∉ D1
-x_3 >= a**2 + 3*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
-x_3 <= a*(2*a + 3) < a**3 + 4*a**2 + 4*a + 1 = min(D3) ⇒ z ∉ D3
-x_3 <= a*(2*a + 3) < a**3 + 5*a**2 + 6*a + 1 = min(D4) ⇒ z ∉ D4
+Case 5 — LHS intervals: ('D1', 'D2'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
+x_3 ≥ a**2 + 3*a + 1 > a = max(D1) ⇒ z ∉ D1
+x_3 ≥ a**2 + 3*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
+x_3 ≤ a*(2*a + 3) < a**3 + 4*a**2 + 4*a + 1 = min(D3) ⇒ z ∉ D3
+x_3 ≤ a*(2*a + 3) < a**3 + 5*a**2 + 6*a + 1 = min(D4) ⇒ z ∉ D4
 
-Case 3 — LHS intervals: ('D1', 'D3'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
-No Integer solution exists. Diagnosing causes...
-z_min = a**3 + 4*a**2 + 5*a + 1, z_max = a*(a**2 + 5*a + 5)
-Symbolic contradiction summary:
-x_3 >= a**3 + 4*a**2 + 5*a + 1 > a = max(D1) ⇒ z ∉ D1
-x_3 >= a**3 + 4*a**2 + 5*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
-x_3 >= a**3 + 4*a**2 + 5*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
-x_3 <= a*(a**2 + 5*a + 5) < a**3 + 5*a**2 + 6*a + 1 = min(D4) ⇒ z ∉ D4
+Case 9 — LHS intervals: ('D1', 'D3'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
+x_3 ≥ a**3 + 4*a**2 + 5*a + 1 > a = max(D1) ⇒ z ∉ D1
+x_3 ≥ a**3 + 4*a**2 + 5*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
+x_3 ≥ a**3 + 4*a**2 + 5*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
+x_3 ≤ a*(a**2 + 5*a + 5) < a**3 + 5*a**2 + 6*a + 1 = min(D4) ⇒ z ∉ D4
 
-Case 4 — LHS intervals: ('D1', 'D4'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
-No Integer solution exists. Diagnosing causes...
-z_min = a**3 + 5*a**2 + 7*a + 1, z_max = a*(a**2 + 6*a + 7)
-Symbolic contradiction summary:
-x_3 >= a**3 + 5*a**2 + 7*a + 1 > a = max(D1) ⇒ z ∉ D1
-x_3 >= a**3 + 5*a**2 + 7*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
-x_3 >= a**3 + 5*a**2 + 7*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
-x_3 >= a**3 + 5*a**2 + 7*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
+Case 13 — LHS intervals: ('D1', 'D4'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
+x_3 ≥ a**3 + 5*a**2 + 7*a + 1 > a = max(D1) ⇒ z ∉ D1
+x_3 ≥ a**3 + 5*a**2 + 7*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
+x_3 ≥ a**3 + 5*a**2 + 7*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
+x_3 ≥ a**3 + 5*a**2 + 7*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
 
-Case 5 — LHS intervals: ('D2', 'D1'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
-No Integer solution exists. Diagnosing causes...
-z_min = a*(a**2 + 2*a + 1) + 1, z_max = a*(a*(a + 3) + 1)
-Symbolic contradiction summary:
-x_3 >= a*(a**2 + 2*a + 1) + 1 > a = max(D1) ⇒ z ∉ D1
-x_3 >= a*(a**2 + 2*a + 1) + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
-x_3 <= a*(a*(a + 3) + 1) < a**3 + 4*a**2 + 4*a + 1 = min(D3) ⇒ z ∉ D3
-x_3 <= a*(a*(a + 3) + 1) < a**3 + 5*a**2 + 6*a + 1 = min(D4) ⇒ z ∉ D4
+Case 17 — LHS intervals: ('D2', 'D1'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
+x_3 ≥ a*(a**2 + 2*a + 1) + 1 > a = max(D1) ⇒ z ∉ D1
+x_3 ≥ a*(a**2 + 2*a + 1) + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
+x_3 ≤ a*(a*(a + 3) + 1) < a**3 + 4*a**2 + 4*a + 1 = min(D3) ⇒ z ∉ D3
+x_3 ≤ a*(a*(a + 3) + 1) < a**3 + 5*a**2 + 6*a + 1 = min(D4) ⇒ z ∉ D4
 
-Case 6 — LHS intervals: ('D2', 'D2'), RHS interval candidates: ['D2', 'D3', 'D4']
-No Integer solution exists. Diagnosing causes...
-z_min = a**3 + 3*a**2 + 3*a + 1, z_max = a*(a*(a + 3) + a + 3)
-Symbolic contradiction summary:
-x_3 >= a**3 + 3*a**2 + 3*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
-x_3 <= a*(a*(a + 3) + a + 3) < a**3 + 4*a**2 + 4*a + 1 = min(D3) ⇒ z ∉ D3
-x_3 <= a*(a*(a + 3) + a + 3) < a**3 + 5*a**2 + 6*a + 1 = min(D4) ⇒ z ∉ D4
+Case 21 — LHS intervals: ('D2', 'D2'), RHS interval candidates: ['D2', 'D3', 'D4']
+x_3 ≥ a**3 + 3*a**2 + 3*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
+x_3 ≤ a*(a*(a + 3) + a + 3) < a**3 + 4*a**2 + 4*a + 1 = min(D3) ⇒ z ∉ D3
+x_3 ≤ a*(a*(a + 3) + a + 3) < a**3 + 5*a**2 + 6*a + 1 = min(D4) ⇒ z ∉ D4
 
-Case 7 — LHS intervals: ('D2', 'D3'), RHS interval candidates: ['D2', 'D3', 'D4']
-No Integer solution exists. Diagnosing causes...
-z_min = 2*a**3 + 6*a**2 + 5*a + 1, z_max = a*(2*a**2 + 7*a + 5)
-Symbolic contradiction summary:
-x_3 >= 2*a**3 + 6*a**2 + 5*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
-x_3 >= 2*a**3 + 6*a**2 + 5*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
-x_3 >= 2*a**3 + 6*a**2 + 5*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
+Case 24 — LHS intervals: ('D2', 'D3'), RHS interval candidates: ['D2', 'D3', 'D4']
+x_3 ≥ 2*a**3 + 6*a**2 + 5*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
+x_3 ≥ 2*a**3 + 6*a**2 + 5*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
+x_3 ≥ 2*a**3 + 6*a**2 + 5*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
 
-Case 8 — LHS intervals: ('D2', 'D4'), RHS interval candidates: ['D2', 'D3', 'D4']
-No Integer solution exists. Diagnosing causes...
-z_min = 2*a**3 + 7*a**2 + 7*a + 1, z_max = a*(2*a**2 + 8*a + 7)
-Symbolic contradiction summary:
-x_3 >= 2*a**3 + 7*a**2 + 7*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
-x_3 >= 2*a**3 + 7*a**2 + 7*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
-x_3 >= 2*a**3 + 7*a**2 + 7*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
+Case 27 — LHS intervals: ('D2', 'D4'), RHS interval candidates: ['D2', 'D3', 'D4']
+x_3 ≥ 2*a**3 + 7*a**2 + 7*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
+x_3 ≥ 2*a**3 + 7*a**2 + 7*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
+x_3 ≥ 2*a**3 + 7*a**2 + 7*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
 
-Case 9 — LHS intervals: ('D3', 'D1'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
-No Integer solution exists. Diagnosing causes...
-z_min = a*(a**3 + 4*a**2 + 4*a + 1) + 1, z_max = a*(a*(a**2 + 4*a + 5) + 1)
-Symbolic contradiction summary:
-x_3 >= a*(a**3 + 4*a**2 + 4*a + 1) + 1 > a = max(D1) ⇒ z ∉ D1
-x_3 >= a*(a**3 + 4*a**2 + 4*a + 1) + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
-x_3 >= a*(a**3 + 4*a**2 + 4*a + 1) + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
-x_3 >= a*(a**3 + 4*a**2 + 4*a + 1) + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
+Case 30 — LHS intervals: ('D3', 'D1'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
+x_3 ≥ a*(a**3 + 4*a**2 + 4*a + 1) + 1 > a = max(D1) ⇒ z ∉ D1
+x_3 ≥ a*(a**3 + 4*a**2 + 4*a + 1) + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
+x_3 ≥ a*(a**3 + 4*a**2 + 4*a + 1) + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
+x_3 ≥ a*(a**3 + 4*a**2 + 4*a + 1) + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
 
-Case 10 — LHS intervals: ('D3', 'D2'), RHS interval candidates: ['D2', 'D3', 'D4']
-No Integer solution exists. Diagnosing causes...
-z_min = a**4 + 4*a**3 + 5*a**2 + 3*a + 1, z_max = a*(a*(a**2 + 4*a + 5) + a + 3)
-Symbolic contradiction summary:
-x_3 >= a**4 + 4*a**3 + 5*a**2 + 3*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
-x_3 >= a**4 + 4*a**3 + 5*a**2 + 3*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
-x_3 >= a**4 + 4*a**3 + 5*a**2 + 3*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
+Case 34 — LHS intervals: ('D3', 'D2'), RHS interval candidates: ['D2', 'D3', 'D4']
+x_3 ≥ a**4 + 4*a**3 + 5*a**2 + 3*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
+x_3 ≥ a**4 + 4*a**3 + 5*a**2 + 3*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
+x_3 ≥ a**4 + 4*a**3 + 5*a**2 + 3*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
 
-Case 11 — LHS intervals: ('D3', 'D3'), RHS interval candidates: ['D3', 'D4']
-No Integer solution exists. Diagnosing causes...
-z_min = a**4 + 5*a**3 + 8*a**2 + 5*a + 1, z_max = a*(a**3 + 5*a**2 + 9*a + 5)
-Symbolic contradiction summary:
-x_3 >= a**4 + 5*a**3 + 8*a**2 + 5*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
-x_3 >= a**4 + 5*a**3 + 8*a**2 + 5*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
+Case 37 — LHS intervals: ('D3', 'D3'), RHS interval candidates: ['D3', 'D4']
+x_3 ≥ a**4 + 5*a**3 + 8*a**2 + 5*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
+x_3 ≥ a**4 + 5*a**3 + 8*a**2 + 5*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
 
-Case 12 — LHS intervals: ('D3', 'D4'), RHS interval candidates: ['D3', 'D4']
-No Integer solution exists. Diagnosing causes...
-z_min = a**4 + 5*a**3 + 9*a**2 + 7*a + 1, z_max = a*(a**3 + 5*a**2 + 10*a + 7)
-Symbolic contradiction summary:
-x_3 >= a**4 + 5*a**3 + 9*a**2 + 7*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
-x_3 >= a**4 + 5*a**3 + 9*a**2 + 7*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
+Case 39 — LHS intervals: ('D3', 'D4'), RHS interval candidates: ['D3', 'D4']
+x_3 ≥ a**4 + 5*a**3 + 9*a**2 + 7*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
+x_3 ≥ a**4 + 5*a**3 + 9*a**2 + 7*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
 
-Case 13 — LHS intervals: ('D4', 'D1'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
-No Integer solution exists. Diagnosing causes...
-z_min = a*(a**3 + 5*a**2 + 6*a + 1) + 1, z_max = a*(a*(a**2 + 5*a + 7) + 1)
-Symbolic contradiction summary:
-x_3 >= a*(a**3 + 5*a**2 + 6*a + 1) + 1 > a = max(D1) ⇒ z ∉ D1
-x_3 >= a*(a**3 + 5*a**2 + 6*a + 1) + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
-x_3 >= a*(a**3 + 5*a**2 + 6*a + 1) + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
-x_3 >= a*(a**3 + 5*a**2 + 6*a + 1) + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
+Case 41 — LHS intervals: ('D4', 'D1'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
+x_3 ≥ a*(a**3 + 5*a**2 + 6*a + 1) + 1 > a = max(D1) ⇒ z ∉ D1
+x_3 ≥ a*(a**3 + 5*a**2 + 6*a + 1) + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
+x_3 ≥ a*(a**3 + 5*a**2 + 6*a + 1) + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
+x_3 ≥ a*(a**3 + 5*a**2 + 6*a + 1) + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
 
-Case 14 — LHS intervals: ('D4', 'D2'), RHS interval candidates: ['D2', 'D3', 'D4']
-No Integer solution exists. Diagnosing causes...
-z_min = a**4 + 5*a**3 + 7*a**2 + 3*a + 1, z_max = a*(a*(a**2 + 5*a + 7) + a + 3)
-Symbolic contradiction summary:
-x_3 >= a**4 + 5*a**3 + 7*a**2 + 3*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
-x_3 >= a**4 + 5*a**3 + 7*a**2 + 3*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
-x_3 >= a**4 + 5*a**3 + 7*a**2 + 3*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
+Case 45 — LHS intervals: ('D4', 'D2'), RHS interval candidates: ['D2', 'D3', 'D4']
+x_3 ≥ a**4 + 5*a**3 + 7*a**2 + 3*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
+x_3 ≥ a**4 + 5*a**3 + 7*a**2 + 3*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
+x_3 ≥ a**4 + 5*a**3 + 7*a**2 + 3*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
 
-Case 15 — LHS intervals: ('D4', 'D3'), RHS interval candidates: ['D3', 'D4']
-No Integer solution exists. Diagnosing causes...
-z_min = a**4 + 6*a**3 + 10*a**2 + 5*a + 1, z_max = a*(a**3 + 6*a**2 + 11*a + 5)
-Symbolic contradiction summary:
-x_3 >= a**4 + 6*a**3 + 10*a**2 + 5*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
-x_3 >= a**4 + 6*a**3 + 10*a**2 + 5*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
+Case 48 — LHS intervals: ('D4', 'D3'), RHS interval candidates: ['D3', 'D4']
+x_3 ≥ a**4 + 6*a**3 + 10*a**2 + 5*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
+x_3 ≥ a**4 + 6*a**3 + 10*a**2 + 5*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
 
-Case 16 — LHS intervals: ('D4', 'D4'), RHS interval candidates: ['D4']
-No Integer solution exists. Diagnosing causes...
-z_min = a**4 + 6*a**3 + 11*a**2 + 7*a + 1, z_max = a*(a**3 + 6*a**2 + 12*a + 7)
-Symbolic contradiction summary:
-x_3 >= a**4 + 6*a**3 + 11*a**2 + 7*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
+Case 50 — LHS intervals: ('D4', 'D4'), RHS interval candidates: ['D4']
+x_3 ≥ a**4 + 6*a**3 + 11*a**2 + 7*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
 
-Case 1 — LHS intervals: ('R1', 'R1'), RHS interval candidates: ['R1', 'R2']
-No Integer solution exists. Diagnosing causes...
-z_min = a*(a + 1) + a + 1, z_max = a*(a*(a + 2) + a + 2)
-Symbolic contradiction summary:
-x_3 >= a*(a + 1) + a + 1 > a**2 + 2*a = max(R1) ⇒ z ∉ R1
-x_3 <= a*(a*(a + 2) + a + 2) < a**3 + 4*a**2 + 5*a + 1 = min(R2) ⇒ z ∉ R2
+Case 51 — LHS intervals: ('R1', 'R1'), RHS interval candidates: ['R1', 'R2']
+x_3 ≥ a*(a + 1) + a + 1 > a**2 + 2*a = max(R1) ⇒ z ∉ R1
+x_3 ≤ a*(a*(a + 2) + a + 2) < a**3 + 4*a**2 + 5*a + 1 = min(R2) ⇒ z ∉ R2
 
-Case 2 — LHS intervals: ('R1', 'R2'), RHS interval candidates: ['R1', 'R2']
-No Integer solution exists. Diagnosing causes...
-z_min = a**3 + 5*a**2 + 6*a + 1, z_max = a*(2*a**2 + 7*a + 6)
-Symbolic contradiction summary:
-x_3 >= a**3 + 5*a**2 + 6*a + 1 > a**2 + 2*a = max(R1) ⇒ z ∉ R1
-x_3 >= a**3 + 5*a**2 + 6*a + 1 > a**3 + 5*a**2 + 6*a = max(R2) ⇒ z ∉ R2
+Case 53 — LHS intervals: ('R1', 'R2'), RHS interval candidates: ['R1', 'R2']
+x_3 ≥ a**3 + 5*a**2 + 6*a + 1 > a**2 + 2*a = max(R1) ⇒ z ∉ R1
+x_3 ≥ a**3 + 5*a**2 + 6*a + 1 > a**3 + 5*a**2 + 6*a = max(R2) ⇒ z ∉ R2
 
-Case 3 — LHS intervals: ('R2', 'R1'), RHS interval candidates: ['R1', 'R2']
-No Integer solution exists. Diagnosing causes...
-z_min = a*(a**3 + 4*a**2 + 5*a + 1) + a + 1, z_max = a*(a*(a**2 + 5*a + 6) + a + 2)
-Symbolic contradiction summary:
-x_3 >= a*(a**3 + 4*a**2 + 5*a + 1) + a + 1 > a**2 + 2*a = max(R1) ⇒ z ∉ R1
-x_3 >= a*(a**3 + 4*a**2 + 5*a + 1) + a + 1 > a**3 + 5*a**2 + 6*a = max(R2) ⇒ z ∉ R2
+Case 55 — LHS intervals: ('R2', 'R1'), RHS interval candidates: ['R1', 'R2']
+x_3 ≥ a*(a**3 + 4*a**2 + 5*a + 1) + a + 1 > a**2 + 2*a = max(R1) ⇒ z ∉ R1
+x_3 ≥ a*(a**3 + 4*a**2 + 5*a + 1) + a + 1 > a**3 + 5*a**2 + 6*a = max(R2) ⇒ z ∉ R2
 
-Case 4 — LHS intervals: ('R2', 'R2'), RHS interval candidates: ['R2']
-No Integer solution exists. Diagnosing causes...
-z_min = a**4 + 5*a**3 + 9*a**2 + 6*a + 1, z_max = a*(a**3 + 6*a**2 + 11*a + 6)
-Symbolic contradiction summary:
-x_3 >= a**4 + 5*a**3 + 9*a**2 + 6*a + 1 > a**3 + 5*a**2 + 6*a = max(R2) ⇒ z ∉ R2
+Case 57 — LHS intervals: ('R2', 'R2'), RHS interval candidates: ['R2']
+x_3 ≥ a**4 + 5*a**3 + 9*a**2 + 6*a + 1 > a**3 + 5*a**2 + 6*a = max(R2) ⇒ z ∉ R2
 
-Case 1 — LHS intervals: ('B1', 'B1'), RHS interval candidates: ['B1']
-No Integer solution exists. Diagnosing causes...
-z_min = a**3 + 4*a**2 + 4*a + 1, z_max = a*(a**3 + 5*a**2 + 8*a + 4)
-Symbolic contradiction summary:
-x_3 >= a**3 + 4*a**2 + 4*a + 1 > a**3 + 4*a**2 + 4*a = max(B1) ⇒ z ∉ B1
+Case 58 — LHS intervals: ('B1', 'B1'), RHS interval candidates: ['B1']
+x_3 ≥ a**3 + 4*a**2 + 4*a + 1 > a**3 + 4*a**2 + 4*a = max(B1) ⇒ z ∉ B1
 
 
 All cases led to contradiction?: True

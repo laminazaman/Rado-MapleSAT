@@ -1,112 +1,139 @@
 Partition is correct!
 Case 1 — LHS intervals: ('D1', 'D1'), RHS interval candidates: ['D1', 'D2']
-Because x₁ ∈ D1, and x₁ is not divisible by b, but a = a and gcd(a, b) = 1 ⇒ x₁ ≡ 0 mod b is required ⇒ contradiction for all RHS intervals
+Because x_1 ∈ D1, and x_1 is not divisible by b,
+but coeffs: a and b satisfy gcd(a, b) = 1 ⇒ x_1 ≡ 0 mod b is required
+⇒ contradiction for all RHS intervals
 
-Case 2 — LHS intervals: ('D1', 'D2'), RHS interval candidates: ['D1', 'D2']
-Because x₁ ∈ D1, and x₁ is not divisible by b, but a = a and gcd(a, b) = 1 ⇒ x₁ ≡ 0 mod b is required ⇒ contradiction for all RHS intervals
+Case 1 — LHS intervals: ('D1', 'D2'), RHS interval candidates: ['D1', 'D2']
+Because x_1 ∈ D1, and x_1 is not divisible by b,
+but coeffs: a and b satisfy gcd(a, b) = 1 ⇒ x_1 ≡ 0 mod b is required
+⇒ contradiction for all RHS intervals
 
-Case 3 — LHS intervals: ('D2', 'D1'), RHS interval candidates: ['D1', 'D2']
-No Integer solution exists. Diagnosing causes...
-z_min = a**3 + a**2 + a*b + a/b + 1, z_max = a*(a*(a**2 + a + b + 1) + b**2*(a + 1))/b
-Symbolic contradiction summary:
-x_3 >= a**3 + a**2 + a*b + a/b + 1 > a**2*b + a*b = max(D1) ⇒ z ∉ D1
-x_2 not divisible by b forces x_2 ≡ 0 mod b, which violates D2 assumptions ⇒ z ∉ D2
+Case 1 — LHS intervals: ('D2', 'D1'), RHS interval candidates: ['D1', 'D2']
+x_3 ≥ a**3 + a**2 + a*b + a/b + 1 > a**2*b + a*b = max(D1) ⇒ z ∉ D1
 
-Case 4 — LHS intervals: ('D2', 'D2'), RHS interval candidates: ['D2']
-No Integer solution exists. Diagnosing causes...
-z_min = (a + b)*(a**2*b + a*b + 1)/b, z_max = a*(a + b)*(a**2 + a + b + 1)/b
-Symbolic contradiction summary:
-x_3 >= (a + b)*(a**2*b + a*b + 1)/b > a**3 + a**2 + a*(b + 1) = max(D2) ⇒ z ∉ D2
+Case 3 — LHS intervals: ('D2', 'D2'), RHS interval candidates: ['D2']
+x_3 ≥ (a + b)*(a**2*b + a*b + 1)/b > a**3 + a**2 + a*(b + 1) = max(D2) ⇒ z ∉ D2
 
-Case 1 — LHS intervals: ('R1', 'R1'), RHS interval candidates: ['R1', 'R2', 'R3']
-Because x₁ ∈ R1, and x₁ is not divisible by b, but a = a and gcd(a, b) = 1 ⇒ x₁ ≡ 0 mod b is required ⇒ contradiction for all RHS intervals
+Case 4 — LHS intervals: ('R1', 'R1'), RHS interval candidates: ['R1', 'R2', 'R3']
+Because x_1 ∈ R1, and x_1 is not divisible by b,
+but coeffs: a and b satisfy gcd(a, b) = 1 ⇒ x_1 ≡ 0 mod b is required
+⇒ contradiction for all RHS intervals
 
-Case 2 — LHS intervals: ('R1', 'R2'), RHS interval candidates: ['R1', 'R2', 'R3']
-Because x₁ ∈ R1, and x₁ is not divisible by b, but a = a and gcd(a, b) = 1 ⇒ x₁ ≡ 0 mod b is required ⇒ contradiction for all RHS intervals
+Case 4 — LHS intervals: ('R1', 'R2'), RHS interval candidates: ['R1', 'R2', 'R3']
+Because x_1 ∈ R1, and x_1 is not divisible by b,
+but coeffs: a and b satisfy gcd(a, b) = 1 ⇒ x_1 ≡ 0 mod b is required
+⇒ contradiction for all RHS intervals
 
-Case 3 — LHS intervals: ('R1', 'R3'), RHS interval candidates: ['R1', 'R2', 'R3']
-Because x₁ ∈ R1, and x₁ is not divisible by b, but a = a and gcd(a, b) = 1 ⇒ x₁ ≡ 0 mod b is required ⇒ contradiction for all RHS intervals
+Case 4 — LHS intervals: ('R1', 'R3'), RHS interval candidates: ['R1', 'R2', 'R3']
+Because x_1 ∈ R1, and x_1 is not divisible by b,
+but coeffs: a and b satisfy gcd(a, b) = 1 ⇒ x_1 ≡ 0 mod b is required
+⇒ contradiction for all RHS intervals
 
 Case 4 — LHS intervals: ('R2', 'R1'), RHS interval candidates: ['R1', 'R2', 'R3']
 No Integer solution exists. Diagnosing causes...
-z_min = (a + b)/b, z_max = a*b*(a + 1)
 Symbolic contradiction summary:
-x_3 <= a*b*(a + 1) < a**3 + a**2 + a*(b + 1) + 1 = min(R3) ⇒ z ∉ R3
-x_1 divisible by b**2 forces x_2 ≡ 0 mod b, which violates R2 assumptions ⇒ z ∉ R3
-x_2 not divisible by b forces x_2 ≡ 0 mod b, which violates R2 assumptions ⇒ z ∉ R3
+x_1 divisible by b**2 ⇒ z ∉ R1
 
-Case 5 — LHS intervals: ('R2', 'R2'), RHS interval candidates: ['R2', 'R3']
 No Integer solution exists. Diagnosing causes...
-z_min = (a + b)/b, z_max = a*b*(a + b)
 Symbolic contradiction summary:
-x_3 <= a*b*(a + b) < a**3 + a**2 + a*(b + 1) + 1 = min(R3) ⇒ z ∉ R3
-x_1 divisible by b**2 forces x_2 ≡ 0 mod b**2, which violates R2 assumptions ⇒ z ∉ R3
-x_2 divisible by b**2 forces x_2 ≡ 0 mod b**2, which violates R2 assumptions ⇒ z ∉ R3
+x_1 divisible by b**2 ⇒ z ∉ R2
 
-Case 6 — LHS intervals: ('R2', 'R3'), RHS interval candidates: ['R2', 'R3']
+x_3 ≤ a*b*(a + 1) < a**3 + a**2 + a*(b + 1) + 1 = min(R3) ⇒ z ∉ R3
 No Integer solution exists. Diagnosing causes...
-z_min = a**3 + a**2 + a*b + a + a/b + 1, z_max = a*(a**2 + a*b + a + 2*b + 1)
 Symbolic contradiction summary:
-x_3 >= a**3 + a**2 + a*b + a + a/b + 1 > a*b**2 = max(R2) ⇒ z ∉ R2
-x_1 divisible by b**2 forces x_2 ≡ 0 mod b**2, which violates R2 assumptions ⇒ z ∉ R3
+x_1 divisible by b**2 ⇒ z ∉ R3
 
-Case 7 — LHS intervals: ('R3', 'R1'), RHS interval candidates: ['R1', 'R2', 'R3']
-No Integer solution exists. Diagnosing causes...
-z_min = (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b, z_max = a*(a*(a**2 + a + 2*b + 1) + b**2)/b
-Symbolic contradiction summary:
-x_3 >= (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a*b = max(R1) ⇒ z ∉ R1
-x_3 >= (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a*b**2 = max(R2) ⇒ z ∉ R2
-x_3 >= (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a**3 + a**2 + a*(2*b + 1) = max(R3) ⇒ z ∉ R3
-x_2 not divisible by b forces x_2 ≡ 0 mod b, which violates R3 assumptions ⇒ z ∉ R3
 
-Case 8 — LHS intervals: ('R3', 'R2'), RHS interval candidates: ['R2', 'R3']
+Case 7 — LHS intervals: ('R2', 'R2'), RHS interval candidates: ['R2', 'R3']
 No Integer solution exists. Diagnosing causes...
-z_min = (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b, z_max = a*(a*(a**2 + a + 2*b + 1) + b**3)/b
 Symbolic contradiction summary:
-x_3 >= (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a*b**2 = max(R2) ⇒ z ∉ R2
-x_3 >= (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a**3 + a**2 + a*(2*b + 1) = max(R3) ⇒ z ∉ R3
-x_2 divisible by b**2 forces x_2 ≡ 0 mod b**2, which violates R3 assumptions ⇒ z ∉ R3
+x_1 divisible by b**2 ⇒ z ∉ R2
+x_2 divisible by b**2 ⇒ z ∉ R2
 
-Case 9 — LHS intervals: ('R3', 'R3'), RHS interval candidates: ['R3']
+x_3 ≤ a*b*(a + b) < a**3 + a**2 + a*(b + 1) + 1 = min(R3) ⇒ z ∉ R3
 No Integer solution exists. Diagnosing causes...
-z_min = (a + b)*(a**3 + a**2 + a*(b + 1) + 1)/b, z_max = a*(a + b)*(a**2 + a + 2*b + 1)/b
 Symbolic contradiction summary:
-x_3 >= (a + b)*(a**3 + a**2 + a*(b + 1) + 1)/b > a**3 + a**2 + a*(2*b + 1) = max(R3) ⇒ z ∉ R3
+x_1 divisible by b**2 ⇒ z ∉ R3
+x_2 divisible by b**2 ⇒ z ∉ R3
 
-Case 1 — LHS intervals: ('B1', 'B1'), RHS interval candidates: ['B1', 'B2']
-No Integer solution exists. Diagnosing causes...
-z_min = (a + b)/b, z_max = a*b*(a + b)
-Symbolic contradiction summary:
-x_1 divisible by b forces x_2 ≡ 0 mod b**2, which violates B1 assumptions ⇒ z ∉ B2
-x_1 not divisible by b**2 forces x_2 ≡ 0 mod b**2, which violates B1 assumptions ⇒ z ∉ B2
-x_2 divisible by b forces x_2 ≡ 0 mod b**2, which violates B1 assumptions ⇒ z ∉ B2
-x_2 not divisible by b**2 forces x_2 ≡ 0 mod b**2, which violates B1 assumptions ⇒ z ∉ B2
 
-Case 2 — LHS intervals: ('B1', 'B2'), RHS interval candidates: ['B1', 'B2']
+Case 9 — LHS intervals: ('R2', 'R3'), RHS interval candidates: ['R2', 'R3']
+x_3 ≥ a**3 + a**2 + a*b + a + a/b + 1 > a*b**2 = max(R2) ⇒ z ∉ R2
 No Integer solution exists. Diagnosing causes...
-z_min = (a*b**3 + a + b)/b, z_max = a*b*(2*a + 1)
 Symbolic contradiction summary:
-x_3 >= (a*b**3 + a + b)/b > a*b**2 = max(B1) ⇒ z ∉ B1
-x_1 divisible by b forces x_2 ≡ 0 mod b, which violates B1 assumptions ⇒ z ∉ B2
-x_1 not divisible by b**2 forces x_2 ≡ 0 mod b, which violates B1 assumptions ⇒ z ∉ B2
-x_2 divisible by b forces x_2 ≡ 0 mod b, which violates B1 assumptions ⇒ z ∉ B2
+x_1 divisible by b**2 ⇒ z ∉ R2
 
-Case 3 — LHS intervals: ('B2', 'B1'), RHS interval candidates: ['B1', 'B2']
 No Integer solution exists. Diagnosing causes...
-z_min = a**2*b + a/b + 1, z_max = a*(a*(a + 1) + b**2)
 Symbolic contradiction summary:
-x_3 >= a**2*b + a/b + 1 > a*b**2 = max(B1) ⇒ z ∉ B1
-x_1 divisible by b forces x_2 ≡ 0 mod b**2, which violates B2 assumptions ⇒ z ∉ B2
-x_2 divisible by b forces x_2 ≡ 0 mod b**2, which violates B2 assumptions ⇒ z ∉ B2
-x_2 not divisible by b**2 forces x_2 ≡ 0 mod b**2, which violates B2 assumptions ⇒ z ∉ B2
+x_1 divisible by b**2 ⇒ z ∉ R3
 
-Case 4 — LHS intervals: ('B2', 'B2'), RHS interval candidates: ['B2']
+
+Case 11 — LHS intervals: ('R3', 'R1'), RHS interval candidates: ['R1', 'R2', 'R3']
+x_3 ≥ (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a*b = max(R1) ⇒ z ∉ R1
+x_3 ≥ (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a*b**2 = max(R2) ⇒ z ∉ R2
+x_3 ≥ (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a**3 + a**2 + a*(2*b + 1) = max(R3) ⇒ z ∉ R3
+
+Case 14 — LHS intervals: ('R3', 'R2'), RHS interval candidates: ['R2', 'R3']
+x_3 ≥ (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a*b**2 = max(R2) ⇒ z ∉ R2
 No Integer solution exists. Diagnosing causes...
-z_min = (a + b)*(a*b**2 + 1)/b, z_max = a*(a + 1)*(a + b)
 Symbolic contradiction summary:
-x_3 >= (a + b)*(a*b**2 + 1)/b > a**2*b + a*b = max(B2) ⇒ z ∉ B2
-x_1 divisible by b forces x_2 ≡ 0 mod b, which violates B2 assumptions ⇒ z ∉ B2
-x_2 divisible by b forces x_2 ≡ 0 mod b, which violates B2 assumptions ⇒ z ∉ B2
+x_2 divisible by b**2 ⇒ z ∉ R2
+
+x_3 ≥ (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a**3 + a**2 + a*(2*b + 1) = max(R3) ⇒ z ∉ R3
+No Integer solution exists. Diagnosing causes...
+Symbolic contradiction summary:
+x_2 divisible by b**2 ⇒ z ∉ R3
+
+
+Case 16 — LHS intervals: ('R3', 'R3'), RHS interval candidates: ['R3']
+x_3 ≥ (a + b)*(a**3 + a**2 + a*(b + 1) + 1)/b > a**3 + a**2 + a*(2*b + 1) = max(R3) ⇒ z ∉ R3
+
+Case 17 — LHS intervals: ('B1', 'B1'), RHS interval candidates: ['B1', 'B2']
+No Integer solution exists. Diagnosing causes...
+Symbolic contradiction summary:
+x_1 divisible by b ⇒ z ∉ B1
+x_2 divisible by b ⇒ z ∉ B1
+
+No Integer solution exists. Diagnosing causes...
+Symbolic contradiction summary:
+x_1 divisible by b ⇒ z ∉ B2
+x_2 divisible by b ⇒ z ∉ B2
+
+
+Case 19 — LHS intervals: ('B1', 'B2'), RHS interval candidates: ['B1', 'B2']
+x_3 ≥ (a*b**3 + a + b)/b > a*b**2 = max(B1) ⇒ z ∉ B1
+No Integer solution exists. Diagnosing causes...
+Symbolic contradiction summary:
+x_1 divisible by b ⇒ z ∉ B1
+x_2 divisible by b ⇒ z ∉ B1
+
+No Integer solution exists. Diagnosing causes...
+Symbolic contradiction summary:
+x_1 divisible by b ⇒ z ∉ B2
+x_2 divisible by b ⇒ z ∉ B2
+
+
+Case 21 — LHS intervals: ('B2', 'B1'), RHS interval candidates: ['B1', 'B2']
+x_3 ≥ a**2*b + a/b + 1 > a*b**2 = max(B1) ⇒ z ∉ B1
+No Integer solution exists. Diagnosing causes...
+Symbolic contradiction summary:
+x_1 divisible by b ⇒ z ∉ B1
+x_2 divisible by b ⇒ z ∉ B1
+
+No Integer solution exists. Diagnosing causes...
+Symbolic contradiction summary:
+x_1 divisible by b ⇒ z ∉ B2
+x_2 divisible by b ⇒ z ∉ B2
+
+
+Case 23 — LHS intervals: ('B2', 'B2'), RHS interval candidates: ['B2']
+x_3 ≥ (a + b)*(a*b**2 + 1)/b > a**2*b + a*b = max(B2) ⇒ z ∉ B2
+No Integer solution exists. Diagnosing causes...
+Symbolic contradiction summary:
+x_1 divisible by b ⇒ z ∉ B2
+x_2 divisible by b ⇒ z ∉ B2
+
 
 
 All cases led to contradiction?: True

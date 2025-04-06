@@ -80,12 +80,12 @@ class FilteredIntervalsColorCaseProver:
         output = {}
         output_verified = True
         z = sp.Symbol('z', integer=True)
-
+        case_number = 0
         for colour_case, cases in colour_cases.items():
             output[colour_case] = []
 
-            for case_index, case in enumerate(cases):
-                print(f"Case {case_index + 1} — LHS intervals: {case[0]}, RHS interval candidates: {case[1]}")
+            for case in cases:
+                print(f"Case {case_number + 1} — LHS intervals: {case[0]}, RHS interval candidates: {case[1]}")
                 lhs_intervals = case[0]
                 rhs_interval_names = case[1]
 
@@ -99,25 +99,49 @@ class FilteredIntervalsColorCaseProver:
                 rhs_coeff = self.equation[-1]
                 z_min = sp.simplify(lhs_min / rhs_coeff)
                 z_max = sp.simplify(lhs_max / rhs_coeff)
-
-                # Check gcd-based contradictions before Z3
-                if len(lhs_vars) >= 1:
-                    a = self.equation[0]
-                    b = self.equation[1]
-                    if sp.gcd(a, b) == 1:
-                        x1_interval = self.intervals[lhs_intervals[0]]
-                        if b in x1_interval.must_not_divide:
-                            print(f"Because x₁ ∈ {lhs_intervals[0]}, and x₁ is not divisible by {b}, but a = {a} and gcd({a}, {b}) = 1 ⇒ x₁ ≡ 0 mod {b} is required ⇒ contradiction for all RHS intervals")
-                            print()
-                            continue
-
-                equation_unsat = self.no_integer_solution(lhs_vars, rhs_var, lhs_intervals, case[1], True)
-                solution_exists = not equation_unsat
-                if solution_exists:
-                    output_verified = False
                 
-        #print(f"{self.statement}\n")
-        #pprint.pprint(output)
+                # Generalized gcd-based contradiction detection
+                gcd_contradiction = False
+                for i in range(len(lhs_vars)):
+                    xi = lhs_vars[i]
+                    ci = self.equation[i]
+                    xi_interval = self.intervals[lhs_intervals[i]]
+                    for j in range(len(lhs_vars)):
+                        if i == j:
+                            continue
+                        cj = self.equation[j]
+                        if sp.gcd(ci, cj) == 1:
+                            if cj in xi_interval.must_not_divide:
+                                print(f"Because {xi} ∈ {lhs_intervals[i]}, and {xi} is not divisible by {cj},")
+                                print(f"but coeffs: {ci} and {cj} satisfy gcd({ci}, {cj}) = 1 ⇒ {xi} ≡ 0 mod {cj} is required")
+                                print(f"⇒ contradiction for all RHS intervals\n")
+                                gcd_contradiction = True
+                                break
+                    if gcd_contradiction:
+                        break
+                if gcd_contradiction:
+                    continue
+                
+                bound_contradiction = False
+                for target in rhs_interval_names:
+                    interval = self.intervals[target]
+                    lo, hi = interval.get_bounds()
+                    z_min_cmp = self.cross_multiply_constraint(sp.StrictGreaterThan(z_min, hi))
+                    z_max_cmp = self.cross_multiply_constraint(sp.StrictLessThan(z_max, lo))
+
+                    if Z3Solver(vars=[rhs_var], constraints=[sp.expand(z_min_cmp)] + self.assumptions).check() == z3.sat:
+                        print(f"{rhs_var} ≥ {z_min} > {hi} = max({target}) ⇒ z ∉ {target}")
+                        bound_contradiction = True
+                    elif Z3Solver(vars=[rhs_var], constraints=[sp.expand(z_max_cmp)] + self.assumptions).check() == z3.sat:
+                        print(f"{rhs_var} ≤ {z_max} < {lo} = min({target}) ⇒ z ∉ {target}")
+                        bound_contradiction = True
+
+                    equation_unsat = self.no_integer_solution(lhs_vars, rhs_var, lhs_intervals, rhs_interval_names, target, True)
+                    solution_exists = not equation_unsat and not gcd_contradiction and not bound_contradiction
+                    if solution_exists:
+                        output_verified = False
+                    case_number += 1
+                print()
         print(f"\nAll cases led to contradiction?: {output_verified}")
 
     def cross_multiply_constraint(self, expr):
@@ -136,103 +160,64 @@ class FilteredIntervalsColorCaseProver:
 
         return expr
 
-    def no_integer_solution(self, lhs_vars, rhs_var, lhs_intervals, rhs_candidates, explain=False):
+    def no_integer_solution(self, lhs_vars, rhs_var, lhs_intervals, rhs_candidates, target, explain=False):
         substitutions = {}
-        extra_constraints = []
+        constraints = []
         new_vars = list(lhs_vars)
         explanations = []
 
         for i, var in enumerate(lhs_vars):
             interval = self.intervals[lhs_intervals[i]]
             if interval.format_expr and interval.format_vars and interval.format_ranges:
-                fmt_syms = {}
-                for v in interval.format_vars:
-                    fmt_syms[v] = sp.Symbol(f"{v}_{i}", integer=True)
-                    new_vars.append(fmt_syms[v])
+                fmt_syms = {v: sp.Symbol(f"{v}_{i}", integer=True) for v in interval.format_vars}
+                new_vars.extend(fmt_syms.values())
                 substitutions[var] = interval.format_expr.subs(fmt_syms)
                 for v in interval.format_vars:
-                    lo, hi = interval.format_ranges[v]
-                    lo = sp.sympify(lo)
-                    hi = sp.sympify(hi)
-                    if hasattr(lo, 'has') and lo.has(sp.floor):
-                        lo = lo.replace(sp.floor, lambda x: sp.simplify(x))
-                    if hasattr(hi, 'has') and hi.has(sp.floor):
-                        hi = hi.replace(sp.floor, lambda x: x)
-                    constraints = [fmt_syms[v] >= lo, fmt_syms[v] <= hi]
-                    extra_constraints.extend(constraints)
+                    lo, hi = map(sp.sympify, interval.format_ranges[v])
+                    lo, hi = map(lambda x: x.replace(sp.floor, lambda y: sp.simplify(y)) if hasattr(x, 'has') and x.has(sp.floor) else x, (lo, hi))
+                    constraints += [fmt_syms[v] >= lo, fmt_syms[v] <= hi]
                     if explain:
-                        explanations.append((f"format_range: {v}_{i} in [{lo}, {hi}]", constraints))
-            if True:
-                lo, hi = interval.get_bounds()
-                lower = var >= lo
-                upper = var <= hi
-                extra_constraints.extend([lower, upper])
+                        explanations.append((f"format_range: {v}_{i} in [{lo}, {hi}]", [fmt_syms[v] >= lo, fmt_syms[v] <= hi]))
+            else:
+                substitutions[var] = var
 
-                for d in interval.must_divide:
-                    c = sp.Mod(var, d) == 0
-                    extra_constraints.append(c)
-                    if explain:
-                        explanations.append((f"{var} divisible by {d}", [c]))
-                for d in interval.must_not_divide:
-                    c = sp.Mod(var, d) != 0
-                    extra_constraints.append(c)
-                    if explain:
-                        explanations.append((f"{var} not divisible by {d}", [c]))
+            lo, hi = interval.get_bounds()
+            constraints += [var >= lo, var <= hi]
+            for d in interval.must_divide:
+                c = sp.Mod(var, d) == 0
+                constraints.append(c)
+                if explain:
+                    explanations.append((f"{var} divisible by {d}", [c]))
+            for d in interval.must_not_divide:
+                c = sp.Mod(var, d) != 0
+                constraints.append(c)
+                if explain:
+                    explanations.append((f"{var} not divisible by {d}", [c]))
 
-        eq_expr = sum(self.equation[i] * substitutions.get(lhs_vars[i], lhs_vars[i]) for i in range(len(lhs_vars))) + self.equation[-1] * rhs_var
+        eq_expr = sum(self.equation[i] * substitutions[lhs_vars[i]] for i in range(len(lhs_vars))) - self.equation[-1] * rhs_var
         eq = sp.Eq(eq_expr, 0)
+        all_constraints = [eq] + self.assumptions + constraints
 
-        constraints = [eq] + self.assumptions + extra_constraints
-        solver = Z3Solver(vars=new_vars + [rhs_var], constraints=constraints)
+        solver = Z3Solver(vars=new_vars + [rhs_var], constraints=all_constraints)
         result = solver.check()
 
         if not explain:
             return result != z3.sat
 
-        # Compute symbolic lhs_min and lhs_max for explanation
-        lhs_min_expr = sum(self.equation[i] * (self.intervals[lhs_intervals[i]].get_bounds()[0]) for i in range(len(lhs_vars)))
-        lhs_max_expr = sum(self.equation[i] * (self.intervals[lhs_intervals[i]].get_bounds()[1]) for i in range(len(lhs_vars)))
-        rhs_coeff = self.equation[-1]
-        z_min_expr = sp.simplify(lhs_min_expr / rhs_coeff)
-        z_max_expr = sp.simplify(lhs_max_expr / rhs_coeff)
-
-        # If UNSAT, check which individual component caused it
         if result != z3.sat:
             print("No Integer solution exists. Diagnosing causes...")
-            print(f"z_min = {z_min_expr}, z_max = {z_max_expr}")
             print("Symbolic contradiction summary:")
-            #for name, interval in self.intervals.items():
-            for name in rhs_candidates:
-                lo, hi = self.intervals[name].get_bounds()
-                #print(f"LO: {lo}   HI: {hi}")
-                check = Z3Solver(vars=[rhs_var], constraints=[self.cross_multiply_constraint(z_min_expr > hi)] + self.assumptions)
-                if check.check() == z3.sat:
-                    print(f"{rhs_var} >= {z_min_expr} > {hi} = max({name}) ⇒ z ∉ {name}")
-                check = Z3Solver(vars=[rhs_var], constraints=[self.cross_multiply_constraint(z_max_expr < lo)] + self.assumptions)
-                if check.check() == z3.sat:
-                    print(f"{rhs_var} <= {z_max_expr} < {lo} = min({name}) ⇒ z ∉ {name}")
+            
             for label, group in explanations:
-                for i, single in enumerate(group):
-                    test_constraints = [eq] + self.assumptions + [single]
-                    s = Z3Solver(vars=new_vars + [rhs_var], constraints=test_constraints)
-                    if s.check() != z3.sat:
-                        natural_expl = ""
-                        if "divisible by" in label:
-                            natural_expl = f"{label} forces {var} ≡ 0 mod {d}, which violates {lhs_intervals[i]} assumptions"
-                        elif "not divisible by" in label:
-                            natural_expl = f"{label} requires {var} ≢ 0 mod {d}, conflicting with {lhs_intervals[i]}"
-                        elif "lower bound" in label:
-                            natural_expl = f"{var} ≥ {lo}"
-                        elif "upper bound" in label:
-                            natural_expl = f"{var} ≤ {hi}"
-                        else:
-                            natural_expl = f"Constraint {single} is incompatible with equation"
-                        #print(f"Constraint on {var} from interval {lhs_intervals[i]}: {label} → {natural_expl} ⇒ z ∉ {name}")
-                        print(f"{natural_expl} ⇒ z ∉ {name}")
-
+                for single in group:
+                    partial_solver = Z3Solver(vars=new_vars + [rhs_var], constraints=[eq] + self.assumptions + [single])
+                    if partial_solver.check() != z3.sat:
+                        print(f"{label} ⇒ z ∉ {target}")
+                        break
             print()
 
         return result != z3.sat
+
 
     def symbolic_difference_less_than_one(self, expr1, expr2, variables):
         from z3_solver import Z3Solver
