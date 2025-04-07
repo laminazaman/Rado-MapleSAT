@@ -119,9 +119,7 @@ class FilteredIntervalsColorCaseProver:
                                 break
                     if gcd_contradiction:
                         break
-                if gcd_contradiction:
-                    continue
-                
+                                
                 bound_contradiction = False
                 for target in rhs_interval_names:
                     interval = self.intervals[target]

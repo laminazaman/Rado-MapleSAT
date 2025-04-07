@@ -4,33 +4,55 @@ Because x_1 ∈ D1, and x_1 is not divisible by b,
 but coeffs: a and b satisfy gcd(a, b) = 1 ⇒ x_1 ≡ 0 mod b is required
 ⇒ contradiction for all RHS intervals
 
-Case 1 — LHS intervals: ('D1', 'D2'), RHS interval candidates: ['D1', 'D2']
+
+Case 3 — LHS intervals: ('D1', 'D2'), RHS interval candidates: ['D1', 'D2']
 Because x_1 ∈ D1, and x_1 is not divisible by b,
 but coeffs: a and b satisfy gcd(a, b) = 1 ⇒ x_1 ≡ 0 mod b is required
 ⇒ contradiction for all RHS intervals
 
-Case 1 — LHS intervals: ('D2', 'D1'), RHS interval candidates: ['D1', 'D2']
+x_3 ≥ a**2*b + a**2 + a*b + a/b + 1 > a**2*b + a*b = max(D1) ⇒ z ∉ D1
+
+Case 5 — LHS intervals: ('D2', 'D1'), RHS interval candidates: ['D1', 'D2']
 x_3 ≥ a**3 + a**2 + a*b + a/b + 1 > a**2*b + a*b = max(D1) ⇒ z ∉ D1
 
-Case 3 — LHS intervals: ('D2', 'D2'), RHS interval candidates: ['D2']
+Case 7 — LHS intervals: ('D2', 'D2'), RHS interval candidates: ['D2']
 x_3 ≥ (a + b)*(a**2*b + a*b + 1)/b > a**3 + a**2 + a*(b + 1) = max(D2) ⇒ z ∉ D2
 
-Case 4 — LHS intervals: ('R1', 'R1'), RHS interval candidates: ['R1', 'R2', 'R3']
+Case 8 — LHS intervals: ('R1', 'R1'), RHS interval candidates: ['R1', 'R2', 'R3']
 Because x_1 ∈ R1, and x_1 is not divisible by b,
 but coeffs: a and b satisfy gcd(a, b) = 1 ⇒ x_1 ≡ 0 mod b is required
 ⇒ contradiction for all RHS intervals
 
-Case 4 — LHS intervals: ('R1', 'R2'), RHS interval candidates: ['R1', 'R2', 'R3']
+x_3 ≤ a*(a + b) < a**3 + a**2 + a*(b + 1) + 1 = min(R3) ⇒ z ∉ R3
+
+Case 11 — LHS intervals: ('R1', 'R2'), RHS interval candidates: ['R1', 'R2', 'R3']
 Because x_1 ∈ R1, and x_1 is not divisible by b,
 but coeffs: a and b satisfy gcd(a, b) = 1 ⇒ x_1 ≡ 0 mod b is required
 ⇒ contradiction for all RHS intervals
 
-Case 4 — LHS intervals: ('R1', 'R3'), RHS interval candidates: ['R1', 'R2', 'R3']
+No Integer solution exists. Diagnosing causes...
+Symbolic contradiction summary:
+x_2 divisible by b**2 ⇒ z ∉ R1
+
+No Integer solution exists. Diagnosing causes...
+Symbolic contradiction summary:
+x_2 divisible by b**2 ⇒ z ∉ R2
+
+x_3 ≤ a*(a + b**2) < a**3 + a**2 + a*(b + 1) + 1 = min(R3) ⇒ z ∉ R3
+No Integer solution exists. Diagnosing causes...
+Symbolic contradiction summary:
+x_2 divisible by b**2 ⇒ z ∉ R3
+
+
+Case 14 — LHS intervals: ('R1', 'R3'), RHS interval candidates: ['R1', 'R2', 'R3']
 Because x_1 ∈ R1, and x_1 is not divisible by b,
 but coeffs: a and b satisfy gcd(a, b) = 1 ⇒ x_1 ≡ 0 mod b is required
 ⇒ contradiction for all RHS intervals
 
-Case 4 — LHS intervals: ('R2', 'R1'), RHS interval candidates: ['R1', 'R2', 'R3']
+x_3 ≥ a**3 + a**2 + a*b + a + a/b + 1 > a*b = max(R1) ⇒ z ∉ R1
+x_3 ≥ a**3 + a**2 + a*b + a + a/b + 1 > a*b**2 = max(R2) ⇒ z ∉ R2
+
+Case 17 — LHS intervals: ('R2', 'R1'), RHS interval candidates: ['R1', 'R2', 'R3']
 No Integer solution exists. Diagnosing causes...
 Symbolic contradiction summary:
 x_1 divisible by b**2 ⇒ z ∉ R1
@@ -45,7 +67,7 @@ Symbolic contradiction summary:
 x_1 divisible by b**2 ⇒ z ∉ R3
 
 
-Case 7 — LHS intervals: ('R2', 'R2'), RHS interval candidates: ['R2', 'R3']
+Case 20 — LHS intervals: ('R2', 'R2'), RHS interval candidates: ['R2', 'R3']
 No Integer solution exists. Diagnosing causes...
 Symbolic contradiction summary:
 x_1 divisible by b**2 ⇒ z ∉ R2
@@ -58,7 +80,7 @@ x_1 divisible by b**2 ⇒ z ∉ R3
 x_2 divisible by b**2 ⇒ z ∉ R3
 
 
-Case 9 — LHS intervals: ('R2', 'R3'), RHS interval candidates: ['R2', 'R3']
+Case 22 — LHS intervals: ('R2', 'R3'), RHS interval candidates: ['R2', 'R3']
 x_3 ≥ a**3 + a**2 + a*b + a + a/b + 1 > a*b**2 = max(R2) ⇒ z ∉ R2
 No Integer solution exists. Diagnosing causes...
 Symbolic contradiction summary:
@@ -69,12 +91,12 @@ Symbolic contradiction summary:
 x_1 divisible by b**2 ⇒ z ∉ R3
 
 
-Case 11 — LHS intervals: ('R3', 'R1'), RHS interval candidates: ['R1', 'R2', 'R3']
+Case 24 — LHS intervals: ('R3', 'R1'), RHS interval candidates: ['R1', 'R2', 'R3']
 x_3 ≥ (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a*b = max(R1) ⇒ z ∉ R1
 x_3 ≥ (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a*b**2 = max(R2) ⇒ z ∉ R2
 x_3 ≥ (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a**3 + a**2 + a*(2*b + 1) = max(R3) ⇒ z ∉ R3
 
-Case 14 — LHS intervals: ('R3', 'R2'), RHS interval candidates: ['R2', 'R3']
+Case 27 — LHS intervals: ('R3', 'R2'), RHS interval candidates: ['R2', 'R3']
 x_3 ≥ (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a*b**2 = max(R2) ⇒ z ∉ R2
 No Integer solution exists. Diagnosing causes...
 Symbolic contradiction summary:
@@ -86,10 +108,10 @@ Symbolic contradiction summary:
 x_2 divisible by b**2 ⇒ z ∉ R3
 
 
-Case 16 — LHS intervals: ('R3', 'R3'), RHS interval candidates: ['R3']
+Case 29 — LHS intervals: ('R3', 'R3'), RHS interval candidates: ['R3']
 x_3 ≥ (a + b)*(a**3 + a**2 + a*(b + 1) + 1)/b > a**3 + a**2 + a*(2*b + 1) = max(R3) ⇒ z ∉ R3
 
-Case 17 — LHS intervals: ('B1', 'B1'), RHS interval candidates: ['B1', 'B2']
+Case 30 — LHS intervals: ('B1', 'B1'), RHS interval candidates: ['B1', 'B2']
 No Integer solution exists. Diagnosing causes...
 Symbolic contradiction summary:
 x_1 divisible by b ⇒ z ∉ B1
@@ -101,7 +123,7 @@ x_1 divisible by b ⇒ z ∉ B2
 x_2 divisible by b ⇒ z ∉ B2
 
 
-Case 19 — LHS intervals: ('B1', 'B2'), RHS interval candidates: ['B1', 'B2']
+Case 32 — LHS intervals: ('B1', 'B2'), RHS interval candidates: ['B1', 'B2']
 x_3 ≥ (a*b**3 + a + b)/b > a*b**2 = max(B1) ⇒ z ∉ B1
 No Integer solution exists. Diagnosing causes...
 Symbolic contradiction summary:
@@ -114,7 +136,7 @@ x_1 divisible by b ⇒ z ∉ B2
 x_2 divisible by b ⇒ z ∉ B2
 
 
-Case 21 — LHS intervals: ('B2', 'B1'), RHS interval candidates: ['B1', 'B2']
+Case 34 — LHS intervals: ('B2', 'B1'), RHS interval candidates: ['B1', 'B2']
 x_3 ≥ a**2*b + a/b + 1 > a*b**2 = max(B1) ⇒ z ∉ B1
 No Integer solution exists. Diagnosing causes...
 Symbolic contradiction summary:
@@ -127,7 +149,7 @@ x_1 divisible by b ⇒ z ∉ B2
 x_2 divisible by b ⇒ z ∉ B2
 
 
-Case 23 — LHS intervals: ('B2', 'B2'), RHS interval candidates: ['B2']
+Case 36 — LHS intervals: ('B2', 'B2'), RHS interval candidates: ['B2']
 x_3 ≥ (a + b)*(a*b**2 + 1)/b > a**2*b + a*b = max(B2) ⇒ z ∉ B2
 No Integer solution exists. Diagnosing causes...
 Symbolic contradiction summary:
