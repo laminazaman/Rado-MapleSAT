@@ -100,6 +100,7 @@ class FilteredIntervalsColorCaseProver:
                 z_min = sp.simplify(lhs_min / rhs_coeff)
                 z_max = sp.simplify(lhs_max / rhs_coeff)
                 
+                
                 # Generalized gcd-based contradiction detection
                 gcd_contradiction = False
                 for i in range(len(lhs_vars)):
@@ -124,18 +125,34 @@ class FilteredIntervalsColorCaseProver:
                 for target in rhs_interval_names:
                     interval = self.intervals[target]
                     lo, hi = interval.get_bounds()
+                    """
                     z_min_cmp = self.cross_multiply_constraint(sp.StrictGreaterThan(z_min, hi))
                     z_max_cmp = self.cross_multiply_constraint(sp.StrictLessThan(z_max, lo))
-
+         
                     if Z3Solver(vars=[rhs_var], constraints=[sp.expand(z_min_cmp)] + self.assumptions).check() == z3.sat:
                         print(f"{rhs_var} ≥ {z_min} > {hi} = max({target}) ⇒ z ∉ {target}")
                         bound_contradiction = True
                     elif Z3Solver(vars=[rhs_var], constraints=[sp.expand(z_max_cmp)] + self.assumptions).check() == z3.sat:
                         print(f"{rhs_var} ≤ {z_max} < {lo} = min({target}) ⇒ z ∉ {target}")
+                        bound_contradiction = True                    
+                    """
+                    z_min_cmp = sp.StrictGreaterThan(z_min, hi)
+                    z_max_cmp = sp.StrictLessThan(z_max, lo)
+                    
+                    constraints = [z_min_cmp] + self.assumptions
+                    vars = Z3Solver.extract_all_symbols(constraints)
+                    if Z3Solver(vars=vars, constraints=constraints).check() == z3.sat:
+                        print(f"{rhs_var} ≥ {z_min} > {hi} = max({target}) ⇒ z ∉ {target}")
                         bound_contradiction = True
 
+                    constraints = [z_max_cmp] + self.assumptions
+                    vars = Z3Solver.extract_all_symbols(constraints)
+                    if Z3Solver(vars=vars, constraints=constraints).check() == z3.sat:
+                        print(f"{rhs_var} ≤ {z_max} < {lo} = min({target}) ⇒ z ∉ {target}")
+                        bound_contradiction = True
+                    
                     equation_unsat = self.no_integer_solution(lhs_vars, rhs_var, lhs_intervals, rhs_interval_names, target, True)
-                    solution_exists = not equation_unsat and not gcd_contradiction and not bound_contradiction
+                    solution_exists = not equation_unsat and not bound_contradiction and not gcd_contradiction
                     if solution_exists:
                         output_verified = False
                     case_number += 1
@@ -143,7 +160,6 @@ class FilteredIntervalsColorCaseProver:
         print(f"\nAll cases led to contradiction?: {output_verified}")
 
     def cross_multiply_constraint(self, expr):
-        """If expr is of the form lhs < rhs with division, multiply both sides by denominator."""
         if isinstance(expr, sp.Rel):
             lhs = sp.together(expr.lhs)
             rhs = sp.together(expr.rhs)
@@ -153,7 +169,6 @@ class FilteredIntervalsColorCaseProver:
 
             lhs_expr = lhs_num * rhs_den
             rhs_expr = rhs_num * lhs_den
-
             return expr.func(lhs_expr, rhs_expr)
 
         return expr
