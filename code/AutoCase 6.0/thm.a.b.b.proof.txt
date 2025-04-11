@@ -66,7 +66,8 @@ Constraints UNSAT ⇒ x_3 ∉ R3
 Case 8 — Intervals for LHS variables: ('R2', 'R1'), RHS interval candidates: ['R1', 'R2', 'R3']
 Case 8.1 — Intervals for LHS variables: ('R2', 'R1'), RHS candidate: R1
 [Eq(a*x_1 + b*x_2 - b*x_3, 0), a >= 4, b >= 3, a >= b, a**2 + a + b > a*b + b**2, Eq(gcd(a, b), 1), x_1 >= 1, x_1 <= a*b**2, ('divides', b**2, x_1), x_2 >= 1, x_2 <= a*b, ('not_divides', b, x_2), x_3 >= 1, x_3 <= a*b, ('not_divides', b, x_3)]
-{'model': None, 'satisfiability': 'UNKNOWN'}
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R1
 Case 8.2 — Intervals for LHS variables: ('R2', 'R1'), RHS candidate: R2
 [Eq(a*x_1 + b*x_2 - b*x_3, 0), a >= 4, b >= 3, a >= b, a**2 + a + b > a*b + b**2, Eq(gcd(a, b), 1), x_1 >= 1, x_1 <= a*b**2, ('divides', b**2, x_1), x_2 >= 1, x_2 <= a*b, ('not_divides', b, x_2), x_3 >= 1, x_3 <= a*b**2, ('divides', b**2, x_3)]
 {'satisfiability': 'UNSAT'}
@@ -139,6 +140,6 @@ x_3 ≥ (a + b)*(a*b**2 + 1)/b > a**2*b + a*b = max(B2) ⇒ x_3 ∉ B2
 
 All cases led to contradiction?: True
 
-Total proof-generation time: 33.32431221008301
+Total proof-generation time: 62.1875958442688
 
-Total proof-subcases result summary: {'SAT': 0, 'UNSAT': 33, 'UNKNOWN': 3}
+Total proof-subcases result summary: {'SAT': 0, 'UNSAT': 34, 'UNKNOWN': 2}

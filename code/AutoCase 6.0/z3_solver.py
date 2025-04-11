@@ -8,7 +8,7 @@ class Z3Solver:
         self.constraints = self.to_z3_constraints(constraints)
         #print(f"z3 constraints: {self.constraints}")
         self.solver = z3.Solver()
-        self.solver.set("timeout", 10000)
+        self.solver.set("timeout", 30000)
         self.solver.add(*self.constraints)
 
     def to_z3_vars(self, vars):
