@@ -4,7 +4,7 @@ from filtered_intervals_colour_case_prover import FilteredIntervalsColorCaseProv
 
 # Define symbolic variables
 a, i, j, k = sp.symbols('a i j k', integer=True, positive=True)
-assumptions = [a >= 7, sp.Mod(a, 2) == 1]  # The result holds for odd positive integers
+assumptions = [a >= 7, ('prime', a)]  
 
 # Define the target endpoint
 n = a**3 * (a + 1) - 1

@@ -4,9 +4,12 @@ from filtered_intervals_colour_case_prover import FilteredIntervalsColorCaseProv
 
 # Define variables
 a, b = sp.symbols('a b', integer=True, positive=True)
-
+GCD = sp.Function("gcd")
 # Define assumptions
-assumptions = [a >= 4, b >= 3, a >= b, a**2 + a + b > b**2 + a * b, sp.gcd(a, b) == 1]
+assumptions = [
+    a >= 4, b >= 3, a >= b, a**2 + a + b > b**2 + a * b, 
+    sp.Eq(GCD(a, b), 1, evaluate=False)
+    ]
 
 # Define total endpoint
 n = a**3 + a**2 + (2 * b + 1) * a

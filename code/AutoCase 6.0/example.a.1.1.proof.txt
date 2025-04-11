@@ -1,103 +1,165 @@
 Partition is correct!
-Case 1 — LHS intervals: ('D1', 'D1'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
-x_3 ≥ a + 1 > a = max(D1) ⇒ z ∉ D1
-x_3 ≤ a*(a + 1) < a**2 + 2*a + 1 = min(D2) ⇒ z ∉ D2
-x_3 ≤ a*(a + 1) < a**3 + 4*a**2 + 4*a + 1 = min(D3) ⇒ z ∉ D3
-x_3 ≤ a*(a + 1) < a**3 + 5*a**2 + 6*a + 1 = min(D4) ⇒ z ∉ D4
+Case 1 — Intervals for LHS variables: ('D1', 'D1'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
+Case 1.1 — Intervals for LHS variables: ('D1', 'D1'), RHS candidate: D1
+x_3 ≥ a + 1 > a = max(D1) ⇒ x_3 ∉ D1
+Case 1.2 — Intervals for LHS variables: ('D1', 'D1'), RHS candidate: D2
+x_3 ≤ a*(a + 1) < a**2 + 2*a + 1 = min(D2) ⇒ x_3 ∉ D2
+Case 1.3 — Intervals for LHS variables: ('D1', 'D1'), RHS candidate: D3
+x_3 ≤ a*(a + 1) < a**3 + 4*a**2 + 4*a + 1 = min(D3) ⇒ x_3 ∉ D3
+Case 1.4 — Intervals for LHS variables: ('D1', 'D1'), RHS candidate: D4
+x_3 ≤ a*(a + 1) < a**3 + 5*a**2 + 6*a + 1 = min(D4) ⇒ x_3 ∉ D4
 
-Case 5 — LHS intervals: ('D1', 'D2'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
-x_3 ≥ a**2 + 3*a + 1 > a = max(D1) ⇒ z ∉ D1
-x_3 ≥ a**2 + 3*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
-x_3 ≤ a*(2*a + 3) < a**3 + 4*a**2 + 4*a + 1 = min(D3) ⇒ z ∉ D3
-x_3 ≤ a*(2*a + 3) < a**3 + 5*a**2 + 6*a + 1 = min(D4) ⇒ z ∉ D4
+Case 2 — Intervals for LHS variables: ('D1', 'D2'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
+Case 2.1 — Intervals for LHS variables: ('D1', 'D2'), RHS candidate: D1
+x_3 ≥ a**2 + 3*a + 1 > a = max(D1) ⇒ x_3 ∉ D1
+Case 2.2 — Intervals for LHS variables: ('D1', 'D2'), RHS candidate: D2
+x_3 ≥ a**2 + 3*a + 1 > a**2 + 3*a = max(D2) ⇒ x_3 ∉ D2
+Case 2.3 — Intervals for LHS variables: ('D1', 'D2'), RHS candidate: D3
+x_3 ≤ a*(2*a + 3) < a**3 + 4*a**2 + 4*a + 1 = min(D3) ⇒ x_3 ∉ D3
+Case 2.4 — Intervals for LHS variables: ('D1', 'D2'), RHS candidate: D4
+x_3 ≤ a*(2*a + 3) < a**3 + 5*a**2 + 6*a + 1 = min(D4) ⇒ x_3 ∉ D4
 
-Case 9 — LHS intervals: ('D1', 'D3'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
-x_3 ≥ a**3 + 4*a**2 + 5*a + 1 > a = max(D1) ⇒ z ∉ D1
-x_3 ≥ a**3 + 4*a**2 + 5*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
-x_3 ≥ a**3 + 4*a**2 + 5*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
-x_3 ≤ a*(a**2 + 5*a + 5) < a**3 + 5*a**2 + 6*a + 1 = min(D4) ⇒ z ∉ D4
+Case 3 — Intervals for LHS variables: ('D1', 'D3'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
+Case 3.1 — Intervals for LHS variables: ('D1', 'D3'), RHS candidate: D1
+x_3 ≥ a**3 + 4*a**2 + 5*a + 1 > a = max(D1) ⇒ x_3 ∉ D1
+Case 3.2 — Intervals for LHS variables: ('D1', 'D3'), RHS candidate: D2
+x_3 ≥ a**3 + 4*a**2 + 5*a + 1 > a**2 + 3*a = max(D2) ⇒ x_3 ∉ D2
+Case 3.3 — Intervals for LHS variables: ('D1', 'D3'), RHS candidate: D3
+x_3 ≥ a**3 + 4*a**2 + 5*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ x_3 ∉ D3
+Case 3.4 — Intervals for LHS variables: ('D1', 'D3'), RHS candidate: D4
+x_3 ≤ a*(a**2 + 5*a + 5) < a**3 + 5*a**2 + 6*a + 1 = min(D4) ⇒ x_3 ∉ D4
 
-Case 13 — LHS intervals: ('D1', 'D4'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
-x_3 ≥ a**3 + 5*a**2 + 7*a + 1 > a = max(D1) ⇒ z ∉ D1
-x_3 ≥ a**3 + 5*a**2 + 7*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
-x_3 ≥ a**3 + 5*a**2 + 7*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
-x_3 ≥ a**3 + 5*a**2 + 7*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
+Case 4 — Intervals for LHS variables: ('D1', 'D4'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
+Case 4.1 — Intervals for LHS variables: ('D1', 'D4'), RHS candidate: D1
+x_3 ≥ a**3 + 5*a**2 + 7*a + 1 > a = max(D1) ⇒ x_3 ∉ D1
+Case 4.2 — Intervals for LHS variables: ('D1', 'D4'), RHS candidate: D2
+x_3 ≥ a**3 + 5*a**2 + 7*a + 1 > a**2 + 3*a = max(D2) ⇒ x_3 ∉ D2
+Case 4.3 — Intervals for LHS variables: ('D1', 'D4'), RHS candidate: D3
+x_3 ≥ a**3 + 5*a**2 + 7*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ x_3 ∉ D3
+Case 4.4 — Intervals for LHS variables: ('D1', 'D4'), RHS candidate: D4
+x_3 ≥ a**3 + 5*a**2 + 7*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ x_3 ∉ D4
 
-Case 17 — LHS intervals: ('D2', 'D1'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
-x_3 ≥ a*(a**2 + 2*a + 1) + 1 > a = max(D1) ⇒ z ∉ D1
-x_3 ≥ a*(a**2 + 2*a + 1) + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
-x_3 ≤ a*(a*(a + 3) + 1) < a**3 + 4*a**2 + 4*a + 1 = min(D3) ⇒ z ∉ D3
-x_3 ≤ a*(a*(a + 3) + 1) < a**3 + 5*a**2 + 6*a + 1 = min(D4) ⇒ z ∉ D4
+Case 5 — Intervals for LHS variables: ('D2', 'D1'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
+Case 5.1 — Intervals for LHS variables: ('D2', 'D1'), RHS candidate: D1
+x_3 ≥ a*(a**2 + 2*a + 1) + 1 > a = max(D1) ⇒ x_3 ∉ D1
+Case 5.2 — Intervals for LHS variables: ('D2', 'D1'), RHS candidate: D2
+x_3 ≥ a*(a**2 + 2*a + 1) + 1 > a**2 + 3*a = max(D2) ⇒ x_3 ∉ D2
+Case 5.3 — Intervals for LHS variables: ('D2', 'D1'), RHS candidate: D3
+x_3 ≤ a*(a*(a + 3) + 1) < a**3 + 4*a**2 + 4*a + 1 = min(D3) ⇒ x_3 ∉ D3
+Case 5.4 — Intervals for LHS variables: ('D2', 'D1'), RHS candidate: D4
+x_3 ≤ a*(a*(a + 3) + 1) < a**3 + 5*a**2 + 6*a + 1 = min(D4) ⇒ x_3 ∉ D4
 
-Case 21 — LHS intervals: ('D2', 'D2'), RHS interval candidates: ['D2', 'D3', 'D4']
-x_3 ≥ a**3 + 3*a**2 + 3*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
-x_3 ≤ a*(a*(a + 3) + a + 3) < a**3 + 4*a**2 + 4*a + 1 = min(D3) ⇒ z ∉ D3
-x_3 ≤ a*(a*(a + 3) + a + 3) < a**3 + 5*a**2 + 6*a + 1 = min(D4) ⇒ z ∉ D4
+Case 6 — Intervals for LHS variables: ('D2', 'D2'), RHS interval candidates: ['D2', 'D3', 'D4']
+Case 6.1 — Intervals for LHS variables: ('D2', 'D2'), RHS candidate: D2
+x_3 ≥ a**3 + 3*a**2 + 3*a + 1 > a**2 + 3*a = max(D2) ⇒ x_3 ∉ D2
+Case 6.2 — Intervals for LHS variables: ('D2', 'D2'), RHS candidate: D3
+x_3 ≤ a*(a*(a + 3) + a + 3) < a**3 + 4*a**2 + 4*a + 1 = min(D3) ⇒ x_3 ∉ D3
+Case 6.3 — Intervals for LHS variables: ('D2', 'D2'), RHS candidate: D4
+x_3 ≤ a*(a*(a + 3) + a + 3) < a**3 + 5*a**2 + 6*a + 1 = min(D4) ⇒ x_3 ∉ D4
 
-Case 24 — LHS intervals: ('D2', 'D3'), RHS interval candidates: ['D2', 'D3', 'D4']
-x_3 ≥ 2*a**3 + 6*a**2 + 5*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
-x_3 ≥ 2*a**3 + 6*a**2 + 5*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
-x_3 ≥ 2*a**3 + 6*a**2 + 5*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
+Case 7 — Intervals for LHS variables: ('D2', 'D3'), RHS interval candidates: ['D2', 'D3', 'D4']
+Case 7.1 — Intervals for LHS variables: ('D2', 'D3'), RHS candidate: D2
+x_3 ≥ 2*a**3 + 6*a**2 + 5*a + 1 > a**2 + 3*a = max(D2) ⇒ x_3 ∉ D2
+Case 7.2 — Intervals for LHS variables: ('D2', 'D3'), RHS candidate: D3
+x_3 ≥ 2*a**3 + 6*a**2 + 5*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ x_3 ∉ D3
+Case 7.3 — Intervals for LHS variables: ('D2', 'D3'), RHS candidate: D4
+x_3 ≥ 2*a**3 + 6*a**2 + 5*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ x_3 ∉ D4
 
-Case 27 — LHS intervals: ('D2', 'D4'), RHS interval candidates: ['D2', 'D3', 'D4']
-x_3 ≥ 2*a**3 + 7*a**2 + 7*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
-x_3 ≥ 2*a**3 + 7*a**2 + 7*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
-x_3 ≥ 2*a**3 + 7*a**2 + 7*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
+Case 8 — Intervals for LHS variables: ('D2', 'D4'), RHS interval candidates: ['D2', 'D3', 'D4']
+Case 8.1 — Intervals for LHS variables: ('D2', 'D4'), RHS candidate: D2
+x_3 ≥ 2*a**3 + 7*a**2 + 7*a + 1 > a**2 + 3*a = max(D2) ⇒ x_3 ∉ D2
+Case 8.2 — Intervals for LHS variables: ('D2', 'D4'), RHS candidate: D3
+x_3 ≥ 2*a**3 + 7*a**2 + 7*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ x_3 ∉ D3
+Case 8.3 — Intervals for LHS variables: ('D2', 'D4'), RHS candidate: D4
+x_3 ≥ 2*a**3 + 7*a**2 + 7*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ x_3 ∉ D4
 
-Case 30 — LHS intervals: ('D3', 'D1'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
-x_3 ≥ a*(a**3 + 4*a**2 + 4*a + 1) + 1 > a = max(D1) ⇒ z ∉ D1
-x_3 ≥ a*(a**3 + 4*a**2 + 4*a + 1) + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
-x_3 ≥ a*(a**3 + 4*a**2 + 4*a + 1) + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
-x_3 ≥ a*(a**3 + 4*a**2 + 4*a + 1) + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
+Case 9 — Intervals for LHS variables: ('D3', 'D1'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
+Case 9.1 — Intervals for LHS variables: ('D3', 'D1'), RHS candidate: D1
+x_3 ≥ a*(a**3 + 4*a**2 + 4*a + 1) + 1 > a = max(D1) ⇒ x_3 ∉ D1
+Case 9.2 — Intervals for LHS variables: ('D3', 'D1'), RHS candidate: D2
+x_3 ≥ a*(a**3 + 4*a**2 + 4*a + 1) + 1 > a**2 + 3*a = max(D2) ⇒ x_3 ∉ D2
+Case 9.3 — Intervals for LHS variables: ('D3', 'D1'), RHS candidate: D3
+x_3 ≥ a*(a**3 + 4*a**2 + 4*a + 1) + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ x_3 ∉ D3
+Case 9.4 — Intervals for LHS variables: ('D3', 'D1'), RHS candidate: D4
+x_3 ≥ a*(a**3 + 4*a**2 + 4*a + 1) + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ x_3 ∉ D4
 
-Case 34 — LHS intervals: ('D3', 'D2'), RHS interval candidates: ['D2', 'D3', 'D4']
-x_3 ≥ a**4 + 4*a**3 + 5*a**2 + 3*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
-x_3 ≥ a**4 + 4*a**3 + 5*a**2 + 3*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
-x_3 ≥ a**4 + 4*a**3 + 5*a**2 + 3*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
+Case 10 — Intervals for LHS variables: ('D3', 'D2'), RHS interval candidates: ['D2', 'D3', 'D4']
+Case 10.1 — Intervals for LHS variables: ('D3', 'D2'), RHS candidate: D2
+x_3 ≥ a**4 + 4*a**3 + 5*a**2 + 3*a + 1 > a**2 + 3*a = max(D2) ⇒ x_3 ∉ D2
+Case 10.2 — Intervals for LHS variables: ('D3', 'D2'), RHS candidate: D3
+x_3 ≥ a**4 + 4*a**3 + 5*a**2 + 3*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ x_3 ∉ D3
+Case 10.3 — Intervals for LHS variables: ('D3', 'D2'), RHS candidate: D4
+x_3 ≥ a**4 + 4*a**3 + 5*a**2 + 3*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ x_3 ∉ D4
 
-Case 37 — LHS intervals: ('D3', 'D3'), RHS interval candidates: ['D3', 'D4']
-x_3 ≥ a**4 + 5*a**3 + 8*a**2 + 5*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
-x_3 ≥ a**4 + 5*a**3 + 8*a**2 + 5*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
+Case 11 — Intervals for LHS variables: ('D3', 'D3'), RHS interval candidates: ['D3', 'D4']
+Case 11.1 — Intervals for LHS variables: ('D3', 'D3'), RHS candidate: D3
+x_3 ≥ a**4 + 5*a**3 + 8*a**2 + 5*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ x_3 ∉ D3
+Case 11.2 — Intervals for LHS variables: ('D3', 'D3'), RHS candidate: D4
+x_3 ≥ a**4 + 5*a**3 + 8*a**2 + 5*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ x_3 ∉ D4
 
-Case 39 — LHS intervals: ('D3', 'D4'), RHS interval candidates: ['D3', 'D4']
-x_3 ≥ a**4 + 5*a**3 + 9*a**2 + 7*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
-x_3 ≥ a**4 + 5*a**3 + 9*a**2 + 7*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
+Case 12 — Intervals for LHS variables: ('D3', 'D4'), RHS interval candidates: ['D3', 'D4']
+Case 12.1 — Intervals for LHS variables: ('D3', 'D4'), RHS candidate: D3
+x_3 ≥ a**4 + 5*a**3 + 9*a**2 + 7*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ x_3 ∉ D3
+Case 12.2 — Intervals for LHS variables: ('D3', 'D4'), RHS candidate: D4
+x_3 ≥ a**4 + 5*a**3 + 9*a**2 + 7*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ x_3 ∉ D4
 
-Case 41 — LHS intervals: ('D4', 'D1'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
-x_3 ≥ a*(a**3 + 5*a**2 + 6*a + 1) + 1 > a = max(D1) ⇒ z ∉ D1
-x_3 ≥ a*(a**3 + 5*a**2 + 6*a + 1) + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
-x_3 ≥ a*(a**3 + 5*a**2 + 6*a + 1) + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
-x_3 ≥ a*(a**3 + 5*a**2 + 6*a + 1) + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
+Case 13 — Intervals for LHS variables: ('D4', 'D1'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
+Case 13.1 — Intervals for LHS variables: ('D4', 'D1'), RHS candidate: D1
+x_3 ≥ a*(a**3 + 5*a**2 + 6*a + 1) + 1 > a = max(D1) ⇒ x_3 ∉ D1
+Case 13.2 — Intervals for LHS variables: ('D4', 'D1'), RHS candidate: D2
+x_3 ≥ a*(a**3 + 5*a**2 + 6*a + 1) + 1 > a**2 + 3*a = max(D2) ⇒ x_3 ∉ D2
+Case 13.3 — Intervals for LHS variables: ('D4', 'D1'), RHS candidate: D3
+x_3 ≥ a*(a**3 + 5*a**2 + 6*a + 1) + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ x_3 ∉ D3
+Case 13.4 — Intervals for LHS variables: ('D4', 'D1'), RHS candidate: D4
+x_3 ≥ a*(a**3 + 5*a**2 + 6*a + 1) + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ x_3 ∉ D4
 
-Case 45 — LHS intervals: ('D4', 'D2'), RHS interval candidates: ['D2', 'D3', 'D4']
-x_3 ≥ a**4 + 5*a**3 + 7*a**2 + 3*a + 1 > a**2 + 3*a = max(D2) ⇒ z ∉ D2
-x_3 ≥ a**4 + 5*a**3 + 7*a**2 + 3*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
-x_3 ≥ a**4 + 5*a**3 + 7*a**2 + 3*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
+Case 14 — Intervals for LHS variables: ('D4', 'D2'), RHS interval candidates: ['D2', 'D3', 'D4']
+Case 14.1 — Intervals for LHS variables: ('D4', 'D2'), RHS candidate: D2
+x_3 ≥ a**4 + 5*a**3 + 7*a**2 + 3*a + 1 > a**2 + 3*a = max(D2) ⇒ x_3 ∉ D2
+Case 14.2 — Intervals for LHS variables: ('D4', 'D2'), RHS candidate: D3
+x_3 ≥ a**4 + 5*a**3 + 7*a**2 + 3*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ x_3 ∉ D3
+Case 14.3 — Intervals for LHS variables: ('D4', 'D2'), RHS candidate: D4
+x_3 ≥ a**4 + 5*a**3 + 7*a**2 + 3*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ x_3 ∉ D4
 
-Case 48 — LHS intervals: ('D4', 'D3'), RHS interval candidates: ['D3', 'D4']
-x_3 ≥ a**4 + 6*a**3 + 10*a**2 + 5*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ z ∉ D3
-x_3 ≥ a**4 + 6*a**3 + 10*a**2 + 5*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
+Case 15 — Intervals for LHS variables: ('D4', 'D3'), RHS interval candidates: ['D3', 'D4']
+Case 15.1 — Intervals for LHS variables: ('D4', 'D3'), RHS candidate: D3
+x_3 ≥ a**4 + 6*a**3 + 10*a**2 + 5*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ x_3 ∉ D3
+Case 15.2 — Intervals for LHS variables: ('D4', 'D3'), RHS candidate: D4
+x_3 ≥ a**4 + 6*a**3 + 10*a**2 + 5*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ x_3 ∉ D4
 
-Case 50 — LHS intervals: ('D4', 'D4'), RHS interval candidates: ['D4']
-x_3 ≥ a**4 + 6*a**3 + 11*a**2 + 7*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ z ∉ D4
+Case 16 — Intervals for LHS variables: ('D4', 'D4'), RHS interval candidates: ['D4']
+Case 16.1 — Intervals for LHS variables: ('D4', 'D4'), RHS candidate: D4
+x_3 ≥ a**4 + 6*a**3 + 11*a**2 + 7*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ x_3 ∉ D4
 
-Case 51 — LHS intervals: ('R1', 'R1'), RHS interval candidates: ['R1', 'R2']
-x_3 ≥ a*(a + 1) + a + 1 > a**2 + 2*a = max(R1) ⇒ z ∉ R1
-x_3 ≤ a*(a*(a + 2) + a + 2) < a**3 + 4*a**2 + 5*a + 1 = min(R2) ⇒ z ∉ R2
+Case 17 — Intervals for LHS variables: ('R1', 'R1'), RHS interval candidates: ['R1', 'R2']
+Case 17.1 — Intervals for LHS variables: ('R1', 'R1'), RHS candidate: R1
+x_3 ≥ a*(a + 1) + a + 1 > a**2 + 2*a = max(R1) ⇒ x_3 ∉ R1
+Case 17.2 — Intervals for LHS variables: ('R1', 'R1'), RHS candidate: R2
+x_3 ≤ a*(a*(a + 2) + a + 2) < a**3 + 4*a**2 + 5*a + 1 = min(R2) ⇒ x_3 ∉ R2
 
-Case 53 — LHS intervals: ('R1', 'R2'), RHS interval candidates: ['R1', 'R2']
-x_3 ≥ a**3 + 5*a**2 + 6*a + 1 > a**2 + 2*a = max(R1) ⇒ z ∉ R1
-x_3 ≥ a**3 + 5*a**2 + 6*a + 1 > a**3 + 5*a**2 + 6*a = max(R2) ⇒ z ∉ R2
+Case 18 — Intervals for LHS variables: ('R1', 'R2'), RHS interval candidates: ['R1', 'R2']
+Case 18.1 — Intervals for LHS variables: ('R1', 'R2'), RHS candidate: R1
+x_3 ≥ a**3 + 5*a**2 + 6*a + 1 > a**2 + 2*a = max(R1) ⇒ x_3 ∉ R1
+Case 18.2 — Intervals for LHS variables: ('R1', 'R2'), RHS candidate: R2
+x_3 ≥ a**3 + 5*a**2 + 6*a + 1 > a**3 + 5*a**2 + 6*a = max(R2) ⇒ x_3 ∉ R2
 
-Case 55 — LHS intervals: ('R2', 'R1'), RHS interval candidates: ['R1', 'R2']
-x_3 ≥ a*(a**3 + 4*a**2 + 5*a + 1) + a + 1 > a**2 + 2*a = max(R1) ⇒ z ∉ R1
-x_3 ≥ a*(a**3 + 4*a**2 + 5*a + 1) + a + 1 > a**3 + 5*a**2 + 6*a = max(R2) ⇒ z ∉ R2
+Case 19 — Intervals for LHS variables: ('R2', 'R1'), RHS interval candidates: ['R1', 'R2']
+Case 19.1 — Intervals for LHS variables: ('R2', 'R1'), RHS candidate: R1
+x_3 ≥ a*(a**3 + 4*a**2 + 5*a + 1) + a + 1 > a**2 + 2*a = max(R1) ⇒ x_3 ∉ R1
+Case 19.2 — Intervals for LHS variables: ('R2', 'R1'), RHS candidate: R2
+x_3 ≥ a*(a**3 + 4*a**2 + 5*a + 1) + a + 1 > a**3 + 5*a**2 + 6*a = max(R2) ⇒ x_3 ∉ R2
 
-Case 57 — LHS intervals: ('R2', 'R2'), RHS interval candidates: ['R2']
-x_3 ≥ a**4 + 5*a**3 + 9*a**2 + 6*a + 1 > a**3 + 5*a**2 + 6*a = max(R2) ⇒ z ∉ R2
+Case 20 — Intervals for LHS variables: ('R2', 'R2'), RHS interval candidates: ['R2']
+Case 20.1 — Intervals for LHS variables: ('R2', 'R2'), RHS candidate: R2
+x_3 ≥ a**4 + 5*a**3 + 9*a**2 + 6*a + 1 > a**3 + 5*a**2 + 6*a = max(R2) ⇒ x_3 ∉ R2
 
-Case 58 — LHS intervals: ('B1', 'B1'), RHS interval candidates: ['B1']
-x_3 ≥ a**3 + 4*a**2 + 4*a + 1 > a**3 + 4*a**2 + 4*a = max(B1) ⇒ z ∉ B1
+Case 21 — Intervals for LHS variables: ('B1', 'B1'), RHS interval candidates: ['B1']
+Case 21.1 — Intervals for LHS variables: ('B1', 'B1'), RHS candidate: B1
+x_3 ≥ a**3 + 4*a**2 + 4*a + 1 > a**3 + 4*a**2 + 4*a = max(B1) ⇒ x_3 ∉ B1
 
 
 All cases led to contradiction?: True
+
+Total proof-generation time: 3.2715749740600586
+
+Total proof-subcases result summary: {'SAT': 0, 'UNSAT': 58, 'UNKNOWN': 0}

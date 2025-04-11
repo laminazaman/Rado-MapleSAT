@@ -1,1135 +1,479 @@
 Partition is correct!
-Case 1 — LHS intervals: ('D_1', 'D_1'), RHS interval candidates: ['D_1']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by a ⇒ z ∉ D_1
-x_1 not divisible by a**2 ⇒ z ∉ D_1
-x_2 divisible by a ⇒ z ∉ D_1
-x_2 not divisible by a**2 ⇒ z ∉ D_1
-
-
-Case 2 — LHS intervals: ('B_1', 'B_1'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_1
-x_1 divisible by a**2 ⇒ z ∉ B_1
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_1
-x_2 divisible by a**2 ⇒ z ∉ B_1
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_2
-x_1 divisible by a**2 ⇒ z ∉ B_2
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_2
-x_2 divisible by a**2 ⇒ z ∉ B_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_3
-x_1 divisible by a**2 ⇒ z ∉ B_3
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_3
-x_2 divisible by a**2 ⇒ z ∉ B_3
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_4
-x_1 divisible by a**2 ⇒ z ∉ B_4
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_4
-x_2 divisible by a**2 ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_4e
-x_1 divisible by a**2 ⇒ z ∉ B_4e
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_4e
-x_2 divisible by a**2 ⇒ z ∉ B_4e
-
-
-Case 7 — LHS intervals: ('B_1', 'B_2'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_1
-x_1 divisible by a**2 ⇒ z ∉ B_1
-format_range: i_1 in [1, a/2 - 1/2] ⇒ z ∉ B_1
-format_range: j_1 in [0, i - 1] ⇒ z ∉ B_1
-x_2 divisible by a**2 ⇒ z ∉ B_1
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_2
-x_1 divisible by a**2 ⇒ z ∉ B_2
-format_range: i_1 in [1, a/2 - 1/2] ⇒ z ∉ B_2
-format_range: j_1 in [0, i - 1] ⇒ z ∉ B_2
-x_2 divisible by a**2 ⇒ z ∉ B_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_3
-x_1 divisible by a**2 ⇒ z ∉ B_3
-format_range: i_1 in [1, a/2 - 1/2] ⇒ z ∉ B_3
-format_range: j_1 in [0, i - 1] ⇒ z ∉ B_3
-x_2 divisible by a**2 ⇒ z ∉ B_3
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_4
-x_1 divisible by a**2 ⇒ z ∉ B_4
-format_range: i_1 in [1, a/2 - 1/2] ⇒ z ∉ B_4
-format_range: j_1 in [0, i - 1] ⇒ z ∉ B_4
-x_2 divisible by a**2 ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_4e
-x_1 divisible by a**2 ⇒ z ∉ B_4e
-format_range: i_1 in [1, a/2 - 1/2] ⇒ z ∉ B_4e
-format_range: j_1 in [0, i - 1] ⇒ z ∉ B_4e
-x_2 divisible by a**2 ⇒ z ∉ B_4e
-
-
-Case 12 — LHS intervals: ('B_1', 'B_3'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_1
-x_1 divisible by a**2 ⇒ z ∉ B_1
-format_range: i_1 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_1
-format_range: j_1 in [0, i] ⇒ z ∉ B_1
-x_2 divisible by a**2 ⇒ z ∉ B_1
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_2
-x_1 divisible by a**2 ⇒ z ∉ B_2
-format_range: i_1 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_2
-format_range: j_1 in [0, i] ⇒ z ∉ B_2
-x_2 divisible by a**2 ⇒ z ∉ B_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_3
-x_1 divisible by a**2 ⇒ z ∉ B_3
-format_range: i_1 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_3
-format_range: j_1 in [0, i] ⇒ z ∉ B_3
-x_2 divisible by a**2 ⇒ z ∉ B_3
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_4
-x_1 divisible by a**2 ⇒ z ∉ B_4
-format_range: i_1 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_4
-format_range: j_1 in [0, i] ⇒ z ∉ B_4
-x_2 divisible by a**2 ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_4e
-x_1 divisible by a**2 ⇒ z ∉ B_4e
-format_range: i_1 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_4e
-format_range: j_1 in [0, i] ⇒ z ∉ B_4e
-x_2 divisible by a**2 ⇒ z ∉ B_4e
-
-
-Case 17 — LHS intervals: ('B_1', 'B_4'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_1
-x_1 divisible by a**2 ⇒ z ∉ B_1
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ B_1
-format_range: j_1 in [0, a] ⇒ z ∉ B_1
-format_range: k_1 in [1, j] ⇒ z ∉ B_1
-x_2 not divisible by a ⇒ z ∉ B_1
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_2
-x_1 divisible by a**2 ⇒ z ∉ B_2
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ B_2
-format_range: j_1 in [0, a] ⇒ z ∉ B_2
-format_range: k_1 in [1, j] ⇒ z ∉ B_2
-x_2 not divisible by a ⇒ z ∉ B_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_3
-x_1 divisible by a**2 ⇒ z ∉ B_3
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ B_3
-format_range: j_1 in [0, a] ⇒ z ∉ B_3
-format_range: k_1 in [1, j] ⇒ z ∉ B_3
-x_2 not divisible by a ⇒ z ∉ B_3
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_4
-x_1 divisible by a**2 ⇒ z ∉ B_4
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ B_4
-format_range: j_1 in [0, a] ⇒ z ∉ B_4
-format_range: k_1 in [1, j] ⇒ z ∉ B_4
-x_2 not divisible by a ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_4e
-x_1 divisible by a**2 ⇒ z ∉ B_4e
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ B_4e
-format_range: j_1 in [0, a] ⇒ z ∉ B_4e
-format_range: k_1 in [1, j] ⇒ z ∉ B_4e
-x_2 not divisible by a ⇒ z ∉ B_4e
-
-
-Case 22 — LHS intervals: ('B_1', 'B_4e'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_1
-x_1 divisible by a**2 ⇒ z ∉ B_1
-format_range: i_1 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_1
-format_range: j_1 in [0, a] ⇒ z ∉ B_1
-format_range: k_1 in [1, j] ⇒ z ∉ B_1
-x_2 not divisible by a ⇒ z ∉ B_1
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_2
-x_1 divisible by a**2 ⇒ z ∉ B_2
-format_range: i_1 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_2
-format_range: j_1 in [0, a] ⇒ z ∉ B_2
-format_range: k_1 in [1, j] ⇒ z ∉ B_2
-x_2 not divisible by a ⇒ z ∉ B_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_3
-x_1 divisible by a**2 ⇒ z ∉ B_3
-format_range: i_1 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_3
-format_range: j_1 in [0, a] ⇒ z ∉ B_3
-format_range: k_1 in [1, j] ⇒ z ∉ B_3
-x_2 not divisible by a ⇒ z ∉ B_3
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_4
-x_1 divisible by a**2 ⇒ z ∉ B_4
-format_range: i_1 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_4
-format_range: j_1 in [0, a] ⇒ z ∉ B_4
-format_range: k_1 in [1, j] ⇒ z ∉ B_4
-x_2 not divisible by a ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a - 1] ⇒ z ∉ B_4e
-x_1 divisible by a**2 ⇒ z ∉ B_4e
-format_range: i_1 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_4e
-format_range: j_1 in [0, a] ⇒ z ∉ B_4e
-format_range: k_1 in [1, j] ⇒ z ∉ B_4e
-x_2 not divisible by a ⇒ z ∉ B_4e
-
-
-Case 27 — LHS intervals: ('B_2', 'B_1'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a/2 - 1/2] ⇒ z ∉ B_1
-format_range: j_0 in [0, i - 1] ⇒ z ∉ B_1
-x_1 divisible by a**2 ⇒ z ∉ B_1
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_1
-x_2 divisible by a**2 ⇒ z ∉ B_1
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a/2 - 1/2] ⇒ z ∉ B_2
-format_range: j_0 in [0, i - 1] ⇒ z ∉ B_2
-x_1 divisible by a**2 ⇒ z ∉ B_2
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_2
-x_2 divisible by a**2 ⇒ z ∉ B_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a/2 - 1/2] ⇒ z ∉ B_3
-format_range: j_0 in [0, i - 1] ⇒ z ∉ B_3
-x_1 divisible by a**2 ⇒ z ∉ B_3
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_3
-x_2 divisible by a**2 ⇒ z ∉ B_3
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a/2 - 1/2] ⇒ z ∉ B_4
-format_range: j_0 in [0, i - 1] ⇒ z ∉ B_4
-x_1 divisible by a**2 ⇒ z ∉ B_4
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_4
-x_2 divisible by a**2 ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a/2 - 1/2] ⇒ z ∉ B_4e
-format_range: j_0 in [0, i - 1] ⇒ z ∉ B_4e
-x_1 divisible by a**2 ⇒ z ∉ B_4e
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_4e
-x_2 divisible by a**2 ⇒ z ∉ B_4e
-
-
-Case 32 — LHS intervals: ('B_2', 'B_2'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a/2 - 1/2] ⇒ z ∉ B_2
-format_range: j_0 in [0, i - 1] ⇒ z ∉ B_2
-x_1 divisible by a**2 ⇒ z ∉ B_2
-format_range: i_1 in [1, a/2 - 1/2] ⇒ z ∉ B_2
-format_range: j_1 in [0, i - 1] ⇒ z ∉ B_2
-x_2 divisible by a**2 ⇒ z ∉ B_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a/2 - 1/2] ⇒ z ∉ B_3
-format_range: j_0 in [0, i - 1] ⇒ z ∉ B_3
-x_1 divisible by a**2 ⇒ z ∉ B_3
-format_range: i_1 in [1, a/2 - 1/2] ⇒ z ∉ B_3
-format_range: j_1 in [0, i - 1] ⇒ z ∉ B_3
-x_2 divisible by a**2 ⇒ z ∉ B_3
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a/2 - 1/2] ⇒ z ∉ B_4
-format_range: j_0 in [0, i - 1] ⇒ z ∉ B_4
-x_1 divisible by a**2 ⇒ z ∉ B_4
-format_range: i_1 in [1, a/2 - 1/2] ⇒ z ∉ B_4
-format_range: j_1 in [0, i - 1] ⇒ z ∉ B_4
-x_2 divisible by a**2 ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a/2 - 1/2] ⇒ z ∉ B_4e
-format_range: j_0 in [0, i - 1] ⇒ z ∉ B_4e
-x_1 divisible by a**2 ⇒ z ∉ B_4e
-format_range: i_1 in [1, a/2 - 1/2] ⇒ z ∉ B_4e
-format_range: j_1 in [0, i - 1] ⇒ z ∉ B_4e
-x_2 divisible by a**2 ⇒ z ∉ B_4e
-
-
-Case 36 — LHS intervals: ('B_2', 'B_3'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a/2 - 1/2] ⇒ z ∉ B_2
-format_range: j_0 in [0, i - 1] ⇒ z ∉ B_2
-x_1 divisible by a**2 ⇒ z ∉ B_2
-format_range: i_1 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_2
-format_range: j_1 in [0, i] ⇒ z ∉ B_2
-x_2 divisible by a**2 ⇒ z ∉ B_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a/2 - 1/2] ⇒ z ∉ B_3
-format_range: j_0 in [0, i - 1] ⇒ z ∉ B_3
-x_1 divisible by a**2 ⇒ z ∉ B_3
-format_range: i_1 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_3
-format_range: j_1 in [0, i] ⇒ z ∉ B_3
-x_2 divisible by a**2 ⇒ z ∉ B_3
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a/2 - 1/2] ⇒ z ∉ B_4
-format_range: j_0 in [0, i - 1] ⇒ z ∉ B_4
-x_1 divisible by a**2 ⇒ z ∉ B_4
-format_range: i_1 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_4
-format_range: j_1 in [0, i] ⇒ z ∉ B_4
-x_2 divisible by a**2 ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a/2 - 1/2] ⇒ z ∉ B_4e
-format_range: j_0 in [0, i - 1] ⇒ z ∉ B_4e
-x_1 divisible by a**2 ⇒ z ∉ B_4e
-format_range: i_1 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_4e
-format_range: j_1 in [0, i] ⇒ z ∉ B_4e
-x_2 divisible by a**2 ⇒ z ∉ B_4e
-
-
-Case 40 — LHS intervals: ('B_2', 'B_4'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a/2 - 1/2] ⇒ z ∉ B_2
-format_range: j_0 in [0, i - 1] ⇒ z ∉ B_2
-x_1 divisible by a**2 ⇒ z ∉ B_2
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ B_2
-format_range: j_1 in [0, a] ⇒ z ∉ B_2
-format_range: k_1 in [1, j] ⇒ z ∉ B_2
-x_2 not divisible by a ⇒ z ∉ B_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a/2 - 1/2] ⇒ z ∉ B_3
-format_range: j_0 in [0, i - 1] ⇒ z ∉ B_3
-x_1 divisible by a**2 ⇒ z ∉ B_3
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ B_3
-format_range: j_1 in [0, a] ⇒ z ∉ B_3
-format_range: k_1 in [1, j] ⇒ z ∉ B_3
-x_2 not divisible by a ⇒ z ∉ B_3
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a/2 - 1/2] ⇒ z ∉ B_4
-format_range: j_0 in [0, i - 1] ⇒ z ∉ B_4
-x_1 divisible by a**2 ⇒ z ∉ B_4
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ B_4
-format_range: j_1 in [0, a] ⇒ z ∉ B_4
-format_range: k_1 in [1, j] ⇒ z ∉ B_4
-x_2 not divisible by a ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a/2 - 1/2] ⇒ z ∉ B_4e
-format_range: j_0 in [0, i - 1] ⇒ z ∉ B_4e
-x_1 divisible by a**2 ⇒ z ∉ B_4e
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ B_4e
-format_range: j_1 in [0, a] ⇒ z ∉ B_4e
-format_range: k_1 in [1, j] ⇒ z ∉ B_4e
-x_2 not divisible by a ⇒ z ∉ B_4e
-
-
-Case 44 — LHS intervals: ('B_2', 'B_4e'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a/2 - 1/2] ⇒ z ∉ B_2
-format_range: j_0 in [0, i - 1] ⇒ z ∉ B_2
-x_1 divisible by a**2 ⇒ z ∉ B_2
-format_range: i_1 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_2
-format_range: j_1 in [0, a] ⇒ z ∉ B_2
-format_range: k_1 in [1, j] ⇒ z ∉ B_2
-x_2 not divisible by a ⇒ z ∉ B_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a/2 - 1/2] ⇒ z ∉ B_3
-format_range: j_0 in [0, i - 1] ⇒ z ∉ B_3
-x_1 divisible by a**2 ⇒ z ∉ B_3
-format_range: i_1 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_3
-format_range: j_1 in [0, a] ⇒ z ∉ B_3
-format_range: k_1 in [1, j] ⇒ z ∉ B_3
-x_2 not divisible by a ⇒ z ∉ B_3
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a/2 - 1/2] ⇒ z ∉ B_4
-format_range: j_0 in [0, i - 1] ⇒ z ∉ B_4
-x_1 divisible by a**2 ⇒ z ∉ B_4
-format_range: i_1 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_4
-format_range: j_1 in [0, a] ⇒ z ∉ B_4
-format_range: k_1 in [1, j] ⇒ z ∉ B_4
-x_2 not divisible by a ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [1, a/2 - 1/2] ⇒ z ∉ B_4e
-format_range: j_0 in [0, i - 1] ⇒ z ∉ B_4e
-x_1 divisible by a**2 ⇒ z ∉ B_4e
-format_range: i_1 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_4e
-format_range: j_1 in [0, a] ⇒ z ∉ B_4e
-format_range: k_1 in [1, j] ⇒ z ∉ B_4e
-x_2 not divisible by a ⇒ z ∉ B_4e
-
-
-Case 48 — LHS intervals: ('B_3', 'B_1'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_1
-format_range: j_0 in [0, i] ⇒ z ∉ B_1
-x_1 divisible by a**2 ⇒ z ∉ B_1
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_1
-x_2 divisible by a**2 ⇒ z ∉ B_1
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_2
-format_range: j_0 in [0, i] ⇒ z ∉ B_2
-x_1 divisible by a**2 ⇒ z ∉ B_2
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_2
-x_2 divisible by a**2 ⇒ z ∉ B_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_3
-format_range: j_0 in [0, i] ⇒ z ∉ B_3
-x_1 divisible by a**2 ⇒ z ∉ B_3
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_3
-x_2 divisible by a**2 ⇒ z ∉ B_3
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_4
-format_range: j_0 in [0, i] ⇒ z ∉ B_4
-x_1 divisible by a**2 ⇒ z ∉ B_4
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_4
-x_2 divisible by a**2 ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_4e
-format_range: j_0 in [0, i] ⇒ z ∉ B_4e
-x_1 divisible by a**2 ⇒ z ∉ B_4e
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_4e
-x_2 divisible by a**2 ⇒ z ∉ B_4e
-
-
-Case 53 — LHS intervals: ('B_3', 'B_2'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_2
-format_range: j_0 in [0, i] ⇒ z ∉ B_2
-x_1 divisible by a**2 ⇒ z ∉ B_2
-format_range: i_1 in [1, a/2 - 1/2] ⇒ z ∉ B_2
-format_range: j_1 in [0, i - 1] ⇒ z ∉ B_2
-x_2 divisible by a**2 ⇒ z ∉ B_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_3
-format_range: j_0 in [0, i] ⇒ z ∉ B_3
-x_1 divisible by a**2 ⇒ z ∉ B_3
-format_range: i_1 in [1, a/2 - 1/2] ⇒ z ∉ B_3
-format_range: j_1 in [0, i - 1] ⇒ z ∉ B_3
-x_2 divisible by a**2 ⇒ z ∉ B_3
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_4
-format_range: j_0 in [0, i] ⇒ z ∉ B_4
-x_1 divisible by a**2 ⇒ z ∉ B_4
-format_range: i_1 in [1, a/2 - 1/2] ⇒ z ∉ B_4
-format_range: j_1 in [0, i - 1] ⇒ z ∉ B_4
-x_2 divisible by a**2 ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_4e
-format_range: j_0 in [0, i] ⇒ z ∉ B_4e
-x_1 divisible by a**2 ⇒ z ∉ B_4e
-format_range: i_1 in [1, a/2 - 1/2] ⇒ z ∉ B_4e
-format_range: j_1 in [0, i - 1] ⇒ z ∉ B_4e
-x_2 divisible by a**2 ⇒ z ∉ B_4e
-
-
-Case 57 — LHS intervals: ('B_3', 'B_3'), RHS interval candidates: ['B_3', 'B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_3
-format_range: j_0 in [0, i] ⇒ z ∉ B_3
-x_1 divisible by a**2 ⇒ z ∉ B_3
-format_range: i_1 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_3
-format_range: j_1 in [0, i] ⇒ z ∉ B_3
-x_2 divisible by a**2 ⇒ z ∉ B_3
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_4
-format_range: j_0 in [0, i] ⇒ z ∉ B_4
-x_1 divisible by a**2 ⇒ z ∉ B_4
-format_range: i_1 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_4
-format_range: j_1 in [0, i] ⇒ z ∉ B_4
-x_2 divisible by a**2 ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_4e
-format_range: j_0 in [0, i] ⇒ z ∉ B_4e
-x_1 divisible by a**2 ⇒ z ∉ B_4e
-format_range: i_1 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_4e
-format_range: j_1 in [0, i] ⇒ z ∉ B_4e
-x_2 divisible by a**2 ⇒ z ∉ B_4e
-
-
-Case 60 — LHS intervals: ('B_3', 'B_4'), RHS interval candidates: ['B_3', 'B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_3
-format_range: j_0 in [0, i] ⇒ z ∉ B_3
-x_1 divisible by a**2 ⇒ z ∉ B_3
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ B_3
-format_range: j_1 in [0, a] ⇒ z ∉ B_3
-format_range: k_1 in [1, j] ⇒ z ∉ B_3
-x_2 not divisible by a ⇒ z ∉ B_3
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_4
-format_range: j_0 in [0, i] ⇒ z ∉ B_4
-x_1 divisible by a**2 ⇒ z ∉ B_4
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ B_4
-format_range: j_1 in [0, a] ⇒ z ∉ B_4
-format_range: k_1 in [1, j] ⇒ z ∉ B_4
-x_2 not divisible by a ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_4e
-format_range: j_0 in [0, i] ⇒ z ∉ B_4e
-x_1 divisible by a**2 ⇒ z ∉ B_4e
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ B_4e
-format_range: j_1 in [0, a] ⇒ z ∉ B_4e
-format_range: k_1 in [1, j] ⇒ z ∉ B_4e
-x_2 not divisible by a ⇒ z ∉ B_4e
-
-
-Case 63 — LHS intervals: ('B_3', 'B_4e'), RHS interval candidates: ['B_3', 'B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_3
-format_range: j_0 in [0, i] ⇒ z ∉ B_3
-x_1 divisible by a**2 ⇒ z ∉ B_3
-format_range: i_1 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_3
-format_range: j_1 in [0, a] ⇒ z ∉ B_3
-format_range: k_1 in [1, j] ⇒ z ∉ B_3
-x_2 not divisible by a ⇒ z ∉ B_3
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_4
-format_range: j_0 in [0, i] ⇒ z ∉ B_4
-x_1 divisible by a**2 ⇒ z ∉ B_4
-format_range: i_1 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_4
-format_range: j_1 in [0, a] ⇒ z ∉ B_4
-format_range: k_1 in [1, j] ⇒ z ∉ B_4
-x_2 not divisible by a ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_4e
-format_range: j_0 in [0, i] ⇒ z ∉ B_4e
-x_1 divisible by a**2 ⇒ z ∉ B_4e
-format_range: i_1 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_4e
-format_range: j_1 in [0, a] ⇒ z ∉ B_4e
-format_range: k_1 in [1, j] ⇒ z ∉ B_4e
-x_2 not divisible by a ⇒ z ∉ B_4e
-
-
-Case 66 — LHS intervals: ('B_4', 'B_1'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ B_1
-format_range: j_0 in [0, a] ⇒ z ∉ B_1
-format_range: k_0 in [1, j] ⇒ z ∉ B_1
-x_1 not divisible by a ⇒ z ∉ B_1
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_1
-x_2 divisible by a**2 ⇒ z ∉ B_1
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ B_2
-format_range: j_0 in [0, a] ⇒ z ∉ B_2
-format_range: k_0 in [1, j] ⇒ z ∉ B_2
-x_1 not divisible by a ⇒ z ∉ B_2
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_2
-x_2 divisible by a**2 ⇒ z ∉ B_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ B_3
-format_range: j_0 in [0, a] ⇒ z ∉ B_3
-format_range: k_0 in [1, j] ⇒ z ∉ B_3
-x_1 not divisible by a ⇒ z ∉ B_3
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_3
-x_2 divisible by a**2 ⇒ z ∉ B_3
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ B_4
-format_range: j_0 in [0, a] ⇒ z ∉ B_4
-format_range: k_0 in [1, j] ⇒ z ∉ B_4
-x_1 not divisible by a ⇒ z ∉ B_4
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_4
-x_2 divisible by a**2 ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ B_4e
-format_range: j_0 in [0, a] ⇒ z ∉ B_4e
-format_range: k_0 in [1, j] ⇒ z ∉ B_4e
-x_1 not divisible by a ⇒ z ∉ B_4e
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_4e
-x_2 divisible by a**2 ⇒ z ∉ B_4e
-
-
-Case 71 — LHS intervals: ('B_4', 'B_2'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ B_2
-format_range: j_0 in [0, a] ⇒ z ∉ B_2
-format_range: k_0 in [1, j] ⇒ z ∉ B_2
-x_1 not divisible by a ⇒ z ∉ B_2
-format_range: i_1 in [1, a/2 - 1/2] ⇒ z ∉ B_2
-format_range: j_1 in [0, i - 1] ⇒ z ∉ B_2
-x_2 divisible by a**2 ⇒ z ∉ B_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ B_3
-format_range: j_0 in [0, a] ⇒ z ∉ B_3
-format_range: k_0 in [1, j] ⇒ z ∉ B_3
-x_1 not divisible by a ⇒ z ∉ B_3
-format_range: i_1 in [1, a/2 - 1/2] ⇒ z ∉ B_3
-format_range: j_1 in [0, i - 1] ⇒ z ∉ B_3
-x_2 divisible by a**2 ⇒ z ∉ B_3
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ B_4
-format_range: j_0 in [0, a] ⇒ z ∉ B_4
-format_range: k_0 in [1, j] ⇒ z ∉ B_4
-x_1 not divisible by a ⇒ z ∉ B_4
-format_range: i_1 in [1, a/2 - 1/2] ⇒ z ∉ B_4
-format_range: j_1 in [0, i - 1] ⇒ z ∉ B_4
-x_2 divisible by a**2 ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ B_4e
-format_range: j_0 in [0, a] ⇒ z ∉ B_4e
-format_range: k_0 in [1, j] ⇒ z ∉ B_4e
-x_1 not divisible by a ⇒ z ∉ B_4e
-format_range: i_1 in [1, a/2 - 1/2] ⇒ z ∉ B_4e
-format_range: j_1 in [0, i - 1] ⇒ z ∉ B_4e
-x_2 divisible by a**2 ⇒ z ∉ B_4e
-
-
-Case 75 — LHS intervals: ('B_4', 'B_3'), RHS interval candidates: ['B_3', 'B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ B_3
-format_range: j_0 in [0, a] ⇒ z ∉ B_3
-format_range: k_0 in [1, j] ⇒ z ∉ B_3
-x_1 not divisible by a ⇒ z ∉ B_3
-format_range: i_1 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_3
-format_range: j_1 in [0, i] ⇒ z ∉ B_3
-x_2 divisible by a**2 ⇒ z ∉ B_3
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ B_4
-format_range: j_0 in [0, a] ⇒ z ∉ B_4
-format_range: k_0 in [1, j] ⇒ z ∉ B_4
-x_1 not divisible by a ⇒ z ∉ B_4
-format_range: i_1 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_4
-format_range: j_1 in [0, i] ⇒ z ∉ B_4
-x_2 divisible by a**2 ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ B_4e
-format_range: j_0 in [0, a] ⇒ z ∉ B_4e
-format_range: k_0 in [1, j] ⇒ z ∉ B_4e
-x_1 not divisible by a ⇒ z ∉ B_4e
-format_range: i_1 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_4e
-format_range: j_1 in [0, i] ⇒ z ∉ B_4e
-x_2 divisible by a**2 ⇒ z ∉ B_4e
-
-
-Case 78 — LHS intervals: ('B_4', 'B_4'), RHS interval candidates: ['B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ B_4
-format_range: j_0 in [0, a] ⇒ z ∉ B_4
-format_range: k_0 in [1, j] ⇒ z ∉ B_4
-x_1 not divisible by a ⇒ z ∉ B_4
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ B_4
-format_range: j_1 in [0, a] ⇒ z ∉ B_4
-format_range: k_1 in [1, j] ⇒ z ∉ B_4
-x_2 not divisible by a ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ B_4e
-format_range: j_0 in [0, a] ⇒ z ∉ B_4e
-format_range: k_0 in [1, j] ⇒ z ∉ B_4e
-x_1 not divisible by a ⇒ z ∉ B_4e
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ B_4e
-format_range: j_1 in [0, a] ⇒ z ∉ B_4e
-format_range: k_1 in [1, j] ⇒ z ∉ B_4e
-x_2 not divisible by a ⇒ z ∉ B_4e
-
-
-Case 80 — LHS intervals: ('B_4', 'B_4e'), RHS interval candidates: ['B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ B_4
-format_range: j_0 in [0, a] ⇒ z ∉ B_4
-format_range: k_0 in [1, j] ⇒ z ∉ B_4
-x_1 not divisible by a ⇒ z ∉ B_4
-format_range: i_1 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_4
-format_range: j_1 in [0, a] ⇒ z ∉ B_4
-format_range: k_1 in [1, j] ⇒ z ∉ B_4
-x_2 not divisible by a ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ B_4e
-format_range: j_0 in [0, a] ⇒ z ∉ B_4e
-format_range: k_0 in [1, j] ⇒ z ∉ B_4e
-x_1 not divisible by a ⇒ z ∉ B_4e
-format_range: i_1 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_4e
-format_range: j_1 in [0, a] ⇒ z ∉ B_4e
-format_range: k_1 in [1, j] ⇒ z ∉ B_4e
-x_2 not divisible by a ⇒ z ∉ B_4e
-
-
-Case 82 — LHS intervals: ('B_4e', 'B_1'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_1
-format_range: j_0 in [0, a] ⇒ z ∉ B_1
-format_range: k_0 in [1, j] ⇒ z ∉ B_1
-x_1 not divisible by a ⇒ z ∉ B_1
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_1
-x_2 divisible by a**2 ⇒ z ∉ B_1
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_2
-format_range: j_0 in [0, a] ⇒ z ∉ B_2
-format_range: k_0 in [1, j] ⇒ z ∉ B_2
-x_1 not divisible by a ⇒ z ∉ B_2
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_2
-x_2 divisible by a**2 ⇒ z ∉ B_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_3
-format_range: j_0 in [0, a] ⇒ z ∉ B_3
-format_range: k_0 in [1, j] ⇒ z ∉ B_3
-x_1 not divisible by a ⇒ z ∉ B_3
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_3
-x_2 divisible by a**2 ⇒ z ∉ B_3
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_4
-format_range: j_0 in [0, a] ⇒ z ∉ B_4
-format_range: k_0 in [1, j] ⇒ z ∉ B_4
-x_1 not divisible by a ⇒ z ∉ B_4
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_4
-x_2 divisible by a**2 ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_4e
-format_range: j_0 in [0, a] ⇒ z ∉ B_4e
-format_range: k_0 in [1, j] ⇒ z ∉ B_4e
-x_1 not divisible by a ⇒ z ∉ B_4e
-format_range: i_1 in [1, a - 1] ⇒ z ∉ B_4e
-x_2 divisible by a**2 ⇒ z ∉ B_4e
-
-
-Case 87 — LHS intervals: ('B_4e', 'B_2'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_2
-format_range: j_0 in [0, a] ⇒ z ∉ B_2
-format_range: k_0 in [1, j] ⇒ z ∉ B_2
-x_1 not divisible by a ⇒ z ∉ B_2
-format_range: i_1 in [1, a/2 - 1/2] ⇒ z ∉ B_2
-format_range: j_1 in [0, i - 1] ⇒ z ∉ B_2
-x_2 divisible by a**2 ⇒ z ∉ B_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_3
-format_range: j_0 in [0, a] ⇒ z ∉ B_3
-format_range: k_0 in [1, j] ⇒ z ∉ B_3
-x_1 not divisible by a ⇒ z ∉ B_3
-format_range: i_1 in [1, a/2 - 1/2] ⇒ z ∉ B_3
-format_range: j_1 in [0, i - 1] ⇒ z ∉ B_3
-x_2 divisible by a**2 ⇒ z ∉ B_3
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_4
-format_range: j_0 in [0, a] ⇒ z ∉ B_4
-format_range: k_0 in [1, j] ⇒ z ∉ B_4
-x_1 not divisible by a ⇒ z ∉ B_4
-format_range: i_1 in [1, a/2 - 1/2] ⇒ z ∉ B_4
-format_range: j_1 in [0, i - 1] ⇒ z ∉ B_4
-x_2 divisible by a**2 ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_4e
-format_range: j_0 in [0, a] ⇒ z ∉ B_4e
-format_range: k_0 in [1, j] ⇒ z ∉ B_4e
-x_1 not divisible by a ⇒ z ∉ B_4e
-format_range: i_1 in [1, a/2 - 1/2] ⇒ z ∉ B_4e
-format_range: j_1 in [0, i - 1] ⇒ z ∉ B_4e
-x_2 divisible by a**2 ⇒ z ∉ B_4e
-
-
-Case 91 — LHS intervals: ('B_4e', 'B_3'), RHS interval candidates: ['B_3', 'B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_3
-format_range: j_0 in [0, a] ⇒ z ∉ B_3
-format_range: k_0 in [1, j] ⇒ z ∉ B_3
-x_1 not divisible by a ⇒ z ∉ B_3
-format_range: i_1 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_3
-format_range: j_1 in [0, i] ⇒ z ∉ B_3
-x_2 divisible by a**2 ⇒ z ∉ B_3
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_4
-format_range: j_0 in [0, a] ⇒ z ∉ B_4
-format_range: k_0 in [1, j] ⇒ z ∉ B_4
-x_1 not divisible by a ⇒ z ∉ B_4
-format_range: i_1 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_4
-format_range: j_1 in [0, i] ⇒ z ∉ B_4
-x_2 divisible by a**2 ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_4e
-format_range: j_0 in [0, a] ⇒ z ∉ B_4e
-format_range: k_0 in [1, j] ⇒ z ∉ B_4e
-x_1 not divisible by a ⇒ z ∉ B_4e
-format_range: i_1 in [a/2 + 1/2, a - 1] ⇒ z ∉ B_4e
-format_range: j_1 in [0, i] ⇒ z ∉ B_4e
-x_2 divisible by a**2 ⇒ z ∉ B_4e
-
-
-Case 94 — LHS intervals: ('B_4e', 'B_4'), RHS interval candidates: ['B_4', 'B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_4
-format_range: j_0 in [0, a] ⇒ z ∉ B_4
-format_range: k_0 in [1, j] ⇒ z ∉ B_4
-x_1 not divisible by a ⇒ z ∉ B_4
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ B_4
-format_range: j_1 in [0, a] ⇒ z ∉ B_4
-format_range: k_1 in [1, j] ⇒ z ∉ B_4
-x_2 not divisible by a ⇒ z ∉ B_4
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_4e
-format_range: j_0 in [0, a] ⇒ z ∉ B_4e
-format_range: k_0 in [1, j] ⇒ z ∉ B_4e
-x_1 not divisible by a ⇒ z ∉ B_4e
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ B_4e
-format_range: j_1 in [0, a] ⇒ z ∉ B_4e
-format_range: k_1 in [1, j] ⇒ z ∉ B_4e
-x_2 not divisible by a ⇒ z ∉ B_4e
-
-
-Case 96 — LHS intervals: ('B_4e', 'B_4e'), RHS interval candidates: ['B_4e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_4e
-format_range: j_0 in [0, a] ⇒ z ∉ B_4e
-format_range: k_0 in [1, j] ⇒ z ∉ B_4e
-x_1 not divisible by a ⇒ z ∉ B_4e
-format_range: i_1 in [a**2 - 1, a**2 - 1] ⇒ z ∉ B_4e
-format_range: j_1 in [0, a] ⇒ z ∉ B_4e
-format_range: k_1 in [1, j] ⇒ z ∉ B_4e
-x_2 not divisible by a ⇒ z ∉ B_4e
-
-
-Case 97 — LHS intervals: ('R_1', 'R_1'), RHS interval candidates: ['R_1', 'R_2', 'R_2e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by a**2 ⇒ z ∉ R_1
-x_2 divisible by a**2 ⇒ z ∉ R_1
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by a**2 ⇒ z ∉ R_2
-x_2 divisible by a**2 ⇒ z ∉ R_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by a**2 ⇒ z ∉ R_2e
-x_2 divisible by a**2 ⇒ z ∉ R_2e
-
-
-Case 100 — LHS intervals: ('R_1', 'R_2'), RHS interval candidates: ['R_1', 'R_2', 'R_2e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by a**2 ⇒ z ∉ R_1
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ R_1
-format_range: j_1 in [0, a] ⇒ z ∉ R_1
-format_range: k_1 in [j + 1, a - 1] ⇒ z ∉ R_1
-x_2 not divisible by a ⇒ z ∉ R_1
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by a**2 ⇒ z ∉ R_2
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ R_2
-format_range: j_1 in [0, a] ⇒ z ∉ R_2
-format_range: k_1 in [j + 1, a - 1] ⇒ z ∉ R_2
-x_2 not divisible by a ⇒ z ∉ R_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by a**2 ⇒ z ∉ R_2e
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ R_2e
-format_range: j_1 in [0, a] ⇒ z ∉ R_2e
-format_range: k_1 in [j + 1, a - 1] ⇒ z ∉ R_2e
-x_2 not divisible by a ⇒ z ∉ R_2e
-
-
-Case 103 — LHS intervals: ('R_1', 'R_2e'), RHS interval candidates: ['R_1', 'R_2', 'R_2e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by a**2 ⇒ z ∉ R_1
-format_range: i_1 in [a**2 - 1, a**2 - 1] ⇒ z ∉ R_1
-format_range: j_1 in [0, a] ⇒ z ∉ R_1
-format_range: k_1 in [j + 1, a - 1] ⇒ z ∉ R_1
-x_2 not divisible by a ⇒ z ∉ R_1
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by a**2 ⇒ z ∉ R_2
-format_range: i_1 in [a**2 - 1, a**2 - 1] ⇒ z ∉ R_2
-format_range: j_1 in [0, a] ⇒ z ∉ R_2
-format_range: k_1 in [j + 1, a - 1] ⇒ z ∉ R_2
-x_2 not divisible by a ⇒ z ∉ R_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by a**2 ⇒ z ∉ R_2e
-format_range: i_1 in [a**2 - 1, a**2 - 1] ⇒ z ∉ R_2e
-format_range: j_1 in [0, a] ⇒ z ∉ R_2e
-format_range: k_1 in [j + 1, a - 1] ⇒ z ∉ R_2e
-x_2 not divisible by a ⇒ z ∉ R_2e
-
-
-Case 106 — LHS intervals: ('R_2', 'R_1'), RHS interval candidates: ['R_1', 'R_2', 'R_2e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ R_1
-format_range: j_0 in [0, a] ⇒ z ∉ R_1
-format_range: k_0 in [j + 1, a - 1] ⇒ z ∉ R_1
-x_1 not divisible by a ⇒ z ∉ R_1
-x_2 divisible by a**2 ⇒ z ∉ R_1
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ R_2
-format_range: j_0 in [0, a] ⇒ z ∉ R_2
-format_range: k_0 in [j + 1, a - 1] ⇒ z ∉ R_2
-x_1 not divisible by a ⇒ z ∉ R_2
-x_2 divisible by a**2 ⇒ z ∉ R_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ R_2e
-format_range: j_0 in [0, a] ⇒ z ∉ R_2e
-format_range: k_0 in [j + 1, a - 1] ⇒ z ∉ R_2e
-x_1 not divisible by a ⇒ z ∉ R_2e
-x_2 divisible by a**2 ⇒ z ∉ R_2e
-
-
-Case 109 — LHS intervals: ('R_2', 'R_2'), RHS interval candidates: ['R_2', 'R_2e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ R_2
-format_range: j_0 in [0, a] ⇒ z ∉ R_2
-format_range: k_0 in [j + 1, a - 1] ⇒ z ∉ R_2
-x_1 not divisible by a ⇒ z ∉ R_2
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ R_2
-format_range: j_1 in [0, a] ⇒ z ∉ R_2
-format_range: k_1 in [j + 1, a - 1] ⇒ z ∉ R_2
-x_2 not divisible by a ⇒ z ∉ R_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ R_2e
-format_range: j_0 in [0, a] ⇒ z ∉ R_2e
-format_range: k_0 in [j + 1, a - 1] ⇒ z ∉ R_2e
-x_1 not divisible by a ⇒ z ∉ R_2e
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ R_2e
-format_range: j_1 in [0, a] ⇒ z ∉ R_2e
-format_range: k_1 in [j + 1, a - 1] ⇒ z ∉ R_2e
-x_2 not divisible by a ⇒ z ∉ R_2e
-
-
-Case 111 — LHS intervals: ('R_2', 'R_2e'), RHS interval candidates: ['R_2', 'R_2e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ R_2
-format_range: j_0 in [0, a] ⇒ z ∉ R_2
-format_range: k_0 in [j + 1, a - 1] ⇒ z ∉ R_2
-x_1 not divisible by a ⇒ z ∉ R_2
-format_range: i_1 in [a**2 - 1, a**2 - 1] ⇒ z ∉ R_2
-format_range: j_1 in [0, a] ⇒ z ∉ R_2
-format_range: k_1 in [j + 1, a - 1] ⇒ z ∉ R_2
-x_2 not divisible by a ⇒ z ∉ R_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [0, a**2 - 2] ⇒ z ∉ R_2e
-format_range: j_0 in [0, a] ⇒ z ∉ R_2e
-format_range: k_0 in [j + 1, a - 1] ⇒ z ∉ R_2e
-x_1 not divisible by a ⇒ z ∉ R_2e
-format_range: i_1 in [a**2 - 1, a**2 - 1] ⇒ z ∉ R_2e
-format_range: j_1 in [0, a] ⇒ z ∉ R_2e
-format_range: k_1 in [j + 1, a - 1] ⇒ z ∉ R_2e
-x_2 not divisible by a ⇒ z ∉ R_2e
-
-
-Case 113 — LHS intervals: ('R_2e', 'R_1'), RHS interval candidates: ['R_1', 'R_2', 'R_2e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a**2 - 1, a**2 - 1] ⇒ z ∉ R_1
-format_range: j_0 in [0, a] ⇒ z ∉ R_1
-format_range: k_0 in [j + 1, a - 1] ⇒ z ∉ R_1
-x_1 not divisible by a ⇒ z ∉ R_1
-x_2 divisible by a**2 ⇒ z ∉ R_1
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a**2 - 1, a**2 - 1] ⇒ z ∉ R_2
-format_range: j_0 in [0, a] ⇒ z ∉ R_2
-format_range: k_0 in [j + 1, a - 1] ⇒ z ∉ R_2
-x_1 not divisible by a ⇒ z ∉ R_2
-x_2 divisible by a**2 ⇒ z ∉ R_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a**2 - 1, a**2 - 1] ⇒ z ∉ R_2e
-format_range: j_0 in [0, a] ⇒ z ∉ R_2e
-format_range: k_0 in [j + 1, a - 1] ⇒ z ∉ R_2e
-x_1 not divisible by a ⇒ z ∉ R_2e
-x_2 divisible by a**2 ⇒ z ∉ R_2e
-
-
-Case 116 — LHS intervals: ('R_2e', 'R_2'), RHS interval candidates: ['R_2', 'R_2e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a**2 - 1, a**2 - 1] ⇒ z ∉ R_2
-format_range: j_0 in [0, a] ⇒ z ∉ R_2
-format_range: k_0 in [j + 1, a - 1] ⇒ z ∉ R_2
-x_1 not divisible by a ⇒ z ∉ R_2
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ R_2
-format_range: j_1 in [0, a] ⇒ z ∉ R_2
-format_range: k_1 in [j + 1, a - 1] ⇒ z ∉ R_2
-x_2 not divisible by a ⇒ z ∉ R_2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a**2 - 1, a**2 - 1] ⇒ z ∉ R_2e
-format_range: j_0 in [0, a] ⇒ z ∉ R_2e
-format_range: k_0 in [j + 1, a - 1] ⇒ z ∉ R_2e
-x_1 not divisible by a ⇒ z ∉ R_2e
-format_range: i_1 in [0, a**2 - 2] ⇒ z ∉ R_2e
-format_range: j_1 in [0, a] ⇒ z ∉ R_2e
-format_range: k_1 in [j + 1, a - 1] ⇒ z ∉ R_2e
-x_2 not divisible by a ⇒ z ∉ R_2e
-
-
-Case 118 — LHS intervals: ('R_2e', 'R_2e'), RHS interval candidates: ['R_2e']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-format_range: i_0 in [a**2 - 1, a**2 - 1] ⇒ z ∉ R_2e
-format_range: j_0 in [0, a] ⇒ z ∉ R_2e
-format_range: k_0 in [j + 1, a - 1] ⇒ z ∉ R_2e
-x_1 not divisible by a ⇒ z ∉ R_2e
-format_range: i_1 in [a**2 - 1, a**2 - 1] ⇒ z ∉ R_2e
-format_range: j_1 in [0, a] ⇒ z ∉ R_2e
-format_range: k_1 in [j + 1, a - 1] ⇒ z ∉ R_2e
-x_2 not divisible by a ⇒ z ∉ R_2e
-
+Case 1 — Intervals for LHS variables: ('D_1', 'D_1'), RHS interval candidates: ['D_1']
+Case 1.1 — Intervals for LHS variables: ('D_1', 'D_1'), RHS candidate: D_1
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('divides', a, x_1), ('not_divides', a**2, x_1), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('divides', a, x_2), ('not_divides', a**2, x_2), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('divides', a, x_3), ('not_divides', a**2, x_3)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ D_1
+
+Case 2 — Intervals for LHS variables: ('B_1', 'B_1'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+Case 2.1 — Intervals for LHS variables: ('B_1', 'B_1'), RHS candidate: B_1
+x_3 ≥ 2*a**3*(a**2 + 1)/(a + 1) > a**4 + a**3 - a**2 = max(B_1) ⇒ x_3 ∉ B_1
+Case 2.2 — Intervals for LHS variables: ('B_1', 'B_1'), RHS candidate: B_2
+x_3 ≥ 2*a**3*(a**2 + 1)/(a + 1) > a**2*(a**2 - 3)/2 = max(B_2) ⇒ x_3 ∉ B_2
+Case 2.3 — Intervals for LHS variables: ('B_1', 'B_1'), RHS candidate: B_3
+x_3 ≥ 2*a**3*(a**2 + 1)/(a + 1) > a**4 - a**2 = max(B_3) ⇒ x_3 ∉ B_3
+Case 2.4 — Intervals for LHS variables: ('B_1', 'B_1'), RHS candidate: B_4
+x_3 ≥ 2*a**3*(a**2 + 1)/(a + 1) > a**3*(a + 1) - 1 = max(B_4) ⇒ x_3 ∉ B_4
+Case 2.5 — Intervals for LHS variables: ('B_1', 'B_1'), RHS candidate: B_4e
+x_3 ≥ 2*a**3*(a**2 + 1)/(a + 1) > a**3*(a + 1) - 1 = max(B_4e) ⇒ x_3 ∉ B_4e
+
+Case 3 — Intervals for LHS variables: ('B_1', 'B_2'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+Case 3.1 — Intervals for LHS variables: ('B_1', 'B_2'), RHS candidate: B_1
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**4 + a**2, x_1 <= a**4 + a**3 - a**2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a - 1, Eq(x_1, a**4 + a**2*i_0), x_2 >= a**3, x_2 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a/2 - 1/2, j_1 >= 0, j_1 <= i_1 - 1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= a**4 + a**2, x_3 <= a**4 + a**3 - a**2, ('divides', a**2, x_3), i_2 >= 1, i_2 <= a - 1, Eq(x_3, a**4 + a**2*i_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_1
+Case 3.2 — Intervals for LHS variables: ('B_1', 'B_2'), RHS candidate: B_2
+x_3 ≥ a**3*(a**2 + a + 1)/(a + 1) > a**2*(a**2 - 3)/2 = max(B_2) ⇒ x_3 ∉ B_2
+Case 3.3 — Intervals for LHS variables: ('B_1', 'B_2'), RHS candidate: B_3
+x_3 ≥ a**3*(a**2 + a + 1)/(a + 1) > a**4 - a**2 = max(B_3) ⇒ x_3 ∉ B_3
+Case 3.4 — Intervals for LHS variables: ('B_1', 'B_2'), RHS candidate: B_4
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**4 + a**2, x_1 <= a**4 + a**3 - a**2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a - 1, Eq(x_1, a**4 + a**2*i_0), x_2 >= a**3, x_2 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a/2 - 1/2, j_1 >= 0, j_1 <= i_1 - 1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4
+Case 3.5 — Intervals for LHS variables: ('B_1', 'B_2'), RHS candidate: B_4e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**4 + a**2, x_1 <= a**4 + a**3 - a**2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a - 1, Eq(x_1, a**4 + a**2*i_0), x_2 >= a**3, x_2 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a/2 - 1/2, j_1 >= 0, j_1 <= i_1 - 1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4e
+
+Case 4 — Intervals for LHS variables: ('B_1', 'B_3'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+Case 4.1 — Intervals for LHS variables: ('B_1', 'B_3'), RHS candidate: B_1
+x_3 ≥ a**3*(3*a**2 + a + 2)/(2*(a + 1)) > a**4 + a**3 - a**2 = max(B_1) ⇒ x_3 ∉ B_1
+Case 4.2 — Intervals for LHS variables: ('B_1', 'B_3'), RHS candidate: B_2
+x_3 ≥ a**3*(3*a**2 + a + 2)/(2*(a + 1)) > a**2*(a**2 - 3)/2 = max(B_2) ⇒ x_3 ∉ B_2
+Case 4.3 — Intervals for LHS variables: ('B_1', 'B_3'), RHS candidate: B_3
+x_3 ≥ a**3*(3*a**2 + a + 2)/(2*(a + 1)) > a**4 - a**2 = max(B_3) ⇒ x_3 ∉ B_3
+Case 4.4 — Intervals for LHS variables: ('B_1', 'B_3'), RHS candidate: B_4
+x_3 ≥ a**3*(3*a**2 + a + 2)/(2*(a + 1)) > a**3*(a + 1) - 1 = max(B_4) ⇒ x_3 ∉ B_4
+Case 4.5 — Intervals for LHS variables: ('B_1', 'B_3'), RHS candidate: B_4e
+x_3 ≥ a**3*(3*a**2 + a + 2)/(2*(a + 1)) > a**3*(a + 1) - 1 = max(B_4e) ⇒ x_3 ∉ B_4e
+
+Case 5 — Intervals for LHS variables: ('B_1', 'B_4'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+Case 5.1 — Intervals for LHS variables: ('B_1', 'B_4'), RHS candidate: B_1
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**4 + a**2, x_1 <= a**4 + a**3 - a**2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a - 1, Eq(x_1, a**4 + a**2*i_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= 0, i_1 <= a**2 - 2, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1), x_3 >= a**4 + a**2, x_3 <= a**4 + a**3 - a**2, ('divides', a**2, x_3), i_2 >= 1, i_2 <= a - 1, Eq(x_3, a**4 + a**2*i_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_1
+Case 5.2 — Intervals for LHS variables: ('B_1', 'B_4'), RHS candidate: B_2
+x_3 ≥ (a**5 + a**3 + a)/(a + 1) > a**2*(a**2 - 3)/2 = max(B_2) ⇒ x_3 ∉ B_2
+Case 5.3 — Intervals for LHS variables: ('B_1', 'B_4'), RHS candidate: B_3
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**4 + a**2, x_1 <= a**4 + a**3 - a**2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a - 1, Eq(x_1, a**4 + a**2*i_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= 0, i_1 <= a**2 - 2, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1), x_3 >= a**3*(a + 1)/2, x_3 <= a**4 - a**2, ('divides', a**2, x_3), i_2 >= a/2 + 1/2, i_2 <= a - 1, j_2 >= 0, j_2 <= i_2, Eq(x_3, a**3*i_2 + a**2*j_2)]
+{'model': None, 'satisfiability': 'UNKNOWN'}
+Case 5.4 — Intervals for LHS variables: ('B_1', 'B_4'), RHS candidate: B_4
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**4 + a**2, x_1 <= a**4 + a**3 - a**2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a - 1, Eq(x_1, a**4 + a**2*i_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= 0, i_1 <= a**2 - 2, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4
+Case 5.5 — Intervals for LHS variables: ('B_1', 'B_4'), RHS candidate: B_4e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**4 + a**2, x_1 <= a**4 + a**3 - a**2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a - 1, Eq(x_1, a**4 + a**2*i_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= 0, i_1 <= a**2 - 2, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4e
+
+Case 6 — Intervals for LHS variables: ('B_1', 'B_4e'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+Case 6.1 — Intervals for LHS variables: ('B_1', 'B_4e'), RHS candidate: B_1
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**4 + a**2, x_1 <= a**4 + a**3 - a**2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a - 1, Eq(x_1, a**4 + a**2*i_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= a**2 - 1, i_1 <= a**2 - 1, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1 - 1), x_3 >= a**4 + a**2, x_3 <= a**4 + a**3 - a**2, ('divides', a**2, x_3), i_2 >= 1, i_2 <= a - 1, Eq(x_3, a**4 + a**2*i_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_1
+Case 6.2 — Intervals for LHS variables: ('B_1', 'B_4e'), RHS candidate: B_2
+x_3 ≥ (a**5 + a**3 + a)/(a + 1) > a**2*(a**2 - 3)/2 = max(B_2) ⇒ x_3 ∉ B_2
+Case 6.3 — Intervals for LHS variables: ('B_1', 'B_4e'), RHS candidate: B_3
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**4 + a**2, x_1 <= a**4 + a**3 - a**2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a - 1, Eq(x_1, a**4 + a**2*i_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= a**2 - 1, i_1 <= a**2 - 1, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1 - 1), x_3 >= a**3*(a + 1)/2, x_3 <= a**4 - a**2, ('divides', a**2, x_3), i_2 >= a/2 + 1/2, i_2 <= a - 1, j_2 >= 0, j_2 <= i_2, Eq(x_3, a**3*i_2 + a**2*j_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_3
+Case 6.4 — Intervals for LHS variables: ('B_1', 'B_4e'), RHS candidate: B_4
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**4 + a**2, x_1 <= a**4 + a**3 - a**2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a - 1, Eq(x_1, a**4 + a**2*i_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= a**2 - 1, i_1 <= a**2 - 1, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1 - 1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4
+Case 6.5 — Intervals for LHS variables: ('B_1', 'B_4e'), RHS candidate: B_4e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**4 + a**2, x_1 <= a**4 + a**3 - a**2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a - 1, Eq(x_1, a**4 + a**2*i_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= a**2 - 1, i_1 <= a**2 - 1, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1 - 1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4e
+
+Case 7 — Intervals for LHS variables: ('B_2', 'B_1'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+Case 7.1 — Intervals for LHS variables: ('B_2', 'B_1'), RHS candidate: B_1
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3, x_1 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a/2 - 1/2, j_0 >= 0, j_0 <= i_0 - 1, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= a**4 + a**2, x_2 <= a**4 + a**3 - a**2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a - 1, Eq(x_2, a**4 + a**2*i_1), x_3 >= a**4 + a**2, x_3 <= a**4 + a**3 - a**2, ('divides', a**2, x_3), i_2 >= 1, i_2 <= a - 1, Eq(x_3, a**4 + a**2*i_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_1
+Case 7.2 — Intervals for LHS variables: ('B_2', 'B_1'), RHS candidate: B_2
+x_3 ≥ a**3*(a**2 + a + 1)/(a + 1) > a**2*(a**2 - 3)/2 = max(B_2) ⇒ x_3 ∉ B_2
+Case 7.3 — Intervals for LHS variables: ('B_2', 'B_1'), RHS candidate: B_3
+x_3 ≥ a**3*(a**2 + a + 1)/(a + 1) > a**4 - a**2 = max(B_3) ⇒ x_3 ∉ B_3
+Case 7.4 — Intervals for LHS variables: ('B_2', 'B_1'), RHS candidate: B_4
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3, x_1 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a/2 - 1/2, j_0 >= 0, j_0 <= i_0 - 1, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= a**4 + a**2, x_2 <= a**4 + a**3 - a**2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a - 1, Eq(x_2, a**4 + a**2*i_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'model': None, 'satisfiability': 'UNKNOWN'}
+Case 7.5 — Intervals for LHS variables: ('B_2', 'B_1'), RHS candidate: B_4e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3, x_1 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a/2 - 1/2, j_0 >= 0, j_0 <= i_0 - 1, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= a**4 + a**2, x_2 <= a**4 + a**3 - a**2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a - 1, Eq(x_2, a**4 + a**2*i_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'model': None, 'satisfiability': 'UNKNOWN'}
+
+Case 8 — Intervals for LHS variables: ('B_2', 'B_2'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
+Case 8.1 — Intervals for LHS variables: ('B_2', 'B_2'), RHS candidate: B_2
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3, x_1 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a/2 - 1/2, j_0 >= 0, j_0 <= i_0 - 1, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= a**3, x_2 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a/2 - 1/2, j_1 >= 0, j_1 <= i_1 - 1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= a**3, x_3 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_3), i_2 >= 1, i_2 <= a/2 - 1/2, j_2 >= 0, j_2 <= i_2 - 1, Eq(x_3, a**3*i_2 + a**2*j_2)]
+{'model': None, 'satisfiability': 'UNKNOWN'}
+Case 8.2 — Intervals for LHS variables: ('B_2', 'B_2'), RHS candidate: B_3
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3, x_1 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a/2 - 1/2, j_0 >= 0, j_0 <= i_0 - 1, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= a**3, x_2 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a/2 - 1/2, j_1 >= 0, j_1 <= i_1 - 1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= a**3*(a + 1)/2, x_3 <= a**4 - a**2, ('divides', a**2, x_3), i_2 >= a/2 + 1/2, i_2 <= a - 1, j_2 >= 0, j_2 <= i_2, Eq(x_3, a**3*i_2 + a**2*j_2)]
+{'model': None, 'satisfiability': 'UNKNOWN'}
+Case 8.3 — Intervals for LHS variables: ('B_2', 'B_2'), RHS candidate: B_4
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3, x_1 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a/2 - 1/2, j_0 >= 0, j_0 <= i_0 - 1, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= a**3, x_2 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a/2 - 1/2, j_1 >= 0, j_1 <= i_1 - 1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4
+Case 8.4 — Intervals for LHS variables: ('B_2', 'B_2'), RHS candidate: B_4e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3, x_1 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a/2 - 1/2, j_0 >= 0, j_0 <= i_0 - 1, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= a**3, x_2 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a/2 - 1/2, j_1 >= 0, j_1 <= i_1 - 1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4e
+
+Case 9 — Intervals for LHS variables: ('B_2', 'B_3'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
+Case 9.1 — Intervals for LHS variables: ('B_2', 'B_3'), RHS candidate: B_2
+x_3 ≥ a**4*(a + 3)/(2*(a + 1)) > a**2*(a**2 - 3)/2 = max(B_2) ⇒ x_3 ∉ B_2
+Case 9.2 — Intervals for LHS variables: ('B_2', 'B_3'), RHS candidate: B_3
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3, x_1 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a/2 - 1/2, j_0 >= 0, j_0 <= i_0 - 1, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= a**3*(a + 1)/2, x_2 <= a**4 - a**2, ('divides', a**2, x_2), i_1 >= a/2 + 1/2, i_1 <= a - 1, j_1 >= 0, j_1 <= i_1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= a**3*(a + 1)/2, x_3 <= a**4 - a**2, ('divides', a**2, x_3), i_2 >= a/2 + 1/2, i_2 <= a - 1, j_2 >= 0, j_2 <= i_2, Eq(x_3, a**3*i_2 + a**2*j_2)]
+{'model': None, 'satisfiability': 'UNKNOWN'}
+Case 9.3 — Intervals for LHS variables: ('B_2', 'B_3'), RHS candidate: B_4
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3, x_1 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a/2 - 1/2, j_0 >= 0, j_0 <= i_0 - 1, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= a**3*(a + 1)/2, x_2 <= a**4 - a**2, ('divides', a**2, x_2), i_1 >= a/2 + 1/2, i_1 <= a - 1, j_1 >= 0, j_1 <= i_1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4
+Case 9.4 — Intervals for LHS variables: ('B_2', 'B_3'), RHS candidate: B_4e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3, x_1 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a/2 - 1/2, j_0 >= 0, j_0 <= i_0 - 1, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= a**3*(a + 1)/2, x_2 <= a**4 - a**2, ('divides', a**2, x_2), i_1 >= a/2 + 1/2, i_1 <= a - 1, j_1 >= 0, j_1 <= i_1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4e
+
+Case 10 — Intervals for LHS variables: ('B_2', 'B_4'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
+Case 10.1 — Intervals for LHS variables: ('B_2', 'B_4'), RHS candidate: B_2
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3, x_1 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a/2 - 1/2, j_0 >= 0, j_0 <= i_0 - 1, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= 0, i_1 <= a**2 - 2, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1), x_3 >= a**3, x_3 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_3), i_2 >= 1, i_2 <= a/2 - 1/2, j_2 >= 0, j_2 <= i_2 - 1, Eq(x_3, a**3*i_2 + a**2*j_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_2
+Case 10.2 — Intervals for LHS variables: ('B_2', 'B_4'), RHS candidate: B_3
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3, x_1 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a/2 - 1/2, j_0 >= 0, j_0 <= i_0 - 1, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= 0, i_1 <= a**2 - 2, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1), x_3 >= a**3*(a + 1)/2, x_3 <= a**4 - a**2, ('divides', a**2, x_3), i_2 >= a/2 + 1/2, i_2 <= a - 1, j_2 >= 0, j_2 <= i_2, Eq(x_3, a**3*i_2 + a**2*j_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_3
+Case 10.3 — Intervals for LHS variables: ('B_2', 'B_4'), RHS candidate: B_4
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3, x_1 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a/2 - 1/2, j_0 >= 0, j_0 <= i_0 - 1, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= 0, i_1 <= a**2 - 2, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'model': None, 'satisfiability': 'UNKNOWN'}
+Case 10.4 — Intervals for LHS variables: ('B_2', 'B_4'), RHS candidate: B_4e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3, x_1 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a/2 - 1/2, j_0 >= 0, j_0 <= i_0 - 1, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= 0, i_1 <= a**2 - 2, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4e
+
+Case 11 — Intervals for LHS variables: ('B_2', 'B_4e'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
+Case 11.1 — Intervals for LHS variables: ('B_2', 'B_4e'), RHS candidate: B_2
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3, x_1 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a/2 - 1/2, j_0 >= 0, j_0 <= i_0 - 1, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= a**2 - 1, i_1 <= a**2 - 1, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1 - 1), x_3 >= a**3, x_3 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_3), i_2 >= 1, i_2 <= a/2 - 1/2, j_2 >= 0, j_2 <= i_2 - 1, Eq(x_3, a**3*i_2 + a**2*j_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_2
+Case 11.2 — Intervals for LHS variables: ('B_2', 'B_4e'), RHS candidate: B_3
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3, x_1 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a/2 - 1/2, j_0 >= 0, j_0 <= i_0 - 1, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= a**2 - 1, i_1 <= a**2 - 1, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1 - 1), x_3 >= a**3*(a + 1)/2, x_3 <= a**4 - a**2, ('divides', a**2, x_3), i_2 >= a/2 + 1/2, i_2 <= a - 1, j_2 >= 0, j_2 <= i_2, Eq(x_3, a**3*i_2 + a**2*j_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_3
+Case 11.3 — Intervals for LHS variables: ('B_2', 'B_4e'), RHS candidate: B_4
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3, x_1 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a/2 - 1/2, j_0 >= 0, j_0 <= i_0 - 1, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= a**2 - 1, i_1 <= a**2 - 1, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1 - 1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4
+Case 11.4 — Intervals for LHS variables: ('B_2', 'B_4e'), RHS candidate: B_4e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3, x_1 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_1), i_0 >= 1, i_0 <= a/2 - 1/2, j_0 >= 0, j_0 <= i_0 - 1, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= a**2 - 1, i_1 <= a**2 - 1, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1 - 1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4e
+
+Case 12 — Intervals for LHS variables: ('B_3', 'B_1'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+Case 12.1 — Intervals for LHS variables: ('B_3', 'B_1'), RHS candidate: B_1
+x_3 ≥ a**3*(3*a**2 + a + 2)/(2*(a + 1)) > a**4 + a**3 - a**2 = max(B_1) ⇒ x_3 ∉ B_1
+Case 12.2 — Intervals for LHS variables: ('B_3', 'B_1'), RHS candidate: B_2
+x_3 ≥ a**3*(3*a**2 + a + 2)/(2*(a + 1)) > a**2*(a**2 - 3)/2 = max(B_2) ⇒ x_3 ∉ B_2
+Case 12.3 — Intervals for LHS variables: ('B_3', 'B_1'), RHS candidate: B_3
+x_3 ≥ a**3*(3*a**2 + a + 2)/(2*(a + 1)) > a**4 - a**2 = max(B_3) ⇒ x_3 ∉ B_3
+Case 12.4 — Intervals for LHS variables: ('B_3', 'B_1'), RHS candidate: B_4
+x_3 ≥ a**3*(3*a**2 + a + 2)/(2*(a + 1)) > a**3*(a + 1) - 1 = max(B_4) ⇒ x_3 ∉ B_4
+Case 12.5 — Intervals for LHS variables: ('B_3', 'B_1'), RHS candidate: B_4e
+x_3 ≥ a**3*(3*a**2 + a + 2)/(2*(a + 1)) > a**3*(a + 1) - 1 = max(B_4e) ⇒ x_3 ∉ B_4e
+
+Case 13 — Intervals for LHS variables: ('B_3', 'B_2'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
+Case 13.1 — Intervals for LHS variables: ('B_3', 'B_2'), RHS candidate: B_2
+x_3 ≥ a**4*(a + 3)/(2*(a + 1)) > a**2*(a**2 - 3)/2 = max(B_2) ⇒ x_3 ∉ B_2
+Case 13.2 — Intervals for LHS variables: ('B_3', 'B_2'), RHS candidate: B_3
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3*(a + 1)/2, x_1 <= a**4 - a**2, ('divides', a**2, x_1), i_0 >= a/2 + 1/2, i_0 <= a - 1, j_0 >= 0, j_0 <= i_0, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= a**3, x_2 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a/2 - 1/2, j_1 >= 0, j_1 <= i_1 - 1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= a**3*(a + 1)/2, x_3 <= a**4 - a**2, ('divides', a**2, x_3), i_2 >= a/2 + 1/2, i_2 <= a - 1, j_2 >= 0, j_2 <= i_2, Eq(x_3, a**3*i_2 + a**2*j_2)]
+{'model': None, 'satisfiability': 'UNKNOWN'}
+Case 13.3 — Intervals for LHS variables: ('B_3', 'B_2'), RHS candidate: B_4
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3*(a + 1)/2, x_1 <= a**4 - a**2, ('divides', a**2, x_1), i_0 >= a/2 + 1/2, i_0 <= a - 1, j_0 >= 0, j_0 <= i_0, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= a**3, x_2 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a/2 - 1/2, j_1 >= 0, j_1 <= i_1 - 1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4
+Case 13.4 — Intervals for LHS variables: ('B_3', 'B_2'), RHS candidate: B_4e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3*(a + 1)/2, x_1 <= a**4 - a**2, ('divides', a**2, x_1), i_0 >= a/2 + 1/2, i_0 <= a - 1, j_0 >= 0, j_0 <= i_0, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= a**3, x_2 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a/2 - 1/2, j_1 >= 0, j_1 <= i_1 - 1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4e
+
+Case 14 — Intervals for LHS variables: ('B_3', 'B_3'), RHS interval candidates: ['B_3', 'B_4', 'B_4e']
+Case 14.1 — Intervals for LHS variables: ('B_3', 'B_3'), RHS candidate: B_3
+x_3 ≥ a**4 > a**4 - a**2 = max(B_3) ⇒ x_3 ∉ B_3
+Case 14.2 — Intervals for LHS variables: ('B_3', 'B_3'), RHS candidate: B_4
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3*(a + 1)/2, x_1 <= a**4 - a**2, ('divides', a**2, x_1), i_0 >= a/2 + 1/2, i_0 <= a - 1, j_0 >= 0, j_0 <= i_0, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= a**3*(a + 1)/2, x_2 <= a**4 - a**2, ('divides', a**2, x_2), i_1 >= a/2 + 1/2, i_1 <= a - 1, j_1 >= 0, j_1 <= i_1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4
+Case 14.3 — Intervals for LHS variables: ('B_3', 'B_3'), RHS candidate: B_4e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3*(a + 1)/2, x_1 <= a**4 - a**2, ('divides', a**2, x_1), i_0 >= a/2 + 1/2, i_0 <= a - 1, j_0 >= 0, j_0 <= i_0, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= a**3*(a + 1)/2, x_2 <= a**4 - a**2, ('divides', a**2, x_2), i_1 >= a/2 + 1/2, i_1 <= a - 1, j_1 >= 0, j_1 <= i_1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4e
+
+Case 15 — Intervals for LHS variables: ('B_3', 'B_4'), RHS interval candidates: ['B_3', 'B_4', 'B_4e']
+Case 15.1 — Intervals for LHS variables: ('B_3', 'B_4'), RHS candidate: B_3
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3*(a + 1)/2, x_1 <= a**4 - a**2, ('divides', a**2, x_1), i_0 >= a/2 + 1/2, i_0 <= a - 1, j_0 >= 0, j_0 <= i_0, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= 0, i_1 <= a**2 - 2, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1), x_3 >= a**3*(a + 1)/2, x_3 <= a**4 - a**2, ('divides', a**2, x_3), i_2 >= a/2 + 1/2, i_2 <= a - 1, j_2 >= 0, j_2 <= i_2, Eq(x_3, a**3*i_2 + a**2*j_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_3
+Case 15.2 — Intervals for LHS variables: ('B_3', 'B_4'), RHS candidate: B_4
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3*(a + 1)/2, x_1 <= a**4 - a**2, ('divides', a**2, x_1), i_0 >= a/2 + 1/2, i_0 <= a - 1, j_0 >= 0, j_0 <= i_0, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= 0, i_1 <= a**2 - 2, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4
+Case 15.3 — Intervals for LHS variables: ('B_3', 'B_4'), RHS candidate: B_4e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3*(a + 1)/2, x_1 <= a**4 - a**2, ('divides', a**2, x_1), i_0 >= a/2 + 1/2, i_0 <= a - 1, j_0 >= 0, j_0 <= i_0, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= 0, i_1 <= a**2 - 2, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4e
+
+Case 16 — Intervals for LHS variables: ('B_3', 'B_4e'), RHS interval candidates: ['B_3', 'B_4', 'B_4e']
+Case 16.1 — Intervals for LHS variables: ('B_3', 'B_4e'), RHS candidate: B_3
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3*(a + 1)/2, x_1 <= a**4 - a**2, ('divides', a**2, x_1), i_0 >= a/2 + 1/2, i_0 <= a - 1, j_0 >= 0, j_0 <= i_0, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= a**2 - 1, i_1 <= a**2 - 1, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1 - 1), x_3 >= a**3*(a + 1)/2, x_3 <= a**4 - a**2, ('divides', a**2, x_3), i_2 >= a/2 + 1/2, i_2 <= a - 1, j_2 >= 0, j_2 <= i_2, Eq(x_3, a**3*i_2 + a**2*j_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_3
+Case 16.2 — Intervals for LHS variables: ('B_3', 'B_4e'), RHS candidate: B_4
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3*(a + 1)/2, x_1 <= a**4 - a**2, ('divides', a**2, x_1), i_0 >= a/2 + 1/2, i_0 <= a - 1, j_0 >= 0, j_0 <= i_0, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= a**2 - 1, i_1 <= a**2 - 1, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1 - 1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4
+Case 16.3 — Intervals for LHS variables: ('B_3', 'B_4e'), RHS candidate: B_4e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= a**3*(a + 1)/2, x_1 <= a**4 - a**2, ('divides', a**2, x_1), i_0 >= a/2 + 1/2, i_0 <= a - 1, j_0 >= 0, j_0 <= i_0, Eq(x_1, a**3*i_0 + a**2*j_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= a**2 - 1, i_1 <= a**2 - 1, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1 - 1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4e
+
+Case 17 — Intervals for LHS variables: ('B_4', 'B_1'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+Case 17.1 — Intervals for LHS variables: ('B_4', 'B_1'), RHS candidate: B_1
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= 0, i_0 <= a**2 - 2, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0), x_2 >= a**4 + a**2, x_2 <= a**4 + a**3 - a**2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a - 1, Eq(x_2, a**4 + a**2*i_1), x_3 >= a**4 + a**2, x_3 <= a**4 + a**3 - a**2, ('divides', a**2, x_3), i_2 >= 1, i_2 <= a - 1, Eq(x_3, a**4 + a**2*i_2)]
+{'model': None, 'satisfiability': 'UNKNOWN'}
+Case 17.2 — Intervals for LHS variables: ('B_4', 'B_1'), RHS candidate: B_2
+x_3 ≥ (a**5 + a**3 + a)/(a + 1) > a**2*(a**2 - 3)/2 = max(B_2) ⇒ x_3 ∉ B_2
+Case 17.3 — Intervals for LHS variables: ('B_4', 'B_1'), RHS candidate: B_3
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= 0, i_0 <= a**2 - 2, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0), x_2 >= a**4 + a**2, x_2 <= a**4 + a**3 - a**2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a - 1, Eq(x_2, a**4 + a**2*i_1), x_3 >= a**3*(a + 1)/2, x_3 <= a**4 - a**2, ('divides', a**2, x_3), i_2 >= a/2 + 1/2, i_2 <= a - 1, j_2 >= 0, j_2 <= i_2, Eq(x_3, a**3*i_2 + a**2*j_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_3
+Case 17.4 — Intervals for LHS variables: ('B_4', 'B_1'), RHS candidate: B_4
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= 0, i_0 <= a**2 - 2, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0), x_2 >= a**4 + a**2, x_2 <= a**4 + a**3 - a**2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a - 1, Eq(x_2, a**4 + a**2*i_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4
+Case 17.5 — Intervals for LHS variables: ('B_4', 'B_1'), RHS candidate: B_4e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= 0, i_0 <= a**2 - 2, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0), x_2 >= a**4 + a**2, x_2 <= a**4 + a**3 - a**2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a - 1, Eq(x_2, a**4 + a**2*i_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'model': None, 'satisfiability': 'UNKNOWN'}
+
+Case 18 — Intervals for LHS variables: ('B_4', 'B_2'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
+Case 18.1 — Intervals for LHS variables: ('B_4', 'B_2'), RHS candidate: B_2
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= 0, i_0 <= a**2 - 2, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0), x_2 >= a**3, x_2 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a/2 - 1/2, j_1 >= 0, j_1 <= i_1 - 1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= a**3, x_3 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_3), i_2 >= 1, i_2 <= a/2 - 1/2, j_2 >= 0, j_2 <= i_2 - 1, Eq(x_3, a**3*i_2 + a**2*j_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_2
+Case 18.2 — Intervals for LHS variables: ('B_4', 'B_2'), RHS candidate: B_3
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= 0, i_0 <= a**2 - 2, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0), x_2 >= a**3, x_2 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a/2 - 1/2, j_1 >= 0, j_1 <= i_1 - 1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= a**3*(a + 1)/2, x_3 <= a**4 - a**2, ('divides', a**2, x_3), i_2 >= a/2 + 1/2, i_2 <= a - 1, j_2 >= 0, j_2 <= i_2, Eq(x_3, a**3*i_2 + a**2*j_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_3
+Case 18.3 — Intervals for LHS variables: ('B_4', 'B_2'), RHS candidate: B_4
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= 0, i_0 <= a**2 - 2, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0), x_2 >= a**3, x_2 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a/2 - 1/2, j_1 >= 0, j_1 <= i_1 - 1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'model': None, 'satisfiability': 'UNKNOWN'}
+Case 18.4 — Intervals for LHS variables: ('B_4', 'B_2'), RHS candidate: B_4e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= 0, i_0 <= a**2 - 2, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0), x_2 >= a**3, x_2 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a/2 - 1/2, j_1 >= 0, j_1 <= i_1 - 1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4e
+
+Case 19 — Intervals for LHS variables: ('B_4', 'B_3'), RHS interval candidates: ['B_3', 'B_4', 'B_4e']
+Case 19.1 — Intervals for LHS variables: ('B_4', 'B_3'), RHS candidate: B_3
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= 0, i_0 <= a**2 - 2, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0), x_2 >= a**3*(a + 1)/2, x_2 <= a**4 - a**2, ('divides', a**2, x_2), i_1 >= a/2 + 1/2, i_1 <= a - 1, j_1 >= 0, j_1 <= i_1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= a**3*(a + 1)/2, x_3 <= a**4 - a**2, ('divides', a**2, x_3), i_2 >= a/2 + 1/2, i_2 <= a - 1, j_2 >= 0, j_2 <= i_2, Eq(x_3, a**3*i_2 + a**2*j_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_3
+Case 19.2 — Intervals for LHS variables: ('B_4', 'B_3'), RHS candidate: B_4
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= 0, i_0 <= a**2 - 2, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0), x_2 >= a**3*(a + 1)/2, x_2 <= a**4 - a**2, ('divides', a**2, x_2), i_1 >= a/2 + 1/2, i_1 <= a - 1, j_1 >= 0, j_1 <= i_1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4
+Case 19.3 — Intervals for LHS variables: ('B_4', 'B_3'), RHS candidate: B_4e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= 0, i_0 <= a**2 - 2, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0), x_2 >= a**3*(a + 1)/2, x_2 <= a**4 - a**2, ('divides', a**2, x_2), i_1 >= a/2 + 1/2, i_1 <= a - 1, j_1 >= 0, j_1 <= i_1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4e
+
+Case 20 — Intervals for LHS variables: ('B_4', 'B_4'), RHS interval candidates: ['B_4', 'B_4e']
+Case 20.1 — Intervals for LHS variables: ('B_4', 'B_4'), RHS candidate: B_4
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= 0, i_0 <= a**2 - 2, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= 0, i_1 <= a**2 - 2, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'model': None, 'satisfiability': 'UNKNOWN'}
+Case 20.2 — Intervals for LHS variables: ('B_4', 'B_4'), RHS candidate: B_4e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= 0, i_0 <= a**2 - 2, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= 0, i_1 <= a**2 - 2, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'model': None, 'satisfiability': 'UNKNOWN'}
+
+Case 21 — Intervals for LHS variables: ('B_4', 'B_4e'), RHS interval candidates: ['B_4', 'B_4e']
+Case 21.1 — Intervals for LHS variables: ('B_4', 'B_4e'), RHS candidate: B_4
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= 0, i_0 <= a**2 - 2, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= a**2 - 1, i_1 <= a**2 - 1, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1 - 1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4
+Case 21.2 — Intervals for LHS variables: ('B_4', 'B_4e'), RHS candidate: B_4e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= 0, i_0 <= a**2 - 2, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= a**2 - 1, i_1 <= a**2 - 1, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1 - 1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4e
+
+Case 22 — Intervals for LHS variables: ('B_4e', 'B_1'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+Case 22.1 — Intervals for LHS variables: ('B_4e', 'B_1'), RHS candidate: B_1
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= a**2 - 1, i_0 <= a**2 - 1, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0 - 1), x_2 >= a**4 + a**2, x_2 <= a**4 + a**3 - a**2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a - 1, Eq(x_2, a**4 + a**2*i_1), x_3 >= a**4 + a**2, x_3 <= a**4 + a**3 - a**2, ('divides', a**2, x_3), i_2 >= 1, i_2 <= a - 1, Eq(x_3, a**4 + a**2*i_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_1
+Case 22.2 — Intervals for LHS variables: ('B_4e', 'B_1'), RHS candidate: B_2
+x_3 ≥ (a**5 + a**3 + a)/(a + 1) > a**2*(a**2 - 3)/2 = max(B_2) ⇒ x_3 ∉ B_2
+Case 22.3 — Intervals for LHS variables: ('B_4e', 'B_1'), RHS candidate: B_3
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= a**2 - 1, i_0 <= a**2 - 1, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0 - 1), x_2 >= a**4 + a**2, x_2 <= a**4 + a**3 - a**2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a - 1, Eq(x_2, a**4 + a**2*i_1), x_3 >= a**3*(a + 1)/2, x_3 <= a**4 - a**2, ('divides', a**2, x_3), i_2 >= a/2 + 1/2, i_2 <= a - 1, j_2 >= 0, j_2 <= i_2, Eq(x_3, a**3*i_2 + a**2*j_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_3
+Case 22.4 — Intervals for LHS variables: ('B_4e', 'B_1'), RHS candidate: B_4
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= a**2 - 1, i_0 <= a**2 - 1, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0 - 1), x_2 >= a**4 + a**2, x_2 <= a**4 + a**3 - a**2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a - 1, Eq(x_2, a**4 + a**2*i_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4
+Case 22.5 — Intervals for LHS variables: ('B_4e', 'B_1'), RHS candidate: B_4e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= a**2 - 1, i_0 <= a**2 - 1, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0 - 1), x_2 >= a**4 + a**2, x_2 <= a**4 + a**3 - a**2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a - 1, Eq(x_2, a**4 + a**2*i_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4e
+
+Case 23 — Intervals for LHS variables: ('B_4e', 'B_2'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
+Case 23.1 — Intervals for LHS variables: ('B_4e', 'B_2'), RHS candidate: B_2
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= a**2 - 1, i_0 <= a**2 - 1, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0 - 1), x_2 >= a**3, x_2 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a/2 - 1/2, j_1 >= 0, j_1 <= i_1 - 1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= a**3, x_3 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_3), i_2 >= 1, i_2 <= a/2 - 1/2, j_2 >= 0, j_2 <= i_2 - 1, Eq(x_3, a**3*i_2 + a**2*j_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_2
+Case 23.2 — Intervals for LHS variables: ('B_4e', 'B_2'), RHS candidate: B_3
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= a**2 - 1, i_0 <= a**2 - 1, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0 - 1), x_2 >= a**3, x_2 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a/2 - 1/2, j_1 >= 0, j_1 <= i_1 - 1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= a**3*(a + 1)/2, x_3 <= a**4 - a**2, ('divides', a**2, x_3), i_2 >= a/2 + 1/2, i_2 <= a - 1, j_2 >= 0, j_2 <= i_2, Eq(x_3, a**3*i_2 + a**2*j_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_3
+Case 23.3 — Intervals for LHS variables: ('B_4e', 'B_2'), RHS candidate: B_4
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= a**2 - 1, i_0 <= a**2 - 1, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0 - 1), x_2 >= a**3, x_2 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a/2 - 1/2, j_1 >= 0, j_1 <= i_1 - 1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'model': None, 'satisfiability': 'UNKNOWN'}
+Case 23.4 — Intervals for LHS variables: ('B_4e', 'B_2'), RHS candidate: B_4e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= a**2 - 1, i_0 <= a**2 - 1, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0 - 1), x_2 >= a**3, x_2 <= a**2*(a**2 - 3)/2, ('divides', a**2, x_2), i_1 >= 1, i_1 <= a/2 - 1/2, j_1 >= 0, j_1 <= i_1 - 1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4e
+
+Case 24 — Intervals for LHS variables: ('B_4e', 'B_3'), RHS interval candidates: ['B_3', 'B_4', 'B_4e']
+Case 24.1 — Intervals for LHS variables: ('B_4e', 'B_3'), RHS candidate: B_3
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= a**2 - 1, i_0 <= a**2 - 1, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0 - 1), x_2 >= a**3*(a + 1)/2, x_2 <= a**4 - a**2, ('divides', a**2, x_2), i_1 >= a/2 + 1/2, i_1 <= a - 1, j_1 >= 0, j_1 <= i_1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= a**3*(a + 1)/2, x_3 <= a**4 - a**2, ('divides', a**2, x_3), i_2 >= a/2 + 1/2, i_2 <= a - 1, j_2 >= 0, j_2 <= i_2, Eq(x_3, a**3*i_2 + a**2*j_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_3
+Case 24.2 — Intervals for LHS variables: ('B_4e', 'B_3'), RHS candidate: B_4
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= a**2 - 1, i_0 <= a**2 - 1, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0 - 1), x_2 >= a**3*(a + 1)/2, x_2 <= a**4 - a**2, ('divides', a**2, x_2), i_1 >= a/2 + 1/2, i_1 <= a - 1, j_1 >= 0, j_1 <= i_1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4
+Case 24.3 — Intervals for LHS variables: ('B_4e', 'B_3'), RHS candidate: B_4e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= a**2 - 1, i_0 <= a**2 - 1, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0 - 1), x_2 >= a**3*(a + 1)/2, x_2 <= a**4 - a**2, ('divides', a**2, x_2), i_1 >= a/2 + 1/2, i_1 <= a - 1, j_1 >= 0, j_1 <= i_1, Eq(x_2, a**3*i_1 + a**2*j_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4e
+
+Case 25 — Intervals for LHS variables: ('B_4e', 'B_4'), RHS interval candidates: ['B_4', 'B_4e']
+Case 25.1 — Intervals for LHS variables: ('B_4e', 'B_4'), RHS candidate: B_4
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= a**2 - 1, i_0 <= a**2 - 1, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0 - 1), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= 0, i_1 <= a**2 - 2, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4
+Case 25.2 — Intervals for LHS variables: ('B_4e', 'B_4'), RHS candidate: B_4e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= a**2 - 1, i_0 <= a**2 - 1, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0 - 1), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= 0, i_1 <= a**2 - 2, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'model': None, 'satisfiability': 'UNKNOWN'}
+
+Case 26 — Intervals for LHS variables: ('B_4e', 'B_4e'), RHS interval candidates: ['B_4e']
+Case 26.1 — Intervals for LHS variables: ('B_4e', 'B_4e'), RHS candidate: B_4e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= a**2 - 1, i_0 <= a**2 - 1, j_0 >= 0, j_0 <= a, k_0 >= 1, k_0 <= j_0, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0 - 1), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= a**2 - 1, i_1 <= a**2 - 1, j_1 >= 0, j_1 <= a, k_1 >= 1, k_1 <= j_1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1 - 1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= 1, k_2 <= j_2, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B_4e
+
+Case 27 — Intervals for LHS variables: ('R_1', 'R_1'), RHS interval candidates: ['R_1', 'R_2', 'R_2e']
+Case 27.1 — Intervals for LHS variables: ('R_1', 'R_1'), RHS candidate: R_1
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('divides', a**2, x_1), Ne(x_1, a**4 + a**2*excl_i_0), excl_i_0 >= 1, excl_i_0 <= a - 1, Ne(x_1, a**3*excl_i_0 + a**2*excl_j_0), excl_i_0 >= 1, excl_i_0 <= a/2 - 1/2, excl_j_0 >= 0, excl_j_0 <= excl_i_0 - 1, Ne(x_1, a**3*excl_i_0 + a**2*excl_j_0), excl_i_0 >= a/2 + 1/2, excl_i_0 <= a - 1, excl_j_0 >= 0, excl_j_0 <= excl_i_0, x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('divides', a**2, x_2), Ne(x_2, a**4 + a**2*excl_i_1), excl_i_1 >= 1, excl_i_1 <= a - 1, Ne(x_2, a**3*excl_i_1 + a**2*excl_j_1), excl_i_1 >= 1, excl_i_1 <= a/2 - 1/2, excl_j_1 >= 0, excl_j_1 <= excl_i_1 - 1, Ne(x_2, a**3*excl_i_1 + a**2*excl_j_1), excl_i_1 >= a/2 + 1/2, excl_i_1 <= a - 1, excl_j_1 >= 0, excl_j_1 <= excl_i_1, x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('divides', a**2, x_3), Ne(x_3, a**4 + a**2*excl_i_2), excl_i_2 >= 1, excl_i_2 <= a - 1, Ne(x_3, a**3*excl_i_2 + a**2*excl_j_2), excl_i_2 >= 1, excl_i_2 <= a/2 - 1/2, excl_j_2 >= 0, excl_j_2 <= excl_i_2 - 1, Ne(x_3, a**3*excl_i_2 + a**2*excl_j_2), excl_i_2 >= a/2 + 1/2, excl_i_2 <= a - 1, excl_j_2 >= 0, excl_j_2 <= excl_i_2]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R_1
+Case 27.2 — Intervals for LHS variables: ('R_1', 'R_1'), RHS candidate: R_2
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('divides', a**2, x_1), Ne(x_1, a**4 + a**2*excl_i_0), excl_i_0 >= 1, excl_i_0 <= a - 1, Ne(x_1, a**3*excl_i_0 + a**2*excl_j_0), excl_i_0 >= 1, excl_i_0 <= a/2 - 1/2, excl_j_0 >= 0, excl_j_0 <= excl_i_0 - 1, Ne(x_1, a**3*excl_i_0 + a**2*excl_j_0), excl_i_0 >= a/2 + 1/2, excl_i_0 <= a - 1, excl_j_0 >= 0, excl_j_0 <= excl_i_0, x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('divides', a**2, x_2), Ne(x_2, a**4 + a**2*excl_i_1), excl_i_1 >= 1, excl_i_1 <= a - 1, Ne(x_2, a**3*excl_i_1 + a**2*excl_j_1), excl_i_1 >= 1, excl_i_1 <= a/2 - 1/2, excl_j_1 >= 0, excl_j_1 <= excl_i_1 - 1, Ne(x_2, a**3*excl_i_1 + a**2*excl_j_1), excl_i_1 >= a/2 + 1/2, excl_i_1 <= a - 1, excl_j_1 >= 0, excl_j_1 <= excl_i_1, x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= j_2 + 1, k_2 <= a - 1, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R_2
+Case 27.3 — Intervals for LHS variables: ('R_1', 'R_1'), RHS candidate: R_2e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('divides', a**2, x_1), Ne(x_1, a**4 + a**2*excl_i_0), excl_i_0 >= 1, excl_i_0 <= a - 1, Ne(x_1, a**3*excl_i_0 + a**2*excl_j_0), excl_i_0 >= 1, excl_i_0 <= a/2 - 1/2, excl_j_0 >= 0, excl_j_0 <= excl_i_0 - 1, Ne(x_1, a**3*excl_i_0 + a**2*excl_j_0), excl_i_0 >= a/2 + 1/2, excl_i_0 <= a - 1, excl_j_0 >= 0, excl_j_0 <= excl_i_0, x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('divides', a**2, x_2), Ne(x_2, a**4 + a**2*excl_i_1), excl_i_1 >= 1, excl_i_1 <= a - 1, Ne(x_2, a**3*excl_i_1 + a**2*excl_j_1), excl_i_1 >= 1, excl_i_1 <= a/2 - 1/2, excl_j_1 >= 0, excl_j_1 <= excl_i_1 - 1, Ne(x_2, a**3*excl_i_1 + a**2*excl_j_1), excl_i_1 >= a/2 + 1/2, excl_i_1 <= a - 1, excl_j_1 >= 0, excl_j_1 <= excl_i_1, x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= j_2 + 1, k_2 <= a - 1, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R_2e
+
+Case 28 — Intervals for LHS variables: ('R_1', 'R_2'), RHS interval candidates: ['R_1', 'R_2', 'R_2e']
+Case 28.1 — Intervals for LHS variables: ('R_1', 'R_2'), RHS candidate: R_1
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('divides', a**2, x_1), Ne(x_1, a**4 + a**2*excl_i_0), excl_i_0 >= 1, excl_i_0 <= a - 1, Ne(x_1, a**3*excl_i_0 + a**2*excl_j_0), excl_i_0 >= 1, excl_i_0 <= a/2 - 1/2, excl_j_0 >= 0, excl_j_0 <= excl_i_0 - 1, Ne(x_1, a**3*excl_i_0 + a**2*excl_j_0), excl_i_0 >= a/2 + 1/2, excl_i_0 <= a - 1, excl_j_0 >= 0, excl_j_0 <= excl_i_0, x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= 0, i_1 <= a**2 - 2, j_1 >= 0, j_1 <= a, k_1 >= j_1 + 1, k_1 <= a - 1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('divides', a**2, x_3), Ne(x_3, a**4 + a**2*excl_i_2), excl_i_2 >= 1, excl_i_2 <= a - 1, Ne(x_3, a**3*excl_i_2 + a**2*excl_j_2), excl_i_2 >= 1, excl_i_2 <= a/2 - 1/2, excl_j_2 >= 0, excl_j_2 <= excl_i_2 - 1, Ne(x_3, a**3*excl_i_2 + a**2*excl_j_2), excl_i_2 >= a/2 + 1/2, excl_i_2 <= a - 1, excl_j_2 >= 0, excl_j_2 <= excl_i_2]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R_1
+Case 28.2 — Intervals for LHS variables: ('R_1', 'R_2'), RHS candidate: R_2
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('divides', a**2, x_1), Ne(x_1, a**4 + a**2*excl_i_0), excl_i_0 >= 1, excl_i_0 <= a - 1, Ne(x_1, a**3*excl_i_0 + a**2*excl_j_0), excl_i_0 >= 1, excl_i_0 <= a/2 - 1/2, excl_j_0 >= 0, excl_j_0 <= excl_i_0 - 1, Ne(x_1, a**3*excl_i_0 + a**2*excl_j_0), excl_i_0 >= a/2 + 1/2, excl_i_0 <= a - 1, excl_j_0 >= 0, excl_j_0 <= excl_i_0, x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= 0, i_1 <= a**2 - 2, j_1 >= 0, j_1 <= a, k_1 >= j_1 + 1, k_1 <= a - 1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= j_2 + 1, k_2 <= a - 1, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R_2
+Case 28.3 — Intervals for LHS variables: ('R_1', 'R_2'), RHS candidate: R_2e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('divides', a**2, x_1), Ne(x_1, a**4 + a**2*excl_i_0), excl_i_0 >= 1, excl_i_0 <= a - 1, Ne(x_1, a**3*excl_i_0 + a**2*excl_j_0), excl_i_0 >= 1, excl_i_0 <= a/2 - 1/2, excl_j_0 >= 0, excl_j_0 <= excl_i_0 - 1, Ne(x_1, a**3*excl_i_0 + a**2*excl_j_0), excl_i_0 >= a/2 + 1/2, excl_i_0 <= a - 1, excl_j_0 >= 0, excl_j_0 <= excl_i_0, x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= 0, i_1 <= a**2 - 2, j_1 >= 0, j_1 <= a, k_1 >= j_1 + 1, k_1 <= a - 1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= j_2 + 1, k_2 <= a - 1, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R_2e
+
+Case 29 — Intervals for LHS variables: ('R_1', 'R_2e'), RHS interval candidates: ['R_1', 'R_2', 'R_2e']
+Case 29.1 — Intervals for LHS variables: ('R_1', 'R_2e'), RHS candidate: R_1
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('divides', a**2, x_1), Ne(x_1, a**4 + a**2*excl_i_0), excl_i_0 >= 1, excl_i_0 <= a - 1, Ne(x_1, a**3*excl_i_0 + a**2*excl_j_0), excl_i_0 >= 1, excl_i_0 <= a/2 - 1/2, excl_j_0 >= 0, excl_j_0 <= excl_i_0 - 1, Ne(x_1, a**3*excl_i_0 + a**2*excl_j_0), excl_i_0 >= a/2 + 1/2, excl_i_0 <= a - 1, excl_j_0 >= 0, excl_j_0 <= excl_i_0, x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= a**2 - 1, i_1 <= a**2 - 1, j_1 >= 0, j_1 <= a, k_1 >= j_1 + 1, k_1 <= a - 1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1 - 1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('divides', a**2, x_3), Ne(x_3, a**4 + a**2*excl_i_2), excl_i_2 >= 1, excl_i_2 <= a - 1, Ne(x_3, a**3*excl_i_2 + a**2*excl_j_2), excl_i_2 >= 1, excl_i_2 <= a/2 - 1/2, excl_j_2 >= 0, excl_j_2 <= excl_i_2 - 1, Ne(x_3, a**3*excl_i_2 + a**2*excl_j_2), excl_i_2 >= a/2 + 1/2, excl_i_2 <= a - 1, excl_j_2 >= 0, excl_j_2 <= excl_i_2]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R_1
+Case 29.2 — Intervals for LHS variables: ('R_1', 'R_2e'), RHS candidate: R_2
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('divides', a**2, x_1), Ne(x_1, a**4 + a**2*excl_i_0), excl_i_0 >= 1, excl_i_0 <= a - 1, Ne(x_1, a**3*excl_i_0 + a**2*excl_j_0), excl_i_0 >= 1, excl_i_0 <= a/2 - 1/2, excl_j_0 >= 0, excl_j_0 <= excl_i_0 - 1, Ne(x_1, a**3*excl_i_0 + a**2*excl_j_0), excl_i_0 >= a/2 + 1/2, excl_i_0 <= a - 1, excl_j_0 >= 0, excl_j_0 <= excl_i_0, x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= a**2 - 1, i_1 <= a**2 - 1, j_1 >= 0, j_1 <= a, k_1 >= j_1 + 1, k_1 <= a - 1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1 - 1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= j_2 + 1, k_2 <= a - 1, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R_2
+Case 29.3 — Intervals for LHS variables: ('R_1', 'R_2e'), RHS candidate: R_2e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('divides', a**2, x_1), Ne(x_1, a**4 + a**2*excl_i_0), excl_i_0 >= 1, excl_i_0 <= a - 1, Ne(x_1, a**3*excl_i_0 + a**2*excl_j_0), excl_i_0 >= 1, excl_i_0 <= a/2 - 1/2, excl_j_0 >= 0, excl_j_0 <= excl_i_0 - 1, Ne(x_1, a**3*excl_i_0 + a**2*excl_j_0), excl_i_0 >= a/2 + 1/2, excl_i_0 <= a - 1, excl_j_0 >= 0, excl_j_0 <= excl_i_0, x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= a**2 - 1, i_1 <= a**2 - 1, j_1 >= 0, j_1 <= a, k_1 >= j_1 + 1, k_1 <= a - 1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1 - 1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= j_2 + 1, k_2 <= a - 1, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R_2e
+
+Case 30 — Intervals for LHS variables: ('R_2', 'R_1'), RHS interval candidates: ['R_1', 'R_2', 'R_2e']
+Case 30.1 — Intervals for LHS variables: ('R_2', 'R_1'), RHS candidate: R_1
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= 0, i_0 <= a**2 - 2, j_0 >= 0, j_0 <= a, k_0 >= j_0 + 1, k_0 <= a - 1, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('divides', a**2, x_2), Ne(x_2, a**4 + a**2*excl_i_1), excl_i_1 >= 1, excl_i_1 <= a - 1, Ne(x_2, a**3*excl_i_1 + a**2*excl_j_1), excl_i_1 >= 1, excl_i_1 <= a/2 - 1/2, excl_j_1 >= 0, excl_j_1 <= excl_i_1 - 1, Ne(x_2, a**3*excl_i_1 + a**2*excl_j_1), excl_i_1 >= a/2 + 1/2, excl_i_1 <= a - 1, excl_j_1 >= 0, excl_j_1 <= excl_i_1, x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('divides', a**2, x_3), Ne(x_3, a**4 + a**2*excl_i_2), excl_i_2 >= 1, excl_i_2 <= a - 1, Ne(x_3, a**3*excl_i_2 + a**2*excl_j_2), excl_i_2 >= 1, excl_i_2 <= a/2 - 1/2, excl_j_2 >= 0, excl_j_2 <= excl_i_2 - 1, Ne(x_3, a**3*excl_i_2 + a**2*excl_j_2), excl_i_2 >= a/2 + 1/2, excl_i_2 <= a - 1, excl_j_2 >= 0, excl_j_2 <= excl_i_2]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R_1
+Case 30.2 — Intervals for LHS variables: ('R_2', 'R_1'), RHS candidate: R_2
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= 0, i_0 <= a**2 - 2, j_0 >= 0, j_0 <= a, k_0 >= j_0 + 1, k_0 <= a - 1, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('divides', a**2, x_2), Ne(x_2, a**4 + a**2*excl_i_1), excl_i_1 >= 1, excl_i_1 <= a - 1, Ne(x_2, a**3*excl_i_1 + a**2*excl_j_1), excl_i_1 >= 1, excl_i_1 <= a/2 - 1/2, excl_j_1 >= 0, excl_j_1 <= excl_i_1 - 1, Ne(x_2, a**3*excl_i_1 + a**2*excl_j_1), excl_i_1 >= a/2 + 1/2, excl_i_1 <= a - 1, excl_j_1 >= 0, excl_j_1 <= excl_i_1, x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= j_2 + 1, k_2 <= a - 1, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R_2
+Case 30.3 — Intervals for LHS variables: ('R_2', 'R_1'), RHS candidate: R_2e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= 0, i_0 <= a**2 - 2, j_0 >= 0, j_0 <= a, k_0 >= j_0 + 1, k_0 <= a - 1, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('divides', a**2, x_2), Ne(x_2, a**4 + a**2*excl_i_1), excl_i_1 >= 1, excl_i_1 <= a - 1, Ne(x_2, a**3*excl_i_1 + a**2*excl_j_1), excl_i_1 >= 1, excl_i_1 <= a/2 - 1/2, excl_j_1 >= 0, excl_j_1 <= excl_i_1 - 1, Ne(x_2, a**3*excl_i_1 + a**2*excl_j_1), excl_i_1 >= a/2 + 1/2, excl_i_1 <= a - 1, excl_j_1 >= 0, excl_j_1 <= excl_i_1, x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= j_2 + 1, k_2 <= a - 1, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R_2e
+
+Case 31 — Intervals for LHS variables: ('R_2', 'R_2'), RHS interval candidates: ['R_2', 'R_2e']
+Case 31.1 — Intervals for LHS variables: ('R_2', 'R_2'), RHS candidate: R_2
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= 0, i_0 <= a**2 - 2, j_0 >= 0, j_0 <= a, k_0 >= j_0 + 1, k_0 <= a - 1, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= 0, i_1 <= a**2 - 2, j_1 >= 0, j_1 <= a, k_1 >= j_1 + 1, k_1 <= a - 1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= j_2 + 1, k_2 <= a - 1, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R_2
+Case 31.2 — Intervals for LHS variables: ('R_2', 'R_2'), RHS candidate: R_2e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= 0, i_0 <= a**2 - 2, j_0 >= 0, j_0 <= a, k_0 >= j_0 + 1, k_0 <= a - 1, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= 0, i_1 <= a**2 - 2, j_1 >= 0, j_1 <= a, k_1 >= j_1 + 1, k_1 <= a - 1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= j_2 + 1, k_2 <= a - 1, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'model': None, 'satisfiability': 'UNKNOWN'}
+
+Case 32 — Intervals for LHS variables: ('R_2', 'R_2e'), RHS interval candidates: ['R_2', 'R_2e']
+Case 32.1 — Intervals for LHS variables: ('R_2', 'R_2e'), RHS candidate: R_2
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= 0, i_0 <= a**2 - 2, j_0 >= 0, j_0 <= a, k_0 >= j_0 + 1, k_0 <= a - 1, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= a**2 - 1, i_1 <= a**2 - 1, j_1 >= 0, j_1 <= a, k_1 >= j_1 + 1, k_1 <= a - 1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1 - 1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= j_2 + 1, k_2 <= a - 1, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R_2
+Case 32.2 — Intervals for LHS variables: ('R_2', 'R_2e'), RHS candidate: R_2e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= 0, i_0 <= a**2 - 2, j_0 >= 0, j_0 <= a, k_0 >= j_0 + 1, k_0 <= a - 1, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= a**2 - 1, i_1 <= a**2 - 1, j_1 >= 0, j_1 <= a, k_1 >= j_1 + 1, k_1 <= a - 1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1 - 1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= j_2 + 1, k_2 <= a - 1, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'model': None, 'satisfiability': 'UNKNOWN'}
+
+Case 33 — Intervals for LHS variables: ('R_2e', 'R_1'), RHS interval candidates: ['R_1', 'R_2', 'R_2e']
+Case 33.1 — Intervals for LHS variables: ('R_2e', 'R_1'), RHS candidate: R_1
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= a**2 - 1, i_0 <= a**2 - 1, j_0 >= 0, j_0 <= a, k_0 >= j_0 + 1, k_0 <= a - 1, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0 - 1), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('divides', a**2, x_2), Ne(x_2, a**4 + a**2*excl_i_1), excl_i_1 >= 1, excl_i_1 <= a - 1, Ne(x_2, a**3*excl_i_1 + a**2*excl_j_1), excl_i_1 >= 1, excl_i_1 <= a/2 - 1/2, excl_j_1 >= 0, excl_j_1 <= excl_i_1 - 1, Ne(x_2, a**3*excl_i_1 + a**2*excl_j_1), excl_i_1 >= a/2 + 1/2, excl_i_1 <= a - 1, excl_j_1 >= 0, excl_j_1 <= excl_i_1, x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('divides', a**2, x_3), Ne(x_3, a**4 + a**2*excl_i_2), excl_i_2 >= 1, excl_i_2 <= a - 1, Ne(x_3, a**3*excl_i_2 + a**2*excl_j_2), excl_i_2 >= 1, excl_i_2 <= a/2 - 1/2, excl_j_2 >= 0, excl_j_2 <= excl_i_2 - 1, Ne(x_3, a**3*excl_i_2 + a**2*excl_j_2), excl_i_2 >= a/2 + 1/2, excl_i_2 <= a - 1, excl_j_2 >= 0, excl_j_2 <= excl_i_2]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R_1
+Case 33.2 — Intervals for LHS variables: ('R_2e', 'R_1'), RHS candidate: R_2
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= a**2 - 1, i_0 <= a**2 - 1, j_0 >= 0, j_0 <= a, k_0 >= j_0 + 1, k_0 <= a - 1, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0 - 1), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('divides', a**2, x_2), Ne(x_2, a**4 + a**2*excl_i_1), excl_i_1 >= 1, excl_i_1 <= a - 1, Ne(x_2, a**3*excl_i_1 + a**2*excl_j_1), excl_i_1 >= 1, excl_i_1 <= a/2 - 1/2, excl_j_1 >= 0, excl_j_1 <= excl_i_1 - 1, Ne(x_2, a**3*excl_i_1 + a**2*excl_j_1), excl_i_1 >= a/2 + 1/2, excl_i_1 <= a - 1, excl_j_1 >= 0, excl_j_1 <= excl_i_1, x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= j_2 + 1, k_2 <= a - 1, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R_2
+Case 33.3 — Intervals for LHS variables: ('R_2e', 'R_1'), RHS candidate: R_2e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= a**2 - 1, i_0 <= a**2 - 1, j_0 >= 0, j_0 <= a, k_0 >= j_0 + 1, k_0 <= a - 1, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0 - 1), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('divides', a**2, x_2), Ne(x_2, a**4 + a**2*excl_i_1), excl_i_1 >= 1, excl_i_1 <= a - 1, Ne(x_2, a**3*excl_i_1 + a**2*excl_j_1), excl_i_1 >= 1, excl_i_1 <= a/2 - 1/2, excl_j_1 >= 0, excl_j_1 <= excl_i_1 - 1, Ne(x_2, a**3*excl_i_1 + a**2*excl_j_1), excl_i_1 >= a/2 + 1/2, excl_i_1 <= a - 1, excl_j_1 >= 0, excl_j_1 <= excl_i_1, x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= j_2 + 1, k_2 <= a - 1, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R_2e
+
+Case 34 — Intervals for LHS variables: ('R_2e', 'R_2'), RHS interval candidates: ['R_2', 'R_2e']
+Case 34.1 — Intervals for LHS variables: ('R_2e', 'R_2'), RHS candidate: R_2
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= a**2 - 1, i_0 <= a**2 - 1, j_0 >= 0, j_0 <= a, k_0 >= j_0 + 1, k_0 <= a - 1, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0 - 1), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= 0, i_1 <= a**2 - 2, j_1 >= 0, j_1 <= a, k_1 >= j_1 + 1, k_1 <= a - 1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= 0, i_2 <= a**2 - 2, j_2 >= 0, j_2 <= a, k_2 >= j_2 + 1, k_2 <= a - 1, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2)]
+{'model': None, 'satisfiability': 'UNKNOWN'}
+Case 34.2 — Intervals for LHS variables: ('R_2e', 'R_2'), RHS candidate: R_2e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= a**2 - 1, i_0 <= a**2 - 1, j_0 >= 0, j_0 <= a, k_0 >= j_0 + 1, k_0 <= a - 1, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0 - 1), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= 0, i_1 <= a**2 - 2, j_1 >= 0, j_1 <= a, k_1 >= j_1 + 1, k_1 <= a - 1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= j_2 + 1, k_2 <= a - 1, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R_2e
+
+Case 35 — Intervals for LHS variables: ('R_2e', 'R_2e'), RHS interval candidates: ['R_2e']
+Case 35.1 — Intervals for LHS variables: ('R_2e', 'R_2e'), RHS candidate: R_2e
+[Eq(a*x_1 + a*x_2 - x_3*(a + 1), 0), a >= 7, ('prime', a), x_1 >= 1, x_1 <= a**3*(a + 1) - 1, ('not_divides', a, x_1), i_0 >= a**2 - 1, i_0 <= a**2 - 1, j_0 >= 0, j_0 <= a, k_0 >= j_0 + 1, k_0 <= a - 1, Eq(x_1, a*i_0*(a + 1) + a*j_0 + k_0 - 1), x_2 >= 1, x_2 <= a**3*(a + 1) - 1, ('not_divides', a, x_2), i_1 >= a**2 - 1, i_1 <= a**2 - 1, j_1 >= 0, j_1 <= a, k_1 >= j_1 + 1, k_1 <= a - 1, Eq(x_2, a*i_1*(a + 1) + a*j_1 + k_1 - 1), x_3 >= 1, x_3 <= a**3*(a + 1) - 1, ('not_divides', a, x_3), i_2 >= a**2 - 1, i_2 <= a**2 - 1, j_2 >= 0, j_2 <= a, k_2 >= j_2 + 1, k_2 <= a - 1, Eq(x_3, a*i_2*(a + 1) + a*j_2 + k_2 - 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R_2e
 
 
 All cases led to contradiction?: True
+
+Total proof-generation time: 350.7271502017975
+
+Total proof-subcases result summary: {'SAT': 0, 'UNSAT': 100, 'UNKNOWN': 18}

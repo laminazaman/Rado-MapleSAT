@@ -1,161 +1,144 @@
 Partition is correct!
-Case 1 — LHS intervals: ('D1', 'D1'), RHS interval candidates: ['D1', 'D2']
-Because x_1 ∈ D1, and x_1 is not divisible by b,
-but coeffs: a and b satisfy gcd(a, b) = 1 ⇒ x_1 ≡ 0 mod b is required
-⇒ contradiction for all RHS intervals
+Case 1 — Intervals for LHS variables: ('D1', 'D1'), RHS interval candidates: ['D1', 'D2']
+Case 1.1 — Intervals for LHS variables: ('D1', 'D1'), RHS candidate: D1
+[Eq(a*x_1 + b*x_2 - b*x_3, 0), a >= 4, b >= 3, a >= b, a**2 + a + b > a*b + b**2, Eq(gcd(a, b), 1), x_1 >= a*b + 1, x_1 <= a**2*b + a*b, ('not_divides', b, x_1), x_2 >= a*b + 1, x_2 <= a**2*b + a*b, ('not_divides', b, x_2), x_3 >= a*b + 1, x_3 <= a**2*b + a*b, ('not_divides', b, x_3)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ D1
+Case 1.2 — Intervals for LHS variables: ('D1', 'D1'), RHS candidate: D2
+[Eq(a*x_1 + b*x_2 - b*x_3, 0), a >= 4, b >= 3, a >= b, a**2 + a + b > a*b + b**2, Eq(gcd(a, b), 1), x_1 >= a*b + 1, x_1 <= a**2*b + a*b, ('not_divides', b, x_1), x_2 >= a*b + 1, x_2 <= a**2*b + a*b, ('not_divides', b, x_2), x_3 >= a**2*b + a*b + 1, x_3 <= a**3 + a**2 + a*(b + 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ D2
 
+Case 2 — Intervals for LHS variables: ('D1', 'D2'), RHS interval candidates: ['D1', 'D2']
+Case 2.1 — Intervals for LHS variables: ('D1', 'D2'), RHS candidate: D1
+x_3 ≥ a**2*b + a**2 + a*b + a/b + 1 > a**2*b + a*b = max(D1) ⇒ x_3 ∉ D1
+Case 2.2 — Intervals for LHS variables: ('D1', 'D2'), RHS candidate: D2
+[Eq(a*x_1 + b*x_2 - b*x_3, 0), a >= 4, b >= 3, a >= b, a**2 + a + b > a*b + b**2, Eq(gcd(a, b), 1), x_1 >= a*b + 1, x_1 <= a**2*b + a*b, ('not_divides', b, x_1), x_2 >= a**2*b + a*b + 1, x_2 <= a**3 + a**2 + a*(b + 1), x_3 >= a**2*b + a*b + 1, x_3 <= a**3 + a**2 + a*(b + 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ D2
 
-Case 3 — LHS intervals: ('D1', 'D2'), RHS interval candidates: ['D1', 'D2']
-Because x_1 ∈ D1, and x_1 is not divisible by b,
-but coeffs: a and b satisfy gcd(a, b) = 1 ⇒ x_1 ≡ 0 mod b is required
-⇒ contradiction for all RHS intervals
+Case 3 — Intervals for LHS variables: ('D2', 'D1'), RHS interval candidates: ['D1', 'D2']
+Case 3.1 — Intervals for LHS variables: ('D2', 'D1'), RHS candidate: D1
+x_3 ≥ a**3 + a**2 + a*b + a/b + 1 > a**2*b + a*b = max(D1) ⇒ x_3 ∉ D1
+Case 3.2 — Intervals for LHS variables: ('D2', 'D1'), RHS candidate: D2
+[Eq(a*x_1 + b*x_2 - b*x_3, 0), a >= 4, b >= 3, a >= b, a**2 + a + b > a*b + b**2, Eq(gcd(a, b), 1), x_1 >= a**2*b + a*b + 1, x_1 <= a**3 + a**2 + a*(b + 1), x_2 >= a*b + 1, x_2 <= a**2*b + a*b, ('not_divides', b, x_2), x_3 >= a**2*b + a*b + 1, x_3 <= a**3 + a**2 + a*(b + 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ D2
 
-x_3 ≥ a**2*b + a**2 + a*b + a/b + 1 > a**2*b + a*b = max(D1) ⇒ z ∉ D1
+Case 4 — Intervals for LHS variables: ('D2', 'D2'), RHS interval candidates: ['D2']
+Case 4.1 — Intervals for LHS variables: ('D2', 'D2'), RHS candidate: D2
+x_3 ≥ (a + b)*(a**2*b + a*b + 1)/b > a**3 + a**2 + a*(b + 1) = max(D2) ⇒ x_3 ∉ D2
 
-Case 5 — LHS intervals: ('D2', 'D1'), RHS interval candidates: ['D1', 'D2']
-x_3 ≥ a**3 + a**2 + a*b + a/b + 1 > a**2*b + a*b = max(D1) ⇒ z ∉ D1
+Case 5 — Intervals for LHS variables: ('R1', 'R1'), RHS interval candidates: ['R1', 'R2', 'R3']
+Case 5.1 — Intervals for LHS variables: ('R1', 'R1'), RHS candidate: R1
+[Eq(a*x_1 + b*x_2 - b*x_3, 0), a >= 4, b >= 3, a >= b, a**2 + a + b > a*b + b**2, Eq(gcd(a, b), 1), x_1 >= 1, x_1 <= a*b, ('not_divides', b, x_1), x_2 >= 1, x_2 <= a*b, ('not_divides', b, x_2), x_3 >= 1, x_3 <= a*b, ('not_divides', b, x_3)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R1
+Case 5.2 — Intervals for LHS variables: ('R1', 'R1'), RHS candidate: R2
+[Eq(a*x_1 + b*x_2 - b*x_3, 0), a >= 4, b >= 3, a >= b, a**2 + a + b > a*b + b**2, Eq(gcd(a, b), 1), x_1 >= 1, x_1 <= a*b, ('not_divides', b, x_1), x_2 >= 1, x_2 <= a*b, ('not_divides', b, x_2), x_3 >= 1, x_3 <= a*b**2, ('divides', b**2, x_3)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R2
+Case 5.3 — Intervals for LHS variables: ('R1', 'R1'), RHS candidate: R3
+x_3 ≤ a*(a + b) < a**3 + a**2 + a*(b + 1) + 1 = min(R3) ⇒ x_3 ∉ R3
 
-Case 7 — LHS intervals: ('D2', 'D2'), RHS interval candidates: ['D2']
-x_3 ≥ (a + b)*(a**2*b + a*b + 1)/b > a**3 + a**2 + a*(b + 1) = max(D2) ⇒ z ∉ D2
+Case 6 — Intervals for LHS variables: ('R1', 'R2'), RHS interval candidates: ['R1', 'R2', 'R3']
+Case 6.1 — Intervals for LHS variables: ('R1', 'R2'), RHS candidate: R1
+[Eq(a*x_1 + b*x_2 - b*x_3, 0), a >= 4, b >= 3, a >= b, a**2 + a + b > a*b + b**2, Eq(gcd(a, b), 1), x_1 >= 1, x_1 <= a*b, ('not_divides', b, x_1), x_2 >= 1, x_2 <= a*b**2, ('divides', b**2, x_2), x_3 >= 1, x_3 <= a*b, ('not_divides', b, x_3)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R1
+Case 6.2 — Intervals for LHS variables: ('R1', 'R2'), RHS candidate: R2
+[Eq(a*x_1 + b*x_2 - b*x_3, 0), a >= 4, b >= 3, a >= b, a**2 + a + b > a*b + b**2, Eq(gcd(a, b), 1), x_1 >= 1, x_1 <= a*b, ('not_divides', b, x_1), x_2 >= 1, x_2 <= a*b**2, ('divides', b**2, x_2), x_3 >= 1, x_3 <= a*b**2, ('divides', b**2, x_3)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R2
+Case 6.3 — Intervals for LHS variables: ('R1', 'R2'), RHS candidate: R3
+x_3 ≤ a*(a + b**2) < a**3 + a**2 + a*(b + 1) + 1 = min(R3) ⇒ x_3 ∉ R3
 
-Case 8 — LHS intervals: ('R1', 'R1'), RHS interval candidates: ['R1', 'R2', 'R3']
-Because x_1 ∈ R1, and x_1 is not divisible by b,
-but coeffs: a and b satisfy gcd(a, b) = 1 ⇒ x_1 ≡ 0 mod b is required
-⇒ contradiction for all RHS intervals
+Case 7 — Intervals for LHS variables: ('R1', 'R3'), RHS interval candidates: ['R1', 'R2', 'R3']
+Case 7.1 — Intervals for LHS variables: ('R1', 'R3'), RHS candidate: R1
+x_3 ≥ a**3 + a**2 + a*b + a + a/b + 1 > a*b = max(R1) ⇒ x_3 ∉ R1
+Case 7.2 — Intervals for LHS variables: ('R1', 'R3'), RHS candidate: R2
+x_3 ≥ a**3 + a**2 + a*b + a + a/b + 1 > a*b**2 = max(R2) ⇒ x_3 ∉ R2
+Case 7.3 — Intervals for LHS variables: ('R1', 'R3'), RHS candidate: R3
+[Eq(a*x_1 + b*x_2 - b*x_3, 0), a >= 4, b >= 3, a >= b, a**2 + a + b > a*b + b**2, Eq(gcd(a, b), 1), x_1 >= 1, x_1 <= a*b, ('not_divides', b, x_1), x_2 >= a**3 + a**2 + a*(b + 1) + 1, x_2 <= a**3 + a**2 + a*(2*b + 1), x_3 >= a**3 + a**2 + a*(b + 1) + 1, x_3 <= a**3 + a**2 + a*(2*b + 1)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R3
 
-x_3 ≤ a*(a + b) < a**3 + a**2 + a*(b + 1) + 1 = min(R3) ⇒ z ∉ R3
+Case 8 — Intervals for LHS variables: ('R2', 'R1'), RHS interval candidates: ['R1', 'R2', 'R3']
+Case 8.1 — Intervals for LHS variables: ('R2', 'R1'), RHS candidate: R1
+[Eq(a*x_1 + b*x_2 - b*x_3, 0), a >= 4, b >= 3, a >= b, a**2 + a + b > a*b + b**2, Eq(gcd(a, b), 1), x_1 >= 1, x_1 <= a*b**2, ('divides', b**2, x_1), x_2 >= 1, x_2 <= a*b, ('not_divides', b, x_2), x_3 >= 1, x_3 <= a*b, ('not_divides', b, x_3)]
+{'model': None, 'satisfiability': 'UNKNOWN'}
+Case 8.2 — Intervals for LHS variables: ('R2', 'R1'), RHS candidate: R2
+[Eq(a*x_1 + b*x_2 - b*x_3, 0), a >= 4, b >= 3, a >= b, a**2 + a + b > a*b + b**2, Eq(gcd(a, b), 1), x_1 >= 1, x_1 <= a*b**2, ('divides', b**2, x_1), x_2 >= 1, x_2 <= a*b, ('not_divides', b, x_2), x_3 >= 1, x_3 <= a*b**2, ('divides', b**2, x_3)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ R2
+Case 8.3 — Intervals for LHS variables: ('R2', 'R1'), RHS candidate: R3
+x_3 ≤ a*b*(a + 1) < a**3 + a**2 + a*(b + 1) + 1 = min(R3) ⇒ x_3 ∉ R3
 
-Case 11 — LHS intervals: ('R1', 'R2'), RHS interval candidates: ['R1', 'R2', 'R3']
-Because x_1 ∈ R1, and x_1 is not divisible by b,
-but coeffs: a and b satisfy gcd(a, b) = 1 ⇒ x_1 ≡ 0 mod b is required
-⇒ contradiction for all RHS intervals
+Case 9 — Intervals for LHS variables: ('R2', 'R2'), RHS interval candidates: ['R2', 'R3']
+Case 9.1 — Intervals for LHS variables: ('R2', 'R2'), RHS candidate: R2
+[Eq(a*x_1 + b*x_2 - b*x_3, 0), a >= 4, b >= 3, a >= b, a**2 + a + b > a*b + b**2, Eq(gcd(a, b), 1), x_1 >= 1, x_1 <= a*b**2, ('divides', b**2, x_1), x_2 >= 1, x_2 <= a*b**2, ('divides', b**2, x_2), x_3 >= 1, x_3 <= a*b**2, ('divides', b**2, x_3)]
+{'model': None, 'satisfiability': 'UNKNOWN'}
+Case 9.2 — Intervals for LHS variables: ('R2', 'R2'), RHS candidate: R3
+x_3 ≤ a*b*(a + b) < a**3 + a**2 + a*(b + 1) + 1 = min(R3) ⇒ x_3 ∉ R3
 
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_2 divisible by b**2 ⇒ z ∉ R1
+Case 10 — Intervals for LHS variables: ('R2', 'R3'), RHS interval candidates: ['R2', 'R3']
+Case 10.1 — Intervals for LHS variables: ('R2', 'R3'), RHS candidate: R2
+x_3 ≥ a**3 + a**2 + a*b + a + a/b + 1 > a*b**2 = max(R2) ⇒ x_3 ∉ R2
+Case 10.2 — Intervals for LHS variables: ('R2', 'R3'), RHS candidate: R3
+[Eq(a*x_1 + b*x_2 - b*x_3, 0), a >= 4, b >= 3, a >= b, a**2 + a + b > a*b + b**2, Eq(gcd(a, b), 1), x_1 >= 1, x_1 <= a*b**2, ('divides', b**2, x_1), x_2 >= a**3 + a**2 + a*(b + 1) + 1, x_2 <= a**3 + a**2 + a*(2*b + 1), x_3 >= a**3 + a**2 + a*(b + 1) + 1, x_3 <= a**3 + a**2 + a*(2*b + 1)]
+{'model': None, 'satisfiability': 'UNKNOWN'}
 
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_2 divisible by b**2 ⇒ z ∉ R2
+Case 11 — Intervals for LHS variables: ('R3', 'R1'), RHS interval candidates: ['R1', 'R2', 'R3']
+Case 11.1 — Intervals for LHS variables: ('R3', 'R1'), RHS candidate: R1
+x_3 ≥ (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a*b = max(R1) ⇒ x_3 ∉ R1
+Case 11.2 — Intervals for LHS variables: ('R3', 'R1'), RHS candidate: R2
+x_3 ≥ (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a*b**2 = max(R2) ⇒ x_3 ∉ R2
+Case 11.3 — Intervals for LHS variables: ('R3', 'R1'), RHS candidate: R3
+x_3 ≥ (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a**3 + a**2 + a*(2*b + 1) = max(R3) ⇒ x_3 ∉ R3
 
-x_3 ≤ a*(a + b**2) < a**3 + a**2 + a*(b + 1) + 1 = min(R3) ⇒ z ∉ R3
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_2 divisible by b**2 ⇒ z ∉ R3
+Case 12 — Intervals for LHS variables: ('R3', 'R2'), RHS interval candidates: ['R2', 'R3']
+Case 12.1 — Intervals for LHS variables: ('R3', 'R2'), RHS candidate: R2
+x_3 ≥ (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a*b**2 = max(R2) ⇒ x_3 ∉ R2
+Case 12.2 — Intervals for LHS variables: ('R3', 'R2'), RHS candidate: R3
+x_3 ≥ (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a**3 + a**2 + a*(2*b + 1) = max(R3) ⇒ x_3 ∉ R3
 
+Case 13 — Intervals for LHS variables: ('R3', 'R3'), RHS interval candidates: ['R3']
+Case 13.1 — Intervals for LHS variables: ('R3', 'R3'), RHS candidate: R3
+x_3 ≥ (a + b)*(a**3 + a**2 + a*(b + 1) + 1)/b > a**3 + a**2 + a*(2*b + 1) = max(R3) ⇒ x_3 ∉ R3
 
-Case 14 — LHS intervals: ('R1', 'R3'), RHS interval candidates: ['R1', 'R2', 'R3']
-Because x_1 ∈ R1, and x_1 is not divisible by b,
-but coeffs: a and b satisfy gcd(a, b) = 1 ⇒ x_1 ≡ 0 mod b is required
-⇒ contradiction for all RHS intervals
+Case 14 — Intervals for LHS variables: ('B1', 'B1'), RHS interval candidates: ['B1', 'B2']
+Case 14.1 — Intervals for LHS variables: ('B1', 'B1'), RHS candidate: B1
+[Eq(a*x_1 + b*x_2 - b*x_3, 0), a >= 4, b >= 3, a >= b, a**2 + a + b > a*b + b**2, Eq(gcd(a, b), 1), x_1 >= 1, x_1 <= a*b**2, ('divides', b, x_1), ('not_divides', b**2, x_1), x_2 >= 1, x_2 <= a*b**2, ('divides', b, x_2), ('not_divides', b**2, x_2), x_3 >= 1, x_3 <= a*b**2, ('divides', b, x_3), ('not_divides', b**2, x_3)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B1
+Case 14.2 — Intervals for LHS variables: ('B1', 'B1'), RHS candidate: B2
+[Eq(a*x_1 + b*x_2 - b*x_3, 0), a >= 4, b >= 3, a >= b, a**2 + a + b > a*b + b**2, Eq(gcd(a, b), 1), x_1 >= 1, x_1 <= a*b**2, ('divides', b, x_1), ('not_divides', b**2, x_1), x_2 >= 1, x_2 <= a*b**2, ('divides', b, x_2), ('not_divides', b**2, x_2), x_3 >= a*b**2 + 1, x_3 <= a**2*b + a*b, ('divides', b, x_3)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B2
 
-x_3 ≥ a**3 + a**2 + a*b + a + a/b + 1 > a*b = max(R1) ⇒ z ∉ R1
-x_3 ≥ a**3 + a**2 + a*b + a + a/b + 1 > a*b**2 = max(R2) ⇒ z ∉ R2
+Case 15 — Intervals for LHS variables: ('B1', 'B2'), RHS interval candidates: ['B1', 'B2']
+Case 15.1 — Intervals for LHS variables: ('B1', 'B2'), RHS candidate: B1
+x_3 ≥ (a*b**3 + a + b)/b > a*b**2 = max(B1) ⇒ x_3 ∉ B1
+Case 15.2 — Intervals for LHS variables: ('B1', 'B2'), RHS candidate: B2
+[Eq(a*x_1 + b*x_2 - b*x_3, 0), a >= 4, b >= 3, a >= b, a**2 + a + b > a*b + b**2, Eq(gcd(a, b), 1), x_1 >= 1, x_1 <= a*b**2, ('divides', b, x_1), ('not_divides', b**2, x_1), x_2 >= a*b**2 + 1, x_2 <= a**2*b + a*b, ('divides', b, x_2), x_3 >= a*b**2 + 1, x_3 <= a**2*b + a*b, ('divides', b, x_3)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B2
 
-Case 17 — LHS intervals: ('R2', 'R1'), RHS interval candidates: ['R1', 'R2', 'R3']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by b**2 ⇒ z ∉ R1
+Case 16 — Intervals for LHS variables: ('B2', 'B1'), RHS interval candidates: ['B1', 'B2']
+Case 16.1 — Intervals for LHS variables: ('B2', 'B1'), RHS candidate: B1
+x_3 ≥ a**2*b + a/b + 1 > a*b**2 = max(B1) ⇒ x_3 ∉ B1
+Case 16.2 — Intervals for LHS variables: ('B2', 'B1'), RHS candidate: B2
+[Eq(a*x_1 + b*x_2 - b*x_3, 0), a >= 4, b >= 3, a >= b, a**2 + a + b > a*b + b**2, Eq(gcd(a, b), 1), x_1 >= a*b**2 + 1, x_1 <= a**2*b + a*b, ('divides', b, x_1), x_2 >= 1, x_2 <= a*b**2, ('divides', b, x_2), ('not_divides', b**2, x_2), x_3 >= a*b**2 + 1, x_3 <= a**2*b + a*b, ('divides', b, x_3)]
+{'satisfiability': 'UNSAT'}
+Constraints UNSAT ⇒ x_3 ∉ B2
 
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by b**2 ⇒ z ∉ R2
-
-x_3 ≤ a*b*(a + 1) < a**3 + a**2 + a*(b + 1) + 1 = min(R3) ⇒ z ∉ R3
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by b**2 ⇒ z ∉ R3
-
-
-Case 20 — LHS intervals: ('R2', 'R2'), RHS interval candidates: ['R2', 'R3']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by b**2 ⇒ z ∉ R2
-x_2 divisible by b**2 ⇒ z ∉ R2
-
-x_3 ≤ a*b*(a + b) < a**3 + a**2 + a*(b + 1) + 1 = min(R3) ⇒ z ∉ R3
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by b**2 ⇒ z ∉ R3
-x_2 divisible by b**2 ⇒ z ∉ R3
-
-
-Case 22 — LHS intervals: ('R2', 'R3'), RHS interval candidates: ['R2', 'R3']
-x_3 ≥ a**3 + a**2 + a*b + a + a/b + 1 > a*b**2 = max(R2) ⇒ z ∉ R2
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by b**2 ⇒ z ∉ R2
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by b**2 ⇒ z ∉ R3
-
-
-Case 24 — LHS intervals: ('R3', 'R1'), RHS interval candidates: ['R1', 'R2', 'R3']
-x_3 ≥ (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a*b = max(R1) ⇒ z ∉ R1
-x_3 ≥ (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a*b**2 = max(R2) ⇒ z ∉ R2
-x_3 ≥ (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a**3 + a**2 + a*(2*b + 1) = max(R3) ⇒ z ∉ R3
-
-Case 27 — LHS intervals: ('R3', 'R2'), RHS interval candidates: ['R2', 'R3']
-x_3 ≥ (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a*b**2 = max(R2) ⇒ z ∉ R2
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_2 divisible by b**2 ⇒ z ∉ R2
-
-x_3 ≥ (a*(a**3 + a**2 + a*(b + 1) + 1) + b)/b > a**3 + a**2 + a*(2*b + 1) = max(R3) ⇒ z ∉ R3
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_2 divisible by b**2 ⇒ z ∉ R3
-
-
-Case 29 — LHS intervals: ('R3', 'R3'), RHS interval candidates: ['R3']
-x_3 ≥ (a + b)*(a**3 + a**2 + a*(b + 1) + 1)/b > a**3 + a**2 + a*(2*b + 1) = max(R3) ⇒ z ∉ R3
-
-Case 30 — LHS intervals: ('B1', 'B1'), RHS interval candidates: ['B1', 'B2']
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by b ⇒ z ∉ B1
-x_2 divisible by b ⇒ z ∉ B1
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by b ⇒ z ∉ B2
-x_2 divisible by b ⇒ z ∉ B2
-
-
-Case 32 — LHS intervals: ('B1', 'B2'), RHS interval candidates: ['B1', 'B2']
-x_3 ≥ (a*b**3 + a + b)/b > a*b**2 = max(B1) ⇒ z ∉ B1
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by b ⇒ z ∉ B1
-x_2 divisible by b ⇒ z ∉ B1
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by b ⇒ z ∉ B2
-x_2 divisible by b ⇒ z ∉ B2
-
-
-Case 34 — LHS intervals: ('B2', 'B1'), RHS interval candidates: ['B1', 'B2']
-x_3 ≥ a**2*b + a/b + 1 > a*b**2 = max(B1) ⇒ z ∉ B1
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by b ⇒ z ∉ B1
-x_2 divisible by b ⇒ z ∉ B1
-
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by b ⇒ z ∉ B2
-x_2 divisible by b ⇒ z ∉ B2
-
-
-Case 36 — LHS intervals: ('B2', 'B2'), RHS interval candidates: ['B2']
-x_3 ≥ (a + b)*(a*b**2 + 1)/b > a**2*b + a*b = max(B2) ⇒ z ∉ B2
-No Integer solution exists. Diagnosing causes...
-Symbolic contradiction summary:
-x_1 divisible by b ⇒ z ∉ B2
-x_2 divisible by b ⇒ z ∉ B2
-
+Case 17 — Intervals for LHS variables: ('B2', 'B2'), RHS interval candidates: ['B2']
+Case 17.1 — Intervals for LHS variables: ('B2', 'B2'), RHS candidate: B2
+x_3 ≥ (a + b)*(a*b**2 + 1)/b > a**2*b + a*b = max(B2) ⇒ x_3 ∉ B2
 
 
 All cases led to contradiction?: True
+
+Total proof-generation time: 33.32431221008301
+
+Total proof-subcases result summary: {'SAT': 0, 'UNSAT': 33, 'UNKNOWN': 3}
