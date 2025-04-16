@@ -9,7 +9,7 @@ x_1, x_2, x_3 = sp.symbols('x_1 x_2 x_3', integer=True)
 GCD = sp.Function("gcd")
 # Define assumptions
 assumptions = [
-    a >= 4, b >= 3, a >= b, a**2 + a + b > b**2 + a * b, 
+    a >= 4, b >= 3, a > b, a**2 + a + b > b**2 + a * b, 
     sp.Eq(GCD(a, b), 1, evaluate=False)
     ]
 

@@ -551,7 +551,7 @@ We intend to formulate general properties of $R_3({\cal E}(3, 0; a, b, b))$ for 
 Shallit \cite{shallit2021} suggested that the traditional case-by-case analysis may be replaced by automated search algorithms to enhance both efficiency and correctness. In that direction, we employ an automated verification approach (using our tool \AC\footnote{\href{https://anonymous.4open.science/r/RadoNumbers-24FA}{https://anonymous.4open.science/r/RadoNumbers-24FA}}) to verify our theorems symbolically. 
 The main components of the tool are:
 
-\subsubsection{Input Specification}
+\subsubsection{Input Specification}\label{sec:spec}
 
 The input to the AutoCase tool is provided by the user using a structured set of symbolic declarations and method calls. The input specification includes the following components:
 
@@ -699,69 +699,15 @@ We now define the colouring function $\delta\colon [1, a^3+5a^2+7a] \rightarrow 
 \right.
 \]
 \subsubsection{Input specification}
+The input can be specified as described in section \ref{sec:spec}. Due to simplicity of the partition,
+arithmetic filters, structural filters, and contradiction lemmas will not be applicable. The methods to use are:
 \myitemize{11pt}{
-  \item \textbf{Assumptions:} The symbolic variable \( a \) is declared using \texttt{sympy.Symbol}, and the constraint \( a \geq 2 \) is passed to the prover using:
-  \[
-  \texttt{ccp.set\_assumptions([a >= 2])}
-  \]
-
-  \item \textbf{Target Interval:} The symbolic upper bound of the domain is defined as:
-  \[
-  n = a^3 + 5a^2 + 7a
-  \]
-  and passed to the prover in:
-  \[
-  \texttt{cases = ccp.generate\_cases(n)}
-  \]
-
-  \item \textbf{Symbolic Subintervals:} The integer domain \([1, n]\) is partitioned using tuples of the form:
-  \[
-  P_i = (\texttt{lower bound},\ \texttt{upper bound})
-  \]
-  which are passed as the \texttt{bounds} argument when constructing a \texttt{FilteredInterval}.
-
-  \item \textbf{Filtered Intervals:} Each symbolic subinterval is encapsulated using the class:
-  \[
-  \texttt{FilteredInterval([a], bounds=P)}
-  \]
-  where \texttt{P} is a symbolic tuple \((l, u)\), and \([a]\) is the list of parameters. These intervals are registered to the prover using:
-  \[
-  \texttt{ccp.add\_interval("Label", IntervalObject)}
-  \]
-  Example:
-  \[
-  \texttt{ccp.add\_interval("D1", D1)}
-  \]
-
-  \item \textbf{Equation and Statement:} The Rado equation \( a x_1 + x_2 = x_3 \) is encoded as:
-  \[
-  \texttt{ccp.set\_equation([a,\ 1,\ 1])}
-  \]
-  and the overall proof goal is declared via:
-  \[
-  \texttt{ccp.set\_statement("...")}
-  \]
-
-  \item \textbf{Colour Classes:} Filtered intervals are grouped into colour classes using:
-  \[
-  \texttt{ccp.add\_intervals\_to\_colour(c,\  
-  [\text{"D1"},\ \ldots])}
-  \]
-  where \( c \in \{0, 1, 2\} \) is the colour index.
-
-  \item \textbf{Proof Execution:}
-  \myitemize{11pt}{
-    \item All valid cases respecting the colouring are generated via:
-    \[
-    \texttt{cases = ccp.generate\_cases(n)}
-    \]
-    \item The proof is constructed using:
-    \[
-    \texttt{ccp.generate\_proof(cases)}
-    \]
-    which logs contradiction arguments for each case.
-  }
-}
+  \item \texttt{add\_interval}
+  \item \texttt{add\_intervals\_to\_colour}
+  \item \texttt{set\_equation}
+  \item \texttt{generate\_cases}
+  \item \texttt{generate\_proof}
+} 
 
 \subsubsection{Input processing}
 The goal is to verify that for all \( x \in P_i \) and \( y \in P_j \), the integer value \( z = ax + y \) does not belong to any partition block that is coloured with the same colour as \( x \) and \( y \). This ensures that no monochromatic solution to \( ax + y = z \) exists. 
@@ -817,22 +763,22 @@ The same type of analysis applies to all other colour cases, ensuring that the g
 The verifier then systematically verifies whether \(z\) belongs to any of the forbidden sets for all generated cases. If \(z\) remains outside these sets in every case, then the colouring successfully avoids monochromatic solutions to \(ax+y=z\), establishing the validity of the lower bound.
 
 
-\subsection{A new lower bound for $R_3({\cal E}(3, 0; a, b, b))$}
-
 We use \AC\ to symbolically verify the colourings used in the proofs of Theorem~\ref{th:lb-abb} and Theorem~\ref{th:lb-aaap1}.  In detail, \AC\ performs an exhaustive search verifying
 the provided colourings avoid monochromatic solutions for the equation under consideration (and thus prove a lower bound on the corresponding Rado number).
 Essentially, \AC\ automatically enumerates and checks all cases (for specific values of $a$ and $b$) in the intricate case-based proofs that
-we provide for Theorem~\ref{th:lb-abb} and Theorem~\ref{th:lb-aaap1}.  While this does not provide a guarantee of correctness of the theorems,
-it provides some additional assurance that no cases were overlooked in our proofs.
+we provide for Theorem~\ref{th:lb-abb} and Theorem~\ref{th:lb-aaap1}.  
 The implementation of AutoCase's exhaustive search algorithm is available in the GitHub repository for \AC.
 
+\subsection{A new lower bound for $R_3({\cal E}(3, 0; a, b, b))$}
 
 \begin{theorem}\label{th:lb-abb}
-.  Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\geq b\geq 3$, if $\gcd(a, b)=1$, then
+Given positive integers $a$ and $b$ with $a > b\geq 3$ and $a^2+a+b > b^2+ba$, if $\gcd(a, b)=1$, then
   \[
   {R_3}({\cal E}(3, 0; a, b, b)) \geq a^3 + a^2 + (2b+1)a + 1.
   \]
-  \begin{proof}
+\end{theorem}
+
+\subsubsection{Construction of the partition}
   Since $\gcd(a,b)=1$, the variable $z$ to be an integer in the equation $ax+by=bz$, the variable $x$ must be a multiple of $b$. Consider the partition of $[1, a^3+a^2+(2b+1)a]$ using the following intervals:
   \begin{align*}
   P_0 &= [1,ba] \\
@@ -943,8 +889,6 @@ The implementation of AutoCase's exhaustive search algorithm is available in the
   %The complete proof is available under the GitHub repository for AutoCase.
   
   
-   \end{proof}
-  \end{theorem}
   
   
   \subsection{A new lower bound for $R_3({\cal E}(3, 0; a, a, b))$}
