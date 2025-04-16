@@ -1,0 +1,313 @@
+Partition is correct!
+Case 1 — Intervals for LHS variables: ('D_1', 'D_1'), RHS interval candidates: ['D_1']
+Case 1.1 — Intervals for LHS variables: ('D_1', 'D_1'), RHS candidate: D_1
+Contradiction by Lemma: [('divides', a, x_1), ('divides', a, x_2), ('divides', a, x_3), ('not_divides', a**2, x_1), ('not_divides', a**2, x_2), ('not_divides', a**2, x_3)] ⇒ No integer solution
+
+Case 2 — Intervals for LHS variables: ('B_1', 'B_1'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+Case 2.1 — Intervals for LHS variables: ('B_1', 'B_1'), RHS candidate: B_1
+x_3 ≥ 2*a**3*(a**2 + 1)/(a + 1) > a**4 + a**3 - a**2 = max(B_1) ⇒ x_3 ∉ B_1
+Case 2.2 — Intervals for LHS variables: ('B_1', 'B_1'), RHS candidate: B_2
+x_3 ≥ 2*a**3*(a**2 + 1)/(a + 1) > a**2*(a**2 - 3)/2 = max(B_2) ⇒ x_3 ∉ B_2
+Case 2.3 — Intervals for LHS variables: ('B_1', 'B_1'), RHS candidate: B_3
+x_3 ≥ 2*a**3*(a**2 + 1)/(a + 1) > a**4 - a**2 = max(B_3) ⇒ x_3 ∉ B_3
+Case 2.4 — Intervals for LHS variables: ('B_1', 'B_1'), RHS candidate: B_4
+x_3 ≥ 2*a**3*(a**2 + 1)/(a + 1) > a**3*(a + 1) - 1 = max(B_4) ⇒ x_3 ∉ B_4
+Case 2.5 — Intervals for LHS variables: ('B_1', 'B_1'), RHS candidate: B_4e
+x_3 ≥ 2*a**3*(a**2 + 1)/(a + 1) > a**3*(a + 1) - 1 = max(B_4e) ⇒ x_3 ∉ B_4e
+
+Case 3 — Intervals for LHS variables: ('B_1', 'B_2'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+Case 3.1 — Intervals for LHS variables: ('B_1', 'B_2'), RHS candidate: B_1
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 3.2 — Intervals for LHS variables: ('B_1', 'B_2'), RHS candidate: B_2
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 3.3 — Intervals for LHS variables: ('B_1', 'B_2'), RHS candidate: B_3
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 3.4 — Intervals for LHS variables: ('B_1', 'B_2'), RHS candidate: B_4
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 3.5 — Intervals for LHS variables: ('B_1', 'B_2'), RHS candidate: B_4e
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 4 — Intervals for LHS variables: ('B_1', 'B_3'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+Case 4.1 — Intervals for LHS variables: ('B_1', 'B_3'), RHS candidate: B_1
+x_3 ≥ a**3*(3*a**2 + a + 2)/(2*(a + 1)) > a**4 + a**3 - a**2 = max(B_1) ⇒ x_3 ∉ B_1
+Case 4.2 — Intervals for LHS variables: ('B_1', 'B_3'), RHS candidate: B_2
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 4.3 — Intervals for LHS variables: ('B_1', 'B_3'), RHS candidate: B_3
+x_3 ≥ a**3*(3*a**2 + a + 2)/(2*(a + 1)) > a**4 - a**2 = max(B_3) ⇒ x_3 ∉ B_3
+Case 4.4 — Intervals for LHS variables: ('B_1', 'B_3'), RHS candidate: B_4
+x_3 ≥ a**3*(3*a**2 + a + 2)/(2*(a + 1)) > a**3*(a + 1) - 1 = max(B_4) ⇒ x_3 ∉ B_4
+Case 4.5 — Intervals for LHS variables: ('B_1', 'B_3'), RHS candidate: B_4e
+x_3 ≥ a**3*(3*a**2 + a + 2)/(2*(a + 1)) > a**3*(a + 1) - 1 = max(B_4e) ⇒ x_3 ∉ B_4e
+
+Case 5 — Intervals for LHS variables: ('B_1', 'B_4'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+Case 5.1 — Intervals for LHS variables: ('B_1', 'B_4'), RHS candidate: B_1
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 5.2 — Intervals for LHS variables: ('B_1', 'B_4'), RHS candidate: B_2
+x_3 ≥ (a**5 + a**3 + a)/(a + 1) > a**2*(a**2 - 3)/2 = max(B_2) ⇒ x_3 ∉ B_2
+Case 5.3 — Intervals for LHS variables: ('B_1', 'B_4'), RHS candidate: B_3
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 5.4 — Intervals for LHS variables: ('B_1', 'B_4'), RHS candidate: B_4
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 5.5 — Intervals for LHS variables: ('B_1', 'B_4'), RHS candidate: B_4e
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 6 — Intervals for LHS variables: ('B_1', 'B_4e'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+Case 6.1 — Intervals for LHS variables: ('B_1', 'B_4e'), RHS candidate: B_1
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 6.2 — Intervals for LHS variables: ('B_1', 'B_4e'), RHS candidate: B_2
+x_3 ≥ (a**5 + a**3 + a)/(a + 1) > a**2*(a**2 - 3)/2 = max(B_2) ⇒ x_3 ∉ B_2
+Case 6.3 — Intervals for LHS variables: ('B_1', 'B_4e'), RHS candidate: B_3
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 6.4 — Intervals for LHS variables: ('B_1', 'B_4e'), RHS candidate: B_4
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 6.5 — Intervals for LHS variables: ('B_1', 'B_4e'), RHS candidate: B_4e
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 7 — Intervals for LHS variables: ('B_2', 'B_1'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+Case 7.1 — Intervals for LHS variables: ('B_2', 'B_1'), RHS candidate: B_1
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 7.2 — Intervals for LHS variables: ('B_2', 'B_1'), RHS candidate: B_2
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 7.3 — Intervals for LHS variables: ('B_2', 'B_1'), RHS candidate: B_3
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 7.4 — Intervals for LHS variables: ('B_2', 'B_1'), RHS candidate: B_4
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 7.5 — Intervals for LHS variables: ('B_2', 'B_1'), RHS candidate: B_4e
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 8 — Intervals for LHS variables: ('B_2', 'B_2'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
+Case 8.1 — Intervals for LHS variables: ('B_2', 'B_2'), RHS candidate: B_2
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 8.2 — Intervals for LHS variables: ('B_2', 'B_2'), RHS candidate: B_3
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 8.3 — Intervals for LHS variables: ('B_2', 'B_2'), RHS candidate: B_4
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 8.4 — Intervals for LHS variables: ('B_2', 'B_2'), RHS candidate: B_4e
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 9 — Intervals for LHS variables: ('B_2', 'B_3'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
+Case 9.1 — Intervals for LHS variables: ('B_2', 'B_3'), RHS candidate: B_2
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 9.2 — Intervals for LHS variables: ('B_2', 'B_3'), RHS candidate: B_3
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 9.3 — Intervals for LHS variables: ('B_2', 'B_3'), RHS candidate: B_4
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 9.4 — Intervals for LHS variables: ('B_2', 'B_3'), RHS candidate: B_4e
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 10 — Intervals for LHS variables: ('B_2', 'B_4'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
+Case 10.1 — Intervals for LHS variables: ('B_2', 'B_4'), RHS candidate: B_2
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 10.2 — Intervals for LHS variables: ('B_2', 'B_4'), RHS candidate: B_3
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 10.3 — Intervals for LHS variables: ('B_2', 'B_4'), RHS candidate: B_4
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 10.4 — Intervals for LHS variables: ('B_2', 'B_4'), RHS candidate: B_4e
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 11 — Intervals for LHS variables: ('B_2', 'B_4e'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
+Case 11.1 — Intervals for LHS variables: ('B_2', 'B_4e'), RHS candidate: B_2
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 11.2 — Intervals for LHS variables: ('B_2', 'B_4e'), RHS candidate: B_3
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 11.3 — Intervals for LHS variables: ('B_2', 'B_4e'), RHS candidate: B_4
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 11.4 — Intervals for LHS variables: ('B_2', 'B_4e'), RHS candidate: B_4e
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 12 — Intervals for LHS variables: ('B_3', 'B_1'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+Case 12.1 — Intervals for LHS variables: ('B_3', 'B_1'), RHS candidate: B_1
+x_3 ≥ a**3*(3*a**2 + a + 2)/(2*(a + 1)) > a**4 + a**3 - a**2 = max(B_1) ⇒ x_3 ∉ B_1
+Case 12.2 — Intervals for LHS variables: ('B_3', 'B_1'), RHS candidate: B_2
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 12.3 — Intervals for LHS variables: ('B_3', 'B_1'), RHS candidate: B_3
+x_3 ≥ a**3*(3*a**2 + a + 2)/(2*(a + 1)) > a**4 - a**2 = max(B_3) ⇒ x_3 ∉ B_3
+Case 12.4 — Intervals for LHS variables: ('B_3', 'B_1'), RHS candidate: B_4
+x_3 ≥ a**3*(3*a**2 + a + 2)/(2*(a + 1)) > a**3*(a + 1) - 1 = max(B_4) ⇒ x_3 ∉ B_4
+Case 12.5 — Intervals for LHS variables: ('B_3', 'B_1'), RHS candidate: B_4e
+x_3 ≥ a**3*(3*a**2 + a + 2)/(2*(a + 1)) > a**3*(a + 1) - 1 = max(B_4e) ⇒ x_3 ∉ B_4e
+
+Case 13 — Intervals for LHS variables: ('B_3', 'B_2'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
+Case 13.1 — Intervals for LHS variables: ('B_3', 'B_2'), RHS candidate: B_2
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 13.2 — Intervals for LHS variables: ('B_3', 'B_2'), RHS candidate: B_3
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 13.3 — Intervals for LHS variables: ('B_3', 'B_2'), RHS candidate: B_4
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 13.4 — Intervals for LHS variables: ('B_3', 'B_2'), RHS candidate: B_4e
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 14 — Intervals for LHS variables: ('B_3', 'B_3'), RHS interval candidates: ['B_3', 'B_4', 'B_4e']
+Case 14.1 — Intervals for LHS variables: ('B_3', 'B_3'), RHS candidate: B_3
+x_3 ≥ a**4 > a**4 - a**2 = max(B_3) ⇒ x_3 ∉ B_3
+Case 14.2 — Intervals for LHS variables: ('B_3', 'B_3'), RHS candidate: B_4
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 14.3 — Intervals for LHS variables: ('B_3', 'B_3'), RHS candidate: B_4e
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 15 — Intervals for LHS variables: ('B_3', 'B_4'), RHS interval candidates: ['B_3', 'B_4', 'B_4e']
+Case 15.1 — Intervals for LHS variables: ('B_3', 'B_4'), RHS candidate: B_3
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 15.2 — Intervals for LHS variables: ('B_3', 'B_4'), RHS candidate: B_4
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 15.3 — Intervals for LHS variables: ('B_3', 'B_4'), RHS candidate: B_4e
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 16 — Intervals for LHS variables: ('B_3', 'B_4e'), RHS interval candidates: ['B_3', 'B_4', 'B_4e']
+Case 16.1 — Intervals for LHS variables: ('B_3', 'B_4e'), RHS candidate: B_3
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 16.2 — Intervals for LHS variables: ('B_3', 'B_4e'), RHS candidate: B_4
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 16.3 — Intervals for LHS variables: ('B_3', 'B_4e'), RHS candidate: B_4e
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 17 — Intervals for LHS variables: ('B_4', 'B_1'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+Case 17.1 — Intervals for LHS variables: ('B_4', 'B_1'), RHS candidate: B_1
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 17.2 — Intervals for LHS variables: ('B_4', 'B_1'), RHS candidate: B_2
+x_3 ≥ (a**5 + a**3 + a)/(a + 1) > a**2*(a**2 - 3)/2 = max(B_2) ⇒ x_3 ∉ B_2
+Case 17.3 — Intervals for LHS variables: ('B_4', 'B_1'), RHS candidate: B_3
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 17.4 — Intervals for LHS variables: ('B_4', 'B_1'), RHS candidate: B_4
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 17.5 — Intervals for LHS variables: ('B_4', 'B_1'), RHS candidate: B_4e
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 18 — Intervals for LHS variables: ('B_4', 'B_2'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
+Case 18.1 — Intervals for LHS variables: ('B_4', 'B_2'), RHS candidate: B_2
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 18.2 — Intervals for LHS variables: ('B_4', 'B_2'), RHS candidate: B_3
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 18.3 — Intervals for LHS variables: ('B_4', 'B_2'), RHS candidate: B_4
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 18.4 — Intervals for LHS variables: ('B_4', 'B_2'), RHS candidate: B_4e
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 19 — Intervals for LHS variables: ('B_4', 'B_3'), RHS interval candidates: ['B_3', 'B_4', 'B_4e']
+Case 19.1 — Intervals for LHS variables: ('B_4', 'B_3'), RHS candidate: B_3
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 19.2 — Intervals for LHS variables: ('B_4', 'B_3'), RHS candidate: B_4
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 19.3 — Intervals for LHS variables: ('B_4', 'B_3'), RHS candidate: B_4e
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 20 — Intervals for LHS variables: ('B_4', 'B_4'), RHS interval candidates: ['B_4', 'B_4e']
+Case 20.1 — Intervals for LHS variables: ('B_4', 'B_4'), RHS candidate: B_4
+Contradiction by Lemma: [('not_divides', a, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 20.2 — Intervals for LHS variables: ('B_4', 'B_4'), RHS candidate: B_4e
+Contradiction by Lemma: [('not_divides', a, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 21 — Intervals for LHS variables: ('B_4', 'B_4e'), RHS interval candidates: ['B_4', 'B_4e']
+Case 21.1 — Intervals for LHS variables: ('B_4', 'B_4e'), RHS candidate: B_4
+Contradiction by Lemma: [('not_divides', a, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 21.2 — Intervals for LHS variables: ('B_4', 'B_4e'), RHS candidate: B_4e
+Contradiction by Lemma: [('not_divides', a, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 22 — Intervals for LHS variables: ('B_4e', 'B_1'), RHS interval candidates: ['B_1', 'B_2', 'B_3', 'B_4', 'B_4e']
+Case 22.1 — Intervals for LHS variables: ('B_4e', 'B_1'), RHS candidate: B_1
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 22.2 — Intervals for LHS variables: ('B_4e', 'B_1'), RHS candidate: B_2
+x_3 ≥ (a**5 + a**3 + a)/(a + 1) > a**2*(a**2 - 3)/2 = max(B_2) ⇒ x_3 ∉ B_2
+Case 22.3 — Intervals for LHS variables: ('B_4e', 'B_1'), RHS candidate: B_3
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 22.4 — Intervals for LHS variables: ('B_4e', 'B_1'), RHS candidate: B_4
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 22.5 — Intervals for LHS variables: ('B_4e', 'B_1'), RHS candidate: B_4e
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 23 — Intervals for LHS variables: ('B_4e', 'B_2'), RHS interval candidates: ['B_2', 'B_3', 'B_4', 'B_4e']
+Case 23.1 — Intervals for LHS variables: ('B_4e', 'B_2'), RHS candidate: B_2
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 23.2 — Intervals for LHS variables: ('B_4e', 'B_2'), RHS candidate: B_3
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 23.3 — Intervals for LHS variables: ('B_4e', 'B_2'), RHS candidate: B_4
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 23.4 — Intervals for LHS variables: ('B_4e', 'B_2'), RHS candidate: B_4e
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 24 — Intervals for LHS variables: ('B_4e', 'B_3'), RHS interval candidates: ['B_3', 'B_4', 'B_4e']
+Case 24.1 — Intervals for LHS variables: ('B_4e', 'B_3'), RHS candidate: B_3
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 24.2 — Intervals for LHS variables: ('B_4e', 'B_3'), RHS candidate: B_4
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 24.3 — Intervals for LHS variables: ('B_4e', 'B_3'), RHS candidate: B_4e
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 25 — Intervals for LHS variables: ('B_4e', 'B_4'), RHS interval candidates: ['B_4', 'B_4e']
+Case 25.1 — Intervals for LHS variables: ('B_4e', 'B_4'), RHS candidate: B_4
+Contradiction by Lemma: [('not_divides', a, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 25.2 — Intervals for LHS variables: ('B_4e', 'B_4'), RHS candidate: B_4e
+Contradiction by Lemma: [('not_divides', a, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 26 — Intervals for LHS variables: ('B_4e', 'B_4e'), RHS interval candidates: ['B_4e']
+Case 26.1 — Intervals for LHS variables: ('B_4e', 'B_4e'), RHS candidate: B_4e
+Contradiction by Lemma: [('not_divides', a, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 27 — Intervals for LHS variables: ('R_1', 'R_1'), RHS interval candidates: ['R_1', 'R_2', 'R_2e']
+Case 27.1 — Intervals for LHS variables: ('R_1', 'R_1'), RHS candidate: R_1
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 27.2 — Intervals for LHS variables: ('R_1', 'R_1'), RHS candidate: R_2
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 27.3 — Intervals for LHS variables: ('R_1', 'R_1'), RHS candidate: R_2e
+Contradiction by Lemma: [('divides', a**2, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 28 — Intervals for LHS variables: ('R_1', 'R_2'), RHS interval candidates: ['R_1', 'R_2', 'R_2e']
+Case 28.1 — Intervals for LHS variables: ('R_1', 'R_2'), RHS candidate: R_1
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 28.2 — Intervals for LHS variables: ('R_1', 'R_2'), RHS candidate: R_2
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 28.3 — Intervals for LHS variables: ('R_1', 'R_2'), RHS candidate: R_2e
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 29 — Intervals for LHS variables: ('R_1', 'R_2e'), RHS interval candidates: ['R_1', 'R_2', 'R_2e']
+Case 29.1 — Intervals for LHS variables: ('R_1', 'R_2e'), RHS candidate: R_1
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 29.2 — Intervals for LHS variables: ('R_1', 'R_2e'), RHS candidate: R_2
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 29.3 — Intervals for LHS variables: ('R_1', 'R_2e'), RHS candidate: R_2e
+Contradiction by Lemma: [('divides', a**2, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 30 — Intervals for LHS variables: ('R_2', 'R_1'), RHS interval candidates: ['R_1', 'R_2', 'R_2e']
+Case 30.1 — Intervals for LHS variables: ('R_2', 'R_1'), RHS candidate: R_1
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 30.2 — Intervals for LHS variables: ('R_2', 'R_1'), RHS candidate: R_2
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 30.3 — Intervals for LHS variables: ('R_2', 'R_1'), RHS candidate: R_2e
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 31 — Intervals for LHS variables: ('R_2', 'R_2'), RHS interval candidates: ['R_2', 'R_2e']
+Case 31.1 — Intervals for LHS variables: ('R_2', 'R_2'), RHS candidate: R_2
+Contradiction by Lemma: [('not_divides', a, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 31.2 — Intervals for LHS variables: ('R_2', 'R_2'), RHS candidate: R_2e
+Contradiction by Lemma: [('not_divides', a, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 32 — Intervals for LHS variables: ('R_2', 'R_2e'), RHS interval candidates: ['R_2', 'R_2e']
+Case 32.1 — Intervals for LHS variables: ('R_2', 'R_2e'), RHS candidate: R_2
+Contradiction by Lemma: [('not_divides', a, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 32.2 — Intervals for LHS variables: ('R_2', 'R_2e'), RHS candidate: R_2e
+Contradiction by Lemma: [('not_divides', a, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 33 — Intervals for LHS variables: ('R_2e', 'R_1'), RHS interval candidates: ['R_1', 'R_2', 'R_2e']
+Case 33.1 — Intervals for LHS variables: ('R_2e', 'R_1'), RHS candidate: R_1
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)] ⇒ No integer solution
+Case 33.2 — Intervals for LHS variables: ('R_2e', 'R_1'), RHS candidate: R_2
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 33.3 — Intervals for LHS variables: ('R_2e', 'R_1'), RHS candidate: R_2e
+Contradiction by Lemma: [('not_divides', a, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 34 — Intervals for LHS variables: ('R_2e', 'R_2'), RHS interval candidates: ['R_2', 'R_2e']
+Case 34.1 — Intervals for LHS variables: ('R_2e', 'R_2'), RHS candidate: R_2
+Contradiction by Lemma: [('not_divides', a, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+Case 34.2 — Intervals for LHS variables: ('R_2e', 'R_2'), RHS candidate: R_2e
+Contradiction by Lemma: [('not_divides', a, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+Case 35 — Intervals for LHS variables: ('R_2e', 'R_2e'), RHS interval candidates: ['R_2e']
+Case 35.1 — Intervals for LHS variables: ('R_2e', 'R_2e'), RHS candidate: R_2e
+Contradiction by Lemma: [('not_divides', a, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)] ⇒ No integer solution
+
+
+All cases led to contradiction?: True
+
+Total proof-generation time: 7.41
+
+Total proof-subcases result summary: {'SAT': 0, 'UNSAT': 118, 'UNKNOWN': 0}

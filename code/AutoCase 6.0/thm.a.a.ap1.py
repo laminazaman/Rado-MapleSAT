@@ -123,6 +123,12 @@ ccp.add_contradiction_lemma([
     ('divides', a, x_1), ('divides', a, x_2), ('divides', a, x_3),
     ('not_divides', a**2, x_1), ('not_divides', a**2, x_2), ('not_divides', a**2, x_3),
     ])
+ccp.add_contradiction_lemma([('divides', a**2, x_1), ('not_divides', a, x_2), ('divides', a**2, x_3)])
+ccp.add_contradiction_lemma([('divides', a**2, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)])
+ccp.add_contradiction_lemma([('divides', a**2, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)])
+ccp.add_contradiction_lemma([('divides', a**2, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)])
+ccp.add_contradiction_lemma([('not_divides', a, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)])
+ccp.add_contradiction_lemma([('not_divides', a, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)])
 
 # -- Run prover --
 cases = ccp.generate_cases(n)
