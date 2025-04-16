@@ -3,12 +3,15 @@ import sympy as sp
 
 class Z3Solver:
     def __init__(self, vars = [], constraints = []):
+        constraints = self.rewrite_divisibles(constraints)
+        #constraints = self.rewrite_must_not_divide(constraints)
         self.vars = self.to_z3_vars(vars)  # {'a': Int('a'), 'b': Int('b'), ...}
         #print(f"sympy constraints: {constraints}")
         self.constraints = self.to_z3_constraints(constraints)
         #print(f"z3 constraints: {self.constraints}")
         self.solver = z3.Solver()
-        self.solver.set("timeout", 30000)
+        #self.solver.set("timeout", 900000)
+        #self.solver.set(proof=True)
         self.solver.add(*self.constraints)
 
     def to_z3_vars(self, vars):
@@ -148,12 +151,15 @@ class Z3Solver:
 
             t = z3.Int("t_gcd_check")
             # For all t in Z: (t>1) => ('t does not divide a' or 't does not divide b')
-            no_common_divisor = z3.ForAll(t, z3.Or(t <= 1, z3.Or(a_z3 % t != 0, b_z3 % t != 0)))
+            #no_common_divisor = z3.ForAll(t, z3.Or(t <= 1, z3.Or(a_z3 % t != 0, b_z3 % t != 0)))
+            no_common_divisor = z3.ForAll(t, z3.Or(t <= 1, a_z3 % t != 0, b_z3 % t != 0))
             return no_common_divisor
                 
         elif isinstance(expr, sp.Symbol):
             name = str(expr)
             return z3_vars.get(name, z3.Int(name))
+        else:
+            raise ValueError(f"[sp_to_z3_expr] Unsupported expression: {repr(expr)} (type: {type(expr)})")
 
     def flatten_constraints(self, constraint):
         # If it's a conjunction, split it
@@ -189,15 +195,22 @@ class Z3Solver:
                     var = args[0]
                     z3_var = self.vars[str(var)]
                     z3_constraints.append(z3_var % 2 == 0)
-                    continue
-
+                    continue                
                 elif tag == 'divides':
-                    d, n = args[0], args[1]
+                    """
+                    d, n, ub = args[0], args[1], args[2]
+                    
                     d_z3 = self.sp_to_z3_expr(d, self.vars)
                     n_z3 = self.sp_to_z3_expr(n, self.vars)
                     z3_constraints.append(self.divisible_by(n_z3, d_z3))
-                    continue
-
+                                        
+                    # Create fresh symbol k_n
+                    k_sym = sp.Symbol(f'k_{n}', integer=True)
+                    self.vars[str(k_sym)] = z3.Int(str(k_sym))
+                    z3_constraints.append(self.sp_to_z3_expr(sp.Eq(n, d * k_sym), self.vars))
+                    z3_constraints.append(self.sp_to_z3_expr(k_sym >= 1, self.vars))
+                    """
+                    continue            
                 elif tag == 'not_divides':
                     d, n = args[0], args[1]
                     d_z3 = self.sp_to_z3_expr(d, self.vars)
@@ -225,10 +238,77 @@ class Z3Solver:
         return z3_constraints            
     ################################################################
 
-    def check(self):
-        return self.solver.check()
+    def rewrite_divisibles(self, constraints):
+        replacements = {}   # maps x -> (d, k_x)
+        new_constraints = []
 
-    def model(self):
-        if self.check() == z3.sat:
+        # First pass: identify and record substitutions
+        for c in constraints:
+            if isinstance(c, tuple) and c[0] == 'divides':
+                d, x = c[1], c[2]
+                k = sp.Symbol(f'k_{x}', integer=True)
+                replacements[x] = (d, k)
+            else:
+                new_constraints.append(c)
+
+        # Second pass: apply substitutions
+        substituted_constraints = []
+        for expr in new_constraints:
+            if isinstance(expr, (sp.Rel, sp.Expr)):
+                substituted = expr
+                for x, (d, k) in replacements.items():
+                    substituted = substituted.subs(x, d * k)
+                substituted_constraints.append(substituted)
+            else:
+                substituted_constraints.append(expr)
+        
+        # Add replacement equations and bounds: x = d * k, k ≥ 1
+        for x, (d, k) in replacements.items():
+            substituted_constraints.append(sp.Ge(k, 1))
+            substituted_constraints.append(sp.Eq(x, d * k))  # optional, for traceability
+
+        return substituted_constraints
+
+    def rewrite_must_not_divide(self, constraints):
+        """
+        Replaces each ('must_not_divide', d, x, ub) with constraints:
+        - x ≠ k * d  for all k in [1, floor(ub / d)]
+        Assumes all arguments are SymPy expressions.
+        """
+        print(constraints)
+        new_constraints = []
+
+        for c in constraints:
+            if isinstance(c, tuple) and c[0] == 'not_divides':
+                d, x, ub = c[1], c[2], c[3]
+
+                # Estimate how many values to exclude
+                try:
+                    # If ub and d are concrete, determine the max k directly
+                    max_k = int(sp.floor(ub / d)
+                    )
+                except TypeError:
+                    # If symbolic, pick a conservative symbolic k range
+                    k = sp.Symbol(f"k_excl_{x}", integer=True)
+                    mod_expr = sp.Ne(sp.Mod(x, d), 0)
+                    new_constraints.append(mod_expr)
+                    continue
+
+                # Add exclusion constraints: x ≠ d·k for k = 1 to max_k
+                exclusions = [sp.Ne(x, d * k) for k in range(1, max_k + 1)]
+                new_constraints.append(sp.And(*exclusions))
+            else:
+                new_constraints.append(c)
+
+        return new_constraints
+
+    def check(self):
+        if True in self.constraints or False in self.constraints:
+            return "Error"
+        check = self.solver.check() 
+        return check
+
+    def model(self, check):
+        if check == z3.sat:
             return self.solver.model()
         return None

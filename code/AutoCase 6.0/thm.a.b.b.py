@@ -3,7 +3,9 @@ from filtered_interval import FilteredInterval
 from filtered_intervals_colour_case_prover import FilteredIntervalsColorCaseProver
 
 # Define variables
-a, b = sp.symbols('a b', integer=True, positive=True)
+a, b = sp.symbols('a b', integer=True)
+x_1, x_2, x_3 = sp.symbols('x_1 x_2 x_3', integer=True)
+
 GCD = sp.Function("gcd")
 # Define assumptions
 assumptions = [
@@ -30,7 +32,7 @@ R1.add_must_not_divide(b)
 ccp.add_interval("R1", R1)
 
 R2 = FilteredInterval([a, b], assumptions)
-R2.set_bounds(1, b**2 * a)
+R2.set_bounds(b**2, b**2 * a)
 R2.add_must_divide(b**2)
 ccp.add_interval("R2", R2)
 
@@ -62,6 +64,17 @@ ccp.add_interval("D2", D2)
 ccp.add_intervals_to_colour(0, ["D1", "D2"])
 ccp.add_intervals_to_colour(1, ["R1", "R2", "R3"])
 ccp.add_intervals_to_colour(2, ["B1", "B2"])
+
+# Add contradiction theorems
+ccp.add_contradiction_lemma([('divides', b, x_1)])
+
+
+ccp.add_contradiction_lemma([('divides', b**2, x_1), ('not_divides', b, x_2), ('not_divides', b, x_3)])
+
+# ax_1+bx_2=bx_3 with 1 <= x_1,x_2,x_3 <= ab^2; implies ak_1+bk_2=bk_3 with 1 <= k_1, k_2, k_3 <=a
+# k_1 = (b/a)(k_3 - k_2).. no integer solution
+ccp.add_contradiction_lemma([('divides', b**2, x_1), ('divides', b**2, x_2), ('divides', b**2, x_3)])
+
 
 # Generate cases and proof
 cases = ccp.generate_cases(n)

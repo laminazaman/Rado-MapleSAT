@@ -27,7 +27,9 @@ x_3 ≥ a**3 + 4*a**2 + 5*a + 1 > a**2 + 3*a = max(D2) ⇒ x_3 ∉ D2
 Case 3.3 — Intervals for LHS variables: ('D1', 'D3'), RHS candidate: D3
 x_3 ≥ a**3 + 4*a**2 + 5*a + 1 > a**3 + 4*a**2 + 5*a = max(D3) ⇒ x_3 ∉ D3
 Case 3.4 — Intervals for LHS variables: ('D1', 'D3'), RHS candidate: D4
-x_3 ≤ a*(a**2 + 5*a + 5) < a**3 + 5*a**2 + 6*a + 1 = min(D4) ⇒ x_3 ∉ D4
+[Eq(a*x_1 + x_2 - x_3, 0), a >= 2, x_1 >= 1, x_1 <= a, x_2 >= a**3 + 4*a**2 + 4*a + 1, x_2 <= a**3 + 4*a**2 + 5*a, x_3 >= a**3 + 5*a**2 + 6*a + 1, x_3 <= a**3 + 5*a**2 + 7*a]
+Constraints UNSAT ⇒ x_3 ∉ D4
+Case time: 0.26; Elapsed time: 0.26; Current counts: {'SAT': 0, 'UNSAT': 12, 'UNKNOWN': 0}
 
 Case 4 — Intervals for LHS variables: ('D1', 'D4'), RHS interval candidates: ['D1', 'D2', 'D3', 'D4']
 Case 4.1 — Intervals for LHS variables: ('D1', 'D4'), RHS candidate: D1
@@ -53,7 +55,9 @@ Case 6 — Intervals for LHS variables: ('D2', 'D2'), RHS interval candidates: [
 Case 6.1 — Intervals for LHS variables: ('D2', 'D2'), RHS candidate: D2
 x_3 ≥ a**3 + 3*a**2 + 3*a + 1 > a**2 + 3*a = max(D2) ⇒ x_3 ∉ D2
 Case 6.2 — Intervals for LHS variables: ('D2', 'D2'), RHS candidate: D3
-x_3 ≤ a*(a*(a + 3) + a + 3) < a**3 + 4*a**2 + 4*a + 1 = min(D3) ⇒ x_3 ∉ D3
+[Eq(a*x_1 + x_2 - x_3, 0), a >= 2, x_1 >= a**2 + 2*a + 1, x_1 <= a**2 + 3*a, x_2 >= a**2 + 2*a + 1, x_2 <= a**2 + 3*a, x_3 >= a**3 + 4*a**2 + 4*a + 1, x_3 <= a**3 + 4*a**2 + 5*a]
+Constraints UNSAT ⇒ x_3 ∉ D3
+Case time: 0.42; Elapsed time: 0.68; Current counts: {'SAT': 0, 'UNSAT': 22, 'UNKNOWN': 0}
 Case 6.3 — Intervals for LHS variables: ('D2', 'D2'), RHS candidate: D4
 x_3 ≤ a*(a*(a + 3) + a + 3) < a**3 + 5*a**2 + 6*a + 1 = min(D4) ⇒ x_3 ∉ D4
 
@@ -133,7 +137,9 @@ x_3 ≥ a**4 + 6*a**3 + 11*a**2 + 7*a + 1 > a**3 + 5*a**2 + 7*a = max(D4) ⇒ x_
 
 Case 17 — Intervals for LHS variables: ('R1', 'R1'), RHS interval candidates: ['R1', 'R2']
 Case 17.1 — Intervals for LHS variables: ('R1', 'R1'), RHS candidate: R1
-x_3 ≥ a*(a + 1) + a + 1 > a**2 + 2*a = max(R1) ⇒ x_3 ∉ R1
+[Eq(a*x_1 + x_2 - x_3, 0), a >= 2, x_1 >= a + 1, x_1 <= a**2 + 2*a, x_2 >= a + 1, x_2 <= a**2 + 2*a, x_3 >= a + 1, x_3 <= a**2 + 2*a]
+Constraints UNSAT ⇒ x_3 ∉ R1
+Case time: 2.24; Elapsed time: 2.92; Current counts: {'SAT': 0, 'UNSAT': 51, 'UNKNOWN': 0}
 Case 17.2 — Intervals for LHS variables: ('R1', 'R1'), RHS candidate: R2
 x_3 ≤ a*(a*(a + 2) + a + 2) < a**3 + 4*a**2 + 5*a + 1 = min(R2) ⇒ x_3 ∉ R2
 
@@ -160,6 +166,6 @@ x_3 ≥ a**3 + 4*a**2 + 4*a + 1 > a**3 + 4*a**2 + 4*a = max(B1) ⇒ x_3 ∉ B1
 
 All cases led to contradiction?: True
 
-Total proof-generation time: 3.2715749740600586
+Total proof-generation time: 3.46
 
 Total proof-subcases result summary: {'SAT': 0, 'UNSAT': 58, 'UNKNOWN': 0}

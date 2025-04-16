@@ -139,7 +139,8 @@ class FilteredInterval:
         ]
 
         solver = Z3Solver(vars=all_vars, constraints=constraints)
-        return solver.model() is None
+        check = solver.check()
+        return solver.model(check) is None
 
     # ------------------------- Symbolic Size ----------------------------
     def symbolic_size(self):

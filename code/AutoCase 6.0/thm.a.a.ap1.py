@@ -4,6 +4,8 @@ from filtered_intervals_colour_case_prover import FilteredIntervalsColorCaseProv
 
 # Define symbolic variables
 a, i, j, k = sp.symbols('a i j k', integer=True, positive=True)
+x_1, x_2, x_3 = sp.symbols('x_1 x_2 x_3', integer=True)
+#assumptions = [a >= 7, sp.Eq(sp.Mod(a, 2), 1, evaluate=False)]  # The result holds for odd positive integers
 assumptions = [a >= 7, ('prime', a)]  
 
 # Define the target endpoint
@@ -114,6 +116,13 @@ ccp.add_interval("R_2e", R_2e)
 ccp.add_intervals_to_colour(0, ["D_1"])
 ccp.add_intervals_to_colour(2, ["B_1", "B_2", "B_3", "B_4", "B_4e"])
 ccp.add_intervals_to_colour(1, ["R_1", "R_2", "R_2e"])
+
+# -- Add contradiction lemmas --
+ccp.add_contradiction_lemma([('not_divides', a, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)])
+ccp.add_contradiction_lemma([
+    ('divides', a, x_1), ('divides', a, x_2), ('divides', a, x_3),
+    ('not_divides', a**2, x_1), ('not_divides', a**2, x_2), ('not_divides', a**2, x_3),
+    ])
 
 # -- Run prover --
 cases = ccp.generate_cases(n)
