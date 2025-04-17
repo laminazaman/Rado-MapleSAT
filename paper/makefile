@@ -1,4 +1,5 @@
-default: acda_main.pdf
+default: sc-square.pdf
+all: acda_main.pdf sc-square.pdf
 %.pdf: %.tex references.bib
 	latexmk -g -pdf -interaction=nonstopmode $*
 clear:
