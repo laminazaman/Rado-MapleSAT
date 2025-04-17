@@ -3,7 +3,7 @@
 %% Options:
 %% twocolumn : Two column layout.
 %% hf: enable header and footer.
-\documentclass[twocolumn]{ceurart}
+\documentclass{ceurart}
 
 %%
 %% One can fix some overfulls
@@ -17,32 +17,10 @@
 \lstset{breaklines=true}
 
 
-%\usepackage[letterpaper]{geometry}
-
-\usepackage{graphicx} % Required for inserting images
-
-\usepackage{amsmath}
 \usepackage{amsthm}
-\usepackage{amssymb}
-\usepackage{hyperref}
-\usepackage{verbatim}
-
-%\usepackage{longtable}
-%\usepackage{geometry}
-\usepackage{pdflscape}
-
-\usepackage{mathrsfs}
-\usepackage{comment}
-\usepackage{tikz}
 \usepackage{enumitem}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
 \usepackage{microtype}
-\usepackage{multicol}
 \usepackage{upquote}
-\usepackage{url}
-\usetikzlibrary{fit, backgrounds}
-\usepackage{xcolor}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -65,8 +43,6 @@
 
 \newcommand{\rb}[1]{{\textbf{#1}}}
 \newcommand{\infinity}{{${\infty}$}}
-\renewcommand{\leq}{\leqslant}
-\renewcommand{\geq}{\geqslant}
 
 \newcommand{\myitemize}[2]{\begin{itemize}[leftmargin=#1,nosep]#2\end{itemize}
 \vspace{1mm}}
@@ -108,7 +84,6 @@
 %% The "title" command
 \title{New Values and Bounds of 3-Colour Rado Numbers}
 
-\tnotemark[1]
 %\tnotetext[1]{You can use this document as the template for preparing your publication. We recommend using the latest version of the ceurart style.}
 
 \author[1]{Tanbir Ahmed}[
@@ -124,12 +99,7 @@
   email=zamanl@uwindsor.ca
 ]
 
-\cormark[1]
-\fnmark[1]
-
 \address[1]{School of Computer Science, University of Windsor, Canada}
-\cortext[1]{Corresponding author.}
-\fntext[1]{These authors contributed equally.}
 
 %% The abstract is a short summary of the work to be presented in the
 %% article.
