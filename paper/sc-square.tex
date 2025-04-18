@@ -19,6 +19,7 @@
 
 \usepackage{amsthm}
 \usepackage{enumitem}
+\usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{upquote}
 
@@ -565,7 +566,7 @@ The input to the AutoCase tool is provided by the user using a structured set of
   \[
   \texttt{ccp.add\_intervals\_to\_colour(c,\ [...])}
   \]
-  where \(c \in \{0,1,2\}\) denotes the colour index.
+  where \(c \in \{0,1,2,\ldots\}\) denotes the colour index.
 
   \item A \textbf{target equation}, of the form \(c_1 x_1 + c_2 x_2 = c_3 x_3\), specified using:
   \[
@@ -1033,52 +1034,54 @@ Given positive integers $a$ and $b$ with $a > b\geq 3$ and $a^2+a+b > b^2+ba$, i
 
 \appendix
 \section{Manual proof of Theorem \ref{th:lb-abb}}
-Suppose there is a solution to $ax+by=bz$ monochromatic in colour $1$.
-Since there is no multiple of $b$ in $B_1$, the variable $x$ must be in $B_2$. Taking $x=ba^2+ba+b$ and $y=\min(B_1)=ba+1$ as smallest possible values, we get $z = a^3+a^2+(b+1)a+1$, but $\delta(z)=0$ for $z \geq a^3+a^2+(b+1)a+1$, a contradiction.
+Suppose there is a solution to $ax+by=bz$ monochromatic in colour $0$ (Dark Gray).
+Since \(\text{gcd}(a,b)=1\) and there is no multiple of $b$ in $D_1$, the variable $x$ must be in $D_2$. Taking $x=ba^2+ba+b$ and $y=\min(D_1)=ba+1$ as smallest possible values, we get $z = a^3+a^2+(b+1)a+1$, but $\delta(z)=1$ (Red) for $z \geq a^3+a^2+(b+1)a+1$, a contradiction.
 
-Suppose there is a solution to $ax+by=bz$ monochromatic in colour $0$. 
-Since $A_1$ does not contain a multiple of $b$, variable $x$ cannot be in $A_1$.  
-Also, if $x, y \in A_3$, then clearly $z > a^3+a^2+(2b+1)a$. So, $x$ and $y$ both cannot be in $A_3$. Now we consider the following cases:
+Suppose there is a solution to $ax+by=bz$ monochromatic in colour $1$ (Red). 
+Since $R_1$ does not contain a multiple of $b$, variable $x$ cannot be in $R_1$.  
+Also, if $x, y \in R_3$, then clearly $z > a^3+a^2+(2b+1)a$. So, $x$ and $y$ both cannot be in $R_3$. Now we consider the following cases:
 \begin{itemize}
-  \item [(a)] $x\in A_2$ and $y\in A_1$:  
+  \item [(a)] $x\in R_2$ and $y\in R_1$:  
 We have $z={ax\over b}+y = baw+y$ for $1\leq w\leq a$. 
 Since, $y \not\equiv{0}\pmod{b}$, we have $baw+y \not\equiv{0}\pmod{b}$ which implies
-$baw+y \not\equiv{0}\pmod{b^2}$. Hence $baw+y \not\in A_2$. If $baw+y \in A_1$, then 
-since $w\geq 1$ and $y\geq 1$, we have $baw+y > ba = \max{(A_1)}$, a contradiction.
+$baw+y \not\equiv{0}\pmod{b^2}$. Hence $baw+y \not\in R_2$. If $baw+y \in R_1$, then 
+since $w\geq 1$ and $y\geq 1$, we have $baw+y > ba = \max{(R_1)}$, a contradiction.
 
-  \item [(b)] $x\in A_2$ and $y\in A_2$:  We have 
+  \item [(b)] $x\in R_2$ and $y\in R_2$: We have $z \not\in R_3$ since 
 \begin{align*}
 z &\leq a(b^2a)/b+b^2a = ba^2+b^2a \\ 
-  &\leq a^3+a^2+(b+1)a < \min(A_3)
+  &\leq a^3+a^2+(b+1)a < \min(R_3)
 \end{align*} 
-when $a^2+a+b > b^2 + ba$. Hence, $\delta(z)\neq 0$, a contradiction.
-  \item [(c)] $x\in A_3$ and $y\in A_1$:  
-Consider the condition, with $a^3+a^2+(b+1)a + c$ being the smallest integer in $A_3$ which is divisible by $b$. Then, we have $a^2+a+b > ba+b^2$ which can be re-written as
-${a\over b}(a^3+a^2+(b+1)a + c)+1 > {a\over b}(ba^2 + ab^2 + a + c)+1$, which implies \[z > (a^3 + a^2b+a^2/b + ac/b) > \max(A_3).\]
-
-Hence, $\delta(z)\neq 0$, a contradiction.
-  \item [(d)] $x\in A_3$ and $y\in A_2$:
-As in the previous case, considering the condition as in the previous case, with $a^3+a^2+(b+1)a + c$ being the smallest integer in $A_3$ which is divisible by $b$, and $b^2$ being the smallest integer in $A_2$, we get $z > \max(A_3)$ implying 
-$\delta(z)\neq 0$, a contradiction. 
+when $a^2+a+b > b^2 + ba$. Suppose $z\in R_2$. In that case,
+\(ax_1+bx_2=bx_3\) with \(1 \leq x_1,x_2,x_3 \leq ab^2\) implies \(ak_1+bk_2=bk_3\) 
+with \(1 \leq k_1, k_2, k_3 \leq a\). Then, $k_1 = (b/a)(k_3 - k_2)$ has no integer solution since 
+\(\text{gcd}(a,b)=1\) and \(0\leq k_3-k_2<a\). Hence, $\delta(z)\neq 1$.
+  \item [(c)] $x\in R_3$ and $y\in R_1$:  
+Consider the condition, with $a^3+a^2+(b+1)a + c$ being the smallest integer in $R_3$ which is divisible by $b$. Then, we have $a^2+a+b > ba+b^2$ which can be re-written as
+${a\over b}(a^3+a^2+(b+1)a + c)+1 > {a\over b}(ba^2 + ab^2 + a + c)+1$, which implies \[z > (a^3 + a^2b+a^2/b + ac/b) > \max(R_3).\]
+Hence, $\delta(z)\neq 1$, a contradiction.
+  \item [(d)] $x\in R_3$ and $y\in R_2$:
+As in the previous case, with $a^3+a^2+(b+1)a + c$ being the smallest integer in $R_3$ which is divisible by $b$, and $b^2$ being the smallest integer in $R_2$, we get $z > \max(R_3)$ implying 
+\(z\not\in R_3\) implying $\delta(z)\neq 1$, a contradiction. 
 \end{itemize}
 
-Suppose there is a solution to $ax+by=bz$ monochromatic in colour $2$. Then we have the following cases:
+Suppose there is a solution to $ax+by=bz$ monochromatic in colour $2$ (Blue). Then we have the following cases:
 \begin{itemize}
-\item [(i)] If $x, y \in C_2$, then 
+\item [(i)] If $x, y \in B_2$, then 
 \begin{align*}
 z&={ax\over b}+y\geq {a(b^2a+b)\over b}+(b^2a+b) \\ 
-  &= ba^2+b^2a+a+b > \max(C_2),
+  &= ba^2+b^2a+a+b > \max(B_2),
 \end{align*}
-which results a contradiction since integers beyond $\max(C_2)$ are coloured in either colour $0$ or in colour $1$.
+which results a contradiction since integers beyond $\max(B_2)$ are coloured in either colour $0$ or in colour $1$.
 
-\item [(ii)] If $x, y \in C_1$, then in the equation $z={ax\over b}+y$, we have ${x\over b} \equiv 1,2,\ldots,b-1\pmod{b}$. Since $\gcd(a,b)=1$, we have ${ax\over b}\not\equiv{0}\pmod{b}$. Hence, $z={ax\over b}+y\not\equiv{b,2b,\ldots,b(b-1)}\pmod{b^2}$ and $z\not\equiv{0}\pmod{b}$ implying $\delta(z)\neq 2$, a contradiction.
+\item [(ii)] If $x, y \in B_1$, then in the equation $z={ax\over b}+y$, we have ${x\over b} \equiv 1,2,\ldots,b-1\pmod{b}$. Since $\gcd(a,b)=1$, we have ${ax\over b}\not\equiv{0}\pmod{b}$. Hence, $z={ax\over b}+y\not\equiv{b,2b,\ldots,b(b-1)}\pmod{b^2}$ and $z\not\equiv{0}\pmod{b}$ implying $\delta(z)\neq 2$, a contradiction.
 
-\item [(iii)] If $x\in C_1$ and $y\in C_2$, then as in the previous case, we have ${ax\over b}\not\equiv{0}\pmod{b}$. Since $y\equiv{0}\pmod{b}$, we have ${ax\over b}+y\not\equiv{0}\pmod{b}$, that is, $z\not\in C_2$. 
+\item [(iii)] If $x\in B_1$ and $y\in B_2$, then as in the previous case, we have ${ax\over b}\not\equiv{0}\pmod{b}$. Since $y\equiv{0}\pmod{b}$, we have ${ax\over b}+y\not\equiv{0}\pmod{b}$, that is, $z\not\in B_2$. 
 Hence, $\delta(z)\neq 2$, a contradiction.
 
-\item [(iv)] If $x\in C_2$ and $y\in C_1$, then
-$z = {ax\over b}+y \geq {a(b^2a+b)/b+b} = a^2b+a+b > \max(C_1)$.
-Also, since $z\not\equiv{0}\pmod{b}$, we have $z\not\in C_2$. Hence, $\delta(z)\neq 2$, a contradiction.
+\item [(iv)] If $x\in B_2$ and $y\in B_1$, then
+$z = {ax\over b}+y \geq {a(b^2a+b)/b+b} = a^2b+a+b > \max(B_1)$.
+Also, since $z\not\equiv{0}\pmod{b}$, we have $z\not\in B_2$. Hence, $\delta(z)\neq 2$, a contradiction.
 \end{itemize}
 Hence, $$R_3({\cal E}(3, 0; a, b, b)) \geq a^3+a^2+(2b+1)a+1$$
 if $a^2+a+b > b^2 + ba$. 
