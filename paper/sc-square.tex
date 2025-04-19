@@ -266,7 +266,7 @@ satisfiable if and only if there exists a $k$-colouring of $[1,n]$ avoiding mono
 $R_k({\cal E})>n$ and unsatisfiable if $R_k({\cal E})\leq n$.
 \myitemize{11pt}{
 	\item \textbf{Variables:} Variables in $F_n^k({\cal E})$ are defined as $v_{i,j}$ for $0 \leq i \leq k-1$ and $1\leq j\leq n$, such that $v_{i,j}$ is true if and only if colour $i$ is assigned to integer $j$. There are $nk$ variables in the formula. 
-	\item \textbf{Clauses:} Clauses in $F_n^k({\cal E})$ ensure the following contraints:
+	\item \textbf{Clauses:} Clauses in $F_n^k({\cal E})$ ensure the following constraints:
 	\myitemize{11pt}{
 		\item {\em At least one colour is assigned to integer $j$:} For each integer $j\in [1,n]$, the clause \[(v_{0,j}\vee v_{1,j}\vee\dotsb\vee v_{k-1,j})\] ensures at least one colour $i\in [0,k-1]$ is assigned to $j$. 
 
