@@ -28,19 +28,19 @@ for b in range(1, 26):
 			continue
 
 		g = math.gcd(a, b)
-		pattern = f"logs/sb_log/log_*_{a//g}.{a//g}.{b//g}.txt"
+		pattern = f"logs/new_log/log_*_{a//g}.{a//g}.{b//g}.txt"
 		files = glob.glob(pattern)
 
 		assert(len(files) <= 1)
 
-		command = f"grep \"cedar.computecanada.ca\" -q logs/sb_log/log_*_{a//g}.{a//g}.{b//g}.txt 2> /dev/null"
+		command = f"grep \"cedar.computecanada.ca\" -q logs/new_log/log_*_{a//g}.{a//g}.{b//g}.txt 2> /dev/null"
 		result = subprocess.run(command, shell=True)
 
 		if len(files) > 0 and result.returncode != 0:
-			warnings += f"Warning: Log logs/sb_log/log_*_{a//g}.{a//g}.{b//g}.txt was not run on Cedar\n"
+			warnings += f"Warning: Log logs/new_log/log_*_{a//g}.{a//g}.{b//g}.txt was not run on Cedar\n"
 
 		if len(files) == 1:
-			n = int(re.search(f"logs/sb_log/log_(.*)_{a//g}\\.{a//g}\\.{b//g}.txt", files[0]).group(1))
+			n = int(re.search(f"logs/new_log/log_(.*)_{a//g}\\.{a//g}\\.{b//g}.txt", files[0]).group(1))
 
 			if "-t" in sys.argv: command = f"grep \"c process-time\" {pattern} | rev | cut -d' ' -f2 | rev"
 			elif "-m" in sys.argv: command = f"grep \"c maximum-resident-set-size\" {pattern} | rev | cut -d' ' -f2 | rev"
@@ -50,10 +50,10 @@ for b in range(1, 26):
 			result = subprocess.run(command, shell=True, capture_output=True, text=True)
 
 			if result.stdout[:-1] != "":
-				command = f"grep \"s UNSAT\" -q logs/sb_log/log_{n}_{a//g}.{a//g}.{b//g}.txt"
+				command = f"grep \"s UNSAT\" -q logs/new_log/log_{n}_{a//g}.{a//g}.{b//g}.txt"
 
 				if subprocess.run(command, shell=True).returncode != 0:
-					warnings += f"Warning: Log logs/sb_log/log_{n}_{a//g}.{a//g}.{b//g}.txt was not shown UNSAT\n"
+					warnings += f"Warning: Log logs/new_log/log_{n}_{a//g}.{a//g}.{b//g}.txt was not shown UNSAT\n"
 
 				total_time_unsat += float(result.stdout[:-1].rstrip("'"))
 
@@ -66,13 +66,13 @@ for b in range(1, 26):
 				print("%10s" % "?", end="")
 				continue
 
-			satfile = f"logs/sb_sat/sat_{n-1}_{a//g}.{a//g}.{b//g}.txt"
+			satfile = f"logs/new_sat/sat_{n-1}_{a//g}.{a//g}.{b//g}.txt"
 
 			if os.path.exists(satfile):
-				command = f"grep \"s SAT\" -q logs/sb_sat/sat_{n-1}_{a//g}.{a//g}.{b//g}.txt"
+				command = f"grep \"s SAT\" -q logs/new_sat/sat_{n-1}_{a//g}.{a//g}.{b//g}.txt"
 
 				if subprocess.run(command, shell=True).returncode != 0:
-					warnings += f"Warning: Log logs/sb_sat/sat_{n-1}_{a//g}.{a//g}.{b//g}.txt was not shown SAT\n"
+					warnings += f"Warning: Log logs/new_sat/sat_{n-1}_{a//g}.{a//g}.{b//g}.txt was not shown SAT\n"
 					continue
 
 				command = f"grep \"c process-time\" {satfile} | rev | cut -d' ' -f2 | rev"
@@ -82,10 +82,10 @@ for b in range(1, 26):
 					total_time_sat += float(result.stdout[:-1])
 
 				else:
-					warnings += f"Warning: Log logs/sb_sat/sat_{n-1}_{a//g}.{a//g}.{b//g}.txt did not record a process time\n"
+					warnings += f"Warning: Log logs/new_sat/sat_{n-1}_{a//g}.{a//g}.{b//g}.txt did not record a process time\n"
 
 			else:
-				warnings += f"Warning: Log logs/sb_sat/sat_{n-1}_{a//g}.{a//g}.{b//g}.txt is missing\n"
+				warnings += f"Warning: Log logs/new_sat/sat_{n-1}_{a//g}.{a//g}.{b//g}.txt is missing\n"
 
 		else:
 			print("%10s" % "?", end="")
