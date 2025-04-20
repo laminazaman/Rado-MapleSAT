@@ -64,4 +64,5 @@ for a in range(1, 31):
 
 print("Total UNSAT time: %.2f sec" % total_time_unsat)
 print("Total   SAT time: %.2f sec" % total_time_sat)
+print("Total time: %.2f hours" % ((total_time_sat+total_time_unsat)/3600))
 print(warnings, end="")
