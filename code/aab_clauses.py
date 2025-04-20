@@ -1,6 +1,5 @@
 # multiple colours, ax + by = cz
 
-from pysat.solvers import Solver, Cadical153
 import math
 import sys
 import time
@@ -84,64 +83,64 @@ def write_clause(clause, file):
 
 cnf_file = open(f"clauses_{result}_{a}.{b}.{c}.cnf", "w")
 
-with Cadical153(use_timer = True) as s:
+#with Cadical153(use_timer = True) as s:
 
-    # count clauses
-    while n <= result:
+# count clauses
+while n <= result:
 
-        clause_count += (k + 1)
+    clause_count += (k + 1)
 
-        equation_solutions = solve_equation(n)
-        for i in range(len(equation_solutions)):
-            clause_count += k
+    equation_solutions = solve_equation(n)
+    for i in range(len(equation_solutions)):
+        clause_count += k
 
-        n += 1
+    n += 1
 
-    cnf_file.write("p cnf %d %d\n" % (result * 3, clause_count))
+cnf_file.write("p cnf %d %d\n" % (result * 3, clause_count))
 
-    n = 1
+n = 1
 
-    # start timer
-    start_time = time.time()
+# start timer
+start_time = time.time()
 
-    while True:
+while True:
 
-        # generate symmetry breaking clauses
-        if n == 1:
-            write_clause([mapped_variable(1, n)], cnf_file)
-        elif n == 2:
-            write_clause([mapped_variable(1, n), mapped_variable(2, n)], cnf_file)
+    # generate symmetry breaking clauses
+    if n == 1:
+        write_clause([mapped_variable(1, n)], cnf_file)
+    elif n == 2:
+        write_clause([mapped_variable(1, n), mapped_variable(2, n)], cnf_file)
 
-        # generate positive clauses
-        write_clause(positive_clause(n), cnf_file)
+    # generate positive clauses
+    write_clause(positive_clause(n), cnf_file)
 
-        # list of x, y, z values that satisfy ax + by = cz
-        equation_solutions = solve_equation(n)
+    # list of x, y, z values that satisfy ax + by = cz
+    equation_solutions = solve_equation(n)
 
-        # generate negative clauses
-        for i in range(len(equation_solutions)):
-            x = equation_solutions[i][0]
-            y = equation_solutions[i][1]
-            z = equation_solutions[i][2]
+    # generate negative clauses
+    for i in range(len(equation_solutions)):
+        x = equation_solutions[i][0]
+        y = equation_solutions[i][1]
+        z = equation_solutions[i][2]
 
-            for j in range(1, k + 1):
-                write_clause(negative_clause(j, x, y, z), cnf_file)
+        for j in range(1, k + 1):
+            write_clause(negative_clause(j, x, y, z), cnf_file)
 
-        # generate optional clauses
-        for i in range(1, k + 1):
-            write_clause(optional_clause(i, n), cnf_file)
+    # generate optional clauses
+    for i in range(1, k + 1):
+        write_clause(optional_clause(i, n), cnf_file)
 
-        # end timer
-        end_time = time.time()
+    # end timer
+    end_time = time.time()
 
-        # print results
-        if n == result:
-            print("%d %d %d %d" % (a, b, c, n))
-            break
-        else:
-            print("%d" % (n))
+    # print results
+    if n == result:
+        print("%d %d %d %d" % (a, b, c, n))
+        break
+    else:
+        print("%d" % (n))
 
-        n += 1
+    n += 1
 
 cnf_file.close()
 
