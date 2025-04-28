@@ -63,6 +63,8 @@
 \newcommand{\AC}{Auto\-Case}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\CB}[1]{\textcolor{red}{{\bf CB:} #1}}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
 
 
 %%
@@ -907,14 +909,92 @@ Given positive integers $a$ and $b$ with $a > b\geq 3$ and $a^2+a+b > b^2+ba$, i
   \end{observation}
   
   \begin{theorem}\label{th:lb-aaap1}
-  Given a prime $a \geq 7$, we have
+  Given an odd positive integer $a \geq 7$, we have
   \[
   {R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1).
   \]
   \end{theorem}
+
+  \subsubsection{Construction of the partition}
+  Before we prove the lower bound, we construct a partition of the set $[1,N]$ 
+  where $N = a^3(a+1)-1$ with $a\geq 7$ being an odd positive integer. 
+  Consider, 
+  \[[1,N+1] = \set{i\cdot a(a+1)+a\cdot j+k: 0\leq i\leq a^2-1, 0\leq j\leq a, 1\leq k \leq a}.\]
+Let \(S_{d}(n)\) and \(\bar{S}_{d}(n)\) denote \(\set{x \in [1,n]: d | x}\) and \(\set{x \in [1,n]: d \not| x}\), respectively.
+We have the partition $[1,N] = S_a(N)\cup \bar{S_a}(n)$ as follows:
+\[S_a(N) = \set{i\cdot a(a+1)+a\cdot j+a: 0\leq i\leq a^2-1, 0\leq j\leq a} \setminus \set{N+1}\]
+\[\bar{S_a}(N) = \set{i\cdot a(a+1)+a\cdot j+k: 0\leq i\leq a^2-1, 0\leq j\leq a, 1\leq k\leq a-1}\]
+
+Let \(\bar{S_a}(N) = R_{\ell} \cup B_{\ell}\) be a partition defined by:
+\[R_{\ell} = \set{i\cdot a(a+1)+a\cdot j+k: 0\leq i\leq a^2-1, 0\leq j\leq a, 1\leq k\leq 2\lfloor{j/2}\rfloor}\]
+\[B_{\ell} = \set{i\cdot a(a+1)+a\cdot j+k: 0\leq i\leq a^2-1, 0\leq j\leq a, 2\lfloor{j/2}\rfloor, 1\leq k\leq a-1}\]
+
+Now, consider the set
+\[S_{a^2}(N) = \set{i\cdot a(a+1)+a\cdot j+a: 0\leq i\leq a^2-1, 0\leq j\leq a, a | (i+j+1)} \setminus \set{N+1}\]
+
+
+Let \(S_{a^2}(N) = R_{r} \cup B_{r}\) be a partition defined by:
+
+\[
+B_r = \bigcup_{i=1}^{a-1}\set{a^4+ia^2} \cup  
+\bigcup_{i=1}^{a-1}\set{ia^3+ja^2: 0 \leq j\leq i-1} \cup
+\bigcup_{i=(a+1)/2}^{a-1}\set{ia^3+ia^2}\\
+\]
+\[
+R_r = \set{a^4} \cup 
+\bigcup_{i=1}^{a-1}\set{ia^3+ja^2: i+1 \leq j\leq a-1} \cup
+\bigcup_{i=1}^{(a-1)/2}\set{ia^3+ia^2}
+\]
+
+Consider the colouring $\delta\colon [1, N] \rightarrow [0,1,2]$ defined as:
+
+$$
+  \delta(x) = 
+  \left\{
+    \begin{array}{ll}
+    2, & \text{if $x\in B_{\ell} \cup B_r$;}\\
+    1, & \text{if $x\in R_{\ell} \cup R_r$;}\\
+    0, & \text{if $x\in S_{a}(N) \setminus S_{a^2}(N)$.}\\
+    \end{array}
+  \right.
+  $$
+
+  \subsubsection{Integrality properties}
   
-  Before we prove the lower bound, we construct a partition of the set $[1,N]$ where $N = a^3(a+1)-1$ with $a\geq 7$ being a prime. We define the sets $P_r$, $P_{\ell}$, $B_{r}$, $B_{\ell}$, $R_{r}$, and $R_{\ell}$; explore their properties, and then define a $3$-colouring $\delta$ of $[1,N]$. The insight about the structure of these sets arises from the certificates produced by a SAT solver on the instances corresponding to prime values of $a\geq 7$. 
+  \begin{lemma}\label{integrality}
+    Let\/ $a$ be a positive integer. There is no integer solution $x_1,x_2,x_3$ to the equation \(ax_1 + ax_2 = (a+1)x_3\) if 
+    \myitemize{11pt}{
+      \item [a.] \(x_1,x_2,x_3\not\equiv{0}\pmod{a}\);
+      \item [b.] \(x_1,x_2,x_3\equiv{0}\pmod{a}\) and \(x_1,x_2,x_3\not\equiv{0}\pmod{a^2}\);
+      \item [c.] \(x_1,x_2\equiv{0}\pmod{a^2}\) and \(x_3\not\equiv{0}\pmod{a}\);
+      \item [d.] \(x_1,x_3\equiv{0}\pmod{a^2}\) and \(x_2\not\equiv{0}\pmod{a}\);
+      \item [e.] \(x_2,x_3\equiv{0}\pmod{a^2}\) and \(x_1\not\equiv{0}\pmod{a}\);
+      \item [f.] \(x_1\equiv{0}\pmod{a^2}\) and \(x_2,x_3\not\equiv{0}\pmod{a}\);
+      \item [g.] \(x_2\equiv{0}\pmod{a^2}\) and \(x_1,x_3\not\equiv{0}\pmod{a}\);
+    }
+ 
+    \begin{proof}
+      In each of the cases, assume that an integer solution \(x_1,x_2,x_3\) exists to \(ax_1+ax_2=(a+1)x_3\).
+      \myitemize{11pt}{
+        \item [a.] Simplifying the equation, we get \(x_1+x_2=x_3+x_3/a\), which due to the integrality assumption, implies \(a|x_3\), that is, \(x_3\equiv{0}\pmod{a}\), a contradiction.
+        \item [b.] For \(i=1,2,3\), since \(x_i\equiv{0}\pmod{a}\) and \(x_i\not\equiv{0}\pmod{a^2}\), let \(x_i=a\cdot k_i\) such that \(k_i\not\equiv{0}\pmod{a}\). Upon substitution,
+        we obtain \(a^2\cdot(k_1+k_2-k_3)=a\cdot k_3\) which implies \(k_3\equiv{0}\pmod{a}\), a contradiction.
+        \item [c.] Let \(x_1=a^2k_1\) and \(x_2=a^2k_2\). Then after substitution and simplification, we obtain \(a^2k_1+a^2k_2=x_3+x_3/a\), which due to the integrality assumption, implies \(a|x_3\), that is, \(x_3\equiv{0}\pmod{a}\), a contradiction.
+        \item [d.] Let \(x_1=a^2k_1\) and \(x_3=a^2k_3\). Then after substitution and simplification, we obtain \(ak_1+x_2/a=ak_3+k_3\), which due to the integrality assumption, implies \(a|x_2\), that is, \(x_2\equiv{0}\pmod{a}\), a contradiction.
+        \item [e.] Let \(x_2=a^2k_2\) and \(x_3=a^2k_3\). Then after substitution and simplification, we obtain \(x_1/a+ak_2=ak_3+k_3\), which due to the integrality assumption, implies \(a|x_1\), that is, \(x_1\equiv{0}\pmod{a}\), a contradiction.
+        \item [f.] Let \(x_1=a^2k_1\). Then after substitution and simplification, we obtain \(a^2k_1+x_2=x_3+x_3/a\), which due to the integrality assumption, implies \(a|x_3\), that is, \(x_3\equiv{0}\pmod{a}\), a contradiction.
+        \item [g.] Let \(x_2=a^2k_2\). Then after substitution and simplification, we obtain \(x_1+a^2k_2=x_3+x_3/a\), which due to the integrality assumption, implies \(a|x_3\), that is, \(x_3\equiv{0}\pmod{a}\), a contradiction.
+        }
+ 
+    \end{proof}
+  \end{lemma}
+
   
+\begin{comment}
+  We define the sets $P_r$, $P_{\ell}$, $B_{r}$, $B_{\ell}$, $R_{r}$, and $R_{\ell}$; explore their properties, and then define a $3$-colouring $\delta$ of $[1,N]$. The insight about the structure of these sets arises from the certificates produced by a SAT solver on the instances corresponding to prime values of $a\geq 7$. 
+
+
+
   For $0\leq i \leq a^2-1$:
   \begin{align*}
   f(a, i) &= a(a+1)i \\
@@ -944,14 +1024,6 @@ Given positive integers $a$ and $b$ with $a > b\geq 3$ and $a^2+a+b > b^2+ba$, i
   P_{r}(a) &= \bigcup_{i=0}^{a^2-1}P_r(a,i). \\
   \end{align*}
   By definition, we have \[P_{\ell}(a) = B_{\ell}(a) \cup R_{\ell}(a).\] We observe colouring patterns in \(P_{\ell}(a)\) and \(P_r(a)\), as revealed by SAT-generated certificates for \(a\geq 7\).  
-  
-  
-  \begin{lemma}\label{lem:A_1.or.A_2}
-  Let\/ $a$ be a positive integer and\/ $X = P_{\ell}(a)$. Then the set\/ $X$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
-  \begin{proof}
-  Suppose $x,y,z \in X$ such that $ax+ay=(a+1)z$. Since $X \subset P_{\ell}(a)$, we have $x, y, z\not\equiv{0}\pmod{a}$. Trivially $ax+ay\equiv{0}\pmod{a}$. Again, since $x+y=z+z/a$ and both sides must be integers, we have $a|z$, that is, $z\equiv{0}\pmod{a}$, a contradiction. 
-  \end{proof}
-  \end{lemma}
   
   
   Then consider the integers in $P_r(a)$ that are multiples of $a^2$: 
@@ -1016,7 +1088,7 @@ Given positive integers $a$ and $b$ with $a > b\geq 3$ and $a^2+a+b > b^2+ba$, i
     \end{array}
   \right.
   $$
-  
+\end{comment}
   
   \section{Conclusion}
   
