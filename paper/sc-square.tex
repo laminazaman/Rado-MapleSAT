@@ -920,14 +920,14 @@ Given positive integers $a$ and $b$ with $a > b\geq 3$ and $a^2+a+b > b^2+ba$, i
   where $N = a^3(a+1)-1$ with $a\geq 7$ being an odd positive integer. 
   Consider, 
   \[[1,N+1] = \set{i\cdot a(a+1)+a\cdot j+k: 0\leq i\leq a^2-1, 0\leq j\leq a, 1\leq k \leq a}.\]
-Let \(S_{d}(n)\) and \(\bar{S}_{d}(n)\) denote \(\set{x \in [1,n]: d | x}\) and \(\set{x \in [1,n]: d \not| x}\), respectively.
+Let \(S_{d}(n)\) and \(\overline{S_d}(n)\) denote \(\set{x \in [1,n]: d | x}\) and \(\set{x \in [1,n]: d \not| x}\), respectively.
 We have the partition $[1,N] = S_a(N)\cup \bar{S_a}(n)$ as follows:
 \[S_a(N) = \set{i\cdot a(a+1)+a\cdot j+a: 0\leq i\leq a^2-1, 0\leq j\leq a} \setminus \set{N+1}\]
-\[\bar{S_a}(N) = \set{i\cdot a(a+1)+a\cdot j+k: 0\leq i\leq a^2-1, 0\leq j\leq a, 1\leq k\leq a-1}\]
+\[\overline{S_a}(N) = \set{i\cdot a(a+1)+a\cdot j+k: 0\leq i\leq a^2-1, 0\leq j\leq a, 1\leq k\leq a-1}\]
 
-Let \(\bar{S_a}(N) = R_{\ell} \cup B_{\ell}\) be a partition defined by:
-\[R_{\ell} = \set{i\cdot a(a+1)+a\cdot j+k: 0\leq i\leq a^2-1, 0\leq j\leq a, 1\leq k\leq 2\lfloor{j/2}\rfloor}\]
-\[B_{\ell} = \set{i\cdot a(a+1)+a\cdot j+k: 0\leq i\leq a^2-1, 0\leq j\leq a, 2\lfloor{j/2}\rfloor, 1\leq k\leq a-1}\]
+Let \(\overline{S_a}(N) = R_{\ell} \cup B_{\ell}\) be a partition defined by:
+\[R_{\ell} = \set{i\cdot a(a+1)+a\cdot j+k: 0\leq i\leq a^2-1, 0\leq j\leq a, 2\lfloor{j/2}\rfloor+1\leq k\leq a-1}\]
+\[B_{\ell} = \set{i\cdot a(a+1)+a\cdot j+k: 0\leq i\leq a^2-1, 0\leq j\leq a, 1\leq k\leq 2\lfloor{j/2}\rfloor}\]
 
 Now, consider the set
 \[S_{a^2}(N) = \set{i\cdot a(a+1)+a\cdot j+a: 0\leq i\leq a^2-1, 0\leq j\leq a, a | (i+j+1)} \setminus \set{N+1}\]
@@ -936,14 +936,14 @@ Now, consider the set
 Let \(S_{a^2}(N) = R_{r} \cup B_{r}\) be a partition defined by:
 
 \[
-B_r = \bigcup_{i=1}^{a-1}\set{a^4+ia^2} \cup  
-\bigcup_{i=1}^{a-1}\set{ia^3+ja^2: 0 \leq j\leq i-1} \cup
-\bigcup_{i=(a+1)/2}^{a-1}\set{ia^3+ia^2}\\
+B_r = \bigcup_{i=1}^{a-1}\set{a^4+i a^2} \cup  
+\bigcup_{i=1}^{a-1}\set{i a^3+j a^2: 0 \leq j\leq i-1} \cup
+\bigcup_{i=(a+1)/2}^{a-1}\set{i a^3+i a^2}\\
 \]
 \[
 R_r = \set{a^4} \cup 
-\bigcup_{i=1}^{a-1}\set{ia^3+ja^2: i+1 \leq j\leq a-1} \cup
-\bigcup_{i=1}^{(a-1)/2}\set{ia^3+ia^2}
+\bigcup_{i=0}^{a-1}\set{i a^3+j a^2: i+1 \leq j\leq a-1} \cup
+\bigcup_{i=1}^{(a-1)/2}\set{i a^3+i a^2} \cup
 \]
 
 Consider the colouring $\delta\colon [1, N] \rightarrow [0,1,2]$ defined as:
@@ -959,37 +959,6 @@ $$
   \right.
   $$
 
-  \subsubsection{Integrality properties}
-  
-  \begin{lemma}\label{integrality}
-    Let\/ $a$ be a positive integer. There is no integer solution $x_1,x_2,x_3$ to the equation \(ax_1 + ax_2 = (a+1)x_3\) if 
-    \myitemize{11pt}{
-      \item [a.] \(x_1,x_2,x_3\not\equiv{0}\pmod{a}\);
-      \item [b.] \(x_1,x_2,x_3\equiv{0}\pmod{a}\) and \(x_1,x_2,x_3\not\equiv{0}\pmod{a^2}\);
-      \item [c.] \(x_1,x_2\equiv{0}\pmod{a^2}\) and \(x_3\not\equiv{0}\pmod{a}\);
-      \item [d.] \(x_1,x_3\equiv{0}\pmod{a^2}\) and \(x_2\not\equiv{0}\pmod{a}\);
-      \item [e.] \(x_2,x_3\equiv{0}\pmod{a^2}\) and \(x_1\not\equiv{0}\pmod{a}\);
-      \item [f.] \(x_1\equiv{0}\pmod{a^2}\) and \(x_2,x_3\not\equiv{0}\pmod{a}\);
-      \item [g.] \(x_2\equiv{0}\pmod{a^2}\) and \(x_1,x_3\not\equiv{0}\pmod{a}\);
-    }
- 
-    \begin{proof}
-      In each of the cases, assume that an integer solution \(x_1,x_2,x_3\) exists to \(ax_1+ax_2=(a+1)x_3\).
-      \myitemize{11pt}{
-        \item [a.] Simplifying the equation, we get \(x_1+x_2=x_3+x_3/a\), which due to the integrality assumption, implies \(a|x_3\), that is, \(x_3\equiv{0}\pmod{a}\), a contradiction.
-        \item [b.] For \(i=1,2,3\), since \(x_i\equiv{0}\pmod{a}\) and \(x_i\not\equiv{0}\pmod{a^2}\), let \(x_i=a\cdot k_i\) such that \(k_i\not\equiv{0}\pmod{a}\). Upon substitution,
-        we obtain \(a^2\cdot(k_1+k_2-k_3)=a\cdot k_3\) which implies \(k_3\equiv{0}\pmod{a}\), a contradiction.
-        \item [c.] Let \(x_1=a^2k_1\) and \(x_2=a^2k_2\). Then after substitution and simplification, we obtain \(a^2k_1+a^2k_2=x_3+x_3/a\), which due to the integrality assumption, implies \(a|x_3\), that is, \(x_3\equiv{0}\pmod{a}\), a contradiction.
-        \item [d.] Let \(x_1=a^2k_1\) and \(x_3=a^2k_3\). Then after substitution and simplification, we obtain \(ak_1+x_2/a=ak_3+k_3\), which due to the integrality assumption, implies \(a|x_2\), that is, \(x_2\equiv{0}\pmod{a}\), a contradiction.
-        \item [e.] Let \(x_2=a^2k_2\) and \(x_3=a^2k_3\). Then after substitution and simplification, we obtain \(x_1/a+ak_2=ak_3+k_3\), which due to the integrality assumption, implies \(a|x_1\), that is, \(x_1\equiv{0}\pmod{a}\), a contradiction.
-        \item [f.] Let \(x_1=a^2k_1\). Then after substitution and simplification, we obtain \(a^2k_1+x_2=x_3+x_3/a\), which due to the integrality assumption, implies \(a|x_3\), that is, \(x_3\equiv{0}\pmod{a}\), a contradiction.
-        \item [g.] Let \(x_2=a^2k_2\). Then after substitution and simplification, we obtain \(x_1+a^2k_2=x_3+x_3/a\), which due to the integrality assumption, implies \(a|x_3\), that is, \(x_3\equiv{0}\pmod{a}\), a contradiction.
-        }
- 
-    \end{proof}
-  \end{lemma}
-
-  
 \begin{comment}
   We define the sets $P_r$, $P_{\ell}$, $B_{r}$, $B_{\ell}$, $R_{r}$, and $R_{\ell}$; explore their properties, and then define a $3$-colouring $\delta$ of $[1,N]$. The insight about the structure of these sets arises from the certificates produced by a SAT solver on the instances corresponding to prime values of $a\geq 7$. 
 
@@ -1039,7 +1008,7 @@ $$
   \end{array}
   }\\
   S_2(a) &= \set{x \in S(a): 
-  \begin{array}{l}
+  \begin{ar.ray}{l}
   x=ia^3+ja^2, \\ 
   {a+1\over 2}\leq i \leq a-1, \\ 
   0\leq j\leq i
@@ -1096,7 +1065,7 @@ $$
   
   Through case analysis, automated reasoning, and symbolic computation, we proved general lower bounds, including \( R_3({\cal E}(3,0;a,b,b)) \geq a^3 + a^2 + (2b+1)a + 1 \) and \( R_3({\cal E}(3,0;a,a,a+1)) \geq a^3(a+1) \) for prime \( a \). Our results suggest a structured behavior of Rado numbers for these equations, providing insights into their growth and dependency on the coefficients.
   
-  Future work involves extending these results to larger values, refining our conjectures, and leveraging more advanced combinatorial optimization techniques to prove exact values. Additionally, the automation of case-based proofs may further be enhanced for checking the theorems symbolically.
+  Future work involves extending these results to larger values, refining our conjectures, and leveraging more advanced combinatorial optimization techniques to prove exact values. %Additionally, the automation of case-based proofs may further be enhanced for checking the theorems symbolically.
   
   % CB comment: For consistency and convenience, you shouldn't be manually adding references: use BibTeX.
       
@@ -1159,6 +1128,139 @@ if $a^2+a+b > b^2 + ba$.
 %\end{comment}
 
 \section{Manual proof of Theorem \ref{th:lb-aaap1}}
+\subsection{Integrality properties}
+  
+\begin{lemma}\label{integrality}
+  Let\/ $a$ be a positive integer. There is no integer solution $x_1,x_2,x_3$ to the equation \(ax_1 + ax_2 = (a+1)x_3\) if 
+  \myitemize{11pt}{
+    \item [a.] \(x_1,x_2,x_3\not\equiv{0}\pmod{a}\);
+    \item [b.] \(x_1,x_2,x_3\equiv{0}\pmod{a}\) and \(x_1,x_2,x_3\not\equiv{0}\pmod{a^2}\);
+    \item [c.] \(x_1,x_2\equiv{0}\pmod{a^2}\) and \(x_3\not\equiv{0}\pmod{a}\);
+    \item [d.] \(x_1,x_3\equiv{0}\pmod{a^2}\) and \(x_2\not\equiv{0}\pmod{a}\);
+    \item [e.] \(x_2,x_3\equiv{0}\pmod{a^2}\) and \(x_1\not\equiv{0}\pmod{a}\);
+    \item [f.] \(x_1\equiv{0}\pmod{a^2}\) and \(x_2,x_3\not\equiv{0}\pmod{a}\);
+    \item [g.] \(x_2\equiv{0}\pmod{a^2}\) and \(x_1,x_3\not\equiv{0}\pmod{a}\);
+  }
+
+  \begin{proof}
+    In each of the cases, assume that an integer solution \(x_1,x_2,x_3\) exists to \(ax_1+ax_2=(a+1)x_3\).
+    \myitemize{11pt}{
+      \item [a.] Simplifying the equation, we get \(x_1+x_2=x_3+x_3/a\), which due to the integrality assumption, implies \(a|x_3\), that is, \(x_3\equiv{0}\pmod{a}\), a contradiction.
+      \item [b.] For \(i=1,2,3\), since \(x_i\equiv{0}\pmod{a}\) and \(x_i\not\equiv{0}\pmod{a^2}\), let \(x_i=a\cdot k_i\) such that \(k_i\not\equiv{0}\pmod{a}\). Upon substitution,
+      we obtain \(a^2\cdot(k_1+k_2-k_3)=a\cdot k_3\) which implies \(k_3\equiv{0}\pmod{a}\), a contradiction.
+      \item [c.] Let \(x_1=a^2k_1\) and \(x_2=a^2k_2\). Then after substitution and simplification, we obtain \(a^2k_1+a^2k_2=x_3+x_3/a\), which due to the integrality assumption, implies \(a|x_3\), that is, \(x_3\equiv{0}\pmod{a}\), a contradiction.
+      \item [d.] Let \(x_1=a^2k_1\) and \(x_3=a^2k_3\). Then after substitution and simplification, we obtain \(ak_1+x_2/a=ak_3+k_3\), which due to the integrality assumption, implies \(a|x_2\), that is, \(x_2\equiv{0}\pmod{a}\), a contradiction.
+      \item [e.] Let \(x_2=a^2k_2\) and \(x_3=a^2k_3\). Then after substitution and simplification, we obtain \(x_1/a+ak_2=ak_3+k_3\), which due to the integrality assumption, implies \(a|x_1\), that is, \(x_1\equiv{0}\pmod{a}\), a contradiction.
+      \item [f.] Let \(x_1=a^2k_1\). Then after substitution and simplification, we obtain \(a^2k_1+x_2=x_3+x_3/a\), which due to the integrality assumption, implies \(a|x_3\), that is, \(x_3\equiv{0}\pmod{a}\), a contradiction.
+      \item [g.] Let \(x_2=a^2k_2\). Then after substitution and simplification, we obtain \(x_1+a^2k_2=x_3+x_3/a\), which due to the integrality assumption, implies \(a|x_3\), that is, \(x_3\equiv{0}\pmod{a}\), a contradiction.
+      }
+
+  \end{proof}
+\end{lemma}
+
+\subsection{Proof of good colouring}
+\begin{lemma}
+  For odd positive integer \(a \geq 7\), there exists no monochromatic solution to \(ax_1+ax_2=(a+1)x_3\) in colour \(0\).
+  \begin{proof}
+    If \(x \in S_a(N)\setminus \overline{S_{a^2}}(N)\), then by Lemma \ref{integrality}(b), there exists no solution to \(ax_1+ax_2=(a+1)x_3\).
+    Hence there is no solution to \(ax_1+ax_2=(a+1)x_3\) monochromatic in colour \(0\).
+  \end{proof}
+\end{lemma}
+
+\begin{lemma}\label{lem:R_r}
+  There exists no monochromatic solution to \(ax_1+ax_2=(a+1)x_3\) if \(x_1,x_2,x_3 \in R_r\).
+  \begin{proof} 
+    Given \(x_1,x_2\in R_r\), assume that \(x_3\in R_r\) where \(x_3=(ax_1+ax_2) / (a+1)\). Let
+    \(x_1=k_1a^2\) and \(x_2=k_2a^2\) for positive integers \(k_1\) and \(k_2\). 
+    Substituting for \(x_3\), we get the numerator to be \(a^3(k_1+k_2)\). Since \(a^3\) 
+    shares no factor with \(a+1\), if \(a+1\) does not divide \(k_1+k_2\), then $x_3\not\in {\mathbb Z}$, 
+    a contradiction. Assume that \(k_1+k_2=m(a+1)\) for some positive integer \(m\). 
+
+    Assume that \(k_1+k_2=m(a+1)\) for some positive integer \(m\). Then, \(z=a^3m\), but for \(1\leq m \leq a-1\), by definition of the sets $B_r$ and $R_r$, we have \(a^3m\in B_r\) and since \(B_r\cap R_r=\emptyset\), we have \(a^3m\not\in R_r\). 
+    If \(z=a^4\), then \(m=a\) implying \(k_1+k_2=a(a+1)\) which is impossible since \(k_1+k_2 \leq ai+j \leq a^2-1 < a(a+1)\) given \(0\leq i\leq a-1, i+1\leq j\leq a-1\). 
+  \end{proof}
+\end{lemma}
+
+\begin{lemma}\label{lem:12ell-3r}
+  For odd positive integer \(a \geq 7\), there exists no monochromatic solution to \(ax_1+ax_2=(a+1)x_3\) if \(x_1,x_2 \in R_{\ell}\) and \(x_3\in R_r\).
+\begin{proof}
+  Since \(x_1,x_2\in R_{\ell}\), let \(x_1 = i_1a(a+1)+r_1\) and \(x_2 = i_2a(a+1)+r_2\) with 
+  \(0\leq i_1,i_2\leq a^2-1\), \(1\leq r_1,r_2 < a(a+1)\). Also, let \(x_3= a^2k_3\).
+  Therefore, \[k_3 = (i_1+i_2) + {r_1+r_2\over a(a+1)}.\]
+
+  If \(r_1 + r_2 = a(a + 1)\), then by construction of \(B_{\ell}\) and \(R_{\ell}\), the integers \(x_1\) and
+  \(x_2\) both not in the same set, a contradiction.
+\end{proof}
+\end{lemma}
+
+\begin{lemma}
+  For odd positive integer \(a \geq 7\), there exists no monochromatic solution to \(ax_1+ax_2=(a+1)x_3\) in colour \(1\).
+  \begin{proof}
+    Let \(R_r = R_1\cup R_2\cup R_3\) with \(R_1=\set{a^4}\), \(R_2=\bigcup_{i=1}^{a-1}\set{ia^3+ja^2: i+1\leq j\leq a-1}\), and \(R_3=\bigcup_{i=1}^{(a-1)/2}\set{ia^3+ia^2}\).
+    There are \(4^3=64\) ways to select an integer for the variables \(x_1,x_2,x_3\) from the \(4\) sets \(R_{\ell}, R_1, R_2, R_3\). 
+    Most of these cases can be analyzed directly using Lemma \ref{integrality} as follows:
+    \myitemize{11pt}{
+      \item \(x_1,x_2,x_3\in R_{\ell}\): No monochromatic solution by Lemma \ref{integrality} (a) covering \(1\) case.
+      \item \(x_1\in R_{\ell}, x_2,x_3\in R_r\): No monochromatic solution by Lemma \ref{integrality} (e) covering \(9\) cases.
+      \item \(x_2\in R_{\ell}, x_1,x_3\in R_r\): No monochromatic solution by Lemma \ref{integrality} (d) covering \(9\) cases.
+      \item \(x_3\in R_{\ell}, x_1,x_2\in R_r\): No monochromatic solution by Lemma \ref{integrality} (c) covering \(9\) cases.
+      \item \(x_2,x_3\in R_{\ell}, x_1\in R_r\): No monochromatic solution by Lemma \ref{integrality} (f) covering \(3\) cases.
+      \item \(x_1,x_3\in R_{\ell}, x_2\in R_r\): No monochromatic solution by Lemma \ref{integrality} (g) covering \(3\) cases.
+      \item \(x_1,x_2\in R_{\ell}, x_3\in R_r\): No monochromatic solution by Lemma \ref{lem:12ell-3r} covering \(3\) cases.
+      \item \(x_1,x_2,x_3\in R_{r}\): No monochromatic solution by Lemma \ref{lem:R_r} covering \(27\) cases.
+      }
+    Hence, there exists no monochromatic solution to \(ax_1+ax_2=(a+1)x_3\) in colour \(1\).
+  \end{proof}
+\end{lemma}
+
+
+\begin{lemma}\label{lem:B_r}
+  For an odd positive integer \(a\geq 7\), the set \(B_r\) contains no solution to \({\cal E}(3,0; a,a,a+1)\).
+  \begin{proof}
+  Given \(x_1,x_2\in B_r\), assume that \(x_3={ax_1+ax_2 \over a+1}\) and \(x_3\in B_r\). Let
+  \(x_1=k_1a^2\) and \(x_2=k_2a^2\) for positive integers \(k_1\) and \(k_2\). Substituting for \(x_3\), 
+  we get the numerator to be \(a^3(k_1+k_2)\). Since $a^3$ shares no factor with $a+1$, if
+  $a+1$ does not divide $k_1+k_2$, then $z\not\in {\mathbb Z}$, a contradiction.  
+  Assume that $k_1+k_2=m(a+1)$ for some positive integer $m$. Then, $z=a^3m$ and assume $z\in B_r$. 
+  For $1\leq i\leq a-1$, $a^4+ia^2$ is not an integer multiple of $a^3$.
+  Since \(\min(B_r)=a^3\), we have $k_1+k_2\geq 2a$ and the smallest integer value of \(m\) is obtained 
+  when \(k_1+k_2=(a+1)a\). This implies \(z\geq a^4\), but \(\max(B_2\cup B_3) < a^4\). 
+  Hence, $z\not\in B_r$.
+  
+  Therefore,  the set $B_r$ contains no solution to \(ax_1+ax_2=(a+1)x_3\).
+  \end{proof}
+  \end{lemma}
+
+  \begin{lemma}\label{lem:12ell-3Br}
+    For odd positive integer \(a \geq 7\), there exists no monochromatic solution to \(ax_1+ax_2=(a+1)x_3\) if \(x_1,x_2 \in B_{\ell}\) and \(x_3\in B_r\).
+  \begin{proof}
+    Similar to the proof of Lemma \ref{lem:12ell-3r}.
+  \end{proof}
+  \end{lemma}
+
+
+\begin{lemma}
+  For odd positive integer \(a \geq 7\), there exists no monochromatic solution to \(ax_1+ax_2=(a+1)x_3\) in colour \(2\).
+  \begin{proof}
+    Let \(B_r = B_1\cup B_2\cup B_3\) with partition blocks \(B_1=\bigcup_{i=1}^{a-1}\set{a^4+i a^2}\), \(B_2=\bigcup_{i=1}^{a-1}\set{i a^3+j a^2: 0 \leq j\leq i-1}\), and \(B_3=\bigcup_{i=(a+1)/2}^{a-1}\set{i a^3+i a^2}\).
+    There are \(4^3=64\) ways to select an integer for the variables \(x_1,x_2,x_3\) from the \(4\) sets \(B_{\ell}, B_1, B_2, B_3\). 
+    Most of these cases can be analyzed directly using Lemma \ref{integrality} as follows:
+    \myitemize{11pt}{
+      \item \(x_1,x_2,x_3\in B_{\ell}\): No monochromatic solution by Lemma \ref{integrality} (a) covering \(1\) case.
+      \item \(x_1\in B_{\ell}, x_2,x_3\in B_r\): No monochromatic solution by Lemma \ref{integrality} (e) covering \(9\) cases.
+      \item \(x_2\in B_{\ell}, x_1,x_3\in B_r\): No monochromatic solution by Lemma \ref{integrality} (d) covering \(9\) cases.
+      \item \(x_3\in B_{\ell}, x_1,x_2\in B_r\): No monochromatic solution by Lemma \ref{integrality} (c) covering \(9\) cases.
+      \item \(x_2,x_3\in B_{\ell}, x_1\in B_r\): No monochromatic solution by Lemma \ref{integrality} (f) covering \(3\) cases.
+      \item \(x_1,x_3\in B_{\ell}, x_2\in B_r\): No monochromatic solution by Lemma \ref{integrality} (g) covering \(3\) cases.
+      \item \(x_1,x_2\in B_{\ell}, x_3\in B_r\): No monochromatic solution by Lemma \ref{lem:12ell-3Br} covering \(3\) cases.
+      \item \(x_1,x_2,x_3\in B_{r}\): No monochromatic solution by Lemma \ref{lem:B_r} covering \(27\) cases.
+      }
+    Hence, there exists no monochromatic solution to \(ax_1+ax_2=(a+1)x_3\) in colour \(2\).
+  \end{proof}
+\end{lemma}
+
+
+\begin{comment}
 \begin{lemma}\label{lem:A_0}
   For a prime $a\geq 7$, the set $A_0(a)$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
   \begin{proof}
@@ -1235,7 +1337,7 @@ Given a prime $a\geq 7$ and a positive integer $N=a^3(a+1)-1$, we want to show t
 }
 Hence, there is no monochromatic solution to the equation ${\cal E}(3,0;a,a,a+1)$. 
 \end{proof}
-
+\end{comment}
 \end{document}
 
 %%
