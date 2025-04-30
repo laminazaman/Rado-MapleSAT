@@ -239,7 +239,7 @@ R_3({\cal E}(3, 0; a, a, b)) = a^3b.
 \[
 {R_3}({\cal E}(3, 0; a, b, b)) \geq a^3 + a^2 + (2b+1)a + 1.
 \]
-\item For prime $a$ with $a \geq 7$, we have
+\item For odd $a$ with $a \geq 7$, we have
 \[
 {R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1).
 \]
@@ -959,8 +959,39 @@ $$
   \right.
   $$
 
+  \begin{example}
+  In Table \ref{tb:aaap1-check}, we check the correctness of the partition for some specific odd values of \(a\).      
+    \begin{table}[h!]\label{tb:aaap1-check}
+      \centering
+      \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+      \hline
+      $a$ & Total & $|S_a \setminus S_{a^2}|$ & $|R_\ell|$ & $|B_\ell|$ & $|R_r|$ & $|B_r|$ & Unused & Overlap & Valid \\
+      \hline
+      7 & 2743 & 336 & 1176 & 1176 & 25 & 30 & 0 & No & Yes \\
+      9 & 7289 & 720 & 3240 & 3240 & 41 & 48 & 0 & No & Yes \\
+      11 & 15971 & 1320 & 7260 & 7260 & 61 & 70 & 0 & No & Yes \\
+      13 & 30757 & 2184 & 14196 & 14196 & 85 & 96 & 0 & No & Yes \\
+      15 & 53999 & 3360 & 25200 & 25200 & 113 & 126 & 0 & No & Yes \\
+      17 & 88433 & 4896 & 41616 & 41616 & 145 & 160 & 0 & No & Yes \\
+      19 & 137179 & 6840 & 64980 & 64980 & 181 & 198 & 0 & No & Yes \\
+      21 & 203741 & 9240 & 97020 & 97020 & 221 & 240 & 0 & No & Yes \\
+      23 & 292007 & 12144 & 139656 & 139656 & 265 & 286 & 0 & No & Yes \\
+      25 & 406249 & 15600 & 195000 & 195000 & 313 & 336 & 0 & No & Yes \\
+      27 & 551123 & 19656 & 265356 & 265356 & 365 & 390 & 0 & No & Yes \\
+      29 & 731669 & 24360 & 353220 & 353220 & 421 & 448 & 0 & No & Yes \\
+      \hline
+      \end{tabular}
+      \caption{Partition sizes and validation results for odd values of $a$ from 7 to 29}
+      \end{table}
+  \end{example}
+
+  \begin{proof}[Proof of Theorem \ref{th:lb-aaap1}.]
+    The manual proof of the theorem is provided in Appendix \ref{pr:lb-aaap1}. The symbolic correctness of the partition and the verification of the cases can be found in the { \AC } repository.
+  \end{proof}
+
+
 \begin{comment}
-  We define the sets $P_r$, $P_{\ell}$, $B_{r}$, $B_{\ell}$, $R_{r}$, and $R_{\ell}$; explore their properties, and then define a $3$-colouring $\delta$ of $[1,N]$. The insight about the structure of these sets arises from the certificates produced by a SAT solver on the instances corresponding to prime values of $a\geq 7$. 
+  We define the sets $P_r$, $P_{\ell}$, $B_{r}$, $B_{\ell}$, $R_{r}$, and $R_{\ell}$; explore their properties, and then define a $3$-colouring $\delta$ of $[1,N]$. The insight about the structure of these sets arises from the certificates produced by a SAT solver on the instances corresponding to odd values of $a\geq 7$. 
 
 
 
@@ -1063,7 +1094,7 @@ $$
   
   In this work, we explored the computation of 3-colour Rado numbers for specific linear equations and established several new results. Our computational approach, utilizing SAT solvers, enabled us to extend the known values of \( R_3({\cal E}(3,0;a,b,b)) \) and \( R_3({\cal E}(3,0;a,a,b)) \), discovering previously unknown Rado numbers and formulating conjectures based on observed patterns. 
   
-  Through case analysis, automated reasoning, and symbolic computation, we proved general lower bounds, including \( R_3({\cal E}(3,0;a,b,b)) \geq a^3 + a^2 + (2b+1)a + 1 \) and \( R_3({\cal E}(3,0;a,a,a+1)) \geq a^3(a+1) \) for prime \( a \). Our results suggest a structured behavior of Rado numbers for these equations, providing insights into their growth and dependency on the coefficients.
+  Through case analysis, automated reasoning, and symbolic computation, we proved general lower bounds, including \( R_3({\cal E}(3,0;a,b,b)) \geq a^3 + a^2 + (2b+1)a + 1 \) and \( R_3({\cal E}(3,0;a,a,a+1)) \geq a^3(a+1) \) for odd \( a \). Our results suggest a structured behavior of Rado numbers for these equations, providing insights into their growth and dependency on the coefficients.
   
   Future work involves extending these results to larger values, refining our conjectures, and leveraging more advanced combinatorial optimization techniques to prove exact values. %Additionally, the automation of case-based proofs may further be enhanced for checking the theorems symbolically.
   
@@ -1127,7 +1158,7 @@ Hence, $$R_3({\cal E}(3, 0; a, b, b)) \geq a^3+a^2+(2b+1)a+1$$
 if $a^2+a+b > b^2 + ba$. 
 %\end{comment}
 
-\section{Manual proof of Theorem \ref{th:lb-aaap1}}
+\section{Manual proof of Theorem \ref{th:lb-aaap1}}\label{pr:lb-aaap1}
 \subsection{Integrality properties}
   
 \begin{lemma}\label{integrality}
