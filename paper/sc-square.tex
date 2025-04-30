@@ -856,10 +856,40 @@ Given positive integers $a$ and $b$ with $a > b\geq 3$ and $a^2+a+b > b^2+ba$, i
   \right.
   \end{align*}
     
+\begin{example}
+  In Table \ref{tb:abb-check}, we check the correctness of the partition for some specific values of \(a\) and \(b\) satisfying the theorem assumptions.      
 
+  \begin{table}[h!]\label{tb:abb-check}
+      \centering
+      \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+      \hline
+      $a$ & $b$ & Total & $|\text{Red}|$ & $|\text{Blue}|$ & $|\text{Dark}|$ & Unused & Overlap & Valid \\
+      \hline
+      4 & 3 & 108 & 24 & 16 & 68 & 0 & No & Yes \\
+      5 & 3 & 185 & 30 & 25 & 130 & 0 & No & Yes \\
+      7 & 3 & 441 & 42 & 49 & 350 & 0 & No & Yes \\
+      7 & 4 & 455 & 56 & 49 & 350 & 0 & No & Yes \\
+      7 & 5 & 469 & 70 & 49 & 350 & 0 & No & Yes \\
+      8 & 3 & 632 & 48 & 64 & 520 & 0 & No & Yes \\
+      8 & 5 & 664 & 80 & 64 & 520 & 0 & No & Yes \\
+      9 & 4 & 891 & 72 & 81 & 738 & 0 & No & Yes \\
+      9 & 5 & 909 & 90 & 81 & 738 & 0 & No & Yes \\
+      10 & 3 & 1170 & 60 & 100 & 1010 & 0 & No & Yes \\
+      11 & 3 & 1529 & 66 & 121 & 1342 & 0 & No & Yes \\
+      11 & 4 & 1551 & 88 & 121 & 1342 & 0 & No & Yes \\
+      11 & 5 & 1573 & 110 & 121 & 1342 & 0 & No & Yes \\
+      11 & 6 & 1595 & 132 & 121 & 1342 & 0 & No & Yes \\
+      11 & 7 & 1617 & 154 & 121 & 1342 & 0 & No & Yes \\
+      \hline
+      \end{tabular}
+      \caption{Partition validation for ${\cal E}(3,0;a,b,b)$ with all valid $(a,b)$ pairs where $4 \leq a < 12$, $b \geq 3$, $a > b$, $\gcd(a,b)=1$, and $a^2+a+b > b^2+ba$}
+      \end{table}
+\end{example}
   
-  %The complete proof is available under the GitHub repository for AutoCase.
-  
+\begin{proof}[Proof of Theorem \ref{th:lb-abb}.]
+  The manual proof of the theorem is provided in Appendix \ref{pr:lb-abb}. The symbolic correctness of the partition and the verification of the cases can be found in the { \AC } repository.
+\end{proof}
+
   
   
   
@@ -1104,7 +1134,7 @@ $$
 \bibliography{sc-square}
 
 \appendix
-\section{Manual proof of Theorem \ref{th:lb-abb}}
+\section{Manual proof of Theorem \ref{th:lb-abb}}\label{pr:lb-abb}
 Suppose there is a solution to $ax+by=bz$ monochromatic in colour $0$ (Dark Gray).
 Since \(\text{gcd}(a,b)=1\) and there is no multiple of $b$ in $D_1$, the variable $x$ must be in $D_2$. Taking $x=ba^2+ba+b$ and $y=\min(D_1)=ba+1$ as smallest possible values, we get $z = a^3+a^2+(b+1)a+1$, but $\delta(z)=1$ (Red) for $z \geq a^3+a^2+(b+1)a+1$, a contradiction.
 
