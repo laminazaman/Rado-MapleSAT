@@ -129,7 +129,7 @@ class Z3Solver:
             exp_z3 = self.sp_to_z3_expr(exp, z3_vars)
             if not (z3.is_expr(base_z3) and z3.is_expr(exp_z3)):
                 raise ValueError(f"Invalid power base or exponent: {base_z3}, {exp_z3}")
-            pow_expr = z3.ToInt(base_z3 ** exp_z3)    
+            pow_expr = base_z3 ** exp_z3 # z3.ToInt(base_z3 ** exp_z3)    
             return pow_expr
 
         elif hasattr(expr, "func") and expr.func.__name__ == 'Mod':
@@ -174,18 +174,14 @@ class Z3Solver:
                 if c: continue  # True adds nothing
                 else: z3_constraints.append(False)  # Unsatisfiable
                 continue
-
-            if isinstance(c, tuple):
+            elif isinstance(c, sp.floor):
+                arg = self.sp_to_z3_expr(c.args[0], self.vars)
+                return z3.ToInt(arg)
+            elif isinstance(c, tuple):
                 tag = c[0]
                 args = c[1:]
 
-                if tag == 'prime':
-                    var = args[0]
-                    z3_var = self.vars[str(var)]
-                    z3_constraints.append(self.is_prime_z3(z3_var))
-                    continue
-
-                elif tag == 'odd':
+                if tag == 'odd':
                     var = args[0]
                     z3_var = self.vars[str(var)]
                     z3_constraints.append(z3_var % 2 == 1)
@@ -197,19 +193,10 @@ class Z3Solver:
                     z3_constraints.append(z3_var % 2 == 0)
                     continue                
                 elif tag == 'divides':
-                    """
                     d, n, ub = args[0], args[1], args[2]
-                    
                     d_z3 = self.sp_to_z3_expr(d, self.vars)
                     n_z3 = self.sp_to_z3_expr(n, self.vars)
                     z3_constraints.append(self.divisible_by(n_z3, d_z3))
-                                        
-                    # Create fresh symbol k_n
-                    k_sym = sp.Symbol(f'k_{n}', integer=True)
-                    self.vars[str(k_sym)] = z3.Int(str(k_sym))
-                    z3_constraints.append(self.sp_to_z3_expr(sp.Eq(n, d * k_sym), self.vars))
-                    z3_constraints.append(self.sp_to_z3_expr(k_sym >= 1, self.vars))
-                    """
                     continue            
                 elif tag == 'not_divides':
                     d, n = args[0], args[1]
@@ -218,17 +205,11 @@ class Z3Solver:
                     z3_constraints.append(self.not_divisible_by(n_z3, d_z3))
                     continue
 
-                elif tag == 'coprime':
-                    a, b = args
-                    a_z3 = self.vars[str(a)]
-                    b_z3 = self.vars[str(b)]
-                    z3_constraints.append(self.gcd_multi_z3([a_z3, b_z3]) == 1)
-                    continue
-
             try:
                 for sub_c in self.flatten_constraints(c):
                     if isinstance(sub_c, (sp.Rel, sp.Expr)):
                         sub_c = sp.expand(self.cross_multiply_constraint(sub_c))
+
                     z3_c = self.sp_to_z3_expr(sub_c, self.vars) 
                     if z3_c is None: raise ValueError(f"Expression converted to None: {sub_c}")
                     z3_constraints.append(z3_c)

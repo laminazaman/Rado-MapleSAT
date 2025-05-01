@@ -16,6 +16,20 @@ class FilteredInterval:
         self.constraints = []
         self.excluded_intervals = excluded_intervals
 
+    def get(self):
+        return {
+            'symbols': self.symbols,
+            'assumptions': self.assumptions,
+            'lower': self.lower,
+            'upper': self.upper,
+            'must_divide': self.must_divide,
+            'must_not_divide': self.must_not_divide,
+            'format_expr': self.format_expr,
+            'format_vars': self.format_vars,
+            'format_ranges': self.format_ranges,
+            'constraints': self.constraints
+        }
+
         # Concise lambda-style filters
         z = sp.Symbol('z', integer=True)
         for f in filters:

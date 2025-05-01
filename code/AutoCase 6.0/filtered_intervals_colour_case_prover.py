@@ -2,7 +2,6 @@ import sympy as sp
 from itertools import product
 from filtered_interval import FilteredInterval
 from z3_solver import Z3Solver
-from z3_analyzer import Z3Analyzer
 import z3 as z3
 import pprint
 import time
@@ -16,6 +15,15 @@ class FilteredIntervalsColorCaseProver:
         self.assumptions = []
         self.contradiction_lemmas = []
     
+    def get(self):
+        return {
+            'statement': self.statement,
+            'intervals': {interval: self.intervals[interval].get() for interval in self.intervals},
+            'colouring': self.colouring,
+            'equation': self.equation,
+            'assumptions': self.assumptions
+        }
+
     def add_contradiction_lemma(self, lem):
         self.contradiction_lemmas.append(lem)
 
@@ -52,17 +60,19 @@ class FilteredIntervalsColorCaseProver:
         for c in containments:
             lhs_intervals = [self.colouring[col][c[i]] for i in range(m - 1)]
             earliest_interval = sorted(lhs_intervals)[0]
-            z_intervals = [name for name in self.colouring[col] if name >= earliest_interval]
+            #z_intervals = [name for name in self.colouring[col] if name >= earliest_interval]
+            z_intervals = [name for name in self.colouring[col]]
             cases.append([tuple(lhs_intervals), z_intervals])
         return cases
 
-    def generate_cases(self, n):
+    def check_partition(self, n):
         if not self.covers_the_overall_interval(n):
             print("Partition does not seem to be correct!")
             exit(0)
         else:
             print("Partition is correct!")
-        
+
+    def generate_cases(self, n):        
         return {c: self.generate_colour_cases(c) for c in self.colouring}
 
     def get_z_expr(self, var_names=None):
@@ -147,53 +157,50 @@ class FilteredIntervalsColorCaseProver:
                 z_max = sp.simplify(lhs_max / rhs_coeff)
                 target_count = 0                
                 for target in rhs_interval_names:
+                    print("############################################################################")
                     print(f"Case {case_number + 1}.{target_count + 1} — Intervals for LHS variables: {case[0]}, RHS candidate: {target}")
                     target_count += 1
                     bound_contradiction = False
 
                     interval = self.intervals[target]
-                    
-                    lo, hi = interval.get_bounds()
-                    z_min_cmp = sp.StrictGreaterThan(z_min, sp.expand(hi))
-                    z_max_cmp = sp.StrictLessThan(z_max, lo)
-                    
-                    constraints = [z_min_cmp] + self.assumptions
-                    vars = Z3Solver.extract_all_symbols(constraints)
-                    if Z3Solver(vars=vars, constraints=constraints).check() == z3.sat:
-                        print(f"{rhs_var} ≥ {z_min} > {hi} = max({target}) ⇒ {rhs_var} ∉ {target}")
-                        bound_contradiction = True
-                        counts['UNSAT'] += 1
-                        continue
-
-                    constraints = [z_max_cmp] + self.assumptions
-                    vars = Z3Solver.extract_all_symbols(constraints)
-                    if Z3Solver(vars=vars, constraints=constraints).check() == z3.sat:
-                        print(f"{rhs_var} ≤ {z_max} < {lo} = min({target}) ⇒ {rhs_var} ∉ {target}")
-                        bound_contradiction = True
-                        counts['UNSAT'] += 1
-                        continue
-                    
                     res, reason = self.contradiction_by_lemma(lhs_intervals, target)
                     if res == True:
                         print(f"Contradiction by Lemma: {reason} ⇒ No integer solution")
                         counts['UNSAT'] += 1
                         continue
-
-                    no_solution, result = self.no_integer_solution_exists(lhs_vars, lhs_intervals, rhs_var, target)
-                    if no_solution == True: counts['UNSAT'] += 1
-                    elif no_solution == False: counts['SAT'] += 1
-                    else: counts['UNKNOWN'] += 1
-                    #pprint.pprint(result)
-                    if (result['satisfiability'] == 'UNSAT'):
-                        print(f"Constraints UNSAT ⇒ {rhs_var} ∉ {target}")
-                    if no_solution == False:
+                    
+                    eq_expr = sum(self.equation[i] * lhs_vars[i] for i in range(len(lhs_vars))) - self.equation[-1] * rhs_var
+                    eq = sp.Eq(eq_expr, 0)
+                    assumptions = self.assumptions
+                    constraints = self.get_all_constraints(lhs_vars, lhs_intervals, rhs_var, target)
+                    vars = Z3Solver.extract_all_symbols(constraints)
+                    z3solver = Z3Solver(vars, constraints=[eq] + assumptions + constraints)
+                    
+                    print('INPUT CONSTRAINTS in Python/SymPy:')
+                    print("----------------------------------------------------------------------------")
+                    pprint.pprint([eq] + assumptions + constraints)
+                    print()
+                    print('INPUT CONSTRAINTS in Z3:')
+                    print("----------------------------------------------------------------------------")
+                    pprint.pprint(z3solver.constraints)
+                    print()
+                    
+                    result = z3solver.check()
+                    if result == z3.unsat:
+                        counts['UNSAT'] += 1
+                        print(f"Z3 OUTPUT: UNSAT ⇒ {rhs_var} ∉ {target}")
+                    elif result == z3.sat:
+                        counts['SAT'] += 1
                         output_verified = False
+                        pprint.pprint(z3solver.model(result))
+                    else: counts['UNKNOWN'] += 1
+                    
                     print(f"Case time: {time.time()-current_time:0.2f}; Elapsed time: {time.time()-start:0.2f}; Current counts: {counts}")
                     current_time = time.time()
+                    print("############################################################################")
+
                 case_number += 1
                 print()
-                #print(f"Elapsed time: {time.time()-start}; Current counts: {counts}")
-                #print(f"Case time: {time.time()-current_time:0.2f}; Elapsed time: {time.time()-start:0.2f}; Current counts: {counts}\n")
         end = time.time()
         print(f"\nAll cases led to contradiction?: {output_verified}")
         print(f"\nTotal proof-generation time: {end-start:0.2f}")
@@ -273,22 +280,6 @@ class FilteredIntervalsColorCaseProver:
                 
         return all_constraints
 
-    def no_integer_solution_exists(self, lhs_vars, lhs_intervals, rhs_var, rhs_interval):
-        eq_expr = sum(self.equation[i] * lhs_vars[i] for i in range(len(lhs_vars))) - self.equation[-1] * rhs_var
-        eq = sp.Eq(eq_expr, 0)
-        assumptions = self.assumptions
-        constraints = self.get_all_constraints(lhs_vars, lhs_intervals, rhs_var, rhs_interval)
-        vars = Z3Solver.extract_all_symbols(constraints)
-        
-        z3a = Z3Analyzer(vars, eq, assumptions, constraints)
-        result = z3a.analyze()
-        if result['satisfiability'] == 'UNSAT':
-            return True, result
-        elif result['satisfiability'] == 'SAT':
-            return False, result
-        else:
-            return None, result        
-
     def symbolic_difference_less_than_one(self, expr1, expr2, variables):
         from z3_solver import Z3Solver
         diff = sp.simplify(expr1 - expr2)
@@ -308,6 +299,8 @@ class FilteredIntervalsColorCaseProver:
                 if not iv1.is_disjoint(iv2):
                     disjoint = False
                     print(f"{names[i]} and {names[j]} are not disjoint.")
+                else:
+                    pass
 
         sizes = []
         for name in self.intervals:

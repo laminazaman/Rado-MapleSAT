@@ -1,135 +1,157 @@
 import sympy as sp
 from filtered_interval import FilteredInterval
 from filtered_intervals_colour_case_prover import FilteredIntervalsColorCaseProver
+import pprint
 
-# Define symbolic variables
-a, i, j, k = sp.symbols('a i j k', integer=True, positive=True)
-x_1, x_2, x_3 = sp.symbols('x_1 x_2 x_3', integer=True)
-#assumptions = [a >= 7, sp.Eq(sp.Mod(a, 2), 1, evaluate=False)]  # The result holds for odd positive integers
-assumptions = [a >= 7, ('prime', a)]  
+# Symbolic variable
+a = sp.Symbol("a", integer=True)
 
-# Define the target endpoint
-n = a**3 * (a + 1) - 1
+# Create prover
+prover = FilteredIntervalsColorCaseProver()
+prover.set_statement("R₃(E(3,0;a,a,a+1)) ≥ a³(a+1)")
 
-# Create the prover instance
-ccp = FilteredIntervalsColorCaseProver()
-ccp.set_statement("Theorem for E(3, 0; a, a, a+1).")
-ccp.set_equation([a, a, a + 1])
-ccp.set_assumptions(assumptions)
+# Set equation
+equation = [a, a, a+1]
+prover.set_equation(equation)
+assert prover.equation == equation and prover.equation not in [None, True, False], "Equation was not set properly"
 
-# -- Filtered intervals --
+prover.set_assumptions([sp.Ge(a, 7), sp.Ne(sp.Mod(a, 2), 0)])
+assert prover.assumptions not in [[True], [False]], "Unexpectedly evaluated assumptions"
 
-# D_1: {A}_0(a)
-D_1 = FilteredInterval([a])
-D_1.set_bounds(1, n)
-D_1.add_must_divide(a)
-D_1.add_must_not_divide(a**2)
-ccp.add_interval("D_1", D_1)
+# N = a^3(a+1) - 1
+N = sp.simplify(a**3 * (a + 1) - 1)
 
-# B_1: A^r_2(a) part 1 → S_0(a)
-B_1 = FilteredInterval([a])
-B_1.set_bounds(a**4 + a**2, a**4 + a**3 - a**2)
-B_1.add_must_divide(a**2)
-B_1.set_format_expression(a**4 + i * a**2, [i])
-B_1.set_format_ranges({i: (1, a - 1)})
-ccp.add_interval("B_1", B_1)
+x_1, x_2, x_3 = sp.symbols("x_1 x_2 x_3", integer=True)
+# Structural Lemmas must be provided, otherwise Z3 may not stop on unbounded variables
+prover.add_contradiction_lemma([('not_divides', a, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)])
+prover.add_contradiction_lemma([('not_divides', a, x_1), ('not_divides', a, x_3), ('divides', a**2, x_2)])
+prover.add_contradiction_lemma([('not_divides', a, x_2), ('not_divides', a, x_3), ('divides', a**2, x_1)])
+prover.add_contradiction_lemma([('not_divides', a, x_1), ('not_divides', a, x_2), ('divides', a**2, x_3)])
+prover.add_contradiction_lemma([('not_divides', a, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)])
+prover.add_contradiction_lemma([('not_divides', a, x_2), ('divides', a**2, x_1), ('divides', a**2, x_3)])
+prover.add_contradiction_lemma([('not_divides', a, x_3), ('divides', a**2, x_1), ('divides', a**2, x_2)])
+prover.add_contradiction_lemma([('divides', a**2, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)])
 
-# B_2: A^r_2(a) part 2 → S_1(a)
-B_2 = FilteredInterval([a])
-B_2.set_bounds(a**3, a**2 * (a**2 - 3) / 2)
-B_2.add_must_divide(a**2)
-B_2.set_format_expression(i * a**3 + j * a**2, [i, j])
-B_2.set_format_ranges({i: (1, (a - 1)//2), j: (0, i - 1)})
-ccp.add_interval("B_2", B_2)
+# ----------------------------- S_a \ S_{a^2} Interval -----------------------------
+D = FilteredInterval(symbols=[a])
+D.set_assumptions(prover.assumptions)
+D.set_bounds(a, a**4 + a**3 - a)
+D.set_format_expression(a * (a + 1) * sp.Symbol("i") + a * sp.Symbol("j") + a, ["i", "j"])
+D.set_format_ranges({"i": ("0", "a**2 - 1"), "j": ("0", "a")})
+D.add_must_divide(a)
+D.add_must_not_divide(a**2)
 
-# B_3: A^r_2(a) part 3 → S_2(a)
-B_3 = FilteredInterval([a])
-B_3.set_bounds(a**3 * (a+1)/2, a**4 - a**2)
-B_3.add_must_divide(a**2)
-B_3.set_format_expression(i * a**3 + j * a**2, [i, j])
-B_3.set_format_ranges({i: ((a + 1)//2, a - 1), j: (0, i)})
-ccp.add_interval("B_3", B_3)
-
-# R_1: A^r_1(a) = S(a) \ B_r(a)
-R_1 = FilteredInterval([a])
-R_1.set_bounds(1, n)
-R_1.add_must_divide(a**2)
-R_1.set_format_expression(i * a**3 + j * a**2, [i, j])
-
-R_1.set_excluded_intervals([B_1, B_2, B_3])
-
-ccp.add_interval("R_1", R_1)
+prover.add_interval("D", D)
+prover.add_interval_to_colour(0, "D")
 
 
-# B_4: A^l_2(a) → B_ℓ
-B_4 = FilteredInterval([a])
-B_4.set_bounds(1, n)
-B_4.add_must_not_divide(a)
-B_4.set_format_expression(i * a * (a + 1) + a * j + k, [i, j, k])
-B_4.set_format_ranges({
-    i: (0, a**2 - 2),
-    j: (0, a),
-    k: (1, 2 * (j // 2))
-})
-ccp.add_interval("B_4", B_4)
+# ----------------------------- R_l Interval -----------------------------
+
+Rl = FilteredInterval(symbols=[a])
+Rl.set_assumptions(prover.assumptions)
+Rl.set_bounds(1, N)
+Rl.set_format_expression(a * (a + 1) * sp.Symbol("i") + a * sp.Symbol("j") + sp.Symbol("k"), ["i", "j", "k"])
+Rl.set_format_ranges({"i": ("0", "a**2 - 1"), "j": ("0", "a"), "k": ("2*(j//2)+1", "a-1")})
+Rl.add_must_not_divide(a)
+prover.add_interval("R_l", Rl)
+prover.add_interval_to_colour(1, "R_l")
 
 
-# --- Edge Case for i = a^2 - 1 in B_4 ---
-B_4e = FilteredInterval([a])
-B_4e.set_bounds(1, n)
-B_4e.add_must_not_divide(a)
-B_4e.set_format_expression(i * a * (a + 1) - 1 + a * j + k, [i, j, k])
-B_4e.set_format_ranges({
-    i: (a**2 - 1, a**2 - 1),
-    j: (0, a),
-    k: (1, 2 * (j // 2))
-})
+# ----------------------------- R_r Intervals -----------------------------
+Rr1 = FilteredInterval(symbols=[a])
+Rr1.set_assumptions(prover.assumptions)
+Rr1.set_bounds(a**4, a**4)
+Rr1.add_must_divide(a**2)
+Rr1.set_format_expression(sp.Symbol("i") * a**4, ["i"])
+Rr1.set_format_ranges({"i" : ("1", "1")})
+prover.add_interval("R_r1", Rr1)
+prover.add_interval_to_colour(1, "R_r1")
 
-ccp.add_interval("B_4e", B_4e)
 
-# R_2: A^l_1(a) → R_ℓ
-R_2 = FilteredInterval([a])
-R_2.set_bounds(1, n)
-R_2.add_must_not_divide(a)
-R_2.set_format_expression(i * a * (a + 1) + a * j + k, [i, j, k])
-R_2.set_format_ranges({
-    i: (0, a**2 - 2),
-    j: (0, a),
-    k: (2 * (j // 2) + 1, a - 1)
-})
-ccp.add_interval("R_2", R_2)
+Rr2 = FilteredInterval(symbols=[a])
+Rr2.set_assumptions(prover.assumptions)
+Rr2.set_bounds(a**2, a**4-a**2)
+Rr2.set_format_expression(sp.Symbol("i") * a**3 + sp.Symbol("j") * a**2, ["i", "j"])
+Rr2.set_format_ranges({"i": ("0", "a - 1"), "j": ("i + 1", "a - 1")})
+Rr2.add_must_divide(a**2)
+Rr2.add_must_not_divide(a**3)
 
-# --- Edge Case for i = a^2 - 1 in R_2 ---
-R_2e = FilteredInterval([a])
-R_2e.set_bounds(1, n)
-R_2e.add_must_not_divide(a)
-R_2e.set_format_expression(i * a * (a + 1) - 1 + a * j + k, [i, j, k])
-R_2e.set_format_ranges({
-    i: (a**2 - 1, a**2 - 1),
-    j: (0, a),
-    k: (2 * (j // 2) + 1, a - 1)
-})
+prover.add_interval("R_r2", Rr2)
+prover.add_interval_to_colour(1, "R_r2")
 
-ccp.add_interval("R_2e", R_2e)
 
-# -- Colouring --
-ccp.add_intervals_to_colour(0, ["D_1"])
-ccp.add_intervals_to_colour(2, ["B_1", "B_2", "B_3", "B_4", "B_4e"])
-ccp.add_intervals_to_colour(1, ["R_1", "R_2", "R_2e"])
+Rr3 = FilteredInterval(symbols=[a])
+Rr3.set_assumptions(prover.assumptions)
+Rr3.set_bounds(a**3 + a**2, a**4 - a**2)
+Rr3.set_format_expression(sp.Symbol("i") * a**3 + sp.Symbol("i") * a**2, ["i"])
+Rr3.set_format_ranges({"i": ("1", "(a - 1)//2")})
+Rr3.add_must_divide(a**2)
+Rr3.add_must_not_divide(a**3)
 
-# -- Add contradiction lemmas --
-ccp.add_contradiction_lemma([('not_divides', a, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)])
-ccp.add_contradiction_lemma([
-    ('divides', a, x_1), ('divides', a, x_2), ('divides', a, x_3),
-    ('not_divides', a**2, x_1), ('not_divides', a**2, x_2), ('not_divides', a**2, x_3),
-    ])
-ccp.add_contradiction_lemma([('divides', a**2, x_1), ('not_divides', a, x_2), ('divides', a**2, x_3)])
-ccp.add_contradiction_lemma([('divides', a**2, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)])
-ccp.add_contradiction_lemma([('divides', a**2, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)])
-ccp.add_contradiction_lemma([('divides', a**2, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)])
-ccp.add_contradiction_lemma([('not_divides', a, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)])
-ccp.add_contradiction_lemma([('not_divides', a, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3)])
+prover.add_interval("R_r3", Rr3)
+prover.add_interval_to_colour(1, "R_r3")
 
-# -- Run prover --
-cases = ccp.generate_cases(n)
-ccp.generate_proof(cases)
+
+# ----------------------------- B_l Interval -----------------------------
+Bl = FilteredInterval(symbols=[a])
+Bl.set_assumptions(prover.assumptions)
+Bl.set_bounds(1, N)
+Bl.set_format_expression(a * (a + 1) * sp.Symbol("i") + a * sp.Symbol("j") + sp.Symbol("k"), ["i", "j", "k"])
+Bl.set_format_ranges({"i": ("0", "a**2 - 1"), "j": ("0", "a"), "k": ("1", "2*(j//2)")})
+Bl.add_must_not_divide(a)
+prover.add_interval("B_l", Bl)
+prover.add_interval_to_colour(2, "B_l")
+
+
+# ----------------------------- B_r Intervals -----------------------------
+Br1 = FilteredInterval(symbols=[a])
+Br1.set_assumptions(prover.assumptions)
+Br1.set_bounds(a**4 + a**2, a**4 + a**3 - a**2)
+Br1.set_format_expression(a**4 + sp.Symbol("i") * a**2, ["i"])
+Br1.set_format_ranges({"i": ("1", "a - 1")})
+Br1.add_must_divide(a**2)
+prover.add_interval("B_r1", Br1)
+prover.add_interval_to_colour(2, "B_r1")
+
+
+Br2 = FilteredInterval(symbols=[a])
+Br2.set_assumptions(prover.assumptions)
+Br2.set_bounds(a**3, a**4 - 2 * a**2)
+Br2.set_format_expression(sp.Symbol("i") * a**3 + sp.Symbol("j") * a**2, ["i", "j"])
+Br2.set_format_ranges({"i": ("1", "a - 1"), "j": ("0", "i - 1")})
+Br2.add_must_divide(a**2)
+prover.add_interval("B_r2", Br2)
+prover.add_interval_to_colour(2, "B_r2")
+
+Br3 = FilteredInterval(symbols=[a])
+Br3.set_assumptions(prover.assumptions)
+Br3.set_bounds(a**4/2 + a**2/2 + a**3, a**4 - a**2)
+Br3.set_format_expression(sp.Symbol("i") * a**3 + sp.Symbol("i") * a**2, ["i"])
+Br3.set_format_ranges({"i": ("(a + 1)//2", "a - 1")})
+Br3.add_must_divide(a**2)
+prover.add_interval("B_r3", Br3)
+prover.add_interval_to_colour(2, "B_r3")
+
+print("Prover setup:")
+print("----------------------------------------------------------------------------")
+pprint.pprint(prover.get())
+print("----------------------------------------------------------------------------")
+print()
+
+
+print("Partition check:")
+print("----------------------------------------------------------------------------")
+prover.check_partition(N)
+print("----------------------------------------------------------------------------")
+print()
+
+colour_cases = prover.generate_cases(N)
+print("Colour cases:")
+print("----------------------------------------------------------------------------")
+pprint.pprint(colour_cases)
+print("----------------------------------------------------------------------------")
+print()
+
+prover.generate_proof(colour_cases)
+
+
