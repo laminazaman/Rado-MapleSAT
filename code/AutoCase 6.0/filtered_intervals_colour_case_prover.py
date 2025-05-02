@@ -2,6 +2,7 @@ import sympy as sp
 from itertools import product
 from filtered_interval import FilteredInterval
 from z3_solver import Z3Solver
+from z3_utils import prove_integrality_contradiction_z3 
 import z3 as z3
 import pprint
 import time
@@ -87,18 +88,6 @@ class FilteredIntervalsColorCaseProver:
         return sp.solve(lhs - self.equation[-1] * z, z)[0]
 
     ########################################################################
-    def identify_equation_type(self):
-        # Identify if the equation matches a known structure. Returns a label or pattern name.
-        eq = self.equation
-        if len(eq) != 3: return None  # only supporting 2-variable LHS for now
-        a1, a2, a3 = eq
-
-        # Pattern 1: ax1 + bx2 = bx3
-        if a2 == a3 and sp.gcd(a1, a3) == 1: return ('ax1_plus_bx2_eq_bx3', (a1, a2))  # a, b
-        # Pattern 2: ax1 + ax2 = bx3
-        if a1 == a2 and sp.gcd(a1, a3) == 1: return ('ax1_plus_ax2_eq_bx3', (a1, a3))  # a, b
-        return None
-
     def find_interval_for_var(self, var, lhs_intervals, rhs_interval):
         var_str = str(var)
         if var_str.startswith("x_"):
@@ -109,13 +98,14 @@ class FilteredIntervalsColorCaseProver:
                 return self.intervals[rhs_interval]
         return None
 
-    def contradiction_by_lemma(self, lhs_intervals, rhs_interval):
+    def contradiction_by_lemma_(self, lhs_intervals, rhs_interval):
         result = False
         eq = self.equation
         if len(eq) != 3: return None
         for i in range(len(self.contradiction_lemmas)):
             thm = self.contradiction_lemmas[i]
-            result = True    
+            
+            result = True  
             for condition in thm:
                 cond, d, var = condition[0], condition[1], str(condition[2])
                 interval = self.find_interval_for_var(var, lhs_intervals, rhs_interval)
@@ -126,7 +116,45 @@ class FilteredIntervalsColorCaseProver:
             if result == True:
                 return result, thm
         return result, None
+
+    def contradiction_by_lemma(self, lhs_intervals, rhs_interval):
+        result = False
+        eq = self.equation
+        if len(eq) != 3: return None
+        for i in range(len(self.contradiction_lemmas)):
+            thm = self.contradiction_lemmas[i]
+            
+            result = True
+            tags = []  
+            for condition in thm:
+                cond, d, var = condition[0], condition[1], str(condition[2])
+                interval = self.find_interval_for_var(var, lhs_intervals, rhs_interval)
+                if cond == 'divides':
+                    result = result and (d in interval.must_divide)
+                    if d in interval.must_divide:
+                        tags.append((cond, str(d), var))
+                elif cond == 'not_divides':
+                    result = result and (d in interval.must_not_divide)
+                    if d in interval.must_not_divide:
+                        tags.append((cond, str(d), var))
+            if result == True:
+                
+                a = z3.Int('a')
+                result, value = prove_integrality_contradiction_z3(tags, (a, a, a+1))
+                return result, value
+                
+                return result, thm
+        return result, None
+
     ########################################################################
+
+    def structural_contradiction(self, lhs_intervals, target):
+
+        a = z3.Int('a')
+        tags_ = [(t[0], str(t[1]), str(t[2])) for t in tags]
+        result, value = prove_integrality_contradiction_z3(tags_, (a, a, a+1))
+        return result, value
+                
 
     def generate_proof(self, colour_cases):
         start = time.time()
@@ -164,7 +192,7 @@ class FilteredIntervalsColorCaseProver:
 
                     interval = self.intervals[target]
                     res, reason = self.contradiction_by_lemma(lhs_intervals, target)
-                    if res == True:
+                    if res == z3.unsat:
                         print(f"Contradiction by Lemma: {reason} ⇒ No integer solution")
                         counts['UNSAT'] += 1
                         continue
