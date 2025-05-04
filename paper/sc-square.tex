@@ -19,6 +19,7 @@
 
 \usepackage{amsthm}
 \usepackage{enumitem}
+\usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{upquote}
 
@@ -106,7 +107,12 @@
 %% The abstract is a short summary of the work to be presented in the
 %% article.
 \begin{abstract}
-Given a linear equation $\cal E$ of the form $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ in unknowns $x_1$, $x_2$, $\dotsc$, $x_m$ where $a_1$, $a_2$, $\dotsc$, $a_m \in {\mathbb Z}\setminus\set{0}$ and $c\in {\mathbb Z}$, the $k$-colour \emph{Rado number} $R_k({\cal E})$ is the smallest positive integer $n$, if it exists, such that every $k$-colouring of the integers $1$, $2$, $\dotsc$, $n$ contains a monochromatic solution to ${\cal E}$. If no such finite $n$ exists, we define $R_k({\cal E})=\infty$. This occurs when it is possible to construct a $k$-colouring of the positive integers ${\mathbb N}$ avoiding a monochromatic solution to the equation. In this paper, we consider $k=3$ and the linear equations $ax+by=bz$ and $ax+ay=bz$. We have computed several previously unknown Rado numbers corresponding to these equations using SAT solvers. Based on computational data, we have formulated conjectures and proven some general lower bounds. Additionally, we developed an automated approach to case-based analysis to symbolically verify  the lower bounds.
+Given a linear equation $\cal E$ of the form $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ in unknowns $x_1$, $x_2$, $\dotsc$, $x_m$ where $a_1$, $a_2$, $\dotsc$, $a_m \in {\mathbb Z}\setminus\set{0}$ and $c\in {\mathbb Z}$, the $k$-colour \emph{Rado number} $R_k({\cal E})$ is the smallest positive integer $n$, if it exists, such that every $k$-colouring of the integers $1$, $2$, $\dotsc$, $n$ contains a monochromatic solution to ${\cal E}$. If no such finite $n$ exists, we define $R_k({\cal E})=\infty$. This occurs when it is possible to construct a $k$-colouring of the positive integers ${\mathbb N}$ avoiding a monochromatic solution to the equation. 
+In this paper, we consider $k=3$ and the linear equations $ax+by=bz$ and $ax+ay=bz$. We have computed several previously unknown Rado numbers corresponding to these equations using SAT solvers. 
+Based on computational data, we have formulated conjectures and proven some general lower bounds. 
+Additionally, we present a framework that integrates symbolic constraint solving with satisfiability checking to prove lower bounds for multicolor Rado numbers in a formalizable way.
+Our approach encodes partition-based disjointness and divisibility constraints symbolically using \texttt{SymPy}, and translates them into satisfiability problems in \texttt{Z3} via a structured intermediate representation. 
+Our toolchain bridges symbolic computation and satisfiability solving in a reusable and scalable manner, offering a new paradigm for proving combinatorial theorems algorithmically.
 \end{abstract}
 
 %%
@@ -1192,7 +1198,8 @@ if $a^2+a+b > b^2 + ba$.
 \subsection{Integrality properties}
   
 \begin{lemma}\label{integrality}
-  Let\/ $a$ be a positive integer. There is no integer solution $x_1,x_2,x_3$ to the equation \(ax_1 + ax_2 = (a+1)x_3\) if 
+  Let\/ $a$ be a positive integer. There is no integer solution $x_1,x_2,x_3$ to the equation \(ax_1 + ax_2 = (a+1)x_3\) 
+  if any of the following structural properties is true:
   \myitemize{11pt}{
     \item [a.] \(x_1,x_2,x_3\not\equiv{0}\pmod{a}\);
     \item [b.] \(x_1,x_2,x_3\equiv{0}\pmod{a}\) and \(x_1,x_2,x_3\not\equiv{0}\pmod{a^2}\);
