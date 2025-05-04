@@ -132,6 +132,15 @@ Symbolic Computation
 \maketitle
 
 \section{Introduction}
+The study of Rado numbers \cite{rado1933} and coloring problems lies at the heart of Ramsey theory and additive combinatorics. 
+In this paper, we present several previously unknown values and bounds of Rado numbers as well as an automated framework for proving lower bounds on multicolor Rado numbers using symbolic partitioning and satisfiability checking.
+We focus on specific families of linear equations such as $ax_1 + ax_2 = (a+1)x_3$ and $ax_1 + bx_2 = bx_3$, and demonstrate new lower bounds corresponding to these equations.
+
+Our key contribution is a fully symbolic, interval-based encoding that constructs candidate colorings using arithmetic formats and verifies the absence of monochromatic solutions using symbolic constraints and SMT solving in Z3. The encoding integrates number-theoretic filters such as divisibility, format decomposition, and symbolic size bounds, and translates them into formal satisfiability queries. We automate contradiction checking using a combination of symbolic pattern recognition and quantified integer logic.
+
+This work bridges experimental mathematics with symbolic computation and SAT-solving methodologies, providing a template for automating mathematical discovery and proof in additive number theory. We believe it aligns closely towards introducing a verifiable and symbolic approach to combinatorial search, verification, and arithmetic partition problems using satisfiability solvers.
+
+\subsection{Combinatorial Context}
 For integers $a$, $b$, let $[a,b]$ denote the set of integers $\set{x: a\leq x\leq b}$. 
 For a positive integer $k\geq 2$, a system of linear equations ${\cal L}$ is \emph{$k$-regular}
 if there exists a positive integer $n$ such that for every $k$-colouring of 
