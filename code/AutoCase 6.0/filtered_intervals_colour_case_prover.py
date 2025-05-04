@@ -2,7 +2,8 @@ import sympy as sp
 from itertools import product
 from filtered_interval import FilteredInterval
 from z3_solver import Z3Solver
-from z3_utils import prove_integrality_contradiction_z3 
+from z3_utils import IntegralityLemmaChecker_a_a_ap1
+from z3_utils import IntegralityLemmaChecker_a_b_b
 import z3 as z3
 import pprint
 import time
@@ -15,7 +16,32 @@ class FilteredIntervalsColorCaseProver:
         self.statement = ""
         self.assumptions = []
         self.contradiction_lemmas = []
+        self.theorem = ""
+        self.lemma_outcomes = {}
     
+    def precompute_contradiction_lemmas(self):
+        if self.theorem == "a.a.ap1":
+            for i in range(len(self.contradiction_lemmas)):
+                thm = self.contradiction_lemmas[i]
+                result, duration, model, constraints = self.run_z3_proof_a_a_ap1(thm)
+                self.lemma_outcomes[tuple(thm)] = {
+                    'result': result,
+                    'duration': duration,
+                    'model': model,
+                    'constraints': constraints
+                }
+        elif self.theorem == "a.b.b":
+            for i in range(len(self.contradiction_lemmas)):
+                thm = self.contradiction_lemmas[i]
+                result, duration, model, constraints = self.run_z3_proof_a_b_b(thm)
+                self.lemma_outcomes[tuple(thm)] = {
+                    'result': result,
+                    'duration': duration,
+                    'model': model,
+                    'constraints': constraints
+                }
+
+
     def get(self):
         return {
             'statement': self.statement,
@@ -25,8 +51,9 @@ class FilteredIntervalsColorCaseProver:
             'assumptions': self.assumptions
         }
 
-    def add_contradiction_lemma(self, lem):
+    def add_contradiction_lemma(self, lem, thm):
         self.contradiction_lemmas.append(lem)
+        self.theorem = thm
 
     def set_statement(self, statement):
         self.statement = statement
@@ -98,10 +125,46 @@ class FilteredIntervalsColorCaseProver:
                 return self.intervals[rhs_interval]
         return None
 
-    def contradiction_by_lemma_(self, lhs_intervals, rhs_interval):
+    def run_z3_proof_a_a_ap1(self, thm):
+        a = z3.Int("a")
+        x1, x2, x3 = z3.Ints("x_1 x_2 x_3")
+
+        equation = a * x1 + a * x2 == (a + 1) * x3
+        assumptions = [a >= 7, a % 2 != 0]
+        upper_bound_expr = 'a**3 * (a + 1)'
+        div_tags = [(c[0], str(c[1]), str(c[2])) for c in thm]
+
+        checker = IntegralityLemmaChecker_a_a_ap1(equation, assumptions, upper_bound_expr)
+
+        if tuple(div_tags) == tuple([('divides', 'a**2', 'x_1'), ('divides', 'a**2', 'x_2'), ('divides', 'a**2', 'x_3')]):
+            res, duration, reason, z3_cons = checker.prove_no_solution_Rr_case()
+        else:
+            res, duration, reason, z3_cons = checker.prove_no_integer_solution(div_tags)
+        return (True, duration, thm, z3_cons) if res == z3.unsat else (False, duration, reason, z3_cons)
+
+    def run_z3_proof_a_b_b(self, thm):
+        a = z3.Int("a")
+        b = z3.Int("b")
+        x1, x2, x3 = z3.Ints("x_1 x_2 x_3")
+       
+        equation = a * x1 + b * x2 == b * x3
+        assumptions = [a >= 4, b >= 3, a > b, a**2 + a + b > b**2 + a * b, a % 2 != 0]
+        upper_bound_expr = 'a**3 + a**2 + (2*b + 1) * a'
+        div_tags = [(c[0], str(c[1]), str(c[2])) for c in thm]
+
+        checker = IntegralityLemmaChecker_a_b_b(equation, assumptions, upper_bound_expr)
+
+        res, duration, reason, z3_cons = checker.prove_no_integer_solution(div_tags)
+        return (True, duration, thm, z3_cons) if res == z3.unsat else (False, duration, reason, z3_cons)
+
+
+    def contradiction_by_lemma(self, lhs_intervals, rhs_interval):
         result = False
         eq = self.equation
-        if len(eq) != 3: return None
+        if len(eq) != 3: return False, None, None
+
+        if self.theorem not in ['a.a.ap1', 'a.b.b']: return False, None, None
+
         for i in range(len(self.contradiction_lemmas)):
             thm = self.contradiction_lemmas[i]
             
@@ -114,52 +177,18 @@ class FilteredIntervalsColorCaseProver:
                 elif cond == 'not_divides':
                     result = result and (d in interval.must_not_divide)
             if result == True:
-                return result, thm
-        return result, None
-
-    def contradiction_by_lemma(self, lhs_intervals, rhs_interval):
-        result = False
-        eq = self.equation
-        if len(eq) != 3: return None
-        for i in range(len(self.contradiction_lemmas)):
-            thm = self.contradiction_lemmas[i]
-            
-            result = True
-            tags = []  
-            for condition in thm:
-                cond, d, var = condition[0], condition[1], str(condition[2])
-                interval = self.find_interval_for_var(var, lhs_intervals, rhs_interval)
-                if cond == 'divides':
-                    result = result and (d in interval.must_divide)
-                    if d in interval.must_divide:
-                        tags.append((cond, str(d), var))
-                elif cond == 'not_divides':
-                    result = result and (d in interval.must_not_divide)
-                    if d in interval.must_not_divide:
-                        tags.append((cond, str(d), var))
-            if result == True:
-                
-                a = z3.Int('a')
-                result, value = prove_integrality_contradiction_z3(tags, (a, a, a+1))
-                return result, value
-                
-                return result, thm
-        return result, None
-
+                if tuple(thm) in self.lemma_outcomes:
+                    x = self.lemma_outcomes[tuple(thm)]
+                    return x['result'], x['model'], x['constraints']                     
+        return result, None, None
     ########################################################################
-
-    def structural_contradiction(self, lhs_intervals, target):
-
-        a = z3.Int('a')
-        tags_ = [(t[0], str(t[1]), str(t[2])) for t in tags]
-        result, value = prove_integrality_contradiction_z3(tags_, (a, a, a+1))
-        return result, value
-                
-
     def generate_proof(self, colour_cases):
         start = time.time()
         current_time = time.time()
         counts = {'SAT': 0, 'UNSAT': 0, 'UNKNOWN': 0}
+
+        self.precompute_contradiction_lemmas()
+        
 
         output = {}
         output_verified = True
@@ -191,23 +220,30 @@ class FilteredIntervalsColorCaseProver:
                     bound_contradiction = False
 
                     interval = self.intervals[target]
-                    res, reason = self.contradiction_by_lemma(lhs_intervals, target)
-                    if res == z3.unsat:
+                    res, reason, z3_cons = self.contradiction_by_lemma(lhs_intervals, target)
+                    
+                    if res == True:
+                        print('INPUT CONSTRAINTS in Z3:')
+                        print("----------------------------------------------------------------------------")
+                        pprint.pprint(z3_cons)
+                        print()
+
                         print(f"Contradiction by Lemma: {reason} ⇒ No integer solution")
                         counts['UNSAT'] += 1
-                        continue
                     
+                        print(f"Case time: {time.time()-current_time:0.2f}; Elapsed time: {time.time()-start:0.2f}; Current counts: {counts}")
+                        current_time = time.time()
+                        print("############################################################################")
+                        continue
+                    else:
+                                                
+                        pass
                     eq_expr = sum(self.equation[i] * lhs_vars[i] for i in range(len(lhs_vars))) - self.equation[-1] * rhs_var
                     eq = sp.Eq(eq_expr, 0)
                     assumptions = self.assumptions
                     constraints = self.get_all_constraints(lhs_vars, lhs_intervals, rhs_var, target)
                     vars = Z3Solver.extract_all_symbols(constraints)
                     z3solver = Z3Solver(vars, constraints=[eq] + assumptions + constraints)
-                    
-                    print('INPUT CONSTRAINTS in Python/SymPy:')
-                    print("----------------------------------------------------------------------------")
-                    pprint.pprint([eq] + assumptions + constraints)
-                    print()
                     print('INPUT CONSTRAINTS in Z3:')
                     print("----------------------------------------------------------------------------")
                     pprint.pprint(z3solver.constraints)

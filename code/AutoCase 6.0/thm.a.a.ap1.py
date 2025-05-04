@@ -22,15 +22,26 @@ assert prover.assumptions not in [[True], [False]], "Unexpectedly evaluated assu
 N = sp.simplify(a**3 * (a + 1) - 1)
 
 x_1, x_2, x_3 = sp.symbols("x_1 x_2 x_3", integer=True)
-# Structural Lemmas must be provided, otherwise Z3 may not stop on unbounded variables
-prover.add_contradiction_lemma([('not_divides', a, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3)])
-prover.add_contradiction_lemma([('not_divides', a, x_1), ('not_divides', a, x_3), ('divides', a**2, x_2)])
-prover.add_contradiction_lemma([('not_divides', a, x_2), ('not_divides', a, x_3), ('divides', a**2, x_1)])
-#prover.add_contradiction_lemma([('not_divides', a, x_1), ('not_divides', a, x_2), ('divides', a**2, x_3)])
-prover.add_contradiction_lemma([('not_divides', a, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)])
-prover.add_contradiction_lemma([('not_divides', a, x_2), ('divides', a**2, x_1), ('divides', a**2, x_3)])
-prover.add_contradiction_lemma([('not_divides', a, x_3), ('divides', a**2, x_1), ('divides', a**2, x_2)])
-prover.add_contradiction_lemma([('divides', a**2, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3)])
+# Structural Lemmas 
+###############################################################
+cases = {
+    'a': [('not_divides', a, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3),],
+    'b': [
+        ('divides', a, x_1), ('divides', a, x_2), ('divides', a, x_3),
+        ('not_divides', a**2, x_1), ('not_divides', a**2, x_2), ('not_divides', a**2, x_3),
+    ],
+    'c': [('divides', a**2, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3),],
+    'd': [('divides', a**2, x_1), ('not_divides', a, x_2), ('divides', a**2, x_3),],
+    'e': [('not_divides', a, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3),],
+    'f': [('divides', a**2, x_1), ('not_divides', a, x_2), ('not_divides', a, x_3),],
+    'g': [('not_divides', a, x_1), ('divides', a**2, x_2), ('not_divides', a, x_3),]
+}
+
+for c in cases:
+    prover.add_contradiction_lemma(cases[c], "a.a.ap1")
+
+prover.add_contradiction_lemma([('divides', a**2, x_1), ('divides', a**2, x_2), ('divides', a**2, x_3),], "a.a.ap1")
+prover.add_contradiction_lemma([('not_divides', a, x_1), ('not_divides', a, x_2), ('divides', a**2, x_3),], "a.a.ap1")
 
 # ----------------------------- S_a \ S_{a^2} Interval -----------------------------
 D = FilteredInterval(symbols=[a])
