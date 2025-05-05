@@ -4,14 +4,9 @@ import sympy as sp
 class Z3Solver:
     def __init__(self, vars = [], constraints = []):
         constraints = self.rewrite_divisibles(constraints)
-        #constraints = self.rewrite_must_not_divide(constraints)
         self.vars = self.to_z3_vars(vars)  # {'a': Int('a'), 'b': Int('b'), ...}
-        #print(f"sympy constraints: {constraints}")
         self.constraints = self.to_z3_constraints(constraints)
-        #print(f"z3 constraints: {self.constraints}")
         self.solver = z3.Solver()
-        #self.solver.set("timeout", 900000)
-        #self.solver.set(proof=True)
         self.solver.add(*self.constraints)
 
     def to_z3_vars(self, vars):
@@ -129,7 +124,7 @@ class Z3Solver:
             exp_z3 = self.sp_to_z3_expr(exp, z3_vars)
             if not (z3.is_expr(base_z3) and z3.is_expr(exp_z3)):
                 raise ValueError(f"Invalid power base or exponent: {base_z3}, {exp_z3}")
-            pow_expr = base_z3 ** exp_z3 # z3.ToInt(base_z3 ** exp_z3)    
+            pow_expr = z3.ToInt(base_z3 ** exp_z3)    
             return pow_expr
 
         elif hasattr(expr, "func") and expr.func.__name__ == 'Mod':
