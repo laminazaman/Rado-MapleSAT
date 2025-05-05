@@ -535,11 +535,50 @@ Hence, $R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1.$
 %\noindent
 We intend to formulate general properties of $R_3({\cal E}(3, 0; a, b, b))$ for $a\geq b\geq 3$. 
 
-\subsection{Automating case-based analysis}
+%\subsection{Automating case-based analysis}
+\subsection{Automating Case-Based Analysis with \texttt{SymPy} and \texttt{Z3}}
 Shallit \cite{shallit2021} suggested that the traditional case-by-case analysis may be replaced by automated search algorithms to enhance both efficiency and correctness. In that direction, we employ an automated verification approach (using our tool \AC\footnote{\href{https://anonymous.4open.science/r/RadoNumbers-24FA}{https://anonymous.4open.science/r/RadoNumbers-24FA}}) to verify our theorems symbolically. 
+Our main proof strategy relies on case-based analysis of variable configurations over filtered arithmetic intervals. This section describes how we automate this process by symbolically encoding the problem structure and constraint system using \texttt{SymPy} and performing satisfiability checks using \texttt{Z3}.
+
+Given a fixed linear Diophantine equation of the form
+\[
+a_1x_1 + \cdots + a_{k}x_{k} = a_{k+1}x_{k+1},
+\]
+we consider interval-based partitions of the domain such that each variable $x_i$ belongs to a filtered interval $I_i$ defined symbolically in terms of arithmetic and divisibility constraints. Each interval is described using a structured format expression, bound ranges, and modular or divisibility constraints. These constraints are encoded in \texttt{SymPy}, enabling symbolic manipulation and simplification.
+
+To automate contradiction search, we systematically enumerate all combinations of input intervals based on color classes and check whether the equation can admit a solution under the given assignment. For each such case, we:
+\begin{itemize}
+    \item Construct symbolic constraints from the intervals and assumptions using \texttt{SymPy};
+    \item Translate these symbolic formulas into \texttt{Z3} expressions;
+    \item Invoke the \texttt{Z3} SMT solver to check whether the system is satisfiable over the integers.
+\end{itemize}
+
+The translation process also supports divisibility predicates and symbolic format constraints. The solver either certifies that no solution exists in that configuration or returns a counterexample. Pre-verified contradiction lemmas are also incorporated symbolically and reused across similar configurations, enabling efficient pruning of infeasible cases.
+
+This automated system is implemented in Python, integrating \texttt{SymPy} for symbolic term handling and \texttt{Z3} for SMT-based satisfiability checking. The entire pipeline scales uniformly over parameterized equation families and supports general symbolic assumptions such as $a \geq 7$ or $a$ being odd.
+
+
+
 The main components of the tool are:
 
 \subsubsection{Input Specification}\label{sec:spec}
+
+The input to our automated system consists of:
+
+\begin{itemize}
+    \item A symbolic linear equation, such as $a_1x_1 + a_2x_2 = a_3x_3$, where coefficients and assumptions (e.g., $a \geq 7$, $a$ odd) are symbolic.
+    \item A partition of the domain $[1, N]$ into named arithmetic intervals, each specified by:
+    \begin{itemize}
+        \item Symbolic bounds (e.g., $[a, a^4 + a^3 - a]$);
+        \item A format expression generating valid points (e.g., $a(a+1)i + aj + k$);
+        \item Optional divisibility filters (e.g., must be divisible by $a^2$ but not $a^3$).
+    \end{itemize}
+    \item A coloring of these intervals into a fixed number of color classes.
+\end{itemize}
+
+These inputs are defined symbolically using \texttt{SymPy}, and automatically converted to SMT-compatible constraints to verify whether monochromatic solutions exist under the equation.
+
+\begin{comment}
 
 The input to the AutoCase tool is provided by the user using a structured set of symbolic declarations and method calls. The input specification includes the following components:
 
@@ -617,6 +656,7 @@ The input to the AutoCase tool is provided by the user using a structured set of
 }
 
 %\noindent
+\end{comment}
 
 \subsubsection{Input processor}
 For a linear equation $\sum_{i=1}^{m-1}a_ix_i=a_mx_m$ and $t\geq 1$ intervals, the tool performs the following tasks:  
@@ -686,9 +726,12 @@ We now define the colouring function $\delta\colon [1, a^3+5a^2+7a] \rightarrow 
 	\end{array}
 \right.
 \]
+
 \subsubsection{Input specification}
-The input can be specified as described in section \ref{sec:spec}. Due to simplicity of the partition,
-arithmetic filters, structural filters, and contradiction lemmas will not be applicable. The methods to use are:
+The input can be specified as described in section \ref{sec:spec}. Due to simplicity of the partition, only definition of the intervals will be applicable, but
+arithmetic filters, structural filters, and contradiction lemmas will not be applicable. 
+\begin{comment}
+The methods to use are:
 \myitemize{11pt}{
   \item \texttt{add\_interval}
   \item \texttt{add\_intervals\_to\_colour}
@@ -696,33 +739,34 @@ arithmetic filters, structural filters, and contradiction lemmas will not be app
   \item \texttt{generate\_cases}
   \item \texttt{generate\_proof}
 } 
+\end{comment}
 
 \subsubsection{Input processing}
 The goal is to verify that for all \( x \in P_i \) and \( y \in P_j \), the integer value \( z = ax + y \) does not belong to any partition block that is coloured with the same colour as \( x \) and \( y \). This ensures that no monochromatic solution to \( ax + y = z \) exists. 
 
 The generated colour-cases are:
 \begin{verbatim}
-{0: [[('P0', 'P0'), ['P0', 'P2', 'P4', 'P6']],
-     [('P0', 'P2'), ['P0', 'P2', 'P4', 'P6']],
-     [('P0', 'P4'), ['P0', 'P2', 'P4', 'P6']],
-     [('P0', 'P6'), ['P0', 'P2', 'P4', 'P6']],
-     [('P2', 'P0'), ['P0', 'P2', 'P4', 'P6']],
-     [('P2', 'P2'), ['P2', 'P4', 'P6']],
-     [('P2', 'P4'), ['P2', 'P4', 'P6']],
-     [('P2', 'P6'), ['P2', 'P4', 'P6']],
-     [('P4', 'P0'), ['P0', 'P2', 'P4', 'P6']],
-     [('P4', 'P2'), ['P2', 'P4', 'P6']],
-     [('P4', 'P4'), ['P4', 'P6']],
-     [('P4', 'P6'), ['P4', 'P6']],
-     [('P6', 'P0'), ['P0', 'P2', 'P4', 'P6']],
-     [('P6', 'P2'), ['P2', 'P4', 'P6']],
-     [('P6', 'P4'), ['P4', 'P6']],
-     [('P6', 'P6'), ['P6']]],
- 1: [[('P1', 'P1'), ['P1', 'P5']],
-     [('P1', 'P5'), ['P1', 'P5']],
-     [('P5', 'P1'), ['P1', 'P5']],
-     [('P5', 'P5'), ['P5']]],
- 2: [[('P3', 'P3'), ['P3']]]}
+  {0: [[('D1', 'D1'), ['D1', 'D2', 'D3', 'D4']],
+  [('D1', 'D2'), ['D1', 'D2', 'D3', 'D4']],
+  [('D1', 'D3'), ['D1', 'D2', 'D3', 'D4']],
+  [('D1', 'D4'), ['D1', 'D2', 'D3', 'D4']],
+  [('D2', 'D1'), ['D1', 'D2', 'D3', 'D4']],
+  [('D2', 'D2'), ['D1', 'D2', 'D3', 'D4']],
+  [('D2', 'D3'), ['D1', 'D2', 'D3', 'D4']],
+  [('D2', 'D4'), ['D1', 'D2', 'D3', 'D4']],
+  [('D3', 'D1'), ['D1', 'D2', 'D3', 'D4']],
+  [('D3', 'D2'), ['D1', 'D2', 'D3', 'D4']],
+  [('D3', 'D3'), ['D1', 'D2', 'D3', 'D4']],
+  [('D3', 'D4'), ['D1', 'D2', 'D3', 'D4']],
+  [('D4', 'D1'), ['D1', 'D2', 'D3', 'D4']],
+  [('D4', 'D2'), ['D1', 'D2', 'D3', 'D4']],
+  [('D4', 'D3'), ['D1', 'D2', 'D3', 'D4']],
+  [('D4', 'D4'), ['D1', 'D2', 'D3', 'D4']]],
+1: [[('R1', 'R1'), ['R1', 'R2']],
+  [('R1', 'R2'), ['R1', 'R2']],
+  [('R2', 'R1'), ['R1', 'R2']],
+  [('R2', 'R2'), ['R1', 'R2']]],
+2: [[('B1', 'B1'), ['B1']]]}
 \end{verbatim}
 
 \subsubsection{Analysis}
