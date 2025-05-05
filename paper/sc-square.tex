@@ -569,7 +569,7 @@ To automate contradiction search, we systematically enumerate all combinations o
 
 The translation process also supports divisibility predicates and symbolic format constraints. The solver either certifies that no solution exists in that configuration or returns a counterexample. Pre-verified contradiction lemmas are also incorporated symbolically and reused across similar configurations, enabling efficient pruning of infeasible cases.
 
-This automated system is implemented in Python, integrating \texttt{SymPy} for symbolic term handling and \texttt{Z3} for SMT-based satisfiability checking. The entire pipeline scales uniformly over parameterized equation families and supports general symbolic assumptions such as $a \geq 7$ or $a$ being odd.
+This automated system is implemented in Python, integrating \texttt{SymPy} for symbolic term handling and \texttt{Z3} for SMT-based satisfiability checking. The entire pipeline works consistently across families of parameterized equations and supports general symbolic assumptions such as $a \geq 7$ or $a$ being odd.
 
 
 
