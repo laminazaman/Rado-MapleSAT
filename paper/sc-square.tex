@@ -793,7 +793,7 @@ The verifier then systematically verifies whether \(z\) belongs to any of the fo
 
 We use \AC\ to symbolically verify the colourings used in the proofs of Theorem~\ref{th:lb-abb} and Theorem~\ref{th:lb-aaap1}.  In detail, \AC\ performs an exhaustive search verifying
 the provided colourings avoid monochromatic solutions for the equation under consideration (and thus prove a lower bound on the corresponding Rado number).
-Essentially, \AC\ automatically enumerates and checks all cases (for specific values of $a$ and $b$) in the intricate case-based proofs that
+Essentially, \AC\ automatically enumerates and checks all cases in the intricate case-based proofs that
 we provide for Theorem~\ref{th:lb-abb} and Theorem~\ref{th:lb-aaap1}.  
 The implementation of AutoCase's exhaustive search algorithm is available in the GitHub repository for \AC.
 
@@ -913,7 +913,7 @@ Given positive integers $a$ and $b$ with $a > b\geq 3$ and $a^2+a+b > b^2+ba$, i
   \end{align*}
     
 \begin{example}
-  In Table \ref{tb:abb-check}, we check the correctness of the partition for some specific values of \(a\) and \(b\) satisfying the theorem assumptions.      
+  In Table \ref{tb:abb-check}, we check the correctness of the partition satisfying the theorem assumptions.      
 
   \begin{table}[h!]\label{tb:abb-check}
       \centering
