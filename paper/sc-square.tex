@@ -450,8 +450,8 @@ The formulas presented above were derived through numerical methods, specificall
 
 To formulate the corresponding equations, we constructed systems of linear and cubic equations based on these observations. We then applied Gaussian-Jordan elimination to solve these systems, obtaining the best-fitting formulas that accurately describe the sequence.
 
-\begin{conjecture}
-Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\geq b\geq 3$, if $\gcd(a, b)=1$, then
+\begin{conjecture}\label{conj-abb}
+Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a > b\geq 3$, if $\gcd(a, b)=1$, then
 \[
 {R_3}({\cal E}(3, 0; a, b, b)) = a^3 + a^2 + (2b+1)a + 1.
 \]
@@ -529,11 +529,29 @@ Hence, $R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1.$
 \end{corollary}
 
 %\noindent
-We intend to formulate general properties of $R_3({\cal E}(3, 0; a, b, b))$ for $a\geq b\geq 3$. 
+%We intend to formulate general properties of $R_3({\cal E}(3, 0; a, b, b))$ for $a\geq b\geq 3$. 
+\noindent
+We prove the lower bound for Conjecture \ref{conj-abb} as in the following theorem:
+\begin{theorem}\label{th:lb-abb}
+  Given positive integers $a$ and $b$ with $a > b\geq 3$ and $a^2+a+b > b^2+ba$, if $\gcd(a, b)=1$, then
+    \[
+    {R_3}({\cal E}(3, 0; a, b, b)) \geq a^3 + a^2 + (2b+1)a + 1.
+    \]
+  \end{theorem}
+  
+\noindent
+We also prove a lower bound for a general case of Conjecture \ref{conj-aab-odd} with $b=a+1$:
+\begin{theorem}\label{th:lb-aaap1}
+  Given an odd positive integer $a \geq 7$, we have
+  \[
+  {R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1).
+  \]
+  \end{theorem}
+
 
 %\subsection{Automating case-based analysis}
 \subsection{Automating Case-Based Analysis with \texttt{SymPy} and \texttt{Z3}}
-Shallit \cite{shallit2021} suggested that the traditional case-by-case analysis may be replaced by automated search algorithms to enhance both efficiency and correctness. In that direction, we employ an automated verification approach (using our tool \AC\footnote{\href{https://anonymous.4open.science/r/RadoNumbers-24FA}{https://anonymous.4open.science/r/RadoNumbers-24FA}}) to verify our theorems symbolically. 
+Shallit \cite{shallit2021} suggested that the traditional case-by-case analysis may be replaced by automated search algorithms to enhance both efficiency and correctness. In that direction, we employ an automated verification approach (using our tool \AC\footnote{\href{https://anonymous.4open.science/r/RadoNumbers-24FA}{https://anonymous.4open.science/r/RadoNumbers-24FA}}) to verify Theorems \ref{th:lb-abb} and \ref{th:lb-aaap1} symbolically. 
 Our main proof strategy relies on case-based analysis of variable configurations over filtered arithmetic intervals. This section describes how we automate this process by symbolically encoding the problem structure and constraint system using \texttt{SymPy} and performing satisfiability checks using \texttt{Z3}.
 
 Given a fixed linear Diophantine equation of the form
@@ -797,14 +815,7 @@ Essentially, \AC\ automatically enumerates and checks all cases in the intricate
 we provide for Theorem~\ref{th:lb-abb} and Theorem~\ref{th:lb-aaap1}.  
 The implementation of AutoCase's exhaustive search algorithm is available in the GitHub repository for \AC.
 
-\subsection{A new lower bound for $R_3({\cal E}(3, 0; a, b, b))$}
-
-\begin{theorem}\label{th:lb-abb}
-Given positive integers $a$ and $b$ with $a > b\geq 3$ and $a^2+a+b > b^2+ba$, if $\gcd(a, b)=1$, then
-  \[
-  {R_3}({\cal E}(3, 0; a, b, b)) \geq a^3 + a^2 + (2b+1)a + 1.
-  \]
-\end{theorem}
+\subsection{Proof of Theorem \ref{th:lb-abb} (lower bound for $R_3({\cal E}(3, 0; a, b, b)))$}
 
 \subsubsection{Construction of the partition}
   Since $\gcd(a,b)=1$, the variable $z$ to be an integer in the equation $ax+by=bz$, the variable $x$ must be a multiple of $b$. Consider the partition of $[1, a^3+a^2+(2b+1)a]$ using the following intervals:
@@ -949,8 +960,7 @@ Given positive integers $a$ and $b$ with $a > b\geq 3$ and $a^2+a+b > b^2+ba$, i
   
   
   
-  \subsection{A new lower bound for $R_3({\cal E}(3, 0; a, a, b))$}
-  Now, we investigate a general case of Conjecture \ref{conj-aab-odd} with $b=a+1$.
+  \subsection{Proof of Theorem \ref{th:lb-aaap1} (lower bound for $R_3({\cal E}(3, 0; a, a, a+1))$)}
   
   \begin{observation}\label{obs:example-grids}
   For odd positive integers $a\geq 5$, there exists a certificate (computed using a SAT solver) for ${R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1)$ of length $a^3(a+1)-1$ where certain repetitive patterns appear as blocks of coloured integers within the certificate. Consider the examples for ${R_3}({\cal E}(3, 0; 7, 7, 8))$.
@@ -994,13 +1004,6 @@ Given positive integers $a$ and $b$ with $a > b\geq 3$ and $a^2+a+b > b^2+ba$, i
   For each of these Rado numbers, these patterns can be repeated by exactly copying the colours in the subsequent blocks of integers. We may carefully choose colours to avoid monochromatic solutions for the integers marked by `?'.   
   \end{observation}
   
-  \begin{theorem}\label{th:lb-aaap1}
-  Given an odd positive integer $a \geq 7$, we have
-  \[
-  {R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1).
-  \]
-  \end{theorem}
-
   \subsubsection{Construction of the partition}
   Before we prove the lower bound, we construct a partition of the set $[1,N]$ 
   where $N = a^3(a+1)-1$ with $a\geq 7$ being an odd positive integer. 
