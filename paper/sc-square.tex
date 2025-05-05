@@ -552,13 +552,13 @@ We also prove a lower bound for a general case of Conjecture \ref{conj-aab-odd} 
 %\subsection{Automating case-based analysis}
 \subsection{Automating Case-Based Analysis with \texttt{SymPy} and \texttt{Z3}}
 Shallit \cite{shallit2021} suggested that the traditional case-by-case analysis may be replaced by automated search algorithms to enhance both efficiency and correctness. In that direction, we employ an automated verification approach (using our tool \AC\footnote{\href{https://anonymous.4open.science/r/RadoNumbers-24FA}{https://anonymous.4open.science/r/RadoNumbers-24FA}}) to verify Theorems \ref{th:lb-abb} and \ref{th:lb-aaap1} symbolically. 
-Our main proof strategy relies on case-based analysis of variable configurations over filtered arithmetic intervals. This section describes how we automate this process by symbolically encoding the problem structure and constraint system using \texttt{SymPy} and performing satisfiability checks using \texttt{Z3}.
+Our main proof strategy relies on case-based analysis of variable configurations over intervals filtered through arithmetic and logical constraints as well as through format decompositions. This section describes how we automate this process by symbolically encoding the problem structure and constraint system using \texttt{SymPy} and performing satisfiability checks using \texttt{Z3}.
 
 Given a fixed linear Diophantine equation of the form
 \[
 a_1x_1 + \cdots + a_{k}x_{k} = a_{k+1}x_{k+1},
 \]
-we consider interval-based partitions of the domain such that each variable $x_i$ belongs to a filtered interval $I_i$ defined symbolically in terms of arithmetic and divisibility constraints. Each interval is described using a structured format expression, bound ranges, and modular or divisibility constraints. These constraints are encoded in \texttt{SymPy}, enabling symbolic manipulation and simplification.
+we consider interval-based partitions of the domain such that each variable $x_i$ belongs to an interval $I_i$ described using a structured format expression, bound ranges, and modular or divisibility constraints. These constraints are encoded in \texttt{SymPy}, enabling symbolic manipulation and simplification.
 
 To automate contradiction search, we systematically enumerate all combinations of input intervals based on color classes and check whether the equation can admit a solution under the given assignment. For each such case, we:
 \begin{itemize}
@@ -687,7 +687,7 @@ where the {\em Input Sets} is a tuple with \(m-1\) elements and the {\em Forbidd
 }  
 
 \subsubsection{Analyzer}
-Analyzes each case while maintaining a structured log of human-readable arguments that lead to contradictions. For a given colouring of the filtered intervals, the prover explores all admissible combinations of intervals assigned to the variables in the equation (e.g., \(x_1, x_2, x_3\)) under the constraint that each comes from a distinct colour class.
+Analyzes each case while maintaining a structured log of human-readable arguments that lead to contradictions. For a given colouring of the intervals, the prover explores all admissible combinations of intervals assigned to the variables in the equation (e.g., \(x_1, x_2, x_3\)) under the constraint that each comes from a distinct colour class.
 
 \myitemize{11pt}{
   \item For each assignment, the tool aggregates all associated symbolic constraints: interval bounds (e.g., \(x_1 \in [1, a^3]\)), format constraints (e.g., \(x_1 = i a^2 + j a\)), and arithmetic filters (e.g., \(x_2 \nmid a\), \(x_3 \mid a^2\)).
