@@ -132,11 +132,11 @@ Symbolic Computation
 \maketitle
 
 \section{Introduction}
-The study of Rado numbers \cite{rado1933} and coloring problems lies at the heart of Ramsey theory and additive combinatorics. 
+The study of Rado numbers \cite{rado1933} and colouring problems lies at the heart of Ramsey theory and additive combinatorics. 
 In this paper, we present several previously unknown values and bounds of Rado numbers as well as an automated framework for proving lower bounds on multicolor Rado numbers using symbolic partitioning and satisfiability checking.
 We focus on specific families of linear equations such as $ax_1 + ax_2 = (a+1)x_3$ and $ax_1 + bx_2 = bx_3$, and demonstrate new lower bounds corresponding to these equations.
 
-Our key contribution is a fully symbolic, interval-based encoding that constructs candidate colorings using arithmetic formats and verifies the absence of monochromatic solutions using symbolic constraints and SMT solving in Z3. The encoding integrates number-theoretic filters such as divisibility, format decomposition, and symbolic size bounds, and translates them into formal satisfiability queries. We automate contradiction checking using a combination of symbolic pattern recognition and quantified integer logic.
+Our key contribution is a fully symbolic, interval-based encoding that constructs candidate colourings using arithmetic formats and verifies the absence of monochromatic solutions using symbolic constraints and SMT solving in Z3. The encoding integrates number-theoretic filters such as divisibility, format decomposition, and symbolic size bounds, and translates them into formal satisfiability queries. We automate contradiction checking using a combination of symbolic pattern recognition and quantified integer logic.
 
 This work bridges experimental mathematics with symbolic computation and SAT-solving methodologies, providing a template for automating mathematical discovery and proof in additive number theory. We believe it aligns closely towards introducing a verifiable and symbolic approach to combinatorial search, verification, and arithmetic partition problems using satisfiability solvers.
 
@@ -573,7 +573,7 @@ The input to our automated system consists of:
         \item A format expression generating valid points (e.g., $a(a+1)i + aj + k$);
         \item Optional divisibility filters (e.g., must be divisible by $a^2$ but not $a^3$).
     \end{itemize}
-    \item A coloring of these intervals into a fixed number of color classes.
+    \item A colouring of these intervals into a fixed number of color classes.
 \end{itemize}
 
 These inputs are defined symbolically using \texttt{SymPy}, and automatically converted to SMT-compatible constraints to verify whether monochromatic solutions exist under the equation.
@@ -662,7 +662,7 @@ The input to the AutoCase tool is provided by the user using a structured set of
 For a linear equation $\sum_{i=1}^{m-1}a_ix_i=a_mx_m$ and $t\geq 1$ intervals, the tool performs the following tasks:  
 \myitemize{11pt}{
 	\item Verifies the correctness of the partition by ensuring that each positive integer in 
-\([1,n]\) is assigned exactly one colour, based on the provided intervals, filtered sets, and coloring function. 
+\([1,n]\) is assigned exactly one colour, based on the provided intervals, filtered sets, and colouring function. 
 	\item Generates all possible ways to assign the \(m-1\) left-hand-side (LHS) variables across \(t\) sets using Cartesian products.
 	\item Iterates over all valid variable assignments for a colour category, selecting feasible cases ensuring that denominators in the equation do not conflict with divisibility constraints in the assigned intervals. For example, for the equation \(ax+by=bz\), if \(\gcd(a,b)=1\), then for \(z\) to be an integer, \(x\) must be a multiple of \(b\). In that case, a set with elements that must not divide \(b\) is not a valid input set for \(x\). For all defined colour categories, it generates a structured mapping of valid cases for proof verification. For the linear equation \(\sum_{i=1}^{m-1}a_ix_i=a_mx_m\), the colour-case entry has the following format:
 \[
