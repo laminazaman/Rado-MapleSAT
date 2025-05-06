@@ -103,17 +103,6 @@ class FilteredIntervalsColorCaseProver:
     def generate_cases(self, n):        
         return {c: self.generate_colour_cases(c) for c in self.colouring}
 
-    def get_z_expr(self, var_names=None):
-        import sympy as sp
-        n = len(self.equation)
-        if var_names is None:
-            var_names = [f'x{i+1}' for i in range(n)]
-        vars = sp.symbols(var_names)
-
-        lhs = sum(self.equation[i] * vars[i] for i in range(n - 1))
-        z = vars[-1]
-        return sp.solve(lhs - self.equation[-1] * z, z)[0]
-
     ########################################################################
     def find_interval_for_var(self, var, lhs_intervals, rhs_interval):
         var_str = str(var)

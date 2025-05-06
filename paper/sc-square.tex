@@ -573,94 +573,14 @@ The input to our automated system consists of:
 }
 
 \noindent
-These inputs are defined symbolically using \texttt{SymPy} for 
+These inputs are defined symbolically using \texttt{SymPy} to facilitate symbolically: 
 \myitemize{11pt}{
-  \item Enabling symbolic manipulation and simplification, and
-  \item Facilitating checking symbolic disjointness and sizes for verifying correctness of the partition. 
+  \item Building and manipulating (e. g., simplifying, expanding, combining, substituting symbolically) interval-bounds, format-expressions, and divisibility properties.
+  \item Calculating size, disjointness, and covering conditions.
+  \item Simplifying and structurally transforming constraints before they are fed to Z3.
 }
 
-
-%and automatically converted to SMT-compatible constraints to verify whether monochromatic solutions exist under the equation.
-
-
-\begin{comment}
-The input to the AutoCase tool is provided by the user using a structured set of symbolic declarations and method calls. The input specification includes the following components:
-
-\myitemize{11pt}{
-  \item A \textbf{structured system of symbolic intervals}, 
-  created using the \texttt{FilteredInterval} class. Each interval is defined over a 
-  domain \([1, n]\), with symbolic bounds expressed in terms of parameters such as 
-  \(a\) or \(b\). Users can set these bounds using the method:
-  \[
-  \texttt{interval.set\_bounds(lower,\ upper)}
-  \]
-  The complete domain \([1, n]\) is ultimately passed to the prover via:
-  \[
-  \texttt{ccp.generate\_cases(n)}
-  \]
-
-  \item \textbf{Filtered intervals}, which are symbolic subsets of \([1, n]\) that reflect arithmetic and structural constraints of the problem. These are constructed by:
-  \myitemize{11pt}{
-    \item Initializing the interval with parameters: \texttt{FilteredInterval([a])}
-    \item Adding arithmetic filters:
-      \myitemize{11pt}{
-        \item \texttt{add\_must\_divide(d)} — enforces divisibility by \(d\)
-        \item \texttt{add\_must\_not\_divide(d)} — excludes multiples of \(d\)
-      }
-    \item Specifying structural format:
-      \myitemize{11pt}{
-        \item \texttt{set\_format\_expression(expr,\ [vars])} — defines a symbolic form (e.g., \(i a^2 + j a\))
-        \item \texttt{set\_format\_ranges(\{var: (lo, hi)\})} — sets parameter ranges for quantification
-      }
-    \item Optionally excluding named subintervals using:
-      \[
-      \texttt{set\_excluded\_intervals([B1,\ B2,\ \ldots])}
-      \]
-  }
-  These filtered intervals represent logically and arithmetically constrained subsets and are added to the prover with:
-  \[
-  \texttt{ccp.add\_interval("Label",\ interval)}
-  \]
-
-  \item A \textbf{colouring function}, which partitions the intervals into disjoint colour classes used to test for monochromatic solutions. Intervals are assigned to colour classes using:
-  \[
-  \texttt{ccp.add\_intervals\_to\_colour(c,\ [...])}
-  \]
-  where \(c \in \{0,1,2,\ldots\}\) denotes the colour index.
-
-  \item A \textbf{target equation}, of the form \(c_1 x_1 + c_2 x_2 = c_3 x_3\), specified using:
-  \[
-  \texttt{ccp.set\_equation([\(c_1,\ c_2,\ c_3\)])}
-  \]
-
-  \item A set of \textbf{symbolic assumptions}, such as \(a \geq 7\), primality, or coprimality conditions. These are added using:
-  \[
-  \texttt{ccp.set\_assumptions([...])}
-  \]
-
-  \item An optional \textbf{proof goal statement}, declared via:
-  \[
-  \texttt{ccp.set\_statement("...")}
-  \]
-  which appears in logs and final output for documentation purposes.
-
-  \item Optional user-defined \textbf{contradiction lemmas}, encoded using:
-  \[
-  \texttt{ccp.add\_contradiction\_lemma([...])}
-  \]
-  These are logic templates that help short-circuit unsatisfiable cases, e.g., no solution when all \(x_i\) are divisible by \(a\) but not \(a^2\).
-  
-  \item Finally, the system runs:
-  \begin{align*}
-    \texttt{cases} = \texttt{ccp.generate\_cases(n)} \\
-    \texttt{ccp.generate\_proof(cases)}
-  \end{align*}
-  to explore all colour-respecting assignments, apply Z3-based satisfiability analysis, and record human-readable contradiction traces.  
-
-}
-
-%\noindent
-\end{comment}
+\texttt{SymPy} serves as the symbolic frontend of our pipeline—responsible for expressing and manipulating parameterized mathematical logic.
 
 \subsubsection{Input processor}
 For a linear equation $\sum_{i=1}^{m-1}a_ix_i=a_mx_m$ and $t\geq 1$ intervals, the tool performs the following tasks:  
@@ -685,6 +605,16 @@ Analyzes each case while maintaining a structured log of human-readable argument
   \item For each assignment, the tool aggregates all associated symbolic constraints: interval bounds (e.g., \(x_1 \in [1, a^3]\)), format constraints (e.g., \(x_1 = i a^2 + j a\)), and arithmetic filters (e.g., \(x_2 \nmid a\), \(x_3 \mid a^2\)).
 
   \item It then encodes the target equation (e.g., \(a x_1 + a x_2 = (a+1) x_3\)) and all constraints into a Z3 SMT solver, along with the global assumptions (e.g., \(a \geq 7\), \(\texttt{prime}(a)\), \(\gcd(a, b) = 1\)).
+  
+  The translation process covers the following core patterns in SymPy:
+  
+  \myitemize{11pt}{
+    \item Atomic expressions (e. g., sympy.Integer(n)), boolean connectives (e. g., sympy.And(expr)), arithmetic expressions (e. g., sympy.Add(a, b)), and relational expressions.
+    \item Modular arithmetic (e. g., sympy.Mod(a, b)) and divisibility constraints. Divisibility constraint encoded as tuple like ('divides', \(d\), \(x\)) is 
+    converted into existential quantifier formulas \(\exists{k}\in\Z_{>0}, x = dk\). Similarly, ('not\_divides', \(d\), \(x\)) is converted  
+    to \(\forall{k}>0, x \neq dk\). 
+  }  
+
 
   \item The solver checks whether the symbolic system is satisfiable. If unsatisfiable, the system logs the outcome along with a contradiction explanation, often based on filters like excluded divisibility, parameter ranges, or format misalignment.
 
