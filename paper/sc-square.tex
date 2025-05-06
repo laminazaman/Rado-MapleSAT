@@ -554,46 +554,36 @@ We also prove a lower bound for a general case of Conjecture \ref{conj-aab-odd} 
 Shallit \cite{shallit2021} suggested that the traditional case-by-case analysis may be replaced by automated search algorithms to enhance both efficiency and correctness. In that direction, we employ an automated verification approach (using our tool \AC\footnote{\href{https://github.com/laminazaman/RadoNumbers/}{https://github.com/laminazaman/RadoNumbers/}}) to verify Theorems \ref{th:lb-abb} and \ref{th:lb-aaap1} symbolically. 
 Our main proof strategy relies on case-based analysis of variable configurations over intervals filtered through arithmetic and logical constraints as well as through format decompositions. This section describes how we automate this process by symbolically encoding the problem structure and constraint system using \texttt{SymPy} and performing satisfiability checks using \texttt{Z3}.
 
-Given a fixed linear Diophantine equation of the form
-\[
-a_1x_1 + \cdots + a_{k}x_{k} = a_{k+1}x_{k+1},
-\]
-we consider interval-based partitions of the domain such that each variable $x_i$ belongs to an interval $I_i$ described using a structured format expression, bound ranges, and modular or divisibility constraints. These constraints are encoded in \texttt{SymPy}, enabling symbolic manipulation and simplification.
-
-To automate contradiction search, we systematically enumerate all combinations of input intervals based on color classes and check whether the equation can admit a solution under the given assignment. For each such case, we:
-\begin{itemize}
-    \item Construct symbolic constraints from the intervals and assumptions using \texttt{SymPy};
-    \item Translate these symbolic formulas into \texttt{Z3} expressions;
-    \item Invoke the \texttt{Z3} SMT solver to check whether the system is satisfiable over the integers.
-\end{itemize}
-
-The translation process also supports divisibility predicates and symbolic format constraints. The solver either certifies that no solution exists in that configuration or returns a counterexample. Pre-verified contradiction lemmas are also incorporated symbolically and reused across similar configurations, enabling efficient pruning of infeasible cases.
-
-This automated system is implemented in Python, integrating \texttt{SymPy} for symbolic term handling and \texttt{Z3} for SMT-based satisfiability checking. The entire pipeline works consistently across families of parameterized equations and supports general symbolic assumptions such as $a \geq 7$ or $a$ being odd.
-
-
-
-The main components of the tool are:
+Given a fixed linear Diophantine equation of the form \( \sum_{i=1}^{m-1}a_ix_i = a_{m}x_{m}\),
+we consider interval-based partitions of the domain such that each variable $x_i$ belongs to an interval $I_i$ described using a bound ranges, and possibly modular or divisibility constraints as well as some structured format expressions. 
 
 \subsubsection{Input Specification}\label{sec:spec}
 
 The input to our automated system consists of:
 
-\begin{itemize}
+\myitemize{11pt}{
     \item A symbolic linear equation, such as $a_1x_1 + a_2x_2 = a_3x_3$, where coefficients and assumptions (e.g., $a \geq 7$, $a$ odd) are symbolic.
     \item A partition of the domain $[1, N]$ into named arithmetic intervals, each specified by:
-    \begin{itemize}
+    \myitemize{11pt}{
         \item Symbolic bounds (e.g., $[a, a^4 + a^3 - a]$);
         \item A format expression generating valid points (e.g., $a(a+1)i + aj + k$);
         \item Optional divisibility filters (e.g., must be divisible by $a^2$ but not $a^3$).
-    \end{itemize}
+    }
     \item A colouring of these intervals into a fixed number of color classes.
-\end{itemize}
+}
 
-These inputs are defined symbolically using \texttt{SymPy}, and automatically converted to SMT-compatible constraints to verify whether monochromatic solutions exist under the equation.
+\noindent
+These inputs are defined symbolically using \texttt{SymPy} for 
+\myitemize{11pt}{
+  \item Enabling symbolic manipulation and simplification, and
+  \item Facilitating checking symbolic disjointness and sizes for verifying correctness of the partition. 
+}
+
+
+%and automatically converted to SMT-compatible constraints to verify whether monochromatic solutions exist under the equation.
+
 
 \begin{comment}
-
 The input to the AutoCase tool is provided by the user using a structured set of symbolic declarations and method calls. The input specification includes the following components:
 
 \myitemize{11pt}{
