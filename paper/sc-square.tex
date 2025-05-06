@@ -678,7 +678,9 @@ For a linear equation $\sum_{i=1}^{m-1}a_ix_i=a_mx_m$ and $t\geq 1$ intervals, t
 	\item Verifies the correctness of the partition by ensuring that each positive integer in 
 \([1,n]\) is assigned exactly one colour, based on the provided intervals, filtered sets, and colouring function. 
 	\item Generates all possible ways to assign the \(m-1\) left-hand-side (LHS) variables across \(t\) sets using Cartesian products.
-	\item Iterates over all valid variable assignments for a colour category, selecting feasible cases ensuring that denominators in the equation do not conflict with divisibility constraints in the assigned intervals. For example, for the equation \(ax+by=bz\), if \(\gcd(a,b)=1\), then for \(z\) to be an integer, \(x\) must be a multiple of \(b\). In that case, a set with elements that must not divide \(b\) is not a valid input set for \(x\). For all defined colour categories, it generates a structured mapping of valid cases for proof verification. For the linear equation \(\sum_{i=1}^{m-1}a_ix_i=a_mx_m\), the colour-case entry has the following format:
+	\item Iterates over all variable assignments for a colour category. 
+  %selecting feasible cases ensuring that denominators in the equation do not conflict with divisibility constraints in the assigned intervals. For example, for the equation \(ax+by=bz\), if \(\gcd(a,b)=1\), then for \(z\) to be an integer, \(x\) must be a multiple of \(b\). In that case, a set with elements that must not divide \(b\) is not a valid input set for \(x\). 
+  For all defined colour categories, it generates a structured mapping of cases for verification. For the linear equation \(\sum_{i=1}^{m-1}a_ix_i=a_mx_m\), the colour-case entry has the following format:
 \[
 \set{\text{Colour}: [ [\text{Input Sets}, \text{Forbidden Sets}], \dots ]}.
 \]
@@ -744,20 +746,16 @@ We now define the colouring function $\delta\colon [1, a^3+5a^2+7a] \rightarrow 
 \subsubsection{Input specification}
 The input can be specified as described in section \ref{sec:spec}. Due to simplicity of the partition, only definition of the intervals will be applicable, but
 arithmetic filters, structural filters, and contradiction lemmas will not be applicable. 
+
+\subsubsection{Input Processing}
+The prover verifies that for all $x \in P_i$ and $y \in P_j$, the resulting value $z = ax + y$ does not lie in any partition block assigned the same colour as $x$ and $y$. This ensures that no monochromatic solution to the equation $ax + y = z$ exists under the given colouring.
+
+Based on the symbolic colouring, the prover enumerates all valid combinations of variable assignments. Specifically, it generates $4^3 = 64$ cases for colour $0$, $2^3 = 8$ cases for colour $1$, and $1$ case for colour $2$, yielding a total of $73$ colour-cases. These cases correspond to the combinations of source intervals for $(x, y)$ and target intervals for $z$.
+
+Each entry specifies the intervals used for $x$ and $y$, along with the possible target intervals for $z$ under that colour. These symbolic cases are then checked for potential monochromatic violations.
+
+
 \begin{comment}
-The methods to use are:
-\myitemize{11pt}{
-  \item \texttt{add\_interval}
-  \item \texttt{add\_intervals\_to\_colour}
-  \item \texttt{set\_equation}
-  \item \texttt{generate\_cases}
-  \item \texttt{generate\_proof}
-} 
-\end{comment}
-
-\subsubsection{Input processing}
-The goal is to verify that for all \( x \in P_i \) and \( y \in P_j \), the integer value \( z = ax + y \) does not belong to any partition block that is coloured with the same colour as \( x \) and \( y \). This ensures that no monochromatic solution to \( ax + y = z \) exists. 
-
 The generated colour-cases are:
 \begin{verbatim}
   {0: [[('D1', 'D1'), ['D1', 'D2', 'D3', 'D4']],
@@ -782,6 +780,7 @@ The generated colour-cases are:
   [('R2', 'R2'), ['R1', 'R2']]],
 2: [[('B1', 'B1'), ['B1']]]}
 \end{verbatim}
+\end{comment}
 
 \subsubsection{Analysis}
 \begin{example}\label{example:colour-0-constraints}
