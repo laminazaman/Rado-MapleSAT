@@ -551,7 +551,7 @@ We also prove a lower bound for a general case of Conjecture \ref{conj-aab-odd} 
 
 %\subsection{Automating case-based analysis}
 \subsection{Automating Case-Based Analysis with \texttt{SymPy} and \texttt{Z3}}
-Shallit \cite{shallit2021} suggested that the traditional case-by-case analysis may be replaced by automated search algorithms to enhance both efficiency and correctness. In that direction, we employ an automated verification approach (using our tool \AC\footnote{\href{https://anonymous.4open.science/r/RadoNumbers-24FA}{https://anonymous.4open.science/r/RadoNumbers-24FA}}) to verify Theorems \ref{th:lb-abb} and \ref{th:lb-aaap1} symbolically. 
+Shallit \cite{shallit2021} suggested that the traditional case-by-case analysis may be replaced by automated search algorithms to enhance both efficiency and correctness. In that direction, we employ an automated verification approach (using our tool \AC\footnote{\href{https://github.com/laminazaman/RadoNumbers/}{https://github.com/laminazaman/RadoNumbers/}}) to verify Theorems \ref{th:lb-abb} and \ref{th:lb-aaap1} symbolically. 
 Our main proof strategy relies on case-based analysis of variable configurations over intervals filtered through arithmetic and logical constraints as well as through format decompositions. This section describes how we automate this process by symbolically encoding the problem structure and constraint system using \texttt{SymPy} and performing satisfiability checks using \texttt{Z3}.
 
 Given a fixed linear Diophantine equation of the form
