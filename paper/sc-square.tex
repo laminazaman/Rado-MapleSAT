@@ -767,7 +767,8 @@ The implementation of AutoCase's exhaustive search algorithm is available in the
     Here is an example of the colouring used in Theorem~\ref{th:lb-abb} to prove that $R_3({\cal E}(3,0;4,3,3))\geq 109$:
     
     \begin{center}
-    \begin{tabular}{cc}
+    \small
+    \begin{tabular}{cccc}
     \begin{tabular}{|c|c|c|}
     \hline
     \color{red} r1 & \color{red} r2 & \color{blue} b3 \\ \hline
@@ -797,11 +798,12 @@ The implementation of AutoCase's exhaustive search algorithm is available in the
     58 & 59 & \color{blue} b60 \\ \hline
     \multicolumn{3}{|c|}{$P_2$} \\ \hline
     \end{tabular}
-    \end{tabular}
-    \end{center}
-    
-    \begin{center}
-    \begin{tabular}{cc}
+
+    %\end{tabular}
+    %\end{center}
+    &
+    %\begin{center}
+    %\begin{tabular}{cc}
     \begin{tabular}{|c|c|c|}
     \hline
     61 & 62 & 63 \\ \hline
@@ -828,6 +830,7 @@ The implementation of AutoCase's exhaustive search algorithm is available in the
     \multicolumn{3}{|c|}{$P_4$} \\ \hline
     \end{tabular}
     \end{tabular}
+    \normalsize
     \end{center}
     \end{example}
     
@@ -886,43 +889,86 @@ The implementation of AutoCase's exhaustive search algorithm is available in the
   \begin{observation}\label{obs:example-grids}
   For odd positive integers $a\geq 5$, there exists a certificate (computed using a SAT solver) for ${R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1)$ of length $a^3(a+1)-1$ where certain repetitive patterns appear as blocks of coloured integers within the certificate. Consider the examples for ${R_3}({\cal E}(3, 0; 7, 7, 8))$.
   \begin{center}
-  \begin{tabular}{c}
+  \scriptsize
+  \begin{tabular}{cc}
   \begin{tabular}{|c|c|c|c|c|c||c|}
   \hline
-  \color{red} r1& \color{red} r2 & \color{red} r3 & \color{red} r4 & \color{red} r5 & \color{red} r6 & ? \\ \hline
-  \color{red} r8& \color{red} r9 & \color{red} r10 & \color{red} r11 & \color{red} r12 & \color{red} r13 & ? \\ \hline
-  \color{blue} b15 & \color{blue} b16 & \color{red} r17 & \color{red} r18 & \color{red} r19 & \color{red} r20 & ? \\ \hline
-  \color{blue} b22 & \color{blue} b23 & \color{red} r24 & \color{red} r25 & \color{red} r26 & \color{red} r27 & ? \\ \hline
-  \color{blue} b29 & \color{blue} b30 & \color{blue} b31 & \color{blue} b32 & \color{red} r33 & \color{red} r34 & ? \\ \hline
-  \color{blue} b36 & \color{blue} b37 & \color{blue} b38 & \color{blue} b39 & \color{red} r40 & \color{red} r41 & ? \\ \hline
-  \color{blue} b43 & \color{blue} b44 & \color{blue} b45 & \color{blue} b46 & \color{blue} b47 & \color{blue} b48 & ? \\ \hline
-  \color{blue} b50 & \color{blue} b51 & \color{blue} b52 & \color{blue} b53 & \color{blue} b54 & \color{blue} b55 & ? \\ \hline
+  \color{red} r1& \color{red} r2 & \color{red} r3 & \color{red} r4 & \color{red} r5 & \color{red} r6 & 7 \\ \hline
+  \color{red} r8& \color{red} r9 & \color{red} r10 & \color{red} r11 & \color{red} r12 & \color{red} r13 & 14 \\ \hline
+  \color{blue} b15 & \color{blue} b16 & \color{red} r17 & \color{red} r18 & \color{red} r19 & \color{red} r20 & 21 \\ \hline
+  \color{blue} b22 & \color{blue} b23 & \color{red} r24 & \color{red} r25 & \color{red} r26 & \color{red} r27 & 28 \\ \hline
+  \color{blue} b29 & \color{blue} b30 & \color{blue} b31 & \color{blue} b32 & \color{red} r33 & \color{red} r34 & 35 \\ \hline
+  \color{blue} b36 & \color{blue} b37 & \color{blue} b38 & \color{blue} b39 & \color{red} r40 & \color{red} r41 & 42 \\ \hline
+  \color{blue} b43 & \color{blue} b44 & \color{blue} b45 & \color{blue} b46 & \color{blue} b47 & \color{blue} b48 & \color{red} r49 \\ \hline
+  \color{blue} b50 & \color{blue} b51 & \color{blue} b52 & \color{blue} b53 & \color{blue} b54 & \color{blue} b55 & 56 \\ \hline
   \multicolumn{7}{|c|}{Colour block 1 for $R_3({\cal E}(3,0; 7,7,8))$} \\ \hline
   \end{tabular}
+  &
+  \begin{tabular}{|c|c|c|c|c|c||c|}
+  \hline
+  \color{red} r57 & \color{red} r58 & \color{red} r59 & \color{red} r60 & \color{red} r61 & \color{red} r62 & 63 \\ \hline
+  
+  \color{red} r64 & \color{red} r65 & \color{red} r66 & \color{red} r67 & \color{red} r68 & \color{red} r69 & 70 \\ \hline
+  
+  \color{blue} b71 & \color{blue} b72 & \color{red} r73 & \color{red} r74 & \color{red} r75 & \color{red} r76 & 77\\ \hline
+  
+  \color{blue} b78 & \color{blue} b79 & \color{red} r80 & \color{red} r81 & \color{red} r82 & \color{red} r83 & 84\\ \hline
+  
+  \color{blue} b85 & \color{blue} b86 & \color{blue} b87 & \color{blue} b88 & \color{red} r89 & \color{red} r90 & 91\\ \hline
+  
+  \color{blue} b92 & \color{blue} b93 & \color{blue} b94 & \color{blue} b95 & \color{red} r96 & \color{red} r97 & \color{red} r98\\ \hline
+  
+  \color{blue} b99 & \color{blue} b100 & \color{blue} b101 & \color{blue} b102 & \color{blue} b103 & \color{blue} b104 & 105\\ \hline
+  
+  \color{blue} b106 & \color{blue} b107 & \color{blue} b108 & \color{blue} b109 & \color{blue} b110 & \color{blue} b111 & 112 \\ \hline
+  \multicolumn{7}{|c|}{Colour-block 2 for $R_3({\cal E}(3,0; 7,7,8))$} \\ \hline
+  \end{tabular}
   \\
   \\
   \begin{tabular}{|c|c|c|c|c|c||c|}
-  \hline
-  \color{red} r57 & \color{red} r58 & \color{red} r59 & \color{red} r60 & \color{red} r61 & \color{red} r62 & ? \\ \hline
+    \hline
+    \color{red} r337 & \color{red} r338 & \color{red} r339 & \color{red} r340 & \color{red} r341 & \color{red} r342 & \color{blue} b343 \\ \hline
+    
+    \color{red} r344 & \color{red} r345 & \color{red} r346 & \color{red} r347 & \color{red} r348 & \color{red} r349 & 350 \\ \hline
+    
+    \color{blue} b351 & \color{blue} b352 & \color{red} r353 & \color{red} r354 & \color{red} r355 & \color{red} r356 & 357\\ \hline
+    
+    \color{blue} b358 & \color{blue} b359 & \color{red} r360 & \color{red} r361 & \color{red} r362 & \color{red} r363 & 364\\ \hline
+    
+    \color{blue} b365 & \color{blue} b366 & \color{blue} b367 & \color{blue} b368 & \color{red} r369 & \color{red} r370 & 371\\ \hline
+    
+    \color{blue} b372 & \color{blue} b373 & \color{blue} b374 & \color{blue} b375 & \color{red} r376 & \color{red} r377 & 378\\ \hline
+    
+    \color{blue} b379 & \color{blue} b380 & \color{blue} b381 & \color{blue} b382 & \color{blue} b383 & \color{blue} b384 & 385\\ \hline
+    
+    \color{blue} b386 & \color{blue} b387 & \color{blue} b388 & \color{blue} b389 & \color{blue} b390 & \color{blue} b391 & \color{red} r392 \\ \hline
+    \multicolumn{7}{|c|}{Colour-block 7 for $R_3({\cal E}(3,0; 7,7,8))$} \\ \hline
+    \end{tabular}
+  & 
+  \begin{tabular}{|c|c|c|c|c|c||c|}
+    \hline
+    \color{red} r2689 & \color{red} r2690 & \color{red} r2691 & \color{red} r2692 & \color{red} r2693 & \color{red} r2694 & \color{blue} b2695 \\ \hline
+    
+    \color{red} r2696 & \color{red} r2697 & \color{red} r2698 & \color{red} r2699 & \color{red} r2700 & \color{red} r2701 & 2702 \\ \hline
+    
+    \color{blue} b2703 & \color{blue} b2704 & \color{red} r2705 & \color{red} r2706 & \color{red} r2707 & \color{red} r2708 & 2709\\ \hline
+    
+    \color{blue} b2710 & \color{blue} b2711 & \color{red} r2712 & \color{red} r2713 & \color{red} r2714 & \color{red} r2715 & 2716\\ \hline
+    
+    \color{blue} b2717 & \color{blue} b2718 & \color{blue} b2719 & \color{blue} b2720 & \color{red} r2721 & \color{red} r2722 & 2723\\ \hline
+    
+    \color{blue} b2724 & \color{blue} b2725 & \color{blue} b2726 & \color{blue} b2727 & \color{red} r2728 & \color{red} r2729 & 2730\\ \hline
+    
+    \color{blue} b2731 & \color{blue} b2732 & \color{blue} b2733 & \color{blue} b2734 & \color{blue} b2735 & \color{blue} b2736 & 2737\\ \hline
+    
+    \color{blue} b2738 & \color{blue} b2739 & \color{blue} b2740 & \color{blue} b2741 & \color{blue} b2742 & \color{blue} b2743 &  \\ \hline
+    \multicolumn{7}{|c|}{Colour-block 49 for $R_3({\cal E}(3,0; 7,7,8))$} \\ \hline
+    \end{tabular}
   
-  \color{red} r64 & \color{red} r65 & \color{red} r66 & \color{red} r67 & \color{red} r68 & \color{red} r69 & ? \\ \hline
-  
-  \color{blue} b71 & \color{blue} b72 & \color{red} r73 & \color{red} r74 & \color{red} r75 & \color{red} r76 & ?\\ \hline
-  
-  \color{blue} b78 & \color{blue} b79 & \color{red} r80 & \color{red} r81 & \color{red} r82 & \color{red} r83 & ?\\ \hline
-  
-  \color{blue} b85 & \color{blue} b86 & \color{blue} b87 & \color{blue} b88 & \color{red} r89 & \color{red} r90 & ?\\ \hline
-  
-  \color{blue} b92 & \color{blue} b93 & \color{blue} b94 & \color{blue} b95 & \color{red} r96 & \color{red} r97 & ?\\ \hline
-  
-  \color{blue} b99 & \color{blue} b100 & \color{blue} b101 & \color{blue} b102 & \color{blue} b103 & \color{blue} b104 & ?\\ \hline
-  
-  \color{blue} b106 & \color{blue} b107 & \color{blue} b108 & \color{blue} b109 & \color{blue} b110 & \color{blue} b111 & ? \\ \hline
-  \multicolumn{7}{|c|}{Colour-block 2 for $R_3({\cal E}(3,0; 7,7,8))$} \\ \hline
   \end{tabular}
-  \end{tabular}
+  \normalsize
   \end{center}
-  For each of these Rado numbers, these patterns can be repeated by exactly copying the colours in the subsequent blocks of integers. We may carefully choose colours to avoid monochromatic solutions for the integers marked by `?'.   
+  For each of these Rado numbers, these patterns can be repeated by exactly copying the colours in the subsequent blocks of integers. We may carefully choose colours to avoid monochromatic solutions for the integers that are divisible by \(a\) which in the above example is \(7\).   
   \end{observation}
   
   \subsubsection{Construction of the partition}
