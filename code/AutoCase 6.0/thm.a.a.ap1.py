@@ -44,11 +44,9 @@ prover.add_contradiction_lemma([('divides', a**2, x_1), ('divides', a**2, x_2), 
 prover.add_contradiction_lemma([('not_divides', a, x_1), ('not_divides', a, x_2), ('divides', a**2, x_3),], "a.a.ap1")
 
 # ----------------------------- S_a \ S_{a^2} Interval -----------------------------
-D = FilteredInterval(symbols=[a])
+D = FilteredInterval([a])
 D.set_assumptions(prover.assumptions)
 D.set_bounds(a, a**4 + a**3 - a)
-D.set_format_expression(a * (a + 1) * sp.Symbol("i") + a * sp.Symbol("j") + a, ["i", "j"])
-D.set_format_ranges({"i": ("0", "a**2 - 1"), "j": ("0", "a")})
 D.add_must_divide(a)
 D.add_must_not_divide(a**2)
 
