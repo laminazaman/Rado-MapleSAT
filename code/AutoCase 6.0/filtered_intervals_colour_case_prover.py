@@ -4,6 +4,9 @@ from filtered_interval import FilteredInterval
 from z3_solver import Z3Solver
 from z3_utils import IntegralityLemmaChecker_a_a_ap1
 from z3_utils import IntegralityLemmaChecker_a_b_b
+from symbolic_size import SymbolicSize, simplify_floor_by_degree, symbolic_set, substitute_by_name
+from sympy import Basic
+
 import z3 as z3
 import pprint
 import time
@@ -88,7 +91,6 @@ class FilteredIntervalsColorCaseProver:
         for c in containments:
             lhs_intervals = [self.colouring[col][c[i]] for i in range(m - 1)]
             earliest_interval = sorted(lhs_intervals)[0]
-            #z_intervals = [name for name in self.colouring[col] if name >= earliest_interval]
             z_intervals = [name for name in self.colouring[col]]
             cases.append([tuple(lhs_intervals), z_intervals])
         return cases
@@ -357,17 +359,21 @@ class FilteredIntervalsColorCaseProver:
                     pass
 
         sizes = []
-        for name in self.intervals:
-            expr = sp.simplify(self.intervals[name].symbolic_size())
-            expr = expr.replace(sp.floor, lambda x: sp.simplify(x))
-            expr = sp.simplify(expr, rational=True)
-            expr = sp.together(expr)
 
+        for name in self.intervals:
+            expr = SymbolicSize(self.intervals[name]).compute()
             sizes.append(expr)
-        total_size = sp.simplify(sum(sizes))
+        
         a = sp.Symbol('a', integer=True)
-        check, model = self.symbolic_difference_less_than_one(total_size, n, list(n.free_symbols))
-        matches = check 
+        b = sp.Symbol('b', integer=True)
+
+        total_size = sum(sizes)
+        total_size = substitute_by_name(total_size, {'a' : a, 'b': b})
+        n = substitute_by_name(n, {'a' : a, 'b': b})
+        total_size = simplify_floor_by_degree(total_size, a)
+        total_size = simplify_floor_by_degree(total_size, b)
+        
+        matches = sp.expand(total_size - n) == 0
         if not matches:
             print(f"Total symbolic size = {total_size}, expected = {n}")
             for name in self.intervals:

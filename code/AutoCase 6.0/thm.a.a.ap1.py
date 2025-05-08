@@ -4,7 +4,7 @@ from filtered_intervals_colour_case_prover import FilteredIntervalsColorCaseProv
 import pprint
 
 # Symbolic variable
-a = sp.Symbol("a", integer=True)
+a = sp.Symbol('a', integer=True)
 
 # Create prover
 prover = FilteredIntervalsColorCaseProver()

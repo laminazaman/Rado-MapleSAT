@@ -1,5 +1,47 @@
 import sympy as sp
 
+def simplify_floor_by_degree(expr, a):
+    def condition(e):
+        return isinstance(e, sp.floor)
+
+    def replacement(e):
+        arg = e.args[0]
+        p, q = arg.as_numer_denom()
+
+        deg_p = sp.degree(p, gen=a)
+        deg_q = sp.degree(q, gen=a)
+
+        if deg_p is None or deg_q is None:
+            return e
+
+        if deg_p < deg_q:
+            # Heuristic check by substitution
+            test_val = sp.simplify(arg.subs(a, 10))
+            if test_val.is_number:
+                if test_val > 0:
+                    return sp.Integer(0)
+                elif test_val < 0:
+                    return sp.Integer(-1)
+
+        return e
+    return expr.replace(condition, replacement)
+
+def substitute_by_name(expr, replacements):
+    return expr.xreplace({
+        s: sp.sympify(val)
+        for s in expr.atoms(sp.Symbol)
+        if s.name in replacements
+        for val in [replacements[s.name]]
+    })
+
+def symbolic_set(iterable):
+    result = []
+    for item in iterable:
+        if not any(item == existing for existing in result):
+            result.append(item)
+    return set(result)
+
+
 class SymbolicSize:
     def __init__(self, interval):
         self.interval = interval
@@ -11,20 +53,6 @@ class SymbolicSize:
         size = self._subtract_excluded_intervals(size)
         return sp.simplify(size)
         
-    def simplify_floors_for_positive_a(self, expr, a):
-        # Define a pattern for floor(-1 / a**n)
-        floor_pattern = sp.Wild('floor_arg', properties=[
-            lambda x: x.is_Pow and x.base == a and x.exp.is_Integer and x.exp > 0
-        ])
-
-        # Replace floor(-1/a^n) with -1
-        expr = expr.replace(
-            lambda e: isinstance(e, sp.floor) and e.args[0].match(-1 / floor_pattern),
-            lambda e: -1
-        )
-
-        return sp.simplify(expr)
-
     def _has_format(self):
         return (self.interval.format_expr and
                 self.interval.format_vars and

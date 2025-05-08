@@ -1,5 +1,5 @@
 import sympy as sp
-from symbolic_size import SymbolicSize
+from symbolic_size import SymbolicSize, simplify_floor_by_degree
 from filtered_interval import FilteredInterval
 
 a = sp.Symbol("a", integer=True)
@@ -96,4 +96,5 @@ if __name__ == "__main__":
         print(f"{name} size: {size}")
 
     total = sum(intervals.values())
-    print(f"Total size: {sp.expand(sp.simplify(total))}")
+    total = simplify_floor_by_degree(sp.expand(sp.simplify(total)), a)
+    print(f"Total size: {total}")

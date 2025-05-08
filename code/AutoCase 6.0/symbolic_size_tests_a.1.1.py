@@ -1,5 +1,5 @@
 import sympy as sp
-from symbolic_size import SymbolicSize
+from symbolic_size import SymbolicSize, simplify_floor_by_degree
 from filtered_interval import FilteredInterval
 
 # Symbolic variable and assumptions
@@ -60,4 +60,5 @@ if __name__ == "__main__":
     total = d1_size + d2_size + d3_size + d4_size
     total = total + r1_size + r2_size
     total = total + b1_size
-    print(f"Total: {sp.expand(sp.simplify(total))}")
+    total = simplify_floor_by_degree(sp.expand(sp.simplify(total)), a)
+    print(f"Total: {total}")
