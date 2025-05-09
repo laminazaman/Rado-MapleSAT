@@ -1,27 +1,32 @@
 import sympy as sp
 
 def simplify_floor_by_degree(expr, a):
+    if not expr.has(sp.floor):
+        return expr
+
     def condition(e):
         return isinstance(e, sp.floor)
 
     def replacement(e):
-        arg = e.args[0]
+        arg = sp.simplify(e.args[0])
         p, q = arg.as_numer_denom()
+
+        if not p.has(a) and not q.has(a):
+            return sp.floor(arg)
 
         deg_p = sp.degree(p, gen=a)
         deg_q = sp.degree(q, gen=a)
 
-        if deg_p is None or deg_q is None:
-            return e
-
         if deg_p < deg_q:
-            # Heuristic check by substitution
-            test_val = sp.simplify(arg.subs(a, 10))
-            if test_val.is_number:
-                if test_val > 0:
-                    return sp.Integer(0)
-                elif test_val < 0:
-                    return sp.Integer(-1)
+            leading_p = sp.Poly(p, a).LC()
+            leading_q = sp.Poly(q, a).LC()
+
+            sign_at_inf = sp.sign(leading_p / leading_q)
+
+            if sign_at_inf == 1:
+                return sp.Integer(0)
+            elif sign_at_inf == -1:
+                return sp.Integer(-1)
 
         return e
     return expr.replace(condition, replacement)
