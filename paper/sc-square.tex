@@ -576,12 +576,113 @@ The input to our automated system consists of:
 These inputs are defined symbolically using \texttt{SymPy} to facilitate symbolically: 
 \myitemize{11pt}{
   \item Building and manipulating (e. g., simplifying, expanding, combining, substituting symbolically) interval-bounds, format-expressions, and divisibility properties.
-  \item Calculating size, disjointness, and covering conditions.
+  \item Calculating size, disjointness, and covering conditions. A partition \([1,n]=\cup_{i=1}^kS_i\) is considered correct if and only if 
+  \(\cup_{i=1}^kS_i\) has size \(n\), the sets are pairwise disjoint, and \(\cup_{i=1}^kS_i \subseteq [1,n]\).
   \item Simplifying and structurally transforming constraints before they are fed to Z3.
 }
 
 \texttt{SymPy} serves as the symbolic frontend of our pipeline—responsible for expressing and manipulating parameterized mathematical logic.
+%%%%%%%%%%%%
+\subsubsection{Symbolic Size Computation using \texttt{SymPy}}
 
+SymPy plays a central role in enabling symbolic reasoning, algebraic manipulation, and structured enumeration in the symbolic size analysis pipeline. The key uses of SymPy can be itemized as follows:
+
+\myitemize{11pt}{
+    \item \textbf{Symbolic floor simplification} (\texttt{simplify\_floor\_by\_degree}):
+    \myitemize{11pt}{
+        \item Detects expressions of the form $\left\lfloor \frac{p(a)}{q(a)} \right\rfloor$, e.g., $\left\lfloor \frac{2a + 1}{a^2 + 1} \right\rfloor$.
+        \item Extracts numerator and denominator using \texttt{as\_numer\_denom()} and compares their degrees: $\deg(p) = 1$, $\deg(q) = 2$.
+        \item If $\deg(p) < \deg(q)$, the expression tends to $0$ as $a \to \infty$.
+        \item Uses \texttt{Poly(p, a).LC()} to extract leading coefficients, e.g., $LC(p) = 2$, $LC(q) = 1$.
+        \item Determines the sign of the expression at infinity via \texttt{sp.sign}, e.g., $\text{sign}(2/1) = 1 \Rightarrow \left\lfloor \cdot \right\rfloor = 0$.
+    }
+
+    \item \textbf{Format-based symbolic summation} (\texttt{\_format\_based\_size}):
+    \myitemize{11pt}{
+        \item Computes symbolic nested sums, such as \(
+        \sum_{i=0}^{a} \sum_{j=1}^{i} 1 = \frac{a(a + 1)}{2},
+        \) when intervals are defined with format variables and ranges.
+        \item Builds these using \texttt{sp.Sum(...)} and evaluates with \texttt{.doit()} when possible.
+    }
+
+    \item \textbf{Interval size with divisibility filters} (\texttt{\_regular\_interval\_size}):
+    \myitemize{11pt}{
+        \item Computes the number of integers divisible by $d$ in a symbolic interval, e.g.,
+        \[
+        \text{Count}\left\{x \in [1, a^2] : d \mid x\right\} = \left\lfloor \frac{a^2}{d} \right\rfloor.
+        \]
+        \item Uses \texttt{floor}, \texttt{ceiling}, and \texttt{lcm} to enforce and combine arithmetic conditions.
+        \item Subtracts excluded divisibility conditions like $x \not\equiv 0 \pmod{b}$.
+    }
+
+    \item \textbf{Unified symbolic simplification}:
+    \myitemize{11pt}{
+        \item Applies \texttt{sp.simplify} and \texttt{sp.expand} to normalize symbolic size expressions such as
+        \[
+        2a(a+1) + a(a^2 + 3a + 1) + 4a \quad \text{vs.} \quad a^3 + 5a^2 + 7a.
+        \]
+        \item Ensures correctness in symbolic comparisons and final simplifications.
+    }
+}
+
+\subsubsection{Symbolic Disjointness Checking using SymPy and Z3}
+
+AutoCase constructs a symbolic constraint system that determines whether two symbolic intervals are disjoint. The key components of this construction are:
+
+\myitemize{11pt}{
+    \item \textbf{Universal test variable definition}:
+    \myitemize{11pt}{
+        \item Introduces a symbolic variable $z$ via \texttt{sp.Symbol('z', integer=True)}.
+        \item Represents a candidate value that hypothetically belongs to both intervals.
+        \item The disjointness check reduces to verifying whether any integer $z$ satisfies both sets of constraints.
+    }
+
+    \item \textbf{Symbol unification across format expressions}:
+    \myitemize{11pt}{
+        \item Creates new format symbols for each format variable, such as \texttt{\_fmt\_i}, to avoid naming collisions between intervals.
+        \item For example, if \texttt{self} uses $i$ and \texttt{other} uses $i$, both are replaced by distinct symbols.
+        \item Ensures safe substitution using maps like \texttt{fmt\_subs\_self = \{i: \_fmt\_i\}}.
+    }
+
+    \item \textbf{Domain constraints construction}:
+    \myitemize{11pt}{
+        \item Adds range conditions: e.g., $z \geq \texttt{lower}$, $z \leq \texttt{upper}$, using \texttt{sp.Ge} and \texttt{sp.Le}.
+        \item This bounds $z$ within the numerical or symbolic interval of each object.
+    }
+
+    \item \textbf{Divisibility and non-divisibility constraints}:
+    \myitemize{11pt}{
+        \item Uses \texttt{sp.Mod(z, d) == 0} to enforce $d \mid z$, and \texttt{sp.Mod(z, n) $\neq$ 0} for $n \nmid z$.
+        \item These constraints implement arithmetic filters such as "must be divisible by 3" or "must not be divisible by 2".
+        \item Example: $z \equiv 0 \mod 3 \land z \not\equiv 0 \mod 2$.
+    }
+
+    \item \textbf{Format expression matching}:
+    \myitemize{11pt}{
+        \item If an interval is defined via a format expression (e.g., $z = i a + j$), it adds \texttt{sp.Eq(z, format\_expr)} to the constraint set.
+        \item Also enforces symbolic loop bounds on format variables: e.g., $1 \leq i \leq a$, via \texttt{sp.Ge} and \texttt{sp.Le}.
+        \item Floor functions in bounds are cleaned using \texttt{.replace(sp.floor, lambda x: x)} to make them symbolic-safe.
+    }
+
+    \item \textbf{Substitution of local format variables}:
+    \myitemize{11pt}{
+        \item Applies \texttt{subs(fmt\_subs\_self)} and \texttt{subs(fmt\_subs\_other)} to all symbolic bounds and expressions.
+        \item Ensures all expressions are grounded in the renamed format variable namespace.
+    }
+
+    \item \textbf{Constraint satisfiability check using Z3Solver}:
+    \myitemize{11pt}{
+        \item All symbolic constraints are passed to a backend solver (e.g., Z3) with the full variable list.
+        \item If no value of $z$ satisfies all constraints, then the intervals are disjoint.
+        \item Returns \texttt{True} iff \texttt{solver.model(check) is None}.
+    }
+}
+
+%This design allows SymPy to act as a symbolic frontend that transforms high-level interval and arithmetic logic into a normalized logical formula suitable for formal satisfiability testing.
+
+%This structured use of SymPy enables mathematically rigorous and scalable reasoning about symbolic set sizes, making it suitable for applications in partition theorems, arithmetic filters, and automated combinatorial proofs.
+
+%%%%%%%%%%%%
 \subsubsection{Input processor}
 For a linear equation $\sum_{i=1}^{m-1}a_ix_i=a_mx_m$ and $t\geq 1$ intervals, the tool performs the following tasks:  
 \myitemize{11pt}{

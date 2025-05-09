@@ -335,15 +335,7 @@ class FilteredIntervalsColorCaseProver:
         all_constraints = all_constraints + self.get_constraints_for_an_interval(len(lhs_vars), rhs_var, rhs_interval)
                 
         return all_constraints
-
-    def symbolic_difference_less_than_one(self, expr1, expr2, variables):
-        from z3_solver import Z3Solver
-        diff = sp.simplify(expr1 - expr2)
-        constraint = sp.StrictLessThan(diff, 1)
-        solver = Z3Solver(vars=variables, constraints=[constraint])
-        check = solver.check()
-        return check, solver.model(check)
-
+        
     def covers_the_overall_interval(self, n):
         # Check symbolic disjointness
         disjoint = True
