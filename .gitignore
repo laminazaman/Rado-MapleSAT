@@ -5,6 +5,11 @@
 *.gz
 *.fdb_latexmk
 *.fls
+*.abs
+*.bbl
+*.blg
+*.xmpi
+*.xmpdata
 paper/main.pdf
 paper/main.pdf
 paper/main.pdf
