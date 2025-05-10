@@ -12,6 +12,7 @@ import sys
 
 total_time_unsat = 0
 total_time_sat = 0
+max_mem = 0
 warnings = ""
 
 print("%10s" % "a\\b", end="")
@@ -54,7 +55,10 @@ for a in range(1, 31):
 				total_time_unsat += float(result.stdout[:-1].rstrip("'"))
 
 				if "-t" in sys.argv: print("%10s" % result.stdout[:-1], end="")
-				elif "-m" in sys.argv: print("%10s" % result.stdout[:-1], end="")
+				elif "-m" in sys.argv: 
+					if int(result.stdout[:-1]) > max_mem:
+						max_mem = int(result.stdout[:-1])
+					print("%10s" % result.stdout[:-1], end="")
 				elif "-c" in sys.argv: print("%10s" % result.stdout[:-1].rstrip("'"), end="")
 				else: print("%10d" % n, end="")
 
@@ -92,5 +96,7 @@ if "-m" not in sys.argv and "-c" not in sys.argv:
 	print("Total UNSAT time: %.2f sec" % total_time_unsat)
 	print("Total   SAT time: %.2f sec" % total_time_sat)
 	print("Total time: %.2f hours" % ((total_time_sat+total_time_unsat)/3600))
+elif "-m" in sys.argv:
+	print("Maximum Memory Usage: %d MB" % max_mem)
 
 print(warnings, end="")

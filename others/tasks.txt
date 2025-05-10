@@ -1,4 +1,15 @@
 To-Do:
 
 Report
-Paper Data
+
+python tables/aab-new.py
+- Total SAT Time: 176375.19 sec
+- Total UNSAT Time: 882211.21 sec
+- Total Time: 294.05 hours
+- Maximum Memory: 26953 MB
+
+python tables/abb-new.py
+- Total SAT Time: 13516.30 sec
+- Total UNSAT Time: 21789.98 sec
+- Total Time: 9.81 hours
+- Maximum Memory: 4469 MB

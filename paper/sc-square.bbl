@@ -1,0 +1,152 @@
+\begin{thebibliography}{19}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Article
+\bibitem[{Rado(1933)}]{rado1933}
+\bibinfo{author}{R.~Rado},
+\newblock \bibinfo{title}{Studien zur {Kombinatorik}},
+\newblock \bibinfo{journal}{Mathematische Zeitschrift} \bibinfo{volume}{36}
+  (\bibinfo{year}{1933}) \bibinfo{pages}{242--280}.
+%Type = Article
+\bibitem[{Schaal(1995)}]{schaal1995}
+\bibinfo{author}{D.~Schaal},
+\newblock \bibinfo{title}{A family of 3-color {Rado} numbers},
+\newblock \bibinfo{journal}{Congressus Numerantium} \bibinfo{volume}{111}
+  (\bibinfo{year}{1995}) \bibinfo{pages}{150--160}.
+%Type = Article
+\bibitem[{Adhikari et~al.(2015)Adhikari, Boza, Eliahou, Marin, Revuelta, and
+  Sanz}]{adhikari2015}
+\bibinfo{author}{S.~D. Adhikari}, \bibinfo{author}{L.~Boza},
+  \bibinfo{author}{S.~Eliahou}, \bibinfo{author}{J.~M. Marin},
+  \bibinfo{author}{M.~P. Revuelta}, \bibinfo{author}{M.~I. Sanz},
+\newblock \bibinfo{title}{On the \(n\)-color {Rado} number for the equation
+  \(x_1+x_2+\cdots+x_k+c=x_{k+1}\)},
+\newblock \bibinfo{journal}{Mathematics of Computation} \bibinfo{volume}{85}
+  (\bibinfo{year}{2015}) \bibinfo{pages}{2047--2064}.
+%Type = Inproceedings
+\bibitem[{Chang et~al.(2022)Chang, Loera, and Wesley}]{chang2022}
+\bibinfo{author}{Y.~Chang}, \bibinfo{author}{J.~A.~D. Loera},
+  \bibinfo{author}{W.~J. Wesley},
+\newblock \bibinfo{title}{Rado numbers and {SAT} computations},
+\newblock in: \bibinfo{booktitle}{ISAAC 2022},
+  \bibinfo{address}{Villeneuve-d'Ascq, France}, \bibinfo{year}{2022}.
+%Type = Phdthesis
+\bibitem[{Myers(2015)}]{myers2015}
+\bibinfo{author}{K.~Myers}, \bibinfo{title}{Computational advances in {Rado}
+  numbers}, Ph.D. thesis, Rutgers The State University of New Jersey - New
+  Brunswick, \bibinfo{year}{2015}. \bibinfo{note}{133 pages, Ph.D. thesis}.
+%Type = Article
+\bibitem[{Kouril and Paul(2008)}]{kouril2006}
+\bibinfo{author}{M.~Kouril}, \bibinfo{author}{J.~L. Paul},
+\newblock \bibinfo{title}{The van der {Waerden} number \( w(2,6) \) is 1132},
+\newblock \bibinfo{journal}{Experimental Mathematics} \bibinfo{volume}{17}
+  (\bibinfo{year}{2008}) \bibinfo{pages}{53--61}.
+%Type = Article
+\bibitem[{Herwig et~al.(2007)Herwig, Heule, van Lambalgen, and van
+  Maaren}]{herwig2007}
+\bibinfo{author}{P.~R. Herwig}, \bibinfo{author}{M.~J.~H. Heule},
+  \bibinfo{author}{P.~M. van Lambalgen}, \bibinfo{author}{H.~van Maaren},
+\newblock \bibinfo{title}{A new method to construct lower bounds for van der
+  {Waerden} numbers},
+\newblock \bibinfo{journal}{The Electronic Journal of Combinatorics}
+  \bibinfo{volume}{14} (\bibinfo{year}{2007}). \bibinfo{note}{\#R6}.
+%Type = Article
+\bibitem[{Ahmed(2009)}]{ahmed2009}
+\bibinfo{author}{T.~Ahmed},
+\newblock \bibinfo{title}{Some new van der {Waerden} numbers and some van der
+  {Waerden-type} numbers},
+\newblock \bibinfo{journal}{Integers} \bibinfo{volume}{9}
+  (\bibinfo{year}{2009}) \bibinfo{pages}{65--76}. \bibinfo{note}{A06}.
+%Type = Article
+\bibitem[{Ahmed(2010)}]{ahmed2010}
+\bibinfo{author}{T.~Ahmed},
+\newblock \bibinfo{title}{Two new van der {Waerden} numbers: \(w(2; 3, 17)\)
+  and \(w(2; 3, 18)\)},
+\newblock \bibinfo{journal}{Integers} \bibinfo{volume}{10}
+  (\bibinfo{year}{2010}) \bibinfo{pages}{369--377}. \bibinfo{note}{A32}.
+%Type = Article
+\bibitem[{Ahmed(2012)}]{ahmed2011}
+\bibinfo{author}{T.~Ahmed},
+\newblock \bibinfo{title}{On computation of exact van der {Waerden} numbers},
+\newblock \bibinfo{journal}{Integers} \bibinfo{volume}{12}
+  (\bibinfo{year}{2012}) \bibinfo{pages}{417--425}. \bibinfo{note}{A71}.
+%Type = Article
+\bibitem[{Ahmed(2013)}]{ahmed2013}
+\bibinfo{author}{T.~Ahmed},
+\newblock \bibinfo{title}{Some more van der {Waerden} numbers},
+\newblock \bibinfo{journal}{Journal of Integer Sequences} \bibinfo{volume}{16}
+  (\bibinfo{year}{2013}). \bibinfo{note}{Article 13.4.4}.
+%Type = Article
+\bibitem[{Ahmed et~al.(2014)Ahmed, Kullmann, and Snevily}]{aks2014}
+\bibinfo{author}{T.~Ahmed}, \bibinfo{author}{O.~Kullmann},
+  \bibinfo{author}{H.~Snevily},
+\newblock \bibinfo{title}{On the van der {Waerden} numbers
+  \(\operatorname{w}(2;3,t)\)},
+\newblock \bibinfo{journal}{Discrete Applied Mathematics} \bibinfo{volume}{174}
+  (\bibinfo{year}{2014}) \bibinfo{pages}{27--51}.
+%Type = Article
+\bibitem[{Ahmed and Schaal(2016)}]{as2015}
+\bibinfo{author}{T.~Ahmed}, \bibinfo{author}{D.~J. Schaal},
+\newblock \bibinfo{title}{On generalized {Schur} numbers},
+\newblock \bibinfo{journal}{Experimental Mathematics} \bibinfo{volume}{25}
+  (\bibinfo{year}{2016}) \bibinfo{pages}{213--218}.
+%Type = Article
+\bibitem[{Ahmed et~al.(2023)Ahmed, Boza, Revuelta, and Sanz}]{abrs2023a}
+\bibinfo{author}{T.~Ahmed}, \bibinfo{author}{L.~Boza}, \bibinfo{author}{M.~P.
+  Revuelta}, \bibinfo{author}{M.~I. Sanz},
+\newblock \bibinfo{title}{Exact values and lower bounds on the \(n\)-color weak
+  {Schur} numbers for \(n=2,3\)},
+\newblock \bibinfo{journal}{The Ramanujan Journal} \bibinfo{volume}{62}
+  (\bibinfo{year}{2023}) \bibinfo{pages}{347--363}.
+%Type = Inproceedings
+\bibitem[{Heule(2018)}]{heule2018}
+\bibinfo{author}{M.~J.~H. Heule},
+\newblock \bibinfo{title}{Schur number five},
+\newblock in: \bibinfo{booktitle}{Proceedings of AAAI-18},
+  \bibinfo{year}{2018}, pp. \bibinfo{pages}{6598--6606}.
+%Type = Inproceedings
+\bibitem[{Biere(2018)}]{biere2018}
+\bibinfo{author}{A.~Biere},
+\newblock \bibinfo{title}{{CaDiCaL}, {Lingeling}, {Plingeling}, {Treengeling},
+  {YalSAT} entering the {SAT} competition 2018},
+\newblock in: \bibinfo{booktitle}{Proceedings of {SAT} Competition 2018},
+  \bibinfo{year}{2018}, pp. \bibinfo{pages}{13--14}.
+  \bibinfo{note}{\url{https://github.com/arminbiere/cadical}}.
+%Type = Inproceedings
+\bibitem[{Biere(2021)}]{biere2021}
+\bibinfo{author}{A.~Biere},
+\newblock \bibinfo{title}{The {SAT} solver {Kissat}},
+\newblock in: \bibinfo{booktitle}{Proceedings of {SAT} 2021},
+  \bibinfo{year}{2021}, pp. \bibinfo{pages}{138--146}.
+  \bibinfo{note}{\url{https://github.com/arminbiere/kissat}}.
+%Type = Inproceedings
+\bibitem[{Ignatiev et~al.(2018)Ignatiev, Morgado, and
+  Marques{-}Silva}]{imms-sat18}
+\bibinfo{author}{A.~Ignatiev}, \bibinfo{author}{A.~Morgado},
+  \bibinfo{author}{J.~Marques{-}Silva},
+\newblock \bibinfo{title}{{PySAT:} {A} {Python} toolkit for prototyping with
+  {SAT} oracles},
+\newblock in: \bibinfo{booktitle}{SAT}, \bibinfo{year}{2018}, pp.
+  \bibinfo{pages}{428--437}. \URLprefix
+  \url{https://doi.org/10.1007/978-3-319-94144-8_26}.
+  \DOIprefix\doi{10.1007/978-3-319-94144-8_26}.
+%Type = Inproceedings
+\bibitem[{Shallit(2021)}]{shallit2021}
+\bibinfo{author}{J.~Shallit},
+\newblock \bibinfo{title}{Say no to case analysis: Automating the drudgery of
+  case-based proofs},
+\newblock in: \bibinfo{booktitle}{CIAA 2021}, volume \bibinfo{volume}{12803} of
+  \textit{\bibinfo{series}{LNCS}}, \bibinfo{year}{2021}, pp.
+  \bibinfo{pages}{14--24}.
+
+\end{thebibliography}
