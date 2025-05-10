@@ -317,7 +317,12 @@ add the clause $(\bigvee_{i=1}^{j-1}\bar v_{0,i})\lor\bar v_{2,j}$
 for $j=2$, $\dotsc$, $R_1(\cal E)$.  These say that
 colour 2 cannot immediately follow an initial colouring
 consisting only of colour 0s, and thus the first colour other than 0
-must be 1.
+must be 1.  One can work out the exact value of $R_1(\cal E)$ by hand for the cases we consider in this paper,
+as in the following lemma whose proof we provide in appendix~\ref{sec:r1proof}.
+\begin{lemma}\label{lem:r1value}
+If\/ $a$ and\/ $b$ are positive coprime integers then\/ $R_1({\cal E}(3,0;a,b,b))=\max(a+1,b)$,
+$R_1({\cal E}(3,0;a,a,1))=2a$, and\/ $R_1({\cal E}(3,0;a,a,b))=\max(a,\lceil b/2\rceil)$ when\/ $b>1$.
+\end{lemma}
 %where $n=R_1(\cal E)$ should remove all symmetry
 %The last clause, for \( j = k \), is redundant as it is already included to ensure at least one colour is assigned to each integer.
 %\CB{It is a shame we never discussed your symmetry breaking, as I'd estimate your search space is 50\% larger than it needs to be.
@@ -1267,6 +1272,30 @@ $$
 \bibliography{references}
 
 \appendix
+\section{Proof of Lemma~\ref{lem:r1value}}\label{sec:r1proof}
+
+In this section we assume $a$ and $b$ are positive coprime integers.  Lemma~\ref{lem:r1value} then says
+\begin{equation} R_1({\cal E}(3,0;a,b,b))=\max(a+1,b) \quad \text{and} \quad R_1({\cal E}(3,0;a,a,b))=\begin{cases}2a & \text{if $b=1$,} \\
+\max(a,\lceil b/2\rceil) & \text{if $b>1$.}\end{cases} \label{eq:r1value} \end{equation}
+
+For the first equation of~\eqref{eq:r1value}, we want to find the solution $(x,y,z)$ of $ax+by=bz$ that minimizes $\max(x,y,z)$;
+then $R_1({\cal E}(3,0;a,b,b))=\max(x,y,z)$.
+Since $a$ and $b$ are coprime, $x$ must be divisible by $b$, so $(b,1,a+1)$ is the solution of $ax+by=bz$
+with smallest possible $x$ and $y$ values.  Since $z=(ax+by)/b$, the solution with the smallest possible $x$ and $y$
+will also minimize $z$.  Thus, the smallest possible value of $\max(x,y,z)$ is $\max(b,1,a+1)=\max(a+1,b)$.
+
+For the second equation of~\eqref{eq:r1value}, we want to find the solution $(x,y,z)$ of $ax+ay=bz$ that minimizes $\max(x,y,z)$;
+then $R_1({\cal E}(3,0;a,a,b))=\max(x,y,z)$.
+Since $a$ and $b$ are coprime, $z$ must be divisible by~$a$, so say $z=ak$, giving $x+y=bk$.
+Then $\max(x,y,z)$ is minimized when $x$ and $y$ are as close to equal as possible (i.e., $x\approx y\approx bk/2$).
+
+If $b$ is even, $\max(x,y,z)$ is minimized when $k=1$ and $x=y=b/2$, giving $\max(x,y,z)=\max(a,b/2)$,
+so $R_1({\cal E}(3,0;a,a,b))=\max(a,b/2)$ when $b$ is even.
+If $b>1$ is odd, then $\max(x,y,z)$ is minimized when $k=1$ and $\{x,y\}=\{\lfloor b/2\rfloor,\lceil b/2\rceil\}$,
+so $R_1({\cal E}(3,0;a,a,b))=\max(a,\lceil b/2\rceil)$ when $b>1$ is odd.
+If $b=1$, then $\max(x,y,z)$ is minimized when $k=2$ and $x=y=1$ (note $x+y=k$ has no solutions in positive integers
+when $k=1$) and then $R_1({\cal E}(3,0;a,a,b))=\max(1,1,2a)=2a$.
+
 \section{Manual proof of Theorem \ref{th:lb-abb}}\label{pr:lb-abb}
 Suppose there is a solution to $ax+by=bz$ monochromatic in colour $0$ (Dark Gray).
 Since \(\text{gcd}(a,b)=1\) and there is no multiple of $b$ in $D_1$, the variable $x$ must be in $D_2$. Taking $x=ba^2+ba+b$ and $y=\min(D_1)=ba+1$ as smallest possible values, we get $z = a^3+a^2+(b+1)a+1$, but $\delta(z)=1$ (Red) for $z \geq a^3+a^2+(b+1)a+1$, a contradiction.
