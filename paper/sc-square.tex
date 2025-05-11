@@ -597,41 +597,83 @@ These inputs are defined symbolically using \texttt{SymPy} to facilitate symboli
 SymPy plays a central role in enabling symbolic reasoning, algebraic manipulation, and structured enumeration in the symbolic size analysis pipeline. The key uses of SymPy can be itemized as follows:
 
 \myitemize{11pt}{
-    \item \textbf{Symbolic floor simplification} (\texttt{simplify\_floor\_by\_degree}):
-    \myitemize{11pt}{
-        \item Detects expressions of the form $\left\lfloor \frac{p(a)}{q(a)} \right\rfloor$, e.g., $\left\lfloor \frac{2a + 1}{a^2 + 1} \right\rfloor$.
-        \item Extracts numerator and denominator using \texttt{as\_numer\_denom()} and compares their degrees: $\deg(p) = 1$, $\deg(q) = 2$.
-        \item If $\deg(p) < \deg(q)$, the expression tends to $0$ as $a \to \infty$.
-        \item Uses \texttt{Poly(p, a).LC()} to extract leading coefficients, e.g., $LC(p) = 2$, $LC(q) = 1$.
-        \item Determines the sign of the expression at infinity via \texttt{sp.sign}, e.g., $\text{sign}(2/1) = 1 \Rightarrow \left\lfloor \cdot \right\rfloor = 0$.
-    }
+  \item \textbf{Interval size with divisibility filters} 
+    Let the interval be defined as \([L, H] = [\lceil \text{lo} \rceil, \lfloor \text{hi} \rfloor]\).
+    Let \(D\) and \(ND\) denote the set of required and excluded divisors, respectively.  
+    Then, the number of integers in \( [L, H] \) that are divisible by all elements of \( D \), and not divisible by any element of \( \texttt{ND} \), is given by:
+
+    \[
+    \sum_{S \subseteq \texttt{ND}} (-1)^{|S|}
+    \left(
+    \left\lfloor \frac{H}{\mathrm{lcm}(D \cup S)} \right\rfloor
+    -
+    \left\lfloor \frac{L - 1}{\mathrm{lcm}(D \cup S)} \right\rfloor
+    \right)
+    \]
+
+    This formula uses inclusion-exclusion to subtract overlapping exclusions and counts values satisfying all required divisibility constraints.
+    \texttt{SymPy} contributes with \texttt{floor}, \texttt{ceiling}, and \texttt{lcm} to enforce and combine arithmetic conditions.
+    Consider the interval \([1, b^2a]\) with \(D=\set{b}\) and \(ND=\set{b^2}\). Then
+    the size of the resulting set is \[
+    \left\lfloor \frac{b^2 a}{\mathrm{lcm}(b)} \right\rfloor -
+    \left\lfloor \frac{b^2 a}{\mathrm{lcm}(b, b^2)} \right\rfloor =
+    \left\lfloor \frac{b^2 a}{b} \right\rfloor -
+    \left\lfloor \frac{b^2 a}{b^2} \right\rfloor = ba - a = a(b - 1)
+    \]    
 
     \item \textbf{Format-based symbolic summation} (\texttt{\_format\_based\_size}):
-    \myitemize{11pt}{
-        \item Computes symbolic nested sums, such as \(
-        \sum_{i=0}^{a} \sum_{j=1}^{i} 1 = \frac{a(a + 1)}{2},
-        \) when intervals are defined with format variables and ranges.
-        \item Builds these using \texttt{sp.Sum(...)} and evaluates with \texttt{.doit()} when possible.
-    }
+    Consider a symbolic interval defined by a format expression: \(
+    x = f(i_1, i_2, \dots, i_k)
+    \quad \text{where} \quad i_j \in [l_j, h_j] \subset \mathbb{Z}
+    \). Then, the total size of the interval (i.e., the number of distinct tuples that generate elements of the set) is given by the nested sum:
+    \[
+    \left| \{ x = f(i_1, \dots, i_k) \mid l_j \leq i_j \leq h_j \} \right| =
+    \sum_{i_1 = l_1}^{h_1} \sum_{i_2 = l_2}^{h_2} \cdots \sum_{i_k = l_k}^{h_k} 1 = \prod_{j=1}^{k} (h_j - l_j + 1).
+    \]
+    Consider the format: \(x = a i + j \quad \text{where} \quad 0 \leq i < m,\; 1 \leq j \leq a\).  
+    Then the size is: \(\sum_{i=0}^{m-1} \sum_{j=1}^{a} 1 = m \cdot a\). If some variables are symbolic (e.g., \( a \)), the size remains symbolic (e.g., \( m \cdot a \)) 
+    and can be simplified using algebraic rules. For example, \(\sum_{i=0}^{a} \sum_{j=1}^{i} 1 = \frac{a(a + 1)}{2}\),
 
-    \item \textbf{Interval size with divisibility filters} (\texttt{\_regular\_interval\_size}):
-    \myitemize{11pt}{
-        \item Computes the number of integers divisible by $d$ in a symbolic interval, e.g.,
-        \[
-        \text{Count}\left\{x \in [1, a^2] : d \mid x\right\} = \left\lfloor \frac{a^2}{d} \right\rfloor.
-        \]
-        \item Uses \texttt{floor}, \texttt{ceiling}, and \texttt{lcm} to enforce and combine arithmetic conditions.
-        \item Subtracts excluded divisibility conditions like $x \not\equiv 0 \pmod{b}$.
-    }
 
+    \item \textbf{Symbolic floor simplification} (\texttt{simplify\_floor\_by\_degree}):
+
+    Let \( a \) be a symbolic variable representing a positive integer, and consider a rational expression \( f(a) = {p(a)}/{q(a)} \), where \( p \) and \( q \) are polynomials in \( a \).
+    We aim to simplify \(\left\lfloor {p(a)}/{q(a)} \right\rfloor\)
+    which can often be simplified using the degrees of the numerator and denominator polynomials.
+    
+    Consider \(\deg(p) < \deg(q)\).
+    When the degree of the numerator \( p(a) \) is strictly less than that of the denominator \( q(a) \), the value of the rational expression
+    \({p(a)}/{q(a)}\) has magnitude less than 1 for all sufficiently large \( a \), and is dominated by the leading terms of \( p \) and \( q \).    
+    Its sign is determined by:
+    \(
+    \mathrm{sign}\left( {p(a)}/{q(a)} \right) = \mathrm{sign}\left( {\mathrm{LC}(p)}/{\mathrm{LC}(q)} \right)
+    \)
+    where \( \mathrm{LC}(\cdot) \) denotes the leading coefficient.
+    Therefore:
+    \[
+    \left\lfloor \frac{p(a)}{q(a)} \right\rfloor =
+    \begin{cases}
+    0 & \text{if } {\mathrm{LC}(p)}/{\mathrm{LC}(q)} > 0 \\
+    -1 & \text{if } {\mathrm{LC}(p)}/{\mathrm{LC}(q)} < 0
+    \end{cases}
+    \]
+    
+    For example, \(\left\lfloor {1}/{a} \right\rfloor = 0\), \(\left\lfloor -{1}/{a} \right\rfloor = -1\),
+    \(\left\lfloor (a+1)/a \right\rfloor = 1\), \(\left\lfloor (a^2 + 1)/{a^3} \right\rfloor = 0\), and
+    \(\left\lfloor -(a + 5)/{a^2} \right\rfloor = -1\). 
+    
+    This simplification is valid for symbolic variables where \( a \) ranges over sufficiently large integers;   
+    and is useful in symbolic interval logic and asymptotic reasoning, especially when evaluating the sizes of sets or bounding arithmetic expressions involving floor terms.
+    
     \item \textbf{Unified symbolic simplification}:
     \myitemize{11pt}{
-        \item Applies \texttt{sp.simplify} and \texttt{sp.expand} to normalize symbolic size expressions such as
+        \item Applies \texttt{simplify} and \texttt{expand} to normalize symbolic size expressions such as
         \[
         2a(a+1) + a(a^2 + 3a + 1) + 4a \quad \text{vs.} \quad a^3 + 5a^2 + 7a.
         \]
         \item Ensures correctness in symbolic comparisons and final simplifications.
     }
+
 }
 
 \subsubsection{Symbolic Disjointness Checking using SymPy and Z3}
