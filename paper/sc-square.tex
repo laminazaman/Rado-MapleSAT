@@ -770,10 +770,73 @@ Analyzes each case while maintaining a structured log of human-readable argument
   \item The contradiction analysis is symbolic and general — it verifies that under all parameter values satisfying the assumptions, the given assignment cannot yield a valid solution.
 
 }
-
 If every such assignment leads to a contradiction, the tool concludes that the equation has no monochromatic solution in the constructed colouring, and thus the lower bound for the Rado number is symbolically proven.
 
 
+\subsubsection*{Mini Symbolic Proof Example: Disjointness by Equation and Filters}
+\begin{example}\label{example:z3}
+We illustrate a symbolic case analyzed by AutoCase, where each variable in the equation \( a x_1 + a x_2 = (a+1) x_3 \) is assigned to distinct symbolic intervals with bounds, divisibility filters, and format expressions. The analyzer constructs the following constraint system:
+
+\begin{itemize}
+  \item \textbf{Global Assumptions}:
+  \[
+  a \in \mathbb{Z}_{>0}
+  \]
+
+  \item \textbf{Equation Constraint}:
+  \[
+  a x_1 + a x_2 = (a + 1) x_3
+  \]
+
+  \item \textbf{Bounds}:
+  \[
+  x_1, x_2, x_3 \in [1, a^2] \quad \Rightarrow \quad
+  \begin{cases}
+    x_1 \geq 1,\ x_1 \leq a^2 \\
+    x_2 \geq 1,\ x_2 \leq a^2 \\
+    x_3 \geq 1,\ x_3 \leq a^2
+  \end{cases}
+  \]
+
+  \item \textbf{Divisibility Filter} on \(x_1\):
+  \[
+  a \mid x_1 \quad \Rightarrow \quad x_1 = a \cdot k_1,\quad k_1 > 0
+  \]
+
+  \item \textbf{Non-divisibility Filter} on \(x_2\):
+  \[
+  a^2 \nmid x_2 \quad \Rightarrow \quad x_2 \neq a^2 \cdot k_2 \quad \text{for any } k_2 > 0
+  \]
+
+  \item \textbf{Format Expression for \(x_3\)}:
+  \[
+  x_3 = a(a+1)i + aj + k
+  \quad \text{with} \quad
+  \begin{cases}
+    0 \leq i < a^2 \\
+    0 \leq j \leq a \\
+    2\left\lfloor \frac{j}{2} \right\rfloor + 1 \leq k \leq a - 1
+  \end{cases}
+  \]
+
+  \item \textbf{Total Constraint Set} (to be passed to Z3):
+  \[
+  \begin{aligned}
+    & a x_1 + a x_2 = (a+1) x_3 \\
+    & x_1 = a \cdot k_1,\quad k_1 > 0 \\
+    & x_2 \neq a^2 \cdot k_2 \\
+    & x_3 = a(a+1)i + aj + k \\
+    & 0 \leq i < a^2,\quad 0 \leq j \leq a,\quad 2\left\lfloor \frac{j}{2} \right\rfloor + 1 \leq k \leq a - 1 \\
+    & x_1, x_2, x_3 \in [1, a^2]
+  \end{aligned}
+  \]
+
+\end{itemize}
+
+\noindent
+The set of constraints in Z3 are given in Appendix \ref{appendix:z3}.
+If Z3 determines that this system is unsatisfiable for all admissible values of \(a\), then this configuration leads to a symbolic contradiction — contributing to the overall proof that the equation has no monochromatic solution in the constructed colouring.
+\end{example}
  
 \subsection{Proving with AutoCase: an example}
 A general technique to prove a lower bound is to construct a colouring avoiding forbidden patterns. Specifically, to show $R_k({\cal E})\geq n+1$, constructing a $k$-colouring of the
@@ -1519,6 +1582,47 @@ if $a^2+a+b > b^2 + ba$.
     Hence, there exists no monochromatic solution to \(ax_1+ax_2=(a+1)x_3\) in colour \(2\).
   \end{proof}
 \end{lemma}
+
+\section{Z3 Translation of Total Constraint Set (Python API) for Example \ref{example:z3}}\label{appendix:z3}
+
+\begin{verbatim}
+from z3 import *
+
+# Declare symbolic variables
+a = Int('a')
+x1, x2, x3 = Ints('x_1 x_2 x_3')
+k1, k2 = Ints('k_1 k_2')
+i, j, k = Ints('i j k')
+
+# Create the solver
+s = Solver()
+
+# Global assumptions
+s.add(a >= 1)
+s.add(k1 > 0)
+
+# Equation constraint
+s.add(a * x1 + a * x2 == (a + 1) * x3)
+
+# Divisibility: a | x1
+s.add(x1 == a * k1)
+
+# Non-divisibility: a^2 ∤ x2
+s.add(x2 != a**2 * k2)
+
+# Format expression for x3
+s.add(x3 == a*(a + 1)*i + a*j + k)
+
+# Symbolic format bounds
+s.add(i >= 0, i < a**2)
+s.add(j >= 0, j <= a)
+s.add(k >= 2*(j // 2) + 1, k <= a - 1)
+
+# Bounds for x1, x2, x3
+s.add(x1 >= 1, x1 <= a**2)
+s.add(x2 >= 1, x2 <= a**2)
+s.add(x3 >= 1, x3 <= a**2)
+\end{verbatim}
 
 
 \begin{comment}
