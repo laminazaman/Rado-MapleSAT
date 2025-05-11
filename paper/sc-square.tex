@@ -678,58 +678,53 @@ SymPy plays a central role in enabling symbolic reasoning, algebraic manipulatio
 
 \subsubsection{Symbolic Disjointness Checking using SymPy and Z3}
 
-AutoCase constructs a symbolic constraint system that determines whether two symbolic intervals are disjoint. The key components of this construction are:
+\texttt{\AC} constructs a symbolic constraint system to determine whether two symbolic intervals are disjoint.
+The key idea is to introduce a symbolic integer variable \( z \) that hypothetically belongs to both intervals.
+Then, disjointness reduces to checking whether the conjunction of both interval constraints is satisfiable.
+\texttt{Z3} is used to test satisfiability.
 
 \myitemize{11pt}{
-    \item \textbf{Universal test variable definition}:
-    \myitemize{11pt}{
-        \item Introduces a symbolic variable $z$ via \texttt{sp.Symbol('z', integer=True)}.
-        \item Represents a candidate value that hypothetically belongs to both intervals.
-        \item The disjointness check reduces to verifying whether any integer $z$ satisfies both sets of constraints.
-    }
-
-    \item \textbf{Symbol unification across format expressions}:
-    \myitemize{11pt}{
-        \item Creates new format symbols for each format variable, such as \texttt{\_fmt\_i}, to avoid naming collisions between intervals.
-        \item For example, if \texttt{self} uses $i$ and \texttt{other} uses $i$, both are replaced by distinct symbols.
-        \item Ensures safe substitution using maps like \texttt{fmt\_subs\_self = \{i: \_fmt\_i\}}.
-    }
-
-    \item \textbf{Domain constraints construction}:
-    \myitemize{11pt}{
-        \item Adds range conditions: e.g., $z \geq \texttt{lower}$, $z \leq \texttt{upper}$, using \texttt{sp.Ge} and \texttt{sp.Le}.
-        \item This bounds $z$ within the numerical or symbolic interval of each object.
-    }
+    \item \textbf{Domain constraints (bounds)}:
+    For each interval, we require \( z \in [\texttt{lower}, \texttt{upper}] \), encoded via \texttt{Ge(z, lower)} and \texttt{Le(z, upper)}.
+    If intervals A and B are defined over \( [1, a^2 + 2a] \) and \( [a^2 + 3a + 1, a^3 + 5a^2 + 7a] \), respectively, then
+        \[
+        z \geq 1 \land z \leq a^2 + 2a \quad \text{and} \quad z \geq a^2 + 3a + 1 \land z \leq a^3 + 5a^2 + 7a
+        \]
+        These bounds are incompatible, so the intervals are disjoint.
+    
 
     \item \textbf{Divisibility and non-divisibility constraints}:
-    \myitemize{11pt}{
-        \item Uses \texttt{sp.Mod(z, d) == 0} to enforce $d \mid z$, and \texttt{sp.Mod(z, n) $\neq$ 0} for $n \nmid z$.
-        \item These constraints implement arithmetic filters such as "must be divisible by 3" or "must not be divisible by 2".
-        \item Example: $z \equiv 0 \mod 3 \land z \not\equiv 0 \mod 2$.
-    }
+    Divisibility constraints are encoded as \( d \mid z \) using \(\texttt{Mod}(z, d) == 0\), 
+    and non-divisibility as \( d \nmid z \) using \(\texttt{Mod}(z, d) \neq 0\).  
+    Suppose, interval A contains all \( z \in [1, ab] \) such that \( b \mid z \), 
+    while Interval B contains those where \( b \nmid z \). 
+    The constraint system \( z \equiv 0 \mod b \land z \not\equiv 0 \mod b \) 
+    is clearly unsatisfiable, so the intervals are disjoint.
 
-    \item \textbf{Format expression matching}:
-    \myitemize{11pt}{
-        \item If an interval is defined via a format expression (e.g., $z = i a + j$), it adds \texttt{sp.Eq(z, format\_expr)} to the constraint set.
-        \item Also enforces symbolic loop bounds on format variables: e.g., $1 \leq i \leq a$, via \texttt{sp.Ge} and \texttt{sp.Le}.
-        \item Floor functions in bounds are cleaned using \texttt{.replace(sp.floor, lambda x: x)} to make them symbolic-safe.
-    }
+    \item \textbf{Format expression constraints}:
+    To avoid symbol collisions in format expressions, 
+    all format variables are renamed using fresh symbols (e.g., \texttt{\_fmt\_i}).
+    If an interval is defined by a format expression \( z = f(i_1, \dots, i_k) \), 
+    then we add \texttt{sp.Eq(z, format\_expr)} along with symbolic bounds on the variables \( i_j \).
+    Format variable bounds (e.g., \( 0 \leq i < a^2 \)) are also added as symbolic constraints.
 
-    \item \textbf{Substitution of local format variables}:
-    \myitemize{11pt}{
-        \item Applies \texttt{subs(fmt\_subs\_self)} and \texttt{subs(fmt\_subs\_other)} to all symbolic bounds and expressions.
-        \item Ensures all expressions are grounded in the renamed format variable namespace.
-    }
-
-    \item \textbf{Constraint satisfiability check using Z3Solver}:
-    \myitemize{11pt}{
-        \item All symbolic constraints are passed to a backend solver (e.g., Z3) with the full variable list.
-        \item If no value of $z$ satisfies all constraints, then the intervals are disjoint.
-        \item Returns \texttt{True} iff \texttt{solver.model(check) is None}.
-    }
+    Consider the interval \( A \) defined by
+        \[
+        z = a(a+1)i + aj + k \quad \text{where } 0 \leq i < a^2,\ 0 \leq j \leq a,\ 2\left\lfloor \frac{j}{2} \right\rfloor + 1 \leq k \leq a - 1
+        \]
+        Meanwhile, \( B \) uses:
+        \[
+        z = i(a^3 + a^2), \quad 1 \leq i \leq \left\lfloor \frac{a - 1}{2} \right\rfloor
+        \]
+        Assuming \( z \in A \cap B \), we obtain:
+        \[
+        a(a+1)i + aj + k = i(a^3 + a^2) \Rightarrow z \equiv 0 \mod a^2
+        \]
+        But from \( A \), we also have \( z \not\equiv 0 \mod a \), 
+        leading to contradiction since \( a^2 \mid z \Rightarrow a \mid z \).
+        Therefore, \( A \cap B = \varnothing \).
+  
 }
-
-%This design allows SymPy to act as a symbolic frontend that transforms high-level interval and arithmetic logic into a normalized logical formula suitable for formal satisfiability testing.
 
 %This structured use of SymPy enables mathematically rigorous and scalable reasoning about symbolic set sizes, making it suitable for applications in partition theorems, arithmetic filters, and automated combinatorial proofs.
 
