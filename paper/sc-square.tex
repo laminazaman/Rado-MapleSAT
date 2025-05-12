@@ -639,16 +639,22 @@ These inputs are defined symbolically using \texttt{SymPy} to facilitate symboli
 Our implementation based on \texttt{FilteredInterval} and structured format-based symbolic intervals offers a compositional, explainable, and scalable framework that directly supports the core requirements of \AC: symbolic partitioning, disjointness checking, contradiction lemma evaluation, and provable coverage. In contrast, SymPy’s general-purpose \texttt{ConditionSet} is suitable for abstract symbolic constraint modeling but lacks introspective structure and operational composability. The following examples highlight why \texttt{FilteredInterval} is essential in our context:
 
 \myitemize{11pt}{
-  \item \textbf{Structured Format Representation and Disjointness Detection}: 
-  \texttt{FilteredInterval} explicitly captures format expressions such as:
-  \[R_\ell: \quad z = a(a+1)i + aj + k \quad \text{vs} \quad R_r: \quad z = a^4 + ia^2.\]
-  With symbolic filters like \( z \not\equiv 0 \mod a \) for \( R_\ell \) and 
-  \( z \equiv 0 \mod a^2 \) for \( R_r \), disjointness is deduced compositionally by 
-  comparing arithmetic filters and format alignment. A \texttt{ConditionSet} encoding would 
-  require checking satisfiability of: \[ \exists i,j,k,\; z = a(a+1)i + aj + k = a^4 + ia^2,\; \text{with divisibility constraints},\]
-  which Z3 must flatten or eliminate the existential quantifiers to solve this satisfiability check without structural guidance such 
-  as which constraints are format bounds, which are arithmetic filters, or which are equational forms.
-  
+    \item \textbf{Structured Format Representation and Disjointness Detection}: 
+  \texttt{FilteredInterval} explicitly defines how values are generated using format expressions such as:
+  \[
+  R_\ell: \quad z = a(a+1)i + aj + k \quad \text{vs} \quad R_r: \quad z = a^4 + ia^2.
+  \]
+  It also attaches symbolic filters like \( z \not\equiv 0 \mod a \) for \( R_\ell \) and 
+  \( z \equiv 0 \mod a^2 \) for \( R_r \). This makes it easy to detect that the intervals are disjoint by 
+  comparing their structure and divisibility rules.
+
+  In contrast, using a \texttt{ConditionSet} would require writing the condition:
+  \[
+  \exists i, j, k \in \mathbb{Z}: z = a(a+1)i + aj + k = a^4 + ia^2,\; \text{with divisibility constraints},
+  \]
+  which Z3 must analyze without knowing which parts describe structure, bounds, or filters. 
+  This makes it harder for the solver to reason efficiently and prevents us from reusing structure-aware rules or proofs.
+
   \item \textbf{Symbolic Coverage and Case Enumeration}: \texttt{FilteredInterval} defines symbolic partitions with variable ranges:
   \[z = a(a+1)i + aj + k, \quad 0 \leq i < a^2,\ 0 \leq j \leq a,\ 1 \leq k \leq a\] enabling automatic 
   symbolic size estimation and exhaustive colour-case generation. In contrast, representing this via a 
