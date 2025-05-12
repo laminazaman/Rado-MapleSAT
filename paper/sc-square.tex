@@ -60,6 +60,8 @@
 \DeclareMathOperator{\dor}{dor}
 
 \newcommand{\AC}{Auto\-Case}
+\newcommand{\SymPy}{\texttt{SymPy}}
+\newcommand{\ZT}{\texttt{Z3}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\CB}[1]{\textcolor{red}{{\bf CB:} #1}}
 
@@ -82,7 +84,8 @@
 %%
 %% The "title" command
 %\title{New Values and Bounds of 3-Colour Rado Numbers}
-\title{Satisfiability-Guided Symbolic Reasoning for Ramsey-Type Bounds in Additive Combinatorics}
+%\title{Satisfiability-Guided Symbolic Reasoning for Ramsey-Type Bounds in Additive Combinatorics}
+\title{Symbolic Sets + SAT for Proving Bounds on Rado Numbers}
 
 %\tnotetext[1]{You can use this document as the template for preparing your publication. We recommend using the latest version of the ceurart style.}
 
@@ -104,12 +107,28 @@
 %% The abstract is a short summary of the work to be presented in the
 %% article.
 \begin{abstract}
-Given a linear equation $\cal E$ of the form $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ in unknowns $x_1$, $x_2$, $\dotsc$, $x_m$ where $a_1$, $a_2$, $\dotsc$, $a_m \in {\mathbb Z}\setminus\set{0}$ and $c\in {\mathbb Z}$, the $k$-colour \emph{Rado number} $R_k({\cal E})$ is the smallest positive integer $n$, if it exists, such that every $k$-colouring of the integers $1$, $2$, $\dotsc$, $n$ contains a monochromatic solution to ${\cal E}$. If no such finite $n$ exists, we define $R_k({\cal E})=\infty$. This occurs when it is possible to construct a $k$-colouring of the positive integers ${\mathbb N}$ avoiding a monochromatic solution to the equation. 
-In this paper, we consider $k=3$ and the linear equations $ax+by=bz$ and $ax+ay=bz$. We have computed several previously unknown Rado numbers corresponding to these equations using SAT solvers. 
-Based on computational data, we have formulated conjectures and proven some general lower bounds. 
-Additionally, we present a framework that integrates symbolic constraint solving with satisfiability checking to prove lower bounds for multicolor Rado numbers in a formalizable way.
-Our approach encodes partition-based disjointness and divisibility constraints symbolically using \texttt{SymPy}, and translates them into satisfiability problems in \texttt{Z3} via a structured intermediate representation. 
-Our toolchain bridges symbolic computation and satisfiability solving in a reusable and scalable manner, offering a new paradigm for proving combinatorial theorems algorithmically.
+Given a linear equation $\cal E$ of the form $ax+by=cz$ where $a$, $b$, $c$ are positive integers, the $k$-colour \emph{Rado number} $R_k({\cal E})$ is the smallest positive integer $n$, if it exists, such that every $k$-colouring of the
+positive integers $\{1,2,\dotsc,n\}$ contains a monochromatic solution to ${\cal E}$.
+%If no such finite $n$ exists, we define $R_k({\cal E})=\infty$. This occurs when it is possible to construct a $k$-colouring of the positive integers ${\mathbb N}$ avoiding a monochromatic solution to the equation. 
+In this paper, we consider $k=3$ and the linear equations $ax+by=bz$ and $ax+ay=bz$.
+Using SAT solvers, we compute a number of previously unknown Rado numbers corresponding to these equations. 
+We prove new general bounds on Rado numbers inspired by the satisfying assignments discovered by the SAT solver.
+Our proofs require extensive case-based analyses that are difficult to check
+for correctness by hand, so we automate checking the correctness of our proofs
+via an approach which makes use of a new tool we developed
+with support for operations on symbolically-defined sets---%
+e.g., unions or
+intersections of sets of the form $\{f(1),f(2),\dotsc,f(a)\}$
+where $a$ is a \emph{symbolic} variable and $f$ is a function
+possibly dependent on $a$.
+No computer algebra system we are aware of had
+sufficiently capable support for symbolic sets,
+leading us to develop
+a tool supporting symbolic sets using the Python symbolic computation
+library \SymPy\ coupled with the Satisfiability Modulo Theories solver \ZT.
+%Additionally, we present a framework that integrates symbolic constraint solving with satisfiability checking to prove lower bounds for multicolor Rado numbers in a formalizable way.
+%Our approach encodes partition-based disjointness and divisibility constraints symbolically using \SymPy, and translates them into satisfiability problems in \ZT\ via a structured intermediate representation. 
+%Our toolchain bridges symbolic computation and satisfiability solving in a reusable and scalable manner, offering a new paradigm for proving combinatorial theorems algorithmically.
 \end{abstract}
 
 %%
