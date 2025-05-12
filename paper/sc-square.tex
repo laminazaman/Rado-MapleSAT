@@ -634,6 +634,50 @@ These inputs are defined symbolically using \texttt{SymPy} to facilitate symboli
 \texttt{SymPy} serves as the symbolic frontend of our pipeline—responsible for expressing and manipulating parameterized mathematical logic.
 %%%%%%%%%%%%
 
+\subsubsection{Justification for AutoCase Design Choice}
+
+Our implementation based on \texttt{FilteredInterval} and structured format-based symbolic intervals offers a compositional, explainable, and scalable framework that directly supports the core requirements of \AC: symbolic partitioning, disjointness checking, contradiction lemma evaluation, and provable coverage. In contrast, SymPy’s general-purpose \texttt{ConditionSet} is suitable for abstract symbolic constraint modeling but lacks introspective structure and operational composability. The following examples highlight why \texttt{FilteredInterval} is essential in our context:
+
+\myitemize{11pt}{
+  \item \textbf{Structured Format Representation and Disjointness Detection}: 
+  \texttt{FilteredInterval} explicitly captures format expressions such as:
+  \[R_\ell: \quad z = a(a+1)i + aj + k \quad \text{vs} \quad R_r: \quad z = a^4 + ia^2.\]
+  With symbolic filters like \( z \not\equiv 0 \mod a \) for \( R_\ell \) and 
+  \( z \equiv 0 \mod a^2 \) for \( R_r \), disjointness is deduced compositionally by 
+  comparing arithmetic filters and format alignment. A \texttt{ConditionSet} encoding would 
+  require checking satisfiability of: \[ \exists i,j,k,\; z = a(a+1)i + aj + k = a^4 + ia^2,\; \text{with divisibility constraints},\]
+  which Z3 must flatten or eliminate the existential quantifiers to solve this satisfiability check without structural guidance such 
+  as which constraints are format bounds, which are arithmetic filters, or which are equational forms.
+  
+  \item \textbf{Symbolic Coverage and Case Enumeration}: \texttt{FilteredInterval} defines symbolic partitions with variable ranges:
+  \[z = a(a+1)i + aj + k, \quad 0 \leq i < a^2,\ 0 \leq j \leq a,\ 1 \leq k \leq a\] enabling automatic 
+  symbolic size estimation and exhaustive colour-case generation. In contrast, representing this via a 
+  \texttt{ConditionSet}: \[\left\{z \mid \exists i,j,k\ z = a(a+1)i + aj + k,\ \text{bounds on } i,j,k \right\}\]
+  provides no straightforward mechanism to compute the number of elements, decompose into exclusive cases, or structure case logs.
+
+  \item \textbf{Symbolic Size Computation and Proof Bounds}: \texttt{FilteredInterval} 
+  supports closed-form size evaluation through nested symbolic summation: \[\text{Size} = \sum_{i=0}^{a^2-1} \sum_{j=0}^{a} \sum_{k=1}^{a} 1 = a^3(a+1)\]
+  which is essential for computing Rado number bounds. A \texttt{ConditionSet} only defines a property, 
+  not a method to count satisfying values symbolically.
+
+  \item \textbf{Readable Proof Logs and Contradiction Lemma Matching}: Using format and filter labels, 
+  \texttt{FilteredInterval} allows {\AC} to explain contradictions like: 
+  \[\text{All } x_i \equiv 0 \pmod{a},\; x_i \not\equiv 0 \pmod{a^2} \rightarrow \text{ no solution}.\]
+  With \texttt{ConditionSet}, such reasoning becomes obscured inside formulas like: 
+  \[\exists k: x_i = ak,\quad \forall k': x_i \neq a^2k'\] 
+  which cannot be mapped easily to reusable, named lemmas.
+
+  \item \textbf{Efficient SMT Translation and Symbol Reuse}:    
+  \texttt{FilteredInterval} distinguishes between named variables (e.g., \(i,j,k\)) and 
+  filter constraints (e.g., \(a \mid z\)), allowing precise and minimal Z3 encodings with 
+  clear substitution maps. This avoids unnecessary quantifier nesting and improves solver performance. 
+  A \texttt{ConditionSet}-only approach would treat every constraint as global, 
+  introducing more existential quantifiers and losing the semantic distinction between format and filter.
+
+  }
+
+\noindent
+As a result, \texttt{FilteredInterval} provides the semantic and operational control essential for symbolic case-based proof automation, which raw \texttt{ConditionSet}-based encodings cannot support in a modular, composable, or verifiable way.
 
 
 
