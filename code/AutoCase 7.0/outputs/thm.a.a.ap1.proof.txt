@@ -1,0 +1,4994 @@
+Prover setup:
+----------------------------------------------------------------------------
+{'assumptions': [a >= 7, Ne(Mod(a, 2), 0)],
+ 'colouring': {0: ['D'],
+               1: ['R_l', 'R_r1', 'R_r2', 'R_r3'],
+               2: ['B_l', 'B_r1', 'B_r2', 'B_r3']},
+ 'equation': [a, a, a + 1],
+ 'intervals': {'B_l': {'assumptions': [a >= 7, Ne(Mod(a, 2), 0)],
+                       'constraints': [],
+                       'format_expr': a*i*(a + 1) + a*j + k,
+                       'format_ranges': {'i': ('0', 'a**2 - 1'),
+                                         'j': ('0', 'a'),
+                                         'k': ('1', '2*(j//2)')},
+                       'format_vars': ['i', 'j', 'k'],
+                       'lower': 1,
+                       'must_divide': [],
+                       'must_not_divide': [a],
+                       'symbols': [a],
+                       'upper': a**3*(a + 1) - 1},
+               'B_r1': {'assumptions': [a >= 7, Ne(Mod(a, 2), 0)],
+                        'constraints': [],
+                        'format_expr': a**4 + a**2*i,
+                        'format_ranges': {'i': ('1', 'a - 1')},
+                        'format_vars': ['i'],
+                        'lower': a**4 + a**2,
+                        'must_divide': [a**2],
+                        'must_not_divide': [],
+                        'symbols': [a],
+                        'upper': a**4 + a**3 - a**2},
+               'B_r2': {'assumptions': [a >= 7, Ne(Mod(a, 2), 0)],
+                        'constraints': [],
+                        'format_expr': a**3*i + a**2*j,
+                        'format_ranges': {'i': ('1', 'a - 1'),
+                                          'j': ('0', 'i - 1')},
+                        'format_vars': ['i', 'j'],
+                        'lower': a**3,
+                        'must_divide': [a**2],
+                        'must_not_divide': [],
+                        'symbols': [a],
+                        'upper': a**4 - 2*a**2},
+               'B_r3': {'assumptions': [a >= 7, Ne(Mod(a, 2), 0)],
+                        'constraints': [],
+                        'format_expr': a**3*i + a**2*i,
+                        'format_ranges': {'i': ('(a + 1)//2', 'a - 1')},
+                        'format_vars': ['i'],
+                        'lower': a**4/2 + a**3 + a**2/2,
+                        'must_divide': [a**2],
+                        'must_not_divide': [],
+                        'symbols': [a],
+                        'upper': a**4 - a**2},
+               'D': {'assumptions': [a >= 7, Ne(Mod(a, 2), 0)],
+                     'constraints': [],
+                     'format_expr': None,
+                     'format_ranges': {},
+                     'format_vars': [],
+                     'lower': a,
+                     'must_divide': [a],
+                     'must_not_divide': [a**2],
+                     'symbols': [a],
+                     'upper': a**4 + a**3 - a},
+               'R_l': {'assumptions': [a >= 7, Ne(Mod(a, 2), 0)],
+                       'constraints': [],
+                       'format_expr': a*i*(a + 1) + a*j + k,
+                       'format_ranges': {'i': ('0', 'a**2 - 1'),
+                                         'j': ('0', 'a'),
+                                         'k': ('2*(j//2)+1', 'a-1')},
+                       'format_vars': ['i', 'j', 'k'],
+                       'lower': 1,
+                       'must_divide': [],
+                       'must_not_divide': [a],
+                       'symbols': [a],
+                       'upper': a**3*(a + 1) - 1},
+               'R_r1': {'assumptions': [a >= 7, Ne(Mod(a, 2), 0)],
+                        'constraints': [],
+                        'format_expr': a**4*i,
+                        'format_ranges': {'i': ('1', '1')},
+                        'format_vars': ['i'],
+                        'lower': a**4,
+                        'must_divide': [a**2],
+                        'must_not_divide': [],
+                        'symbols': [a],
+                        'upper': a**4},
+               'R_r2': {'assumptions': [a >= 7, Ne(Mod(a, 2), 0)],
+                        'constraints': [],
+                        'format_expr': a**3*i + a**2*j,
+                        'format_ranges': {'i': ('0', 'a - 1'),
+                                          'j': ('i + 1', 'a - 1')},
+                        'format_vars': ['i', 'j'],
+                        'lower': a**2,
+                        'must_divide': [a**2],
+                        'must_not_divide': [a**3],
+                        'symbols': [a],
+                        'upper': a**4 - a**2},
+               'R_r3': {'assumptions': [a >= 7, Ne(Mod(a, 2), 0)],
+                        'constraints': [],
+                        'format_expr': a**3*i + a**2*i,
+                        'format_ranges': {'i': ('1', '(a - 1)//2')},
+                        'format_vars': ['i'],
+                        'lower': a**3 + a**2,
+                        'must_divide': [a**2],
+                        'must_not_divide': [a**3],
+                        'symbols': [a],
+                        'upper': a**4 - a**2}},
+ 'statement': 'R₃(E(3,0;a,a,a+1)) ≥ a³(a+1)'}
+----------------------------------------------------------------------------
+
+Partition check:
+----------------------------------------------------------------------------
+Partition is correct!
+----------------------------------------------------------------------------
+
+Colour cases:
+----------------------------------------------------------------------------
+{0: [[('D', 'D'), ['D']]],
+ 1: [[('R_l', 'R_l'), ['R_l', 'R_r1', 'R_r2', 'R_r3']],
+     [('R_l', 'R_r1'), ['R_l', 'R_r1', 'R_r2', 'R_r3']],
+     [('R_l', 'R_r2'), ['R_l', 'R_r1', 'R_r2', 'R_r3']],
+     [('R_l', 'R_r3'), ['R_l', 'R_r1', 'R_r2', 'R_r3']],
+     [('R_r1', 'R_l'), ['R_l', 'R_r1', 'R_r2', 'R_r3']],
+     [('R_r1', 'R_r1'), ['R_l', 'R_r1', 'R_r2', 'R_r3']],
+     [('R_r1', 'R_r2'), ['R_l', 'R_r1', 'R_r2', 'R_r3']],
+     [('R_r1', 'R_r3'), ['R_l', 'R_r1', 'R_r2', 'R_r3']],
+     [('R_r2', 'R_l'), ['R_l', 'R_r1', 'R_r2', 'R_r3']],
+     [('R_r2', 'R_r1'), ['R_l', 'R_r1', 'R_r2', 'R_r3']],
+     [('R_r2', 'R_r2'), ['R_l', 'R_r1', 'R_r2', 'R_r3']],
+     [('R_r2', 'R_r3'), ['R_l', 'R_r1', 'R_r2', 'R_r3']],
+     [('R_r3', 'R_l'), ['R_l', 'R_r1', 'R_r2', 'R_r3']],
+     [('R_r3', 'R_r1'), ['R_l', 'R_r1', 'R_r2', 'R_r3']],
+     [('R_r3', 'R_r2'), ['R_l', 'R_r1', 'R_r2', 'R_r3']],
+     [('R_r3', 'R_r3'), ['R_l', 'R_r1', 'R_r2', 'R_r3']]],
+ 2: [[('B_l', 'B_l'), ['B_l', 'B_r1', 'B_r2', 'B_r3']],
+     [('B_l', 'B_r1'), ['B_l', 'B_r1', 'B_r2', 'B_r3']],
+     [('B_l', 'B_r2'), ['B_l', 'B_r1', 'B_r2', 'B_r3']],
+     [('B_l', 'B_r3'), ['B_l', 'B_r1', 'B_r2', 'B_r3']],
+     [('B_r1', 'B_l'), ['B_l', 'B_r1', 'B_r2', 'B_r3']],
+     [('B_r1', 'B_r1'), ['B_l', 'B_r1', 'B_r2', 'B_r3']],
+     [('B_r1', 'B_r2'), ['B_l', 'B_r1', 'B_r2', 'B_r3']],
+     [('B_r1', 'B_r3'), ['B_l', 'B_r1', 'B_r2', 'B_r3']],
+     [('B_r2', 'B_l'), ['B_l', 'B_r1', 'B_r2', 'B_r3']],
+     [('B_r2', 'B_r1'), ['B_l', 'B_r1', 'B_r2', 'B_r3']],
+     [('B_r2', 'B_r2'), ['B_l', 'B_r1', 'B_r2', 'B_r3']],
+     [('B_r2', 'B_r3'), ['B_l', 'B_r1', 'B_r2', 'B_r3']],
+     [('B_r3', 'B_l'), ['B_l', 'B_r1', 'B_r2', 'B_r3']],
+     [('B_r3', 'B_r1'), ['B_l', 'B_r1', 'B_r2', 'B_r3']],
+     [('B_r3', 'B_r2'), ['B_l', 'B_r1', 'B_r2', 'B_r3']],
+     [('B_r3', 'B_r3'), ['B_l', 'B_r1', 'B_r2', 'B_r3']]]}
+----------------------------------------------------------------------------
+
+Case 1 — Intervals for LHS variables: ('D', 'D'), RHS interval candidates: ['D']
+############################################################################
+Case 1.1 — Intervals for LHS variables: ('D', 'D'), RHS candidate: D
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= a,
+ x_1 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*a,
+ And(k1 > 0, x_1 == a*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**2)*k2)),
+ x_2 >= a,
+ x_2 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*a,
+ And(k1 > 0, x_2 == a*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**2)*k2)),
+ x_3 >= a,
+ x_3 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*a,
+ And(k1 > 0, x_3 == a*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**2)*k2)),
+ 0 + x_3 + a*x_3 >= 2*ToInt(a**2),
+ 0 + x_3 + a*x_3 <=
+0 + -2*ToInt(a**2) + 2*ToInt(a**4) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ D
+Case time: 0.16; Elapsed time: 0.16; Current counts: {'SAT': 0, 'UNSAT': 1, 'UNKNOWN': 0}
+############################################################################
+
+Case 2 — Intervals for LHS variables: ('R_l', 'R_l'), RHS interval candidates: ['R_l', 'R_r1', 'R_r2', 'R_r3']
+############################################################################
+Case 2.1 — Intervals for LHS variables: ('R_l', 'R_l'), RHS candidate: R_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ k_0 >= 0 + 1 + j_0,
+ k_0 <= 0 + -1 + a,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ k_1 >= 0 + 1 + j_1,
+ k_1 <= 0 + -1 + a,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ k_2 >= 0 + 1 + j_2,
+ k_2 <= 0 + -1 + a,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 2*a,
+ 0 + x_3 + a*x_3 <= 0 + -2*a + 2*ToInt(a**4) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_l
+Case time: 0.21; Elapsed time: 0.36; Current counts: {'SAT': 0, 'UNSAT': 2, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 2.2 — Intervals for LHS variables: ('R_l', 'R_l'), RHS candidate: R_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ k_0 >= 0 + 1 + j_0,
+ k_0 <= 0 + -1 + a,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ k_1 >= 0 + 1 + j_1,
+ k_1 <= 0 + -1 + a,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ x_3 >= ToInt(a**4),
+ x_3 <= ToInt(a**4),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ 1 >= i_2,
+ x_3 == i_2*ToInt(a**4),
+ 0 + x_3 + a*x_3 >= 2*a,
+ 0 + x_3 + a*x_3 <= 0 + -2*a + 2*ToInt(a**4) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r1
+Case time: 0.12; Elapsed time: 0.48; Current counts: {'SAT': 0, 'UNSAT': 3, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 2.3 — Intervals for LHS variables: ('R_l', 'R_l'), RHS candidate: R_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ k_0 >= 0 + 1 + j_0,
+ k_0 <= 0 + -1 + a,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ k_1 >= 0 + 1 + j_1,
+ k_1 <= 0 + -1 + a,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ x_3 >= ToInt(a**2),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + a,
+ j_2 >= 0 + 1 + i_2,
+ j_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 2*a,
+ 0 + x_3 + a*x_3 <= 0 + -2*a + 2*ToInt(a**4) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r2
+Case time: 0.13; Elapsed time: 0.61; Current counts: {'SAT': 0, 'UNSAT': 4, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 2.4 — Intervals for LHS variables: ('R_l', 'R_l'), RHS candidate: R_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ k_0 >= 0 + 1 + j_0,
+ k_0 <= 0 + -1 + a,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ k_1 >= 0 + 1 + j_1,
+ k_1 <= 0 + -1 + a,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 1 <= i_2,
+ 2*i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + x_3 + a*x_3 >= 2*a,
+ 0 + x_3 + a*x_3 <= 0 + -2*a + 2*ToInt(a**4) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r3
+Case time: 0.13; Elapsed time: 0.74; Current counts: {'SAT': 0, 'UNSAT': 5, 'UNKNOWN': 0}
+############################################################################
+
+Case 3 — Intervals for LHS variables: ('R_l', 'R_r1'), RHS interval candidates: ['R_l', 'R_r1', 'R_r2', 'R_r3']
+############################################################################
+Case 3.1 — Intervals for LHS variables: ('R_l', 'R_r1'), RHS candidate: R_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ k_0 >= 0 + 1 + j_0,
+ k_0 <= 0 + -1 + a,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ x_2 >= ToInt(a**4),
+ x_2 <= ToInt(a**4),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ 1 >= i_1,
+ x_2 == i_1*ToInt(a**4),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ k_2 >= 0 + 1 + j_2,
+ k_2 <= 0 + -1 + a,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**5),
+ x_3 <=
+0 + ToInt(a**2) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_l
+Case time: 0.18; Elapsed time: 0.91; Current counts: {'SAT': 0, 'UNSAT': 6, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 3.2 — Intervals for LHS variables: ('R_l', 'R_r1'), RHS candidate: R_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ k_0 >= 0 + 1 + j_0,
+ k_0 <= 0 + -1 + a,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ x_2 >= ToInt(a**4),
+ x_2 <= ToInt(a**4),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ 1 >= i_1,
+ x_2 == i_1*ToInt(a**4),
+ x_3 >= ToInt(a**4),
+ x_3 <= ToInt(a**4),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ 1 >= i_2,
+ x_3 == i_2*ToInt(a**4),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**5),
+ x_3 <=
+0 + ToInt(a**2) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r1
+Case time: 0.10; Elapsed time: 1.01; Current counts: {'SAT': 0, 'UNSAT': 7, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 3.3 — Intervals for LHS variables: ('R_l', 'R_r1'), RHS candidate: R_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ k_0 >= 0 + 1 + j_0,
+ k_0 <= 0 + -1 + a,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ x_2 >= ToInt(a**4),
+ x_2 <= ToInt(a**4),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ 1 >= i_1,
+ x_2 == i_1*ToInt(a**4),
+ x_3 >= ToInt(a**2),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + a,
+ j_2 >= 0 + 1 + i_2,
+ j_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**5),
+ x_3 <=
+0 + ToInt(a**2) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r2
+Case time: 0.11; Elapsed time: 1.12; Current counts: {'SAT': 0, 'UNSAT': 8, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 3.4 — Intervals for LHS variables: ('R_l', 'R_r1'), RHS candidate: R_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ k_0 >= 0 + 1 + j_0,
+ k_0 <= 0 + -1 + a,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ x_2 >= ToInt(a**4),
+ x_2 <= ToInt(a**4),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ 1 >= i_1,
+ x_2 == i_1*ToInt(a**4),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 1 <= i_2,
+ 2*i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**5),
+ x_3 <=
+0 + ToInt(a**2) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r3
+Case time: 0.11; Elapsed time: 1.22; Current counts: {'SAT': 0, 'UNSAT': 9, 'UNKNOWN': 0}
+############################################################################
+
+Case 4 — Intervals for LHS variables: ('R_l', 'R_r2'), RHS interval candidates: ['R_l', 'R_r1', 'R_r2', 'R_r3']
+############################################################################
+Case 4.1 — Intervals for LHS variables: ('R_l', 'R_r2'), RHS candidate: R_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ k_0 >= 0 + 1 + j_0,
+ k_0 <= 0 + -1 + a,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ x_2 >= ToInt(a**2),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + a,
+ j_1 >= 0 + 1 + i_1,
+ j_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ k_2 >= 0 + 1 + j_2,
+ k_2 <= 0 + -1 + a,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_l
+Case time: 0.25; Elapsed time: 1.47; Current counts: {'SAT': 0, 'UNSAT': 10, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 4.2 — Intervals for LHS variables: ('R_l', 'R_r2'), RHS candidate: R_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ k_0 >= 0 + 1 + j_0,
+ k_0 <= 0 + -1 + a,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ x_2 >= ToInt(a**2),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + a,
+ j_1 >= 0 + 1 + i_1,
+ j_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ x_3 >= ToInt(a**4),
+ x_3 <= ToInt(a**4),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ 1 >= i_2,
+ x_3 == i_2*ToInt(a**4),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r1
+Case time: 0.12; Elapsed time: 1.59; Current counts: {'SAT': 0, 'UNSAT': 11, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 4.3 — Intervals for LHS variables: ('R_l', 'R_r2'), RHS candidate: R_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ k_0 >= 0 + 1 + j_0,
+ k_0 <= 0 + -1 + a,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ x_2 >= ToInt(a**2),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + a,
+ j_1 >= 0 + 1 + i_1,
+ j_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ x_3 >= ToInt(a**2),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + a,
+ j_2 >= 0 + 1 + i_2,
+ j_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r2
+Case time: 0.14; Elapsed time: 1.74; Current counts: {'SAT': 0, 'UNSAT': 12, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 4.4 — Intervals for LHS variables: ('R_l', 'R_r2'), RHS candidate: R_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ k_0 >= 0 + 1 + j_0,
+ k_0 <= 0 + -1 + a,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ x_2 >= ToInt(a**2),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + a,
+ j_1 >= 0 + 1 + i_1,
+ j_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 1 <= i_2,
+ 2*i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r3
+Case time: 0.14; Elapsed time: 1.88; Current counts: {'SAT': 0, 'UNSAT': 13, 'UNKNOWN': 0}
+############################################################################
+
+Case 5 — Intervals for LHS variables: ('R_l', 'R_r3'), RHS interval candidates: ['R_l', 'R_r1', 'R_r2', 'R_r3']
+############################################################################
+Case 5.1 — Intervals for LHS variables: ('R_l', 'R_r3'), RHS candidate: R_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ k_0 >= 0 + 1 + j_0,
+ k_0 <= 0 + -1 + a,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 1 <= i_1,
+ 2*i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ k_2 >= 0 + 1 + j_2,
+ k_2 <= 0 + -1 + a,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3) + ToInt(a**4),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_l
+Case time: 0.20; Elapsed time: 2.08; Current counts: {'SAT': 0, 'UNSAT': 14, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 5.2 — Intervals for LHS variables: ('R_l', 'R_r3'), RHS candidate: R_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ k_0 >= 0 + 1 + j_0,
+ k_0 <= 0 + -1 + a,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 1 <= i_1,
+ 2*i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ x_3 >= ToInt(a**4),
+ x_3 <= ToInt(a**4),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ 1 >= i_2,
+ x_3 == i_2*ToInt(a**4),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3) + ToInt(a**4),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r1
+Case time: 0.11; Elapsed time: 2.19; Current counts: {'SAT': 0, 'UNSAT': 15, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 5.3 — Intervals for LHS variables: ('R_l', 'R_r3'), RHS candidate: R_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ k_0 >= 0 + 1 + j_0,
+ k_0 <= 0 + -1 + a,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 1 <= i_1,
+ 2*i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ x_3 >= ToInt(a**2),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + a,
+ j_2 >= 0 + 1 + i_2,
+ j_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3) + ToInt(a**4),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r2
+Case time: 0.13; Elapsed time: 2.32; Current counts: {'SAT': 0, 'UNSAT': 16, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 5.4 — Intervals for LHS variables: ('R_l', 'R_r3'), RHS candidate: R_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ k_0 >= 0 + 1 + j_0,
+ k_0 <= 0 + -1 + a,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 1 <= i_1,
+ 2*i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 1 <= i_2,
+ 2*i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3) + ToInt(a**4),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r3
+Case time: 0.14; Elapsed time: 2.45; Current counts: {'SAT': 0, 'UNSAT': 17, 'UNKNOWN': 0}
+############################################################################
+
+Case 6 — Intervals for LHS variables: ('R_r1', 'R_l'), RHS interval candidates: ['R_l', 'R_r1', 'R_r2', 'R_r3']
+############################################################################
+Case 6.1 — Intervals for LHS variables: ('R_r1', 'R_l'), RHS candidate: R_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**4),
+ x_1 <= ToInt(a**4),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ 1 >= i_0,
+ x_1 == i_0*ToInt(a**4),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ k_1 >= 0 + 1 + j_1,
+ k_1 <= 0 + -1 + a,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ k_2 >= 0 + 1 + j_2,
+ k_2 <= 0 + -1 + a,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**5),
+ x_3 <=
+0 + ToInt(a**2) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_l
+Case time: 0.16; Elapsed time: 2.61; Current counts: {'SAT': 0, 'UNSAT': 18, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 6.2 — Intervals for LHS variables: ('R_r1', 'R_l'), RHS candidate: R_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**4),
+ x_1 <= ToInt(a**4),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ 1 >= i_0,
+ x_1 == i_0*ToInt(a**4),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ k_1 >= 0 + 1 + j_1,
+ k_1 <= 0 + -1 + a,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ x_3 >= ToInt(a**4),
+ x_3 <= ToInt(a**4),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ 1 >= i_2,
+ x_3 == i_2*ToInt(a**4),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**5),
+ x_3 <=
+0 + ToInt(a**2) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r1
+Case time: 0.09; Elapsed time: 2.70; Current counts: {'SAT': 0, 'UNSAT': 19, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 6.3 — Intervals for LHS variables: ('R_r1', 'R_l'), RHS candidate: R_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**4),
+ x_1 <= ToInt(a**4),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ 1 >= i_0,
+ x_1 == i_0*ToInt(a**4),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ k_1 >= 0 + 1 + j_1,
+ k_1 <= 0 + -1 + a,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ x_3 >= ToInt(a**2),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + a,
+ j_2 >= 0 + 1 + i_2,
+ j_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**5),
+ x_3 <=
+0 + ToInt(a**2) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r2
+Case time: 0.11; Elapsed time: 2.81; Current counts: {'SAT': 0, 'UNSAT': 20, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 6.4 — Intervals for LHS variables: ('R_r1', 'R_l'), RHS candidate: R_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**4),
+ x_1 <= ToInt(a**4),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ 1 >= i_0,
+ x_1 == i_0*ToInt(a**4),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ k_1 >= 0 + 1 + j_1,
+ k_1 <= 0 + -1 + a,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 1 <= i_2,
+ 2*i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**5),
+ x_3 <=
+0 + ToInt(a**2) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r3
+Case time: 0.11; Elapsed time: 2.92; Current counts: {'SAT': 0, 'UNSAT': 21, 'UNKNOWN': 0}
+############################################################################
+
+Case 7 — Intervals for LHS variables: ('R_r1', 'R_r1'), RHS interval candidates: ['R_l', 'R_r1', 'R_r2', 'R_r3']
+############################################################################
+Case 7.1 — Intervals for LHS variables: ('R_r1', 'R_r1'), RHS candidate: R_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**4),
+ x_1 <= ToInt(a**4),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ 1 >= i_0,
+ x_1 == i_0*ToInt(a**4),
+ x_2 >= ToInt(a**4),
+ x_2 <= ToInt(a**4),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ 1 >= i_1,
+ x_2 == i_1*ToInt(a**4),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ k_2 >= 0 + 1 + j_2,
+ k_2 <= 0 + -1 + a,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 2*ToInt(a**5),
+ 0 + x_3 + a*x_3 <= 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_l
+Case time: 0.10; Elapsed time: 3.02; Current counts: {'SAT': 0, 'UNSAT': 22, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 7.2 — Intervals for LHS variables: ('R_r1', 'R_r1'), RHS candidate: R_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**4),
+ x_1 <= ToInt(a**4),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ 1 >= i_0,
+ x_1 == i_0*ToInt(a**4),
+ x_2 >= ToInt(a**4),
+ x_2 <= ToInt(a**4),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ 1 >= i_1,
+ x_2 == i_1*ToInt(a**4),
+ x_3 >= ToInt(a**4),
+ x_3 <= ToInt(a**4),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ 1 >= i_2,
+ x_3 == i_2*ToInt(a**4),
+ 0 + x_3 + a*x_3 >= 2*ToInt(a**5),
+ 0 + x_3 + a*x_3 <= 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r1
+Case time: 0.06; Elapsed time: 3.08; Current counts: {'SAT': 0, 'UNSAT': 23, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 7.3 — Intervals for LHS variables: ('R_r1', 'R_r1'), RHS candidate: R_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**4),
+ x_1 <= ToInt(a**4),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ 1 >= i_0,
+ x_1 == i_0*ToInt(a**4),
+ x_2 >= ToInt(a**4),
+ x_2 <= ToInt(a**4),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ 1 >= i_1,
+ x_2 == i_1*ToInt(a**4),
+ x_3 >= ToInt(a**2),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + a,
+ j_2 >= 0 + 1 + i_2,
+ j_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 2*ToInt(a**5),
+ 0 + x_3 + a*x_3 <= 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r2
+Case time: 0.07; Elapsed time: 3.15; Current counts: {'SAT': 0, 'UNSAT': 24, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 7.4 — Intervals for LHS variables: ('R_r1', 'R_r1'), RHS candidate: R_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**4),
+ x_1 <= ToInt(a**4),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ 1 >= i_0,
+ x_1 == i_0*ToInt(a**4),
+ x_2 >= ToInt(a**4),
+ x_2 <= ToInt(a**4),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ 1 >= i_1,
+ x_2 == i_1*ToInt(a**4),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 1 <= i_2,
+ 2*i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + x_3 + a*x_3 >= 2*ToInt(a**5),
+ 0 + x_3 + a*x_3 <= 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r3
+Case time: 0.08; Elapsed time: 3.23; Current counts: {'SAT': 0, 'UNSAT': 25, 'UNKNOWN': 0}
+############################################################################
+
+Case 8 — Intervals for LHS variables: ('R_r1', 'R_r2'), RHS interval candidates: ['R_l', 'R_r1', 'R_r2', 'R_r3']
+############################################################################
+Case 8.1 — Intervals for LHS variables: ('R_r1', 'R_r2'), RHS candidate: R_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**4),
+ x_1 <= ToInt(a**4),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ 1 >= i_0,
+ x_1 == i_0*ToInt(a**4),
+ x_2 >= ToInt(a**2),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + a,
+ j_1 >= 0 + 1 + i_1,
+ j_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ k_2 >= 0 + 1 + j_2,
+ k_2 <= 0 + -1 + a,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + ToInt(a**3) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <= 0 + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_l
+Case time: 0.13; Elapsed time: 3.36; Current counts: {'SAT': 0, 'UNSAT': 26, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 8.2 — Intervals for LHS variables: ('R_r1', 'R_r2'), RHS candidate: R_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**4),
+ x_1 <= ToInt(a**4),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ 1 >= i_0,
+ x_1 == i_0*ToInt(a**4),
+ x_2 >= ToInt(a**2),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + a,
+ j_1 >= 0 + 1 + i_1,
+ j_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ x_3 >= ToInt(a**4),
+ x_3 <= ToInt(a**4),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ 1 >= i_2,
+ x_3 == i_2*ToInt(a**4),
+ 0 + x_3 + a*x_3 >= 0 + ToInt(a**3) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <= 0 + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r1
+Case time: 0.08; Elapsed time: 3.44; Current counts: {'SAT': 0, 'UNSAT': 27, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 8.3 — Intervals for LHS variables: ('R_r1', 'R_r2'), RHS candidate: R_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**4),
+ x_1 <= ToInt(a**4),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ 1 >= i_0,
+ x_1 == i_0*ToInt(a**4),
+ x_2 >= ToInt(a**2),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + a,
+ j_1 >= 0 + 1 + i_1,
+ j_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ x_3 >= ToInt(a**2),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + a,
+ j_2 >= 0 + 1 + i_2,
+ j_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + ToInt(a**3) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <= 0 + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r2
+Case time: 0.10; Elapsed time: 3.53; Current counts: {'SAT': 0, 'UNSAT': 28, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 8.4 — Intervals for LHS variables: ('R_r1', 'R_r2'), RHS candidate: R_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**4),
+ x_1 <= ToInt(a**4),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ 1 >= i_0,
+ x_1 == i_0*ToInt(a**4),
+ x_2 >= ToInt(a**2),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + a,
+ j_1 >= 0 + 1 + i_1,
+ j_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 1 <= i_2,
+ 2*i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + x_3 + a*x_3 >= 0 + ToInt(a**3) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <= 0 + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r3
+Case time: 0.10; Elapsed time: 3.64; Current counts: {'SAT': 0, 'UNSAT': 29, 'UNKNOWN': 0}
+############################################################################
+
+Case 9 — Intervals for LHS variables: ('R_r1', 'R_r3'), RHS interval candidates: ['R_l', 'R_r1', 'R_r2', 'R_r3']
+############################################################################
+Case 9.1 — Intervals for LHS variables: ('R_r1', 'R_r3'), RHS candidate: R_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**4),
+ x_1 <= ToInt(a**4),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ 1 >= i_0,
+ x_1 == i_0*ToInt(a**4),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 1 <= i_1,
+ 2*i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ k_2 >= 0 + 1 + j_2,
+ k_2 <= 0 + -1 + a,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**4) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <= 0 + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_l
+Case time: 0.13; Elapsed time: 3.77; Current counts: {'SAT': 0, 'UNSAT': 30, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 9.2 — Intervals for LHS variables: ('R_r1', 'R_r3'), RHS candidate: R_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**4),
+ x_1 <= ToInt(a**4),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ 1 >= i_0,
+ x_1 == i_0*ToInt(a**4),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 1 <= i_1,
+ 2*i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ x_3 >= ToInt(a**4),
+ x_3 <= ToInt(a**4),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ 1 >= i_2,
+ x_3 == i_2*ToInt(a**4),
+ 0 + x_3 + a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**4) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <= 0 + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r1
+Case time: 0.08; Elapsed time: 3.85; Current counts: {'SAT': 0, 'UNSAT': 31, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 9.3 — Intervals for LHS variables: ('R_r1', 'R_r3'), RHS candidate: R_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**4),
+ x_1 <= ToInt(a**4),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ 1 >= i_0,
+ x_1 == i_0*ToInt(a**4),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 1 <= i_1,
+ 2*i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ x_3 >= ToInt(a**2),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + a,
+ j_2 >= 0 + 1 + i_2,
+ j_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**4) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <= 0 + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r2
+Case time: 0.10; Elapsed time: 3.95; Current counts: {'SAT': 0, 'UNSAT': 32, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 9.4 — Intervals for LHS variables: ('R_r1', 'R_r3'), RHS candidate: R_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**4),
+ x_1 <= ToInt(a**4),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ 1 >= i_0,
+ x_1 == i_0*ToInt(a**4),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 1 <= i_1,
+ 2*i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 1 <= i_2,
+ 2*i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + x_3 + a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**4) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <= 0 + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r3
+Case time: 0.10; Elapsed time: 4.05; Current counts: {'SAT': 0, 'UNSAT': 33, 'UNKNOWN': 0}
+############################################################################
+
+Case 10 — Intervals for LHS variables: ('R_r2', 'R_l'), RHS interval candidates: ['R_l', 'R_r1', 'R_r2', 'R_r3']
+############################################################################
+Case 10.1 — Intervals for LHS variables: ('R_r2', 'R_l'), RHS candidate: R_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**2),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + a,
+ j_0 >= 0 + 1 + i_0,
+ j_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ k_1 >= 0 + 1 + j_1,
+ k_1 <= 0 + -1 + a,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ k_2 >= 0 + 1 + j_2,
+ k_2 <= 0 + -1 + a,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_l
+Case time: 0.22; Elapsed time: 4.27; Current counts: {'SAT': 0, 'UNSAT': 34, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 10.2 — Intervals for LHS variables: ('R_r2', 'R_l'), RHS candidate: R_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**2),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + a,
+ j_0 >= 0 + 1 + i_0,
+ j_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ k_1 >= 0 + 1 + j_1,
+ k_1 <= 0 + -1 + a,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ x_3 >= ToInt(a**4),
+ x_3 <= ToInt(a**4),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ 1 >= i_2,
+ x_3 == i_2*ToInt(a**4),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r1
+Case time: 0.10; Elapsed time: 4.38; Current counts: {'SAT': 0, 'UNSAT': 35, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 10.3 — Intervals for LHS variables: ('R_r2', 'R_l'), RHS candidate: R_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**2),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + a,
+ j_0 >= 0 + 1 + i_0,
+ j_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ k_1 >= 0 + 1 + j_1,
+ k_1 <= 0 + -1 + a,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ x_3 >= ToInt(a**2),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + a,
+ j_2 >= 0 + 1 + i_2,
+ j_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r2
+Case time: 0.16; Elapsed time: 4.54; Current counts: {'SAT': 0, 'UNSAT': 36, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 10.4 — Intervals for LHS variables: ('R_r2', 'R_l'), RHS candidate: R_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**2),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + a,
+ j_0 >= 0 + 1 + i_0,
+ j_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ k_1 >= 0 + 1 + j_1,
+ k_1 <= 0 + -1 + a,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 1 <= i_2,
+ 2*i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r3
+Case time: 0.13; Elapsed time: 4.67; Current counts: {'SAT': 0, 'UNSAT': 37, 'UNKNOWN': 0}
+############################################################################
+
+Case 11 — Intervals for LHS variables: ('R_r2', 'R_r1'), RHS interval candidates: ['R_l', 'R_r1', 'R_r2', 'R_r3']
+############################################################################
+Case 11.1 — Intervals for LHS variables: ('R_r2', 'R_r1'), RHS candidate: R_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**2),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + a,
+ j_0 >= 0 + 1 + i_0,
+ j_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ x_2 >= ToInt(a**4),
+ x_2 <= ToInt(a**4),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ 1 >= i_1,
+ x_2 == i_1*ToInt(a**4),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ k_2 >= 0 + 1 + j_2,
+ k_2 <= 0 + -1 + a,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + ToInt(a**3) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <= 0 + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_l
+Case time: 0.12; Elapsed time: 4.78; Current counts: {'SAT': 0, 'UNSAT': 38, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 11.2 — Intervals for LHS variables: ('R_r2', 'R_r1'), RHS candidate: R_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**2),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + a,
+ j_0 >= 0 + 1 + i_0,
+ j_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ x_2 >= ToInt(a**4),
+ x_2 <= ToInt(a**4),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ 1 >= i_1,
+ x_2 == i_1*ToInt(a**4),
+ x_3 >= ToInt(a**4),
+ x_3 <= ToInt(a**4),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ 1 >= i_2,
+ x_3 == i_2*ToInt(a**4),
+ 0 + x_3 + a*x_3 >= 0 + ToInt(a**3) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <= 0 + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r1
+Case time: 0.08; Elapsed time: 4.87; Current counts: {'SAT': 0, 'UNSAT': 39, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 11.3 — Intervals for LHS variables: ('R_r2', 'R_r1'), RHS candidate: R_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**2),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + a,
+ j_0 >= 0 + 1 + i_0,
+ j_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ x_2 >= ToInt(a**4),
+ x_2 <= ToInt(a**4),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ 1 >= i_1,
+ x_2 == i_1*ToInt(a**4),
+ x_3 >= ToInt(a**2),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + a,
+ j_2 >= 0 + 1 + i_2,
+ j_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + ToInt(a**3) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <= 0 + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r2
+Case time: 0.09; Elapsed time: 4.96; Current counts: {'SAT': 0, 'UNSAT': 40, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 11.4 — Intervals for LHS variables: ('R_r2', 'R_r1'), RHS candidate: R_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**2),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + a,
+ j_0 >= 0 + 1 + i_0,
+ j_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ x_2 >= ToInt(a**4),
+ x_2 <= ToInt(a**4),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ 1 >= i_1,
+ x_2 == i_1*ToInt(a**4),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 1 <= i_2,
+ 2*i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + x_3 + a*x_3 >= 0 + ToInt(a**3) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <= 0 + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r3
+Case time: 0.10; Elapsed time: 5.05; Current counts: {'SAT': 0, 'UNSAT': 41, 'UNKNOWN': 0}
+############################################################################
+
+Case 12 — Intervals for LHS variables: ('R_r2', 'R_r2'), RHS interval candidates: ['R_l', 'R_r1', 'R_r2', 'R_r3']
+############################################################################
+Case 12.1 — Intervals for LHS variables: ('R_r2', 'R_r2'), RHS candidate: R_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**2),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + a,
+ j_0 >= 0 + 1 + i_0,
+ j_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ x_2 >= ToInt(a**2),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + a,
+ j_1 >= 0 + 1 + i_1,
+ j_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ k_2 >= 0 + 1 + j_2,
+ k_2 <= 0 + -1 + a,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 2*ToInt(a**3),
+ x_3 <= 0 + -2*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_l
+Case time: 0.14; Elapsed time: 5.19; Current counts: {'SAT': 0, 'UNSAT': 42, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 12.2 — Intervals for LHS variables: ('R_r2', 'R_r2'), RHS candidate: R_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**2),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + a,
+ j_0 >= 0 + 1 + i_0,
+ j_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ x_2 >= ToInt(a**2),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + a,
+ j_1 >= 0 + 1 + i_1,
+ j_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ x_3 >= ToInt(a**4),
+ x_3 <= ToInt(a**4),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ 1 >= i_2,
+ x_3 == i_2*ToInt(a**4),
+ 0 + x_3 + a*x_3 >= 2*ToInt(a**3),
+ x_3 <= 0 + -2*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r1
+Case time: 0.09; Elapsed time: 5.28; Current counts: {'SAT': 0, 'UNSAT': 43, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 12.3 — Intervals for LHS variables: ('R_r2', 'R_r2'), RHS candidate: R_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**2),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + a,
+ j_0 >= 0 + 1 + i_0,
+ j_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ x_2 >= ToInt(a**2),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + a,
+ j_1 >= 0 + 1 + i_1,
+ j_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ x_3 >= ToInt(a**2),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + a,
+ j_2 >= 0 + 1 + i_2,
+ j_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 2*ToInt(a**3),
+ x_3 <= 0 + -2*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r2
+Case time: 0.11; Elapsed time: 5.39; Current counts: {'SAT': 0, 'UNSAT': 44, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 12.4 — Intervals for LHS variables: ('R_r2', 'R_r2'), RHS candidate: R_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**2),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + a,
+ j_0 >= 0 + 1 + i_0,
+ j_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ x_2 >= ToInt(a**2),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + a,
+ j_1 >= 0 + 1 + i_1,
+ j_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 1 <= i_2,
+ 2*i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + x_3 + a*x_3 >= 2*ToInt(a**3),
+ x_3 <= 0 + -2*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r3
+Case time: 0.12; Elapsed time: 5.50; Current counts: {'SAT': 0, 'UNSAT': 45, 'UNKNOWN': 0}
+############################################################################
+
+Case 13 — Intervals for LHS variables: ('R_r2', 'R_r3'), RHS interval candidates: ['R_l', 'R_r1', 'R_r2', 'R_r3']
+############################################################################
+Case 13.1 — Intervals for LHS variables: ('R_r2', 'R_r3'), RHS candidate: R_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**2),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + a,
+ j_0 >= 0 + 1 + i_0,
+ j_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 1 <= i_1,
+ 2*i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ k_2 >= 0 + 1 + j_2,
+ k_2 <= 0 + -1 + a,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + -2*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_l
+Case time: 0.16; Elapsed time: 5.66; Current counts: {'SAT': 0, 'UNSAT': 46, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 13.2 — Intervals for LHS variables: ('R_r2', 'R_r3'), RHS candidate: R_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**2),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + a,
+ j_0 >= 0 + 1 + i_0,
+ j_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 1 <= i_1,
+ 2*i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ x_3 >= ToInt(a**4),
+ x_3 <= ToInt(a**4),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ 1 >= i_2,
+ x_3 == i_2*ToInt(a**4),
+ 0 + x_3 + a*x_3 >= 0 + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + -2*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r1
+Case time: 0.10; Elapsed time: 5.77; Current counts: {'SAT': 0, 'UNSAT': 47, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 13.3 — Intervals for LHS variables: ('R_r2', 'R_r3'), RHS candidate: R_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**2),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + a,
+ j_0 >= 0 + 1 + i_0,
+ j_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 1 <= i_1,
+ 2*i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ x_3 >= ToInt(a**2),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + a,
+ j_2 >= 0 + 1 + i_2,
+ j_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + -2*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r2
+Case time: 0.12; Elapsed time: 5.88; Current counts: {'SAT': 0, 'UNSAT': 48, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 13.4 — Intervals for LHS variables: ('R_r2', 'R_r3'), RHS candidate: R_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**2),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + a,
+ j_0 >= 0 + 1 + i_0,
+ j_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 1 <= i_1,
+ 2*i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 1 <= i_2,
+ 2*i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + x_3 + a*x_3 >= 0 + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + -2*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r3
+Case time: 0.11; Elapsed time: 6.00; Current counts: {'SAT': 0, 'UNSAT': 49, 'UNKNOWN': 0}
+############################################################################
+
+Case 14 — Intervals for LHS variables: ('R_r3', 'R_l'), RHS interval candidates: ['R_l', 'R_r1', 'R_r2', 'R_r3']
+############################################################################
+Case 14.1 — Intervals for LHS variables: ('R_r3', 'R_l'), RHS candidate: R_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 1 <= i_0,
+ 2*i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ k_1 >= 0 + 1 + j_1,
+ k_1 <= 0 + -1 + a,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ k_2 >= 0 + 1 + j_2,
+ k_2 <= 0 + -1 + a,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3) + ToInt(a**4),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_l
+Case time: 0.17; Elapsed time: 6.17; Current counts: {'SAT': 0, 'UNSAT': 50, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 14.2 — Intervals for LHS variables: ('R_r3', 'R_l'), RHS candidate: R_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 1 <= i_0,
+ 2*i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ k_1 >= 0 + 1 + j_1,
+ k_1 <= 0 + -1 + a,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ x_3 >= ToInt(a**4),
+ x_3 <= ToInt(a**4),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ 1 >= i_2,
+ x_3 == i_2*ToInt(a**4),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3) + ToInt(a**4),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r1
+Case time: 0.11; Elapsed time: 6.28; Current counts: {'SAT': 0, 'UNSAT': 51, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 14.3 — Intervals for LHS variables: ('R_r3', 'R_l'), RHS candidate: R_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 1 <= i_0,
+ 2*i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ k_1 >= 0 + 1 + j_1,
+ k_1 <= 0 + -1 + a,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ x_3 >= ToInt(a**2),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + a,
+ j_2 >= 0 + 1 + i_2,
+ j_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3) + ToInt(a**4),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r2
+Case time: 0.14; Elapsed time: 6.42; Current counts: {'SAT': 0, 'UNSAT': 52, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 14.4 — Intervals for LHS variables: ('R_r3', 'R_l'), RHS candidate: R_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 1 <= i_0,
+ 2*i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ k_1 >= 0 + 1 + j_1,
+ k_1 <= 0 + -1 + a,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 1 <= i_2,
+ 2*i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3) + ToInt(a**4),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r3
+Case time: 0.13; Elapsed time: 6.54; Current counts: {'SAT': 0, 'UNSAT': 53, 'UNKNOWN': 0}
+############################################################################
+
+Case 15 — Intervals for LHS variables: ('R_r3', 'R_r1'), RHS interval candidates: ['R_l', 'R_r1', 'R_r2', 'R_r3']
+############################################################################
+Case 15.1 — Intervals for LHS variables: ('R_r3', 'R_r1'), RHS candidate: R_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 1 <= i_0,
+ 2*i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ x_2 >= ToInt(a**4),
+ x_2 <= ToInt(a**4),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ 1 >= i_1,
+ x_2 == i_1*ToInt(a**4),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ k_2 >= 0 + 1 + j_2,
+ k_2 <= 0 + -1 + a,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**4) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <= 0 + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_l
+Case time: 0.14; Elapsed time: 6.68; Current counts: {'SAT': 0, 'UNSAT': 54, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 15.2 — Intervals for LHS variables: ('R_r3', 'R_r1'), RHS candidate: R_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 1 <= i_0,
+ 2*i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ x_2 >= ToInt(a**4),
+ x_2 <= ToInt(a**4),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ 1 >= i_1,
+ x_2 == i_1*ToInt(a**4),
+ x_3 >= ToInt(a**4),
+ x_3 <= ToInt(a**4),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ 1 >= i_2,
+ x_3 == i_2*ToInt(a**4),
+ 0 + x_3 + a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**4) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <= 0 + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r1
+Case time: 0.08; Elapsed time: 6.76; Current counts: {'SAT': 0, 'UNSAT': 55, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 15.3 — Intervals for LHS variables: ('R_r3', 'R_r1'), RHS candidate: R_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 1 <= i_0,
+ 2*i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ x_2 >= ToInt(a**4),
+ x_2 <= ToInt(a**4),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ 1 >= i_1,
+ x_2 == i_1*ToInt(a**4),
+ x_3 >= ToInt(a**2),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + a,
+ j_2 >= 0 + 1 + i_2,
+ j_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**4) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <= 0 + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r2
+Case time: 0.10; Elapsed time: 6.86; Current counts: {'SAT': 0, 'UNSAT': 56, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 15.4 — Intervals for LHS variables: ('R_r3', 'R_r1'), RHS candidate: R_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 1 <= i_0,
+ 2*i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ x_2 >= ToInt(a**4),
+ x_2 <= ToInt(a**4),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ 1 >= i_1,
+ x_2 == i_1*ToInt(a**4),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 1 <= i_2,
+ 2*i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + x_3 + a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**4) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <= 0 + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r3
+Case time: 0.10; Elapsed time: 6.96; Current counts: {'SAT': 0, 'UNSAT': 57, 'UNKNOWN': 0}
+############################################################################
+
+Case 16 — Intervals for LHS variables: ('R_r3', 'R_r2'), RHS interval candidates: ['R_l', 'R_r1', 'R_r2', 'R_r3']
+############################################################################
+Case 16.1 — Intervals for LHS variables: ('R_r3', 'R_r2'), RHS candidate: R_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 1 <= i_0,
+ 2*i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ x_2 >= ToInt(a**2),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + a,
+ j_1 >= 0 + 1 + i_1,
+ j_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ k_2 >= 0 + 1 + j_2,
+ k_2 <= 0 + -1 + a,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + -2*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_l
+Case time: 0.14; Elapsed time: 7.09; Current counts: {'SAT': 0, 'UNSAT': 58, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 16.2 — Intervals for LHS variables: ('R_r3', 'R_r2'), RHS candidate: R_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 1 <= i_0,
+ 2*i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ x_2 >= ToInt(a**2),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + a,
+ j_1 >= 0 + 1 + i_1,
+ j_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ x_3 >= ToInt(a**4),
+ x_3 <= ToInt(a**4),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ 1 >= i_2,
+ x_3 == i_2*ToInt(a**4),
+ 0 + x_3 + a*x_3 >= 0 + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + -2*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r1
+Case time: 0.09; Elapsed time: 7.19; Current counts: {'SAT': 0, 'UNSAT': 59, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 16.3 — Intervals for LHS variables: ('R_r3', 'R_r2'), RHS candidate: R_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 1 <= i_0,
+ 2*i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ x_2 >= ToInt(a**2),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + a,
+ j_1 >= 0 + 1 + i_1,
+ j_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ x_3 >= ToInt(a**2),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + a,
+ j_2 >= 0 + 1 + i_2,
+ j_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + -2*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r2
+Case time: 0.11; Elapsed time: 7.30; Current counts: {'SAT': 0, 'UNSAT': 60, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 16.4 — Intervals for LHS variables: ('R_r3', 'R_r2'), RHS candidate: R_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 1 <= i_0,
+ 2*i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ x_2 >= ToInt(a**2),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + a,
+ j_1 >= 0 + 1 + i_1,
+ j_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 1 <= i_2,
+ 2*i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + x_3 + a*x_3 >= 0 + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + -2*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r3
+Case time: 0.11; Elapsed time: 7.41; Current counts: {'SAT': 0, 'UNSAT': 61, 'UNKNOWN': 0}
+############################################################################
+
+Case 17 — Intervals for LHS variables: ('R_r3', 'R_r3'), RHS interval candidates: ['R_l', 'R_r1', 'R_r2', 'R_r3']
+############################################################################
+Case 17.1 — Intervals for LHS variables: ('R_r3', 'R_r3'), RHS candidate: R_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 1 <= i_0,
+ 2*i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 1 <= i_1,
+ 2*i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ k_2 >= 0 + 1 + j_2,
+ k_2 <= 0 + -1 + a,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ x_3 >= 2*ToInt(a**3),
+ x_3 <= 0 + -2*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_l
+Case time: 0.13; Elapsed time: 7.54; Current counts: {'SAT': 0, 'UNSAT': 62, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 17.2 — Intervals for LHS variables: ('R_r3', 'R_r3'), RHS candidate: R_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 1 <= i_0,
+ 2*i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 1 <= i_1,
+ 2*i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ x_3 >= ToInt(a**4),
+ x_3 <= ToInt(a**4),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ 1 >= i_2,
+ x_3 == i_2*ToInt(a**4),
+ x_3 >= 2*ToInt(a**3),
+ x_3 <= 0 + -2*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r1
+Case time: 0.09; Elapsed time: 7.63; Current counts: {'SAT': 0, 'UNSAT': 63, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 17.3 — Intervals for LHS variables: ('R_r3', 'R_r3'), RHS candidate: R_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 1 <= i_0,
+ 2*i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 1 <= i_1,
+ 2*i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ x_3 >= ToInt(a**2),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + a,
+ j_2 >= 0 + 1 + i_2,
+ j_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ x_3 >= 2*ToInt(a**3),
+ x_3 <= 0 + -2*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r2
+Case time: 0.18; Elapsed time: 7.81; Current counts: {'SAT': 0, 'UNSAT': 64, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 17.4 — Intervals for LHS variables: ('R_r3', 'R_r3'), RHS candidate: R_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_1 == ToInt(a**3)*k2)),
+ 1 <= i_0,
+ 2*i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_2 == ToInt(a**3)*k2)),
+ 1 <= i_1,
+ 2*i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ ForAll(k2, Implies(k2 > 0, x_3 == ToInt(a**3)*k2)),
+ 1 <= i_2,
+ 2*i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ x_3 >= 2*ToInt(a**3),
+ x_3 <= 0 + -2*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ R_r3
+Case time: 0.12; Elapsed time: 7.93; Current counts: {'SAT': 0, 'UNSAT': 65, 'UNKNOWN': 0}
+############################################################################
+
+Case 18 — Intervals for LHS variables: ('B_l', 'B_l'), RHS interval candidates: ['B_l', 'B_r1', 'B_r2', 'B_r3']
+############################################################################
+Case 18.1 — Intervals for LHS variables: ('B_l', 'B_l'), RHS candidate: B_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ 1 <= k_0,
+ k_0 <= j_0,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ 1 <= k_1,
+ k_1 <= j_1,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ 1 <= k_2,
+ k_2 <= j_2,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 2*a,
+ 0 + x_3 + a*x_3 <= 0 + -2*a + 2*ToInt(a**4) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_l
+Case time: 0.15; Elapsed time: 8.09; Current counts: {'SAT': 0, 'UNSAT': 66, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 18.2 — Intervals for LHS variables: ('B_l', 'B_l'), RHS candidate: B_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ 1 <= k_0,
+ k_0 <= j_0,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ 1 <= k_1,
+ k_1 <= j_1,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_3 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + ToInt(a**4) + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 2*a,
+ 0 + x_3 + a*x_3 <= 0 + -2*a + 2*ToInt(a**4) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r1
+Case time: 0.12; Elapsed time: 8.21; Current counts: {'SAT': 0, 'UNSAT': 67, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 18.3 — Intervals for LHS variables: ('B_l', 'B_l'), RHS candidate: B_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ 1 <= k_0,
+ k_0 <= j_0,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ 1 <= k_1,
+ k_1 <= j_1,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ x_3 >= ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ 0 <= j_2,
+ j_2 <= 0 + -1 + i_2,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 2*a,
+ 0 + x_3 + a*x_3 <= 0 + -2*a + 2*ToInt(a**4) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r2
+Case time: 0.11; Elapsed time: 8.32; Current counts: {'SAT': 0, 'UNSAT': 68, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 18.4 — Intervals for LHS variables: ('B_l', 'B_l'), RHS candidate: B_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ 1 <= k_0,
+ k_0 <= j_0,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ 1 <= k_1,
+ k_1 <= j_1,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ 2*x_3 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 2*i_2 >= 0 + 1 + a,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + x_3 + a*x_3 >= 2*a,
+ 0 + x_3 + a*x_3 <= 0 + -2*a + 2*ToInt(a**4) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r3
+Case time: 0.13; Elapsed time: 8.45; Current counts: {'SAT': 0, 'UNSAT': 69, 'UNKNOWN': 0}
+############################################################################
+
+Case 19 — Intervals for LHS variables: ('B_l', 'B_r1'), RHS interval candidates: ['B_l', 'B_r1', 'B_r2', 'B_r3']
+############################################################################
+Case 19.1 — Intervals for LHS variables: ('B_l', 'B_r1'), RHS candidate: B_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ 1 <= k_0,
+ k_0 <= j_0,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_2 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + ToInt(a**4) + i_1*ToInt(a**2),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ 1 <= k_2,
+ k_2 <= j_2,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + -1*a + -1*ToInt(a**3) + 2*ToInt(a**4) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_l
+Case time: 0.18; Elapsed time: 8.63; Current counts: {'SAT': 0, 'UNSAT': 70, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 19.2 — Intervals for LHS variables: ('B_l', 'B_r1'), RHS candidate: B_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ 1 <= k_0,
+ k_0 <= j_0,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_2 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + ToInt(a**4) + i_1*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_3 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + ToInt(a**4) + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + -1*a + -1*ToInt(a**3) + 2*ToInt(a**4) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r1
+Case time: 0.12; Elapsed time: 8.75; Current counts: {'SAT': 0, 'UNSAT': 71, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 19.3 — Intervals for LHS variables: ('B_l', 'B_r1'), RHS candidate: B_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ 1 <= k_0,
+ k_0 <= j_0,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_2 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + ToInt(a**4) + i_1*ToInt(a**2),
+ x_3 >= ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ 0 <= j_2,
+ j_2 <= 0 + -1 + i_2,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + -1*a + -1*ToInt(a**3) + 2*ToInt(a**4) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r2
+Case time: 0.11; Elapsed time: 8.87; Current counts: {'SAT': 0, 'UNSAT': 72, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 19.4 — Intervals for LHS variables: ('B_l', 'B_r1'), RHS candidate: B_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ 1 <= k_0,
+ k_0 <= j_0,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_2 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + ToInt(a**4) + i_1*ToInt(a**2),
+ 2*x_3 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 2*i_2 >= 0 + 1 + a,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + -1*a + -1*ToInt(a**3) + 2*ToInt(a**4) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r3
+Case time: 0.12; Elapsed time: 8.99; Current counts: {'SAT': 0, 'UNSAT': 73, 'UNKNOWN': 0}
+############################################################################
+
+Case 20 — Intervals for LHS variables: ('B_l', 'B_r2'), RHS interval candidates: ['B_l', 'B_r1', 'B_r2', 'B_r3']
+############################################################################
+Case 20.1 — Intervals for LHS variables: ('B_l', 'B_r2'), RHS candidate: B_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ 1 <= k_0,
+ k_0 <= j_0,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ x_2 >= ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ 0 <= j_1,
+ j_1 <= 0 + -1 + i_1,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ 1 <= k_2,
+ k_2 <= j_2,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ x_3 >= 0 + a + ToInt(a**3) + -1*ToInt(a**2),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -2*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_l
+Case time: 0.17; Elapsed time: 9.16; Current counts: {'SAT': 0, 'UNSAT': 74, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 20.2 — Intervals for LHS variables: ('B_l', 'B_r2'), RHS candidate: B_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ 1 <= k_0,
+ k_0 <= j_0,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ x_2 >= ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ 0 <= j_1,
+ j_1 <= 0 + -1 + i_1,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_3 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + ToInt(a**4) + i_2*ToInt(a**2),
+ x_3 >= 0 + a + ToInt(a**3) + -1*ToInt(a**2),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -2*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r1
+Case time: 0.12; Elapsed time: 9.28; Current counts: {'SAT': 0, 'UNSAT': 75, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 20.3 — Intervals for LHS variables: ('B_l', 'B_r2'), RHS candidate: B_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ 1 <= k_0,
+ k_0 <= j_0,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ x_2 >= ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ 0 <= j_1,
+ j_1 <= 0 + -1 + i_1,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ x_3 >= ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ 0 <= j_2,
+ j_2 <= 0 + -1 + i_2,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ x_3 >= 0 + a + ToInt(a**3) + -1*ToInt(a**2),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -2*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r2
+Case time: 0.12; Elapsed time: 9.40; Current counts: {'SAT': 0, 'UNSAT': 76, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 20.4 — Intervals for LHS variables: ('B_l', 'B_r2'), RHS candidate: B_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ 1 <= k_0,
+ k_0 <= j_0,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ x_2 >= ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ 0 <= j_1,
+ j_1 <= 0 + -1 + i_1,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ 2*x_3 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 2*i_2 >= 0 + 1 + a,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ x_3 >= 0 + a + ToInt(a**3) + -1*ToInt(a**2),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -2*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r3
+Case time: 0.12; Elapsed time: 9.52; Current counts: {'SAT': 0, 'UNSAT': 77, 'UNKNOWN': 0}
+############################################################################
+
+Case 21 — Intervals for LHS variables: ('B_l', 'B_r3'), RHS interval candidates: ['B_l', 'B_r1', 'B_r2', 'B_r3']
+############################################################################
+Case 21.1 — Intervals for LHS variables: ('B_l', 'B_r3'), RHS candidate: B_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ 1 <= k_0,
+ k_0 <= j_0,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ 2*x_2 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 2*i_1 >= 0 + 1 + a,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ 1 <= k_2,
+ k_2 <= j_2,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**5) + 2*a + 2*ToInt(a**4),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_l
+Case time: 0.21; Elapsed time: 9.73; Current counts: {'SAT': 0, 'UNSAT': 78, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 21.2 — Intervals for LHS variables: ('B_l', 'B_r3'), RHS candidate: B_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ 1 <= k_0,
+ k_0 <= j_0,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ 2*x_2 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 2*i_1 >= 0 + 1 + a,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_3 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + ToInt(a**4) + i_2*ToInt(a**2),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**5) + 2*a + 2*ToInt(a**4),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r1
+Case time: 0.13; Elapsed time: 9.86; Current counts: {'SAT': 0, 'UNSAT': 79, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 21.3 — Intervals for LHS variables: ('B_l', 'B_r3'), RHS candidate: B_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ 1 <= k_0,
+ k_0 <= j_0,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ 2*x_2 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 2*i_1 >= 0 + 1 + a,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ x_3 >= ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ 0 <= j_2,
+ j_2 <= 0 + -1 + i_2,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**5) + 2*a + 2*ToInt(a**4),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r2
+Case time: 0.15; Elapsed time: 10.01; Current counts: {'SAT': 0, 'UNSAT': 80, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 21.4 — Intervals for LHS variables: ('B_l', 'B_r3'), RHS candidate: B_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 1 <= x_1,
+ x_1 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_1 == a*k2)),
+ 0 <= i_0,
+ i_0 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_0,
+ j_0 <= a,
+ 1 <= k_0,
+ k_0 <= j_0,
+ x_1 == 0 + k_0 + a*i_0 + a*j_0 + i_0*ToInt(a**2),
+ 2*x_2 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 2*i_1 >= 0 + 1 + a,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ 2*x_3 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 2*i_2 >= 0 + 1 + a,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**5) + 2*a + 2*ToInt(a**4),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r3
+Case time: 0.15; Elapsed time: 10.16; Current counts: {'SAT': 0, 'UNSAT': 81, 'UNKNOWN': 0}
+############################################################################
+
+Case 22 — Intervals for LHS variables: ('B_r1', 'B_l'), RHS interval candidates: ['B_l', 'B_r1', 'B_r2', 'B_r3']
+############################################################################
+Case 22.1 — Intervals for LHS variables: ('B_r1', 'B_l'), RHS candidate: B_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_1 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + ToInt(a**4) + i_0*ToInt(a**2),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ 1 <= k_1,
+ k_1 <= j_1,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ 1 <= k_2,
+ k_2 <= j_2,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + -1*a + -1*ToInt(a**3) + 2*ToInt(a**4) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_l
+Case time: 0.17; Elapsed time: 10.33; Current counts: {'SAT': 0, 'UNSAT': 82, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 22.2 — Intervals for LHS variables: ('B_r1', 'B_l'), RHS candidate: B_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_1 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + ToInt(a**4) + i_0*ToInt(a**2),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ 1 <= k_1,
+ k_1 <= j_1,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_3 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + ToInt(a**4) + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + -1*a + -1*ToInt(a**3) + 2*ToInt(a**4) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r1
+Case time: 0.12; Elapsed time: 10.45; Current counts: {'SAT': 0, 'UNSAT': 83, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 22.3 — Intervals for LHS variables: ('B_r1', 'B_l'), RHS candidate: B_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_1 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + ToInt(a**4) + i_0*ToInt(a**2),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ 1 <= k_1,
+ k_1 <= j_1,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ x_3 >= ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ 0 <= j_2,
+ j_2 <= 0 + -1 + i_2,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + -1*a + -1*ToInt(a**3) + 2*ToInt(a**4) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r2
+Case time: 0.11; Elapsed time: 10.56; Current counts: {'SAT': 0, 'UNSAT': 84, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 22.4 — Intervals for LHS variables: ('B_r1', 'B_l'), RHS candidate: B_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_1 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + ToInt(a**4) + i_0*ToInt(a**2),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ 1 <= k_1,
+ k_1 <= j_1,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ 2*x_3 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 2*i_2 >= 0 + 1 + a,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + x_3 + a*x_3 >= 0 + a + ToInt(a**3) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + -1*a + -1*ToInt(a**3) + 2*ToInt(a**4) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r3
+Case time: 0.12; Elapsed time: 10.69; Current counts: {'SAT': 0, 'UNSAT': 85, 'UNKNOWN': 0}
+############################################################################
+
+Case 23 — Intervals for LHS variables: ('B_r1', 'B_r1'), RHS interval candidates: ['B_l', 'B_r1', 'B_r2', 'B_r3']
+############################################################################
+Case 23.1 — Intervals for LHS variables: ('B_r1', 'B_r1'), RHS candidate: B_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_1 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + ToInt(a**4) + i_0*ToInt(a**2),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_2 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + ToInt(a**4) + i_1*ToInt(a**2),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ 1 <= k_2,
+ k_2 <= j_2,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + 2*ToInt(a**3) + 2*ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + -2*ToInt(a**3) + 2*ToInt(a**4) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_l
+Case time: 0.15; Elapsed time: 10.84; Current counts: {'SAT': 0, 'UNSAT': 86, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 23.2 — Intervals for LHS variables: ('B_r1', 'B_r1'), RHS candidate: B_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_1 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + ToInt(a**4) + i_0*ToInt(a**2),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_2 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + ToInt(a**4) + i_1*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_3 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + ToInt(a**4) + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + 2*ToInt(a**3) + 2*ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + -2*ToInt(a**3) + 2*ToInt(a**4) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r1
+Case time: 0.11; Elapsed time: 10.95; Current counts: {'SAT': 0, 'UNSAT': 87, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 23.3 — Intervals for LHS variables: ('B_r1', 'B_r1'), RHS candidate: B_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_1 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + ToInt(a**4) + i_0*ToInt(a**2),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_2 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + ToInt(a**4) + i_1*ToInt(a**2),
+ x_3 >= ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ 0 <= j_2,
+ j_2 <= 0 + -1 + i_2,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 0 + 2*ToInt(a**3) + 2*ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + -2*ToInt(a**3) + 2*ToInt(a**4) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r2
+Case time: 0.10; Elapsed time: 11.06; Current counts: {'SAT': 0, 'UNSAT': 88, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 23.4 — Intervals for LHS variables: ('B_r1', 'B_r1'), RHS candidate: B_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_1 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + ToInt(a**4) + i_0*ToInt(a**2),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_2 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + ToInt(a**4) + i_1*ToInt(a**2),
+ 2*x_3 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 2*i_2 >= 0 + 1 + a,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + x_3 + a*x_3 >= 0 + 2*ToInt(a**3) + 2*ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + -2*ToInt(a**3) + 2*ToInt(a**4) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r3
+Case time: 0.11; Elapsed time: 11.16; Current counts: {'SAT': 0, 'UNSAT': 89, 'UNKNOWN': 0}
+############################################################################
+
+Case 24 — Intervals for LHS variables: ('B_r1', 'B_r2'), RHS interval candidates: ['B_l', 'B_r1', 'B_r2', 'B_r3']
+############################################################################
+Case 24.1 — Intervals for LHS variables: ('B_r1', 'B_r2'), RHS candidate: B_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_1 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + ToInt(a**4) + i_0*ToInt(a**2),
+ x_2 >= ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ 0 <= j_1,
+ j_1 <= 0 + -1 + i_1,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ 1 <= k_2,
+ k_2 <= j_2,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**4) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -3*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_l
+Case time: 0.16; Elapsed time: 11.32; Current counts: {'SAT': 0, 'UNSAT': 90, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 24.2 — Intervals for LHS variables: ('B_r1', 'B_r2'), RHS candidate: B_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_1 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + ToInt(a**4) + i_0*ToInt(a**2),
+ x_2 >= ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ 0 <= j_1,
+ j_1 <= 0 + -1 + i_1,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_3 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + ToInt(a**4) + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**4) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -3*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r1
+Case time: 0.10; Elapsed time: 11.42; Current counts: {'SAT': 0, 'UNSAT': 91, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 24.3 — Intervals for LHS variables: ('B_r1', 'B_r2'), RHS candidate: B_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_1 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + ToInt(a**4) + i_0*ToInt(a**2),
+ x_2 >= ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ 0 <= j_1,
+ j_1 <= 0 + -1 + i_1,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ x_3 >= ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ 0 <= j_2,
+ j_2 <= 0 + -1 + i_2,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**4) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -3*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r2
+Case time: 0.10; Elapsed time: 11.52; Current counts: {'SAT': 0, 'UNSAT': 92, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 24.4 — Intervals for LHS variables: ('B_r1', 'B_r2'), RHS candidate: B_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_1 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + ToInt(a**4) + i_0*ToInt(a**2),
+ x_2 >= ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ 0 <= j_1,
+ j_1 <= 0 + -1 + i_1,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ 2*x_3 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 2*i_2 >= 0 + 1 + a,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + x_3 + a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**4) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -3*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r3
+Case time: 0.11; Elapsed time: 11.63; Current counts: {'SAT': 0, 'UNSAT': 93, 'UNKNOWN': 0}
+############################################################################
+
+Case 25 — Intervals for LHS variables: ('B_r1', 'B_r3'), RHS interval candidates: ['B_l', 'B_r1', 'B_r2', 'B_r3']
+############################################################################
+Case 25.1 — Intervals for LHS variables: ('B_r1', 'B_r3'), RHS candidate: B_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_1 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + ToInt(a**4) + i_0*ToInt(a**2),
+ 2*x_2 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 2*i_1 >= 0 + 1 + a,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ 1 <= k_2,
+ k_2 <= j_2,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + 2*ToInt(a**4) + 3*ToInt(a**3) + 3*ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -2*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_l
+Case time: 0.18; Elapsed time: 11.82; Current counts: {'SAT': 0, 'UNSAT': 94, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 25.2 — Intervals for LHS variables: ('B_r1', 'B_r3'), RHS candidate: B_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_1 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + ToInt(a**4) + i_0*ToInt(a**2),
+ 2*x_2 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 2*i_1 >= 0 + 1 + a,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_3 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + ToInt(a**4) + i_2*ToInt(a**2),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + 2*ToInt(a**4) + 3*ToInt(a**3) + 3*ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -2*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r1
+Case time: 0.11; Elapsed time: 11.93; Current counts: {'SAT': 0, 'UNSAT': 95, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 25.3 — Intervals for LHS variables: ('B_r1', 'B_r3'), RHS candidate: B_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_1 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + ToInt(a**4) + i_0*ToInt(a**2),
+ 2*x_2 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 2*i_1 >= 0 + 1 + a,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ x_3 >= ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ 0 <= j_2,
+ j_2 <= 0 + -1 + i_2,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + 2*ToInt(a**4) + 3*ToInt(a**3) + 3*ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -2*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r2
+Case time: 0.11; Elapsed time: 12.04; Current counts: {'SAT': 0, 'UNSAT': 96, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 25.4 — Intervals for LHS variables: ('B_r1', 'B_r3'), RHS candidate: B_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_1 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + ToInt(a**4) + i_0*ToInt(a**2),
+ 2*x_2 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 2*i_1 >= 0 + 1 + a,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ 2*x_3 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 2*i_2 >= 0 + 1 + a,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + 2*ToInt(a**4) + 3*ToInt(a**3) + 3*ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -2*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r3
+Case time: 0.14; Elapsed time: 12.18; Current counts: {'SAT': 0, 'UNSAT': 97, 'UNKNOWN': 0}
+############################################################################
+
+Case 26 — Intervals for LHS variables: ('B_r2', 'B_l'), RHS interval candidates: ['B_l', 'B_r1', 'B_r2', 'B_r3']
+############################################################################
+Case 26.1 — Intervals for LHS variables: ('B_r2', 'B_l'), RHS candidate: B_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ 0 <= j_0,
+ j_0 <= 0 + -1 + i_0,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ 1 <= k_1,
+ k_1 <= j_1,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ 1 <= k_2,
+ k_2 <= j_2,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ x_3 >= 0 + a + ToInt(a**3) + -1*ToInt(a**2),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -2*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_l
+Case time: 0.18; Elapsed time: 12.36; Current counts: {'SAT': 0, 'UNSAT': 98, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 26.2 — Intervals for LHS variables: ('B_r2', 'B_l'), RHS candidate: B_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ 0 <= j_0,
+ j_0 <= 0 + -1 + i_0,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ 1 <= k_1,
+ k_1 <= j_1,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_3 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + ToInt(a**4) + i_2*ToInt(a**2),
+ x_3 >= 0 + a + ToInt(a**3) + -1*ToInt(a**2),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -2*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r1
+Case time: 0.11; Elapsed time: 12.47; Current counts: {'SAT': 0, 'UNSAT': 99, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 26.3 — Intervals for LHS variables: ('B_r2', 'B_l'), RHS candidate: B_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ 0 <= j_0,
+ j_0 <= 0 + -1 + i_0,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ 1 <= k_1,
+ k_1 <= j_1,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ x_3 >= ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ 0 <= j_2,
+ j_2 <= 0 + -1 + i_2,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ x_3 >= 0 + a + ToInt(a**3) + -1*ToInt(a**2),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -2*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r2
+Case time: 0.11; Elapsed time: 12.58; Current counts: {'SAT': 0, 'UNSAT': 100, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 26.4 — Intervals for LHS variables: ('B_r2', 'B_l'), RHS candidate: B_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ 0 <= j_0,
+ j_0 <= 0 + -1 + i_0,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ 1 <= k_1,
+ k_1 <= j_1,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ 2*x_3 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 2*i_2 >= 0 + 1 + a,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ x_3 >= 0 + a + ToInt(a**3) + -1*ToInt(a**2),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -2*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r3
+Case time: 0.12; Elapsed time: 12.70; Current counts: {'SAT': 0, 'UNSAT': 101, 'UNKNOWN': 0}
+############################################################################
+
+Case 27 — Intervals for LHS variables: ('B_r2', 'B_r1'), RHS interval candidates: ['B_l', 'B_r1', 'B_r2', 'B_r3']
+############################################################################
+Case 27.1 — Intervals for LHS variables: ('B_r2', 'B_r1'), RHS candidate: B_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ 0 <= j_0,
+ j_0 <= 0 + -1 + i_0,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_2 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + ToInt(a**4) + i_1*ToInt(a**2),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ 1 <= k_2,
+ k_2 <= j_2,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**4) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -3*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_l
+Case time: 0.14; Elapsed time: 12.84; Current counts: {'SAT': 0, 'UNSAT': 102, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 27.2 — Intervals for LHS variables: ('B_r2', 'B_r1'), RHS candidate: B_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ 0 <= j_0,
+ j_0 <= 0 + -1 + i_0,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_2 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + ToInt(a**4) + i_1*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_3 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + ToInt(a**4) + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**4) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -3*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r1
+Case time: 0.10; Elapsed time: 12.95; Current counts: {'SAT': 0, 'UNSAT': 103, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 27.3 — Intervals for LHS variables: ('B_r2', 'B_r1'), RHS candidate: B_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ 0 <= j_0,
+ j_0 <= 0 + -1 + i_0,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_2 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + ToInt(a**4) + i_1*ToInt(a**2),
+ x_3 >= ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ 0 <= j_2,
+ j_2 <= 0 + -1 + i_2,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**4) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -3*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r2
+Case time: 0.10; Elapsed time: 13.05; Current counts: {'SAT': 0, 'UNSAT': 104, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 27.4 — Intervals for LHS variables: ('B_r2', 'B_r1'), RHS candidate: B_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ 0 <= j_0,
+ j_0 <= 0 + -1 + i_0,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_2 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + ToInt(a**4) + i_1*ToInt(a**2),
+ 2*x_3 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 2*i_2 >= 0 + 1 + a,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + x_3 + a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**4) + ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -3*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r3
+Case time: 0.11; Elapsed time: 13.16; Current counts: {'SAT': 0, 'UNSAT': 105, 'UNKNOWN': 0}
+############################################################################
+
+Case 28 — Intervals for LHS variables: ('B_r2', 'B_r2'), RHS interval candidates: ['B_l', 'B_r1', 'B_r2', 'B_r3']
+############################################################################
+Case 28.1 — Intervals for LHS variables: ('B_r2', 'B_r2'), RHS candidate: B_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ 0 <= j_0,
+ j_0 <= 0 + -1 + i_0,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ x_2 >= ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ 0 <= j_1,
+ j_1 <= 0 + -1 + i_1,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ 1 <= k_2,
+ k_2 <= j_2,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 2*ToInt(a**4),
+ 0 + x_3 + a*x_3 <= 0 + -4*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_l
+Case time: 0.13; Elapsed time: 13.29; Current counts: {'SAT': 0, 'UNSAT': 106, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 28.2 — Intervals for LHS variables: ('B_r2', 'B_r2'), RHS candidate: B_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ 0 <= j_0,
+ j_0 <= 0 + -1 + i_0,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ x_2 >= ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ 0 <= j_1,
+ j_1 <= 0 + -1 + i_1,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_3 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + ToInt(a**4) + i_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 2*ToInt(a**4),
+ 0 + x_3 + a*x_3 <= 0 + -4*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r1
+Case time: 0.09; Elapsed time: 13.38; Current counts: {'SAT': 0, 'UNSAT': 107, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 28.3 — Intervals for LHS variables: ('B_r2', 'B_r2'), RHS candidate: B_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ 0 <= j_0,
+ j_0 <= 0 + -1 + i_0,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ x_2 >= ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ 0 <= j_1,
+ j_1 <= 0 + -1 + i_1,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ x_3 >= ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ 0 <= j_2,
+ j_2 <= 0 + -1 + i_2,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + x_3 + a*x_3 >= 2*ToInt(a**4),
+ 0 + x_3 + a*x_3 <= 0 + -4*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r2
+Case time: 0.09; Elapsed time: 13.48; Current counts: {'SAT': 0, 'UNSAT': 108, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 28.4 — Intervals for LHS variables: ('B_r2', 'B_r2'), RHS candidate: B_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ 0 <= j_0,
+ j_0 <= 0 + -1 + i_0,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ x_2 >= ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ 0 <= j_1,
+ j_1 <= 0 + -1 + i_1,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ 2*x_3 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 2*i_2 >= 0 + 1 + a,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + x_3 + a*x_3 >= 2*ToInt(a**4),
+ 0 + x_3 + a*x_3 <= 0 + -4*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r3
+Case time: 0.10; Elapsed time: 13.58; Current counts: {'SAT': 0, 'UNSAT': 109, 'UNKNOWN': 0}
+############################################################################
+
+Case 29 — Intervals for LHS variables: ('B_r2', 'B_r3'), RHS interval candidates: ['B_l', 'B_r1', 'B_r2', 'B_r3']
+############################################################################
+Case 29.1 — Intervals for LHS variables: ('B_r2', 'B_r3'), RHS candidate: B_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ 0 <= j_0,
+ j_0 <= 0 + -1 + i_0,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ 2*x_2 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 2*i_1 >= 0 + 1 + a,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ 1 <= k_2,
+ k_2 <= j_2,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**5) + 4*ToInt(a**4),
+ 0 + x_3 + a*x_3 <= 0 + -3*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_l
+Case time: 0.17; Elapsed time: 13.75; Current counts: {'SAT': 0, 'UNSAT': 110, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 29.2 — Intervals for LHS variables: ('B_r2', 'B_r3'), RHS candidate: B_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ 0 <= j_0,
+ j_0 <= 0 + -1 + i_0,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ 2*x_2 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 2*i_1 >= 0 + 1 + a,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_3 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + ToInt(a**4) + i_2*ToInt(a**2),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**5) + 4*ToInt(a**4),
+ 0 + x_3 + a*x_3 <= 0 + -3*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r1
+Case time: 0.11; Elapsed time: 13.86; Current counts: {'SAT': 0, 'UNSAT': 111, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 29.3 — Intervals for LHS variables: ('B_r2', 'B_r3'), RHS candidate: B_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ 0 <= j_0,
+ j_0 <= 0 + -1 + i_0,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ 2*x_2 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 2*i_1 >= 0 + 1 + a,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ x_3 >= ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ 0 <= j_2,
+ j_2 <= 0 + -1 + i_2,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**5) + 4*ToInt(a**4),
+ 0 + x_3 + a*x_3 <= 0 + -3*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r2
+Case time: 0.11; Elapsed time: 13.97; Current counts: {'SAT': 0, 'UNSAT': 112, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 29.4 — Intervals for LHS variables: ('B_r2', 'B_r3'), RHS candidate: B_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ x_1 >= ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 1 <= i_0,
+ i_0 <= 0 + -1 + a,
+ 0 <= j_0,
+ j_0 <= 0 + -1 + i_0,
+ x_1 == 0 + i_0*ToInt(a**3) + j_0*ToInt(a**2),
+ 2*x_2 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 2*i_1 >= 0 + 1 + a,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ 2*x_3 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 2*i_2 >= 0 + 1 + a,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**5) + 4*ToInt(a**4),
+ 0 + x_3 + a*x_3 <= 0 + -3*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r3
+Case time: 0.11; Elapsed time: 14.08; Current counts: {'SAT': 0, 'UNSAT': 113, 'UNKNOWN': 0}
+############################################################################
+
+Case 30 — Intervals for LHS variables: ('B_r3', 'B_l'), RHS interval candidates: ['B_l', 'B_r1', 'B_r2', 'B_r3']
+############################################################################
+Case 30.1 — Intervals for LHS variables: ('B_r3', 'B_l'), RHS candidate: B_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 2*x_1 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 2*i_0 >= 0 + 1 + a,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ 1 <= k_1,
+ k_1 <= j_1,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ 1 <= k_2,
+ k_2 <= j_2,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**5) + 2*a + 2*ToInt(a**4),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_l
+Case time: 0.21; Elapsed time: 14.29; Current counts: {'SAT': 0, 'UNSAT': 114, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 30.2 — Intervals for LHS variables: ('B_r3', 'B_l'), RHS candidate: B_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 2*x_1 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 2*i_0 >= 0 + 1 + a,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ 1 <= k_1,
+ k_1 <= j_1,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_3 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + ToInt(a**4) + i_2*ToInt(a**2),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**5) + 2*a + 2*ToInt(a**4),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r1
+Case time: 0.15; Elapsed time: 14.44; Current counts: {'SAT': 0, 'UNSAT': 115, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 30.3 — Intervals for LHS variables: ('B_r3', 'B_l'), RHS candidate: B_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 2*x_1 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 2*i_0 >= 0 + 1 + a,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ 1 <= k_1,
+ k_1 <= j_1,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ x_3 >= ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ 0 <= j_2,
+ j_2 <= 0 + -1 + i_2,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**5) + 2*a + 2*ToInt(a**4),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r2
+Case time: 0.13; Elapsed time: 14.57; Current counts: {'SAT': 0, 'UNSAT': 116, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 30.4 — Intervals for LHS variables: ('B_r3', 'B_l'), RHS candidate: B_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 2*x_1 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 2*i_0 >= 0 + 1 + a,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ 1 <= x_2,
+ x_2 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_2 == a*k2)),
+ 0 <= i_1,
+ i_1 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_1,
+ j_1 <= a,
+ 1 <= k_1,
+ k_1 <= j_1,
+ x_2 == 0 + k_1 + a*i_1 + a*j_1 + i_1*ToInt(a**2),
+ 2*x_3 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 2*i_2 >= 0 + 1 + a,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**5) + 2*a + 2*ToInt(a**4),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -1*a + -1*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r3
+Case time: 0.14; Elapsed time: 14.70; Current counts: {'SAT': 0, 'UNSAT': 117, 'UNKNOWN': 0}
+############################################################################
+
+Case 31 — Intervals for LHS variables: ('B_r3', 'B_r1'), RHS interval candidates: ['B_l', 'B_r1', 'B_r2', 'B_r3']
+############################################################################
+Case 31.1 — Intervals for LHS variables: ('B_r3', 'B_r1'), RHS candidate: B_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 2*x_1 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 2*i_0 >= 0 + 1 + a,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_2 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + ToInt(a**4) + i_1*ToInt(a**2),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ 1 <= k_2,
+ k_2 <= j_2,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + 2*ToInt(a**4) + 3*ToInt(a**3) + 3*ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -2*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_l
+Case time: 0.17; Elapsed time: 14.88; Current counts: {'SAT': 0, 'UNSAT': 118, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 31.2 — Intervals for LHS variables: ('B_r3', 'B_r1'), RHS candidate: B_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 2*x_1 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 2*i_0 >= 0 + 1 + a,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_2 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + ToInt(a**4) + i_1*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_3 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + ToInt(a**4) + i_2*ToInt(a**2),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + 2*ToInt(a**4) + 3*ToInt(a**3) + 3*ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -2*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r1
+Case time: 0.11; Elapsed time: 14.99; Current counts: {'SAT': 0, 'UNSAT': 119, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 31.3 — Intervals for LHS variables: ('B_r3', 'B_r1'), RHS candidate: B_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 2*x_1 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 2*i_0 >= 0 + 1 + a,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_2 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + ToInt(a**4) + i_1*ToInt(a**2),
+ x_3 >= ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ 0 <= j_2,
+ j_2 <= 0 + -1 + i_2,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + 2*ToInt(a**4) + 3*ToInt(a**3) + 3*ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -2*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r2
+Case time: 0.11; Elapsed time: 15.10; Current counts: {'SAT': 0, 'UNSAT': 120, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 31.4 — Intervals for LHS variables: ('B_r3', 'B_r1'), RHS candidate: B_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 2*x_1 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 2*i_0 >= 0 + 1 + a,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ x_2 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_2 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + ToInt(a**4) + i_1*ToInt(a**2),
+ 2*x_3 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 2*i_2 >= 0 + 1 + a,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + 2*ToInt(a**4) + 3*ToInt(a**3) + 3*ToInt(a**5),
+ 0 + x_3 + a*x_3 <=
+0 + ToInt(a**4) + -2*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r3
+Case time: 0.12; Elapsed time: 15.22; Current counts: {'SAT': 0, 'UNSAT': 121, 'UNKNOWN': 0}
+############################################################################
+
+Case 32 — Intervals for LHS variables: ('B_r3', 'B_r2'), RHS interval candidates: ['B_l', 'B_r1', 'B_r2', 'B_r3']
+############################################################################
+Case 32.1 — Intervals for LHS variables: ('B_r3', 'B_r2'), RHS candidate: B_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 2*x_1 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 2*i_0 >= 0 + 1 + a,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ x_2 >= ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ 0 <= j_1,
+ j_1 <= 0 + -1 + i_1,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ 1 <= k_2,
+ k_2 <= j_2,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**5) + 4*ToInt(a**4),
+ 0 + x_3 + a*x_3 <= 0 + -3*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_l
+Case time: 0.15; Elapsed time: 15.37; Current counts: {'SAT': 0, 'UNSAT': 122, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 32.2 — Intervals for LHS variables: ('B_r3', 'B_r2'), RHS candidate: B_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 2*x_1 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 2*i_0 >= 0 + 1 + a,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ x_2 >= ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ 0 <= j_1,
+ j_1 <= 0 + -1 + i_1,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_3 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + ToInt(a**4) + i_2*ToInt(a**2),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**5) + 4*ToInt(a**4),
+ 0 + x_3 + a*x_3 <= 0 + -3*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r1
+Case time: 0.11; Elapsed time: 15.48; Current counts: {'SAT': 0, 'UNSAT': 123, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 32.3 — Intervals for LHS variables: ('B_r3', 'B_r2'), RHS candidate: B_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 2*x_1 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 2*i_0 >= 0 + 1 + a,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ x_2 >= ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ 0 <= j_1,
+ j_1 <= 0 + -1 + i_1,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ x_3 >= ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ 0 <= j_2,
+ j_2 <= 0 + -1 + i_2,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**5) + 4*ToInt(a**4),
+ 0 + x_3 + a*x_3 <= 0 + -3*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r2
+Case time: 0.11; Elapsed time: 15.59; Current counts: {'SAT': 0, 'UNSAT': 124, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 32.4 — Intervals for LHS variables: ('B_r3', 'B_r2'), RHS candidate: B_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 2*x_1 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 2*i_0 >= 0 + 1 + a,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ x_2 >= ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 1 <= i_1,
+ i_1 <= 0 + -1 + a,
+ 0 <= j_1,
+ j_1 <= 0 + -1 + i_1,
+ x_2 == 0 + i_1*ToInt(a**3) + j_1*ToInt(a**2),
+ 2*x_3 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 2*i_2 >= 0 + 1 + a,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ 0 + 2*x_3 + 2*a*x_3 >=
+0 + ToInt(a**3) + ToInt(a**5) + 4*ToInt(a**4),
+ 0 + x_3 + a*x_3 <= 0 + -3*ToInt(a**3) + 2*ToInt(a**5)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r3
+Case time: 0.12; Elapsed time: 15.71; Current counts: {'SAT': 0, 'UNSAT': 125, 'UNKNOWN': 0}
+############################################################################
+
+Case 33 — Intervals for LHS variables: ('B_r3', 'B_r3'), RHS interval candidates: ['B_l', 'B_r1', 'B_r2', 'B_r3']
+############################################################################
+Case 33.1 — Intervals for LHS variables: ('B_r3', 'B_r3'), RHS candidate: B_l
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 2*x_1 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 2*i_0 >= 0 + 1 + a,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ 2*x_2 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 2*i_1 >= 0 + 1 + a,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ 1 <= x_3,
+ x_3 <= 0 + -1 + ToInt(a**3) + ToInt(a**4),
+ ForAll(k2, Implies(k2 > 0, x_3 == a*k2)),
+ 0 <= i_2,
+ i_2 <= 0 + -1 + ToInt(a**2),
+ 0 <= j_2,
+ j_2 <= a,
+ 1 <= k_2,
+ k_2 <= j_2,
+ x_3 == 0 + k_2 + a*i_2 + a*j_2 + i_2*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**3) + ToInt(a**4),
+ x_3 <= 0 + -2*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_l
+Case time: 0.14; Elapsed time: 15.85; Current counts: {'SAT': 0, 'UNSAT': 126, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 33.2 — Intervals for LHS variables: ('B_r3', 'B_r3'), RHS candidate: B_r1
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 2*x_1 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 2*i_0 >= 0 + 1 + a,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ 2*x_2 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 2*i_1 >= 0 + 1 + a,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ x_3 >= 0 + ToInt(a**2) + ToInt(a**4),
+ x_3 <= 0 + ToInt(a**3) + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + ToInt(a**4) + i_2*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**3) + ToInt(a**4),
+ x_3 <= 0 + -2*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r1
+Case time: 0.11; Elapsed time: 15.96; Current counts: {'SAT': 0, 'UNSAT': 127, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 33.3 — Intervals for LHS variables: ('B_r3', 'B_r3'), RHS candidate: B_r2
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 2*x_1 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 2*i_0 >= 0 + 1 + a,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ 2*x_2 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 2*i_1 >= 0 + 1 + a,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ x_3 >= ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -2*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 1 <= i_2,
+ i_2 <= 0 + -1 + a,
+ 0 <= j_2,
+ j_2 <= 0 + -1 + i_2,
+ x_3 == 0 + i_2*ToInt(a**3) + j_2*ToInt(a**2),
+ x_3 >= 0 + ToInt(a**3) + ToInt(a**4),
+ x_3 <= 0 + -2*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r2
+Case time: 0.11; Elapsed time: 16.06; Current counts: {'SAT': 0, 'UNSAT': 128, 'UNKNOWN': 0}
+############################################################################
+############################################################################
+Case 33.4 — Intervals for LHS variables: ('B_r3', 'B_r3'), RHS candidate: B_r3
+INPUT CONSTRAINTS in Z3:
+----------------------------------------------------------------------------
+[0 == 0 + -1*x_3 + a*x_1 + a*x_2 + -1*a*x_3,
+ 7 <= a,
+ 0 != a%2,
+ 2*x_1 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_1 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_1 == ToInt(a**2)*k1),
+ 2*i_0 >= 0 + 1 + a,
+ i_0 <= 0 + -1 + a,
+ x_1 == 0 + i_0*ToInt(a**2) + i_0*ToInt(a**3),
+ 2*x_2 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_2 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_2 == ToInt(a**2)*k1),
+ 2*i_1 >= 0 + 1 + a,
+ i_1 <= 0 + -1 + a,
+ x_2 == 0 + i_1*ToInt(a**2) + i_1*ToInt(a**3),
+ 2*x_3 >= 0 + ToInt(a**2) + ToInt(a**4) + 2*ToInt(a**3),
+ x_3 <= 0 + ToInt(a**4) + -1*ToInt(a**2),
+ And(k1 > 0, x_3 == ToInt(a**2)*k1),
+ 2*i_2 >= 0 + 1 + a,
+ i_2 <= 0 + -1 + a,
+ x_3 == 0 + i_2*ToInt(a**2) + i_2*ToInt(a**3),
+ x_3 >= 0 + ToInt(a**3) + ToInt(a**4),
+ x_3 <= 0 + -2*ToInt(a**3) + 2*ToInt(a**4)]
+
+Z3 OUTPUT: UNSAT ⇒ x_3 ∉ B_r3
+Case time: 0.12; Elapsed time: 16.18; Current counts: {'SAT': 0, 'UNSAT': 129, 'UNKNOWN': 0}
+############################################################################
+
+
+All cases led to contradiction?: True
+
+Total proof-generation time: 16.18
+
+Total proof-subcases result summary: {'SAT': 0, 'UNSAT': 129, 'UNKNOWN': 0}
