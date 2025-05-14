@@ -372,18 +372,16 @@ Finally, we repeat these steps for the first two equations.
 %\CB{What happened to the other two equations?}
 
 \subsection{SAT solvers and computation resources}
-For this work, we used the SAT solvers CaDiCaL~\cite{biere2018} and Kissat~\cite{biere2021}. Initially, we used CaDiCaL integrated with PySAT~\cite{imms-sat18} due to its incremental solving capabilities which enable the solver to reuse learned information across instances. Our approach starts with a counter \(n = 1\). For each \(n\), we add the corresponding clauses to the solver. If the instance is satisfiable, then we increment \(n\) and continue incrementally. This process repeats until we encounter the first unsatisfiable instance, at which point the corresponding \(n\) is identified as the Rado number.
+For this work, we used the SAT solvers CaDiCaL~\cite{biere2018} and Kissat~\cite{biere2021}. Initially, we used CaDiCaL integrated with PySAT~\cite{imms-sat18} due to its incremental solving capabilities which enable the solver to reuse learned information across instances. Our approach starts with a counter \(n = 1\). For each \(n\), we add the corresponding clauses to the solver. If the instance is satisfiable, we increment \(n\) and continue incrementally. This process repeats until we encounter the first unsatisfiable instance, at which point the corresponding \(n\) is identified as the Rado number.
 
-Once the exact Rado number was known, we switched to nonincrementally solving two instances: \(n - 1\), the last satisfiable instance, and \(n\), the first unsatisfiable instance.
+Once the exact Rado number was determined, we transitioned to non-incrementally solving two instances: \(n - 1\), the last satisfiable instance, and \(n\), the first unsatisfiable instance.
+To achieve this, we generated clauses in DIMACS format, wrote them to a CNF file, and used the Kissat solver to process the file.
 
-As our computations required increasing amounts of memory, we transitioned to writing clauses in \textit{DIMACS CNF format} instead of directly adding them to the solver. This approach allowed CaDiCaL to better manage memory usage while solving complex formulas.  
-
-However, Kissat proved to be even more efficient in terms of memory management. For instance, solving \( R_3(\mathcal{E}(3, 0; 13, 13, 25)) = 54925 \) required approximately 27 GiB of memory using CaDiCaL, whereas Kissat completed the task with only 16 GiB. This demonstrated Kissat's superior handling of large-scale instances, making it our preferred solver for memory-intensive computations.  
+Altogether, the total CPU time used by Kissat on unsatisfiable instances (i.e., the instances that prove an upper bound) was around 251 hours.
+Satisfiable instances (i.e., the instances that prove a lower bound), however, only took around 53 hours as such instances tend to be computationally easier.
 Our computations were performed on the Compute Canada cluster, \href{https://docs.alliancecan.ca/wiki/Cedar}{\texttt{Cedar}}, utilizing Intel E5-2683 v4 Broadwell processors running at 2.1 GHz.
-%Altogether, the total CPU time used by Kissat on unsatisfiable instances (i.e., the instances that prove an upper bound) was around 6 days.
-%Satisfiable instances (i.e., the instances that prove a lower bound) took slightly less time than this, as such instances tended to be a bit easier.
-%\CB{Give the specifications of e.g., the CPUs used.}
 
+%\CB{Give the specifications of e.g., the CPUs used.}
 %\CB{There are no details about how you determined the value of $n$ to use in your instances or the difference between SAT/UNSAT cases. My understanding was that PySAT was crucial for this because you called the solver incrementally until reaching UNSAT.}
 
 \setlength{\extrarowheight}{2pt}
