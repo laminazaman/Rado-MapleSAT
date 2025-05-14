@@ -1605,7 +1605,7 @@ s.add(a * x1 + a * x2 == (a + 1) * x3)
 # Divisibility: a | x1
 s.add(x1 == a * k1)
 
-# Non-divisibility: a^2 ∤ x2
+# Non-divisibility: not(a^2 | x2)
 s.add(x2 != a**2 * k2)
 
 # Format expression for x3
