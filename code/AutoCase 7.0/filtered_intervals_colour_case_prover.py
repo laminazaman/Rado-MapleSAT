@@ -74,75 +74,6 @@ class FilteredIntervalsColorCaseProver:
         return {c: self.generate_colour_cases(c) for c in self.colouring}
 
     ########################################################################
-    """
-    def find_interval_for_var(self, var, lhs_intervals, rhs_interval):
-        var_str = str(var)
-        if var_str.startswith("x_"):
-            index = int(var_str.split("_")[1]) - 1
-            if index < len(lhs_intervals):
-                return self.intervals[lhs_intervals[index]]
-            elif index == len(lhs_intervals):
-                return self.intervals[rhs_interval]
-        return None
-
-    def run_z3_proof_a_a_ap1(self, thm):
-        a = z3.Int("a")
-        x1, x2, x3 = z3.Ints("x_1 x_2 x_3")
-
-        equation = a * x1 + a * x2 == (a + 1) * x3
-        assumptions = [a >= 7, a % 2 != 0]
-        upper_bound_expr = z3.Int('a')**3 * (z3.Int('a')+1) # 'a**3 * (a + 1)'
-        div_tags = [(c[0], str(c[1]), str(c[2])) for c in thm]
-
-        checker = IntegralityLemmaChecker_a_a_ap1(equation, assumptions, upper_bound_expr)
-
-        if tuple(div_tags) == tuple([('divides', 'a**2', 'x_1'), ('divides', 'a**2', 'x_2'), ('divides', 'a**2', 'x_3')]):
-            res, duration, reason, z3_cons = checker.prove_no_solution_Rr_case()
-        else:
-            res, duration, reason, z3_cons = checker.prove_no_integer_solution(div_tags)
-        return (True, duration, thm, z3_cons) if res == z3.unsat else (False, duration, reason, z3_cons)
-
-    def run_z3_proof_a_b_b(self, thm):
-        a = z3.Int("a")
-        b = z3.Int("b")
-        x1, x2, x3 = z3.Ints("x_1 x_2 x_3")
-       
-        equation = a * x1 + b * x2 == b * x3
-        assumptions = [a >= 4, b >= 3, a > b, a**2 + a + b > b**2 + a * b, a % 2 != 0]
-        upper_bound_expr = 'a**3 + a**2 + (2*b + 1) * a'
-        div_tags = [(c[0], str(c[1]), str(c[2])) for c in thm]
-
-        checker = IntegralityLemmaChecker_a_b_b(equation, assumptions, upper_bound_expr)
-
-        res, duration, reason, z3_cons = checker.prove_no_integer_solution(div_tags)
-        return (True, duration, thm, z3_cons) if res == z3.unsat else (False, duration, reason, z3_cons)
-
-
-    def contradiction_by_lemma(self, lhs_intervals, rhs_interval):
-        result = False
-        eq = self.equation
-        if len(eq) != 3: return False, None, []
-
-        if self.theorem not in ['a.a.ap1', 'a.b.b']: return False, None, []
-
-        for i in range(len(self.contradiction_lemmas)):
-            thm = self.contradiction_lemmas[i]
-            
-            result = True  
-            for condition in thm:
-                cond, d, var = condition[0], condition[1], str(condition[2])
-                interval = self.find_interval_for_var(var, lhs_intervals, rhs_interval)
-                if cond == 'divides':
-                    result = result and (d in interval.must_divide)
-                elif cond == 'not_divides':
-                    result = result and (d in interval.must_not_divide)
-            if result == True:
-                if tuple(thm) in self.lemma_outcomes:
-                    x = self.lemma_outcomes[tuple(thm)]
-                    return x['result'], x['model'], x['constraints']                     
-        return result, None, []
-    """
-    ########################################################################
     def extract_divisibility_tags(self, lhs_intervals, target):
         div_tags = []
         for i, interval in enumerate(lhs_intervals):
@@ -156,6 +87,66 @@ class FilteredIntervalsColorCaseProver:
         for d in self.intervals[target].must_not_divide:
             div_tags.append(('not_divides', d, f"x_{len(lhs_intervals)+1}"))
         return div_tags
+
+    def parse_sympy_expr(self, expr, z3_vars):
+        if isinstance(expr, sp.Basic):
+            # Add any missing symbols as Z3 variables
+            for sym in expr.free_symbols:
+                name = str(sym)
+                if name not in z3_vars:
+                    z3_vars[name] = z3.Int(name)
+
+            expr_str = str(expr)
+            return eval(expr_str, {}, z3_vars)
+
+        elif isinstance(expr, int):
+            return z3.IntVal(expr)
+
+        elif isinstance(expr, z3.ExprRef):
+            return expr
+
+        raise ValueError(f"Unsupported expression type: {type(expr)} — {expr}")
+
+
+    def check_equation_with_div_tags_sympy(self, sympy_eq, div_tags, extra_assumptions=None):
+        solver = z3.Solver()
+        z3_vars = {}
+
+        def get_z3_var(name):
+            if name not in z3_vars:
+                z3_vars[name] = z3.Int(name)
+            return z3_vars[name]
+
+        # Add divisibility constraints
+        for tag, d_expr, var_name in div_tags:
+            x = get_z3_var(var_name)
+            d = self.parse_sympy_expr(d_expr, z3_vars)
+
+            if tag == 'divides':
+                k = z3.Int(f'k_{var_name}')
+                solver.add(k > 0, x == d * k)
+
+            elif tag == 'not_divides':
+                k = z3.Int(f'k_{var_name}')
+                solver.add(z3.ForAll([k], z3.And(k>0, x != d * k)))
+                
+
+            else:
+                raise ValueError(f"Unknown tag: {tag}")
+
+        # Add equation
+        lhs = self.parse_sympy_expr(sympy_eq.lhs, z3_vars)
+        rhs = self.parse_sympy_expr(sympy_eq.rhs, z3_vars)
+        solver.add(lhs == rhs)
+
+        # Optional assumptions
+        if extra_assumptions:
+            for asm in extra_assumptions:
+                solver.add(asm)
+        solver.set("timeout", 10000)
+        result = solver.check()
+        model = solver.model() if result == z3.sat else None
+        return result, model, solver
     
     def generate_proof(self, colour_cases):
         start = time.time()
@@ -192,50 +183,46 @@ class FilteredIntervalsColorCaseProver:
                     bound_contradiction = False
 
                     interval = self.intervals[target]
-                    div_tags = self.extract_divisibility_tags(lhs_intervals, target)
-
-                    #res, reason, z3_cons = self.contradiction_by_lemma(lhs_intervals, target)
-                    """
-                    if res == True:
-                        print('INPUT CONSTRAINTS in Z3:')
-                        print("----------------------------------------------------------------------------")
-                        pprint.pprint(z3_cons)
-                        print()
-
-                        print(f"Contradiction by Lemma: {reason} ⇒ No integer solution")
-                        counts['UNSAT'] += 1
-                    
-                        print(f"Case time: {time.time()-current_time:0.2f}; Elapsed time: {time.time()-start:0.2f}; Current counts: {counts}")
-                        current_time = time.time()
-                        print("############################################################################")
-                        continue
-                    else:
-                                                
-                        pass
-                    """
                     eq_expr = sum(self.equation[i] * lhs_vars[i] for i in range(len(lhs_vars))) - self.equation[-1] * rhs_var
                     eq = sp.Eq(eq_expr, 0)
+                    div_tags = self.extract_divisibility_tags(lhs_intervals, target)
+                    
+                    if len(div_tags)>0:                        
+                        res, model, solver = self.check_equation_with_div_tags_sympy(eq, div_tags)
+                        if res == z3.unsat:
+                            print('INPUT CONSTRAINTS in Z3:')
+                            print("----------------------------------------------------------------------------")
+                            pprint.pprint(solver.assertions())
+                            print()
+                            print(f"Z3 OUTPUT: UNSAT => No integer solution exists")
+                            counts['UNSAT'] += 1
+                            print(f"Case time: {time.time()-current_time:0.2f}; Elapsed time: {time.time()-start:0.2f}; Current counts: {counts}")
+                            current_time = time.time()
+                            print("############################################################################")
+                            continue
+                            
                     assumptions = self.assumptions
                     constraints = self.get_all_constraints(lhs_vars, lhs_intervals, rhs_var, target)
                     constraints.extend([rhs_var >= z_min, rhs_var <= z_max])
                     vars = Z3Solver.extract_all_symbols(constraints)
-                    
+                            
                     z3solver = Z3Solver(vars, constraints=[eq] + assumptions + constraints, div_tags=div_tags)
                     print('INPUT CONSTRAINTS in Z3:')
                     print("----------------------------------------------------------------------------")
                     pprint.pprint(z3solver.constraints)
                     print()
-                    
+                            
                     result = z3solver.check()
                     if result == z3.unsat:
                         counts['UNSAT'] += 1
-                        print(f"Z3 OUTPUT: UNSAT ⇒ {rhs_var} ∉ {target}")
+                        print(f"Z3 OUTPUT: UNSAT => {rhs_var} not in {target}")
                     elif result == z3.sat:
                         counts['SAT'] += 1
                         output_verified = False
                         pprint.pprint(z3solver.model(result))
-                    else: counts['UNKNOWN'] += 1
-                    
+                    else: 
+                        counts['UNKNOWN'] += 1
+
                     print(f"Case time: {time.time()-current_time:0.2f}; Elapsed time: {time.time()-start:0.2f}; Current counts: {counts}")
                     current_time = time.time()
                     print("############################################################################")

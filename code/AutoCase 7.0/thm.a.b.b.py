@@ -33,6 +33,7 @@ prover.add_interval("R1", R1)
 
 R2 = FilteredInterval([a, b], assumptions)
 R2.set_bounds(b**2, b**2 * a)
+R2.add_must_divide(b)
 R2.add_must_divide(b**2)
 prover.add_interval("R2", R2)
 

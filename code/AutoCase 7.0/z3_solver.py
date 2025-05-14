@@ -9,6 +9,7 @@ class Z3Solver:
         self.constraints = self.to_z3_constraints(constraints) 
         self.solver = z3.Solver()
         self.solver.add(*self.constraints)
+        self.solver.set("timeout", 10000) 
             
     def to_z3_vars(self, sympy_vars): return { str(v) : z3.Int(str(v)) for v in sympy_vars }
 
@@ -28,13 +29,12 @@ class Z3Solver:
         return list(symbols)
 
     def divisible_by(self, x, d):
-        z3_k1 = z3.Int("k1")
-        return z3.And(z3_k1 > 0, x == d * z3_k1)
-        #return z3.Exists([z3_k1], z3.And(z3_k1 > 0, x != d * z3_k1))
+        k = z3.Int(f"k_{x}")
+        return z3.And(k > 0, x == d * k)
 
     def not_divisible_by(self, x, d):
-        z3_k2 = z3.Int("k2")
-        return z3.ForAll([z3_k2], z3.Implies(z3_k2 > 0, x == d * z3_k2))
+        k = z3.Int(f"k_{x}")
+        return z3.ForAll([k], z3.And(k > 0, k<=x/d, x != d * k))
 
     def to_z3_constraints(self, constraints):
         z3_constraints = []
@@ -60,11 +60,6 @@ class Z3Solver:
                     continue
 
                 if tag == 'divides':
-                    """
-                    d, x, *_ = args  # ignore ub if present
-                    d_z3, n_z3 = self.sp_to_z3_expr(d, self.vars), self.sp_to_z3_expr(x, self.vars)
-                    z3_constraints.append(self.divisible_by(n_z3, d_z3))
-                    """
                     d, x = self.sp_to_z3_expr(args[0], self.vars), self.sp_to_z3_expr(args[1], self.vars)
                     z3_constraints.append(self.divisible_by(x, d))
                     continue
