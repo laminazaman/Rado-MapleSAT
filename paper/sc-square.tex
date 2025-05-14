@@ -60,8 +60,6 @@
 \DeclareMathOperator{\dor}{dor}
 
 \newcommand{\AC}{Auto\-Case}
-\newcommand{\SymPy}{\texttt{SymPy}}
-\newcommand{\ZT}{\texttt{Z3}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\CB}[1]{\textcolor{red}{{\bf CB:} #1}}
 
@@ -84,8 +82,7 @@
 %%
 %% The "title" command
 %\title{New Values and Bounds of 3-Colour Rado Numbers}
-%\title{Satisfiability-Guided Symbolic Reasoning for Ramsey-Type Bounds in Additive Combinatorics}
-\title{Symbolic Sets + SAT for Proving Bounds on Rado Numbers}
+\title{Satisfiability-Guided Symbolic Reasoning for Ramsey-Type Bounds in Additive Combinatorics}
 
 %\tnotetext[1]{You can use this document as the template for preparing your publication. We recommend using the latest version of the ceurart style.}
 
@@ -107,28 +104,12 @@
 %% The abstract is a short summary of the work to be presented in the
 %% article.
 \begin{abstract}
-Given a linear equation $\cal E$ of the form $ax+by=cz$ where $a$, $b$, $c$ are positive integers, the $k$-colour \emph{Rado number} $R_k({\cal E})$ is the smallest positive integer $n$, if it exists, such that every $k$-colouring of the
-positive integers $\{1,2,\dotsc,n\}$ contains a monochromatic solution to ${\cal E}$.
-%If no such finite $n$ exists, we define $R_k({\cal E})=\infty$. This occurs when it is possible to construct a $k$-colouring of the positive integers ${\mathbb N}$ avoiding a monochromatic solution to the equation. 
-In this paper, we consider $k=3$ and the linear equations $ax+by=bz$ and $ax+ay=bz$.
-Using SAT solvers, we compute a number of previously unknown Rado numbers corresponding to these equations. 
-We prove new general bounds on Rado numbers inspired by the satisfying assignments discovered by the SAT solver.
-Our proofs require extensive case-based analyses that are difficult to check
-for correctness by hand, so we automate checking the correctness of our proofs
-via an approach which makes use of a new tool we developed
-with support for operations on symbolically-defined sets---%
-e.g., unions or
-intersections of sets of the form $\{f(1),f(2),\dotsc,f(a)\}$
-where $a$ is a \emph{symbolic} variable and $f$ is a function
-possibly dependent on $a$.
-No computer algebra system we are aware of had
-sufficiently capable support for symbolic sets,
-leading us to develop
-a tool supporting symbolic sets using the Python symbolic computation
-library \SymPy\ coupled with the Satisfiability Modulo Theories solver \ZT.
-%Additionally, we present a framework that integrates symbolic constraint solving with satisfiability checking to prove lower bounds for multicolor Rado numbers in a formalizable way.
-%Our approach encodes partition-based disjointness and divisibility constraints symbolically using \SymPy, and translates them into satisfiability problems in \ZT\ via a structured intermediate representation. 
-%Our toolchain bridges symbolic computation and satisfiability solving in a reusable and scalable manner, offering a new paradigm for proving combinatorial theorems algorithmically.
+Given a linear equation $\cal E$ of the form $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ in unknowns $x_1$, $x_2$, $\dotsc$, $x_m$ where $a_1$, $a_2$, $\dotsc$, $a_m \in {\mathbb Z}\setminus\set{0}$ and $c\in {\mathbb Z}$, the $k$-colour \emph{Rado number} $R_k({\cal E})$ is the smallest positive integer $n$, if it exists, such that every $k$-colouring of the integers $1$, $2$, $\dotsc$, $n$ contains a monochromatic solution to ${\cal E}$. If no such finite $n$ exists, we define $R_k({\cal E})=\infty$. This occurs when it is possible to construct a $k$-colouring of the positive integers ${\mathbb N}$ avoiding a monochromatic solution to the equation. 
+In this paper, we consider $k=3$ and the linear equations $ax+by=bz$ and $ax+ay=bz$. We have computed several previously unknown Rado numbers corresponding to these equations using SAT solvers. 
+Based on computational data, we have formulated conjectures and proven some general lower bounds. 
+Additionally, we present a framework that integrates symbolic constraint solving with satisfiability checking to prove lower bounds for multicolor Rado numbers in a formalizable way.
+Our approach encodes partition-based disjointness and divisibility constraints symbolically using \texttt{SymPy}, and translates them into satisfiability problems in \texttt{Z3} via a structured intermediate representation. 
+Our toolchain bridges symbolic computation and satisfiability solving in a reusable and scalable manner, offering a new paradigm for proving combinatorial theorems algorithmically.
 \end{abstract}
 
 %%
@@ -137,7 +118,7 @@ library \SymPy\ coupled with the Satisfiability Modulo Theories solver \ZT.
 \begin{keywords}
 Rado numbers,
 Ramsey Theory on the Integers,
-Satisfiability, SMT,
+Satisfiability, SAT,
 Symbolic Computation
 \end{keywords}
 
@@ -187,14 +168,12 @@ For a given linear equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ and a positive i
 $n$, if it exists, from the definition of $k$-regularity demonstrating that the equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ is $k$-regular.  Otherwise, we say that
 $R_k({\cal E}(m,c; a_1,a_2,\ldots,a_m))$ is infinite if there is a $k$-colouring of the positive integers with no monochromatic solution to ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$.  
 
-\begin{comment}
 In this paper, we have investigated values and bounds of Rado numbers for the equations ${\cal E}(3,0; a,a,b)$ and ${\cal E}(3,0; a,b,b)$.
 We compute a number of previously unknown exact values using SAT solvers.
 Based on computational data, we have formulated conjectures and have proven some general lower bounds.
 %The lower bounds are automatically verified using a new exhaustive search tool we developed called \AC.
 
 \section{Background and Our Contributions}
-\end{comment}
 Surprisingly, not much is known about the properties of Rado numbers for $k=3$.
 Schaal \cite{schaal1995} (1995) proved the first general result for $R_3(m,c)$ and showed that the 3-colour Rado numbers $R_3(3,c)$ are always finite and $R_3(3, c) = 13c+14$ for $c\geq 0$.
 Adhikari et al.~\cite{adhikari2015} (2015) proved two exact formulas for $c\geq 0$,
@@ -244,61 +223,41 @@ The following hold for a 3-term homogeneous linear equation:
 %\noindent
 %\textbf{Our contributions}
 \subsection{Our contributions}
-In this paper, we have investigated values and bounds of Rado numbers for the equations ${\cal E}(3,0; a,a,b)$ and ${\cal E}(3,0; a,b,b)$.
-We have computed a number of previously unknown exact values using SAT solvers and have extended the results presented in Chang et al.~\cite{chang2022}:
+
+\myitemize{11pt}{
+\item We extend the results presented in Chang et al.~\cite{chang2022} and provide previously unknown numerical results:
 \myitemize{11pt}{
 \item $R_3({\cal E}(3,0;a,b,b))$ for $1\leq b\leq 15$ and $1\leq a\leq 30$.
 \item $R_3({\cal E}(3,0;a,a,b))$ for $1\leq a\leq 15$ and $1\leq b\leq 25$.
-}  
-
-%Based on computational data, we have formulated conjectures and have proven some general lower bounds.
-\noindent
-Based on computational data generated by SAT solvers, we formulate the following conjectures:
-  \begin{conjecture}\label{conj-abb}
-    Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a > b\geq 3$, if $\gcd(a, b)=1$, then
-    \[
-    {R_3}({\cal E}(3, 0; a, b, b)) = a^3 + a^2 + (2b+1)a + 1.
-    \]
-    \end{conjecture}
-    
-  \begin{conjecture}\label{conj-aab-odd}
-      For positive integers $a$ and $b$, if $\gcd(a,b)=1$ and $a$ is odd, then
-      for $3\leq a<b\leq 2a-1$,
-      \[
-      R_3({\cal E}(3, 0; a, a, b)) = a^3b.
-      \]
-  \end{conjecture}
-
-\noindent  
-Being guided by patterns generated by SAT solvers, we have proven the following lower bounds:
-\begin{theorem}\label{th:lb-abb}
-  Given positive integers $a, b$ with $a > b\geq 3$ and $a^2+a+b > b^2+ba$, if $\gcd(a, b)=1$, then
-    \[
-    {R_3}({\cal E}(3, 0; a, b, b)) \geq a^3 + a^2 + (2b+1)a + 1.
-    \]
-\end{theorem}
-  
-\begin{theorem}\label{th:lb-aaap1}
-    Given an odd positive integer $a \geq 7$, we have
-    \[
-    {R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1).
-    \]
-\end{theorem}
-      
-The lower bounds are automatically verified using a symbolic analyzer and proof engine we developed, called 
-\textbf{\AC}\footnote{\href{https://github.com/laminazaman/RadoNumbers/AutoCase}{https://github.com/laminazaman/RadoNumbers/AutoCase}}.
-\AC\ constructs case-based interval partitions and encodes all admissible colourings as symbolic constraint systems.
-For each colour case, it performs the following:
-\myitemize{11pt}{
-\item Verifies the correctness of the partition. 
-\item Assigns each variable in the equation (e.g., \(x_1, x_2, x_3\)) to a symbolic interval with a unique colour.
-\item Aggregates all structural constraints including interval bounds, format expressions, and arithmetic filters such as divisibility and non-divisibility.
-\item Symbolically encodes the target equation and constraints using \texttt{SymPy} and translates them into SMT constraints passed to \texttt{Z3}.
-\item Evaluates contradiction lemmas (e.g., divisibility configurations that preclude a solution) with solver analysis.
 }
-A case is rejected if the symbolic system is proven unsatisfiable under the given assumptions (e.g., \(a \geq 7\), \(a\) odd).
-If all colourings lead to contradiction, \AC\ certifies the symbolic non-existence of monochromatic solutions and thereby verifies the lower bound.
 
+\item We formulate the following conjectures:
+
+\myitemize{11pt}{
+\item For positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\geq b\geq 3$, if $\gcd(a, b)=1$, then
+\[
+{R_3}({\cal E}(3, 0; a, b, b)) = a^3 + a^2 + (2b+1)a + 1.
+\]
+\item For $a, b \in {\mathbb Z}^+$, if $\gcd(a,b)=1$ and $a$ is odd, then
+for $3\leq a<b\leq 2a-1$,
+\[
+R_3({\cal E}(3, 0; a, a, b)) = a^3b.
+\]
+}
+
+\item We prove the following lower bounds:
+\myitemize{11pt}{
+\item For positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a\geq b\geq 3$, if $\gcd(a, b)=1$, then
+\[
+{R_3}({\cal E}(3, 0; a, b, b)) \geq a^3 + a^2 + (2b+1)a + 1.
+\]
+\item For odd $a$ with $a \geq 7$, we have
+\[
+{R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1).
+\]
+%These bounds are verified by our new search tool AutoCase.
+}
+}
 \vspace{-1em}
 
 \section{Computational Results}\label{sec:computational-results}
@@ -413,11 +372,11 @@ Finally, we repeat these steps for the first two equations.
 %\CB{What happened to the other two equations?}
 
 \subsection{SAT solvers and computation resources}
-For this work, we utilized the state-of-the-art SAT solvers CaDiCaL~\cite{biere2018} and Kissat~\cite{biere2021}. Initially, we used CaDiCaL integrated with PySAT~\cite{imms-sat18} due to its incremental solving capabilities and its efficiency in proving exact values for new Rado numbers. 
+For this work, we used the SAT solvers CaDiCaL~\cite{biere2018} and Kissat~\cite{biere2021}. Initially, we used CaDiCaL integrated with PySAT~\cite{imms-sat18} due to its incremental solving capabilities which enable the solver to reuse learned information across instances. Our approach starts with a counter \(n = 1\). For each \(n\), we add the corresponding clauses to the solver. If the instance is satisfiable, then we increment \(n\) and continue incrementally. This process repeats until we encounter the first unsatisfiable instance, at which point the corresponding \(n\) is identified as the Rado number.
 
-Incremental SAT solving enables the solver to reuse learned information across instances. Our approach starts with a counter \(n = 1\). For each \(n\), we add the corresponding clauses to the solver. If the instance is satisfiable, then we increment \(n\) and continue incrementally. This process repeats until we encounter the first unsatisfiable instance, at which point the corresponding \(n\) is identified as the Rado number.
+Once the exact Rado number was known, we switched to nonincrementally solving two instances: \(n - 1\), the last satisfiable instance, and \(n\), the first unsatisfiable instance.
 
-As our computations scaled and required increasing amounts of memory, we transitioned to writing clauses in \textit{DIMACS CNF format} instead of directly adding them to the solver. This approach allowed CaDiCaL to better manage memory usage while solving complex formulas.  
+As our computations required increasing amounts of memory, we transitioned to writing clauses in \textit{DIMACS CNF format} instead of directly adding them to the solver. This approach allowed CaDiCaL to better manage memory usage while solving complex formulas.  
 
 However, Kissat proved to be even more efficient in terms of memory management. For instance, solving \( R_3(\mathcal{E}(3, 0; 13, 13, 25)) = 54925 \) required approximately 27 GiB of memory using CaDiCaL, whereas Kissat completed the task with only 16 GiB. This demonstrated Kissat's superior handling of large-scale instances, making it our preferred solver for memory-intensive computations.  
 Our computations were performed on the Compute Canada cluster, \href{https://docs.alliancecan.ca/wiki/Cedar}{\texttt{Cedar}}, utilizing Intel E5-2683 v4 Broadwell processors running at 2.1 GHz.
@@ -452,6 +411,7 @@ The instances in this table proving upper bounds required a CPU time of 882,211 
 amounting to 294.05 total hours.  A maximum of 26.3 GiB of memory was used across all instances.
 Like before, the underlined entries correspond to equations whose coefficients are not coprime and the bold entries are new and determined by us.
 
+\newpage
 \subsection{Some new patterns for $R_3({\cal E}(3,0;a,b,b))$}
 The data on $R_3({\cal E}(3, 0; a, b, b))$ presented in Table~\ref{tab:a-ab} has inspired some general observations and a conjecture:
 
@@ -577,7 +537,6 @@ Hence, $R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1.$
 \end{proof}
 \end{corollary}
 
-\begin{comment}
 %\noindent
 %We intend to formulate general properties of $R_3({\cal E}(3, 0; a, b, b))$ for $a\geq b\geq 3$. 
 \noindent
@@ -597,11 +556,11 @@ We also prove a lower bound for a general case of Conjecture \ref{conj-aab-odd} 
   {R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1).
   \]
   \end{theorem}
-\end{comment}
+
 
 %\subsection{Automating case-based analysis}
 \subsection{Automating Case-Based Analysis with \texttt{SymPy} and \texttt{Z3}}
-Shallit \cite{shallit2021} suggested that the traditional case-by-case analysis may be replaced by automated search algorithms to enhance both efficiency and correctness. In that direction, we employ an automated verification approach (using our tool \AC) to verify Theorems \ref{th:lb-abb} and \ref{th:lb-aaap1} symbolically. 
+Shallit \cite{shallit2021} suggested that the traditional case-by-case analysis may be replaced by automated search algorithms to enhance both efficiency and correctness. In that direction, we employ an automated verification approach (using our tool \AC\footnote{\href{https://github.com/laminazaman/RadoNumbers/}{https://github.com/laminazaman/RadoNumbers/}}) to verify Theorems \ref{th:lb-abb} and \ref{th:lb-aaap1} symbolically. 
 Our main proof strategy relies on case-based analysis of variable configurations over intervals filtered through arithmetic and logical constraints as well as through format decompositions. This section describes how we automate this process by symbolically encoding the problem structure and constraint system using \texttt{SymPy} and performing satisfiability checks using \texttt{Z3}.
 
 Given a fixed linear Diophantine equation of the form \( \sum_{i=1}^{m-1}a_ix_i = a_{m}x_{m}\),
@@ -633,60 +592,6 @@ These inputs are defined symbolically using \texttt{SymPy} to facilitate symboli
 
 \texttt{SymPy} serves as the symbolic frontend of our pipeline—responsible for expressing and manipulating parameterized mathematical logic.
 %%%%%%%%%%%%
-
-\subsubsection{Justification for AutoCase Design Choice}
-
-Our implementation based on \texttt{FilteredInterval} and structured format-based symbolic intervals offers a compositional, explainable, and scalable framework that directly supports the core requirements of \AC: symbolic partitioning, disjointness checking, contradiction lemma evaluation, and provable coverage. In contrast, SymPy’s general-purpose \texttt{ConditionSet} is suitable for abstract symbolic constraint modeling but lacks introspective structure and operational composability. The following examples highlight why \texttt{FilteredInterval} is essential in our context:
-
-\myitemize{11pt}{
-    \item \textbf{Structured Format Representation and Disjointness Detection}: 
-  \texttt{FilteredInterval} explicitly defines how values are generated using format expressions such as:
-  \[
-  R_\ell: \quad z = a(a+1)i + aj + k \quad \text{vs} \quad R_r: \quad z = a^4 + ia^2.
-  \]
-  It also attaches symbolic filters like \( z \not\equiv 0 \mod a \) for \( R_\ell \) and 
-  \( z \equiv 0 \mod a^2 \) for \( R_r \). This makes it easy to detect that the intervals are disjoint by 
-  comparing their structure and divisibility rules.
-
-  In contrast, using a \texttt{ConditionSet} would require writing the condition:
-  \[
-  \exists i, j, k \in \mathbb{Z}: z = a(a+1)i + aj + k = a^4 + ia^2,\; \text{with divisibility constraints},
-  \]
-  which Z3 must analyze without knowing which parts describe structure, bounds, or filters. 
-  This makes it harder for the solver to reason efficiently and prevents us from reusing structure-aware rules or proofs.
-
-  \item \textbf{Symbolic Coverage and Case Enumeration}: \texttt{FilteredInterval} defines symbolic partitions with variable ranges:
-  \[z = a(a+1)i + aj + k, \quad 0 \leq i < a^2,\ 0 \leq j \leq a,\ 1 \leq k \leq a\] enabling automatic 
-  symbolic size estimation and exhaustive colour-case generation. In contrast, representing this via a 
-  \texttt{ConditionSet}: \[\left\{z \mid \exists i,j,k\ z = a(a+1)i + aj + k,\ \text{bounds on } i,j,k \right\}\]
-  provides no straightforward mechanism to compute the number of elements, decompose into exclusive cases, or structure case logs.
-
-  \item \textbf{Symbolic Size Computation and Proof Bounds}: \texttt{FilteredInterval} 
-  supports closed-form size evaluation through nested symbolic summation: \[\text{Size} = \sum_{i=0}^{a^2-1} \sum_{j=0}^{a} \sum_{k=1}^{a} 1 = a^3(a+1)\]
-  which is essential for computing Rado number bounds. A \texttt{ConditionSet} only defines a property, 
-  not a method to count satisfying values symbolically.
-
-  \item \textbf{Readable Proof Logs and Contradiction Lemma Matching}: Using format and filter labels, 
-  \texttt{FilteredInterval} allows {\AC} to explain contradictions like: 
-  \[\text{All } x_i \equiv 0 \pmod{a},\; x_i \not\equiv 0 \pmod{a^2} \rightarrow \text{ no solution}.\]
-  With \texttt{ConditionSet}, such reasoning becomes obscured inside formulas like: 
-  \[\exists k: x_i = ak,\quad \forall k': x_i \neq a^2k'\] 
-  which cannot be mapped easily to reusable, named lemmas.
-
-  \item \textbf{Efficient SMT Translation and Symbol Reuse}:    
-  \texttt{FilteredInterval} distinguishes between named variables (e.g., \(i,j,k\)) and 
-  filter constraints (e.g., \(a \mid z\)), allowing precise and minimal Z3 encodings with 
-  clear substitution maps. This avoids unnecessary quantifier nesting and improves solver performance. 
-  A \texttt{ConditionSet}-only approach would treat every constraint as global, 
-  introducing more existential quantifiers and losing the semantic distinction between format and filter.
-
-  }
-
-\noindent
-As a result, \texttt{FilteredInterval} provides the semantic and operational control essential for symbolic case-based proof automation, which raw \texttt{ConditionSet}-based encodings cannot support in a modular, composable, or verifiable way.
-
-
-
 \subsubsection{Symbolic Size Computation using \texttt{SymPy}}
 
 SymPy plays a central role in enabling symbolic reasoning, algebraic manipulation, and structured enumeration in the symbolic size analysis pipeline. The key uses of SymPy can be itemized as follows:
@@ -1702,7 +1607,7 @@ s.add(a * x1 + a * x2 == (a + 1) * x3)
 # Divisibility: a | x1
 s.add(x1 == a * k1)
 
-# Non-divisibility: not(a^2 | x2)
+# Non-divisibility: a^2 ∤ x2
 s.add(x2 != a**2 * k2)
 
 # Format expression for x3
