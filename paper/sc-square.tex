@@ -148,11 +148,6 @@ Symbolic Computation
 \section{Introduction}
 The study of Rado numbers \cite{rado1933} and colouring problems lies at the heart of Ramsey theory and additive combinatorics. 
 In this paper, we present several previously unknown values and bounds of Rado numbers as well as an automated framework for proving lower bounds on multicolor Rado numbers using symbolic partitioning and satisfiability checking.
-We focus on specific families of linear equations such as $ax_1 + ax_2 = (a+1)x_3$ and $ax_1 + bx_2 = bx_3$, and demonstrate new lower bounds corresponding to these equations.
-
-Our key contribution is a fully symbolic, interval-based encoding that constructs candidate colourings using arithmetic formats and verifies the absence of monochromatic solutions using symbolic constraints and SMT solving in Z3. The encoding integrates number-theoretic filters such as divisibility, format decomposition, and symbolic size bounds, and translates them into formal satisfiability queries. We automate contradiction checking using a combination of symbolic pattern recognition and quantified integer logic.
-
-This work bridges experimental mathematics with symbolic computation and SAT-solving methodologies, providing a template for automating mathematical discovery and proof in additive number theory. We believe it aligns closely towards introducing a verifiable and symbolic approach to combinatorial search, verification, and arithmetic partition problems using satisfiability solvers.
 
 \subsection{Combinatorial Context}
 For integers $a$, $b$, let $[a,b]$ denote the set of integers $\set{x: a\leq x\leq b}$. 
@@ -164,39 +159,27 @@ The following theorem by Rado \cite{rado1933} gives necessary and sufficient con
 
 \begin{theorem}[Rado \cite{rado1933}]\label{th-rado}
 For nonzero integers $a_1$, $a_2$, $\dotsc$, $a_m$ and integer $c$, 
-%let ${\cal E}(m,c)$ represent the equation $\sum_{i=1}^ma_ix_i=c,$
 let $s=\sum_{i=1}^ma_i$. Then:
-\begin{itemize}
-\item [$(i)$] The equation $\sum_{i=1}^ma_ix_i=0$ is regular if and only if there 
-exists a nonempty set $D\subseteq [1,m]$ such that
-$\sum_{d\in D}a_d=0$.
-\item [$(ii)$] The equation $\sum_{i=1}^ma_ix_i=c$ is regular if and only if one 
+\myitemize{11pt}{
+\item The equation $\sum_{i=1}^ma_ix_i=0$ is regular if and only if there 
+exists a nonempty set $D\subseteq [1,m]$ such that $\sum_{d\in D}a_d=0$.
+\item The equation $\sum_{i=1}^ma_ix_i=c$ is regular if and only if one 
 of the following two conditions holds:
 $(a)$ ${c\over s}\in {\mathbb Z}^+$;
 $(b)$ ${c\over s}\in {\mathbb Z}^-$ and $\sum_{i=1}^ma_ix_i=0$ is regular.
-\end{itemize}
+}
 \end{theorem}
 
 For nonzero integers $a_1$, $a_2$, $\dotsc$, $a_m$ and integer~$c$, let the linear equation $\sum_{i=1}^{m-1}a_ix_i+c=a_mx_m$ be represented by
 ${\cal E}(m, c; a_1,a_2,\ldots,a_m)$. For simplicity, we write ${\cal E}(m, c; a_1,a_2,\ldots,a_m)$ as ${\cal E}(m,c)$ and $R_k({\cal E}(m,c))$ as $R_k(m,c)$
-if $a_i=1$ for $1\leq i\leq m$ in the equation. 
-
-For a given linear equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ and a positive integer $k$, the $k$-colour
+if $a_i=1$ for $1\leq i\leq m$ in the equation. For a given linear equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ and a positive integer $k$, the $k$-colour
 \emph{Rado number} $R_k({\cal E}(m,c; a_1,a_2,\ldots,a_m))$ is defined as the smallest positive integer
 $n$, if it exists, from the definition of $k$-regularity demonstrating that the equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ is $k$-regular.  Otherwise, we say that
 $R_k({\cal E}(m,c; a_1,a_2,\ldots,a_m))$ is infinite if there is a $k$-colouring of the positive integers with no monochromatic solution to ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$.  
-
-\begin{comment}
-In this paper, we have investigated values and bounds of Rado numbers for the equations ${\cal E}(3,0; a,a,b)$ and ${\cal E}(3,0; a,b,b)$.
-We compute a number of previously unknown exact values using SAT solvers.
-Based on computational data, we have formulated conjectures and have proven some general lower bounds.
-%The lower bounds are automatically verified using a new exhaustive search tool we developed called \AC.
-
-\section{Background and Our Contributions}
-\end{comment}
 Surprisingly, not much is known about the properties of Rado numbers for $k=3$.
 Schaal \cite{schaal1995} (1995) proved the first general result for $R_3(m,c)$ and showed that the 3-colour Rado numbers $R_3(3,c)$ are always finite and $R_3(3, c) = 13c+14$ for $c\geq 0$.
-Adhikari et al.~\cite{adhikari2015} (2015) proved two exact formulas for $c\geq 0$,
+Adhikari et al.~\cite{adhikari2015} (2015) proved the exact formulas for \(R_3(4,c)\) and \(R_3(5,c)\) with \(c\geq 0\).
+\begin{comment}
 \begin{align*}
 R_3(4,c) &=
 \begin{cases}
@@ -212,12 +195,11 @@ R_3(5,c) &=
 31c+94 & \text{otherwise.}
 \end{cases}
 \end{align*}
-
-\noindent
+\end{comment}
 Chang et al.~\cite{chang2022} (2022) recently showed 
 \myitemize{11pt}{
-\item $R_3({\cal E}(3, 0; 1, -1, a-2)) = a^3-a^2-a-1$ for $a\geq 3$,
-which was previously conjectured by Myers \cite{myers2015}.
+\item $R_3({\cal E}(3, 0; 1, -1, a-2)) = a^3-a^2-a-1$ for $a\geq 3$ 
+(previously conjectured by Myers \cite{myers2015}).
 \item $R_3({\cal E}(3, 0, a, -a, (a-1))) = a^3+(a-1)^2$ for $a\geq 3$. 
 \item $R_3({\cal E}(3, 0;a, -a, b)) = a^3$ for $b\geq 1$, $a\geq b+2$, and $\gcd(a,b)=1$. 
 }
@@ -283,7 +265,23 @@ Being guided by patterns generated by SAT solvers, we have proven the following 
     {R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1).
     \]
 \end{theorem}
-      
+
+%We focus on specific families of linear equations such as $ax_1 + ax_2 = (a+1)x_3$ and $ax_1 + bx_2 = bx_3$, and demonstrate new lower bounds corresponding to these equations.
+
+\begin{comment}
+Our key contribution is a fully symbolic, interval-based encoding that constructs candidate 
+colourings using arithmetic formats and verifies the absence of monochromatic solutions 
+using symbolic constraints and SMT solving in Z3. The encoding integrates number-theoretic 
+filters such as divisibility, format decomposition, and symbolic size bounds, and 
+translates them into formal satisfiability queries. We automate contradiction checking using a 
+combination of symbolic pattern matching and quantified integer logic.
+This work bridges experimental mathematics with symbolic computation 
+and SAT-solving methodologies, providing a template for automating mathematical discovery 
+and proof in additive number theory. We believe it aligns closely towards introducing a 
+verifiable and symbolic approach to combinatorial search, verification, and 
+arithmetic partition problems using satisfiability solvers.
+\end{comment}
+
 The lower bounds are automatically verified using a symbolic analyzer and proof engine we developed, called 
 \textbf{\AC}\footnote{\href{https://github.com/laminazaman/RadoNumbers/AutoCase}{https://github.com/laminazaman/RadoNumbers/AutoCase}}.
 \AC\ constructs case-based set partitions and encodes colourings as symbolic constraint systems.
@@ -297,6 +295,10 @@ For each colour case, it performs the following:
 }
 A case is rejected if the symbolic system is proven unsatisfiable under the given assumptions (e.g., \(a \geq 7\), \(a\) odd).
 If all colourings lead to contradiction, \AC\ certifies the symbolic non-existence of monochromatic solutions and thereby verifies the lower bound.
+
+We are not aware of any such tool for automated case-based proof analysis. We expect this work to bridge 
+experimental mathematics with symbolic computation and SAT-solving methodologies, providing a template for automating mathematical discovery 
+and proofs in additive number theory.
 
 \section{Computational Results}\label{sec:computational-results}
 
