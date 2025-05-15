@@ -878,7 +878,7 @@ The input can be specified as described in section \ref{sec:spec}. Due to simpli
 arithmetic filters, and structural filters will not be applicable. 
 
 \subsubsection{Input Processing}
-The prover verifies that for all $x \in P_i$ and $y \in P_j$, the resulting value $z = ax + y$ does not lie in any partition block assigned the same colour as $x$ and $y$. This ensures that no monochromatic solution to the equation $ax + y = z$ exists under the given colouring.
+The prover verifies that for all $x, y$ belonging to the same colour-class \(P_i\), the resulting value $z = ax + y$ does not lie in \(P_i\), thereby ruling out monochromatic solutions to \(ax + y = z\).
 
 Based on the symbolic colouring, the prover enumerates all valid combinations of variable assignments. Specifically, it generates $4^3 = 64$ cases for colour $0$, $2^3 = 8$ cases for colour $1$, and $1$ case for colour $2$, yielding a total of $73$ colour-cases. These cases correspond to the combinations of source intervals for $(x, y)$ and target intervals for $z$.
 
