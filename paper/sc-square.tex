@@ -293,7 +293,6 @@ For each colour case, it performs the following:
 \item Assigns each variable in the equation (e.g., \(x_1, x_2, x_3\)) to a symbolic interval with a unique colour.
 \item Aggregates all structural constraints including interval bounds, format expressions, and arithmetic filters such as divisibility and non-divisibility.
 \item Symbolically encodes the target equation and constraints using \texttt{SymPy} and translates them into SMT constraints passed to \texttt{Z3}.
-\item Evaluates contradiction lemmas (e.g., divisibility configurations that preclude a solution) with solver analysis.
 }
 A case is rejected if the symbolic system is proven unsatisfiable under the given assumptions (e.g., \(a \geq 7\), \(a\) odd).
 If all colourings lead to contradiction, \AC\ certifies the symbolic non-existence of monochromatic solutions and thereby verifies the lower bound.
@@ -805,8 +804,6 @@ Analyzes each case while maintaining a structured log of human-readable argument
 
   \item The solver checks whether the symbolic system is satisfiable. If unsatisfiable, the system logs the outcome along with a contradiction explanation, often based on filters like excluded divisibility, parameter ranges, or format misalignment.
 
-  \item Additionally, user-defined contradiction lemmas (e.g., “if all \(x_i\) are divisible by \(a\) but not \(a^2\), then no solution exists”) are evaluated as pre-compiled symbolic conditions. These lemmas are checked alongside the Z3 outcome and can short-circuit case analysis when satisfied.
-
   \item The contradiction analysis is symbolic and general — it verifies that under all parameter values satisfying the assumptions, the given assignment cannot yield a valid solution.
 
 }
@@ -878,7 +875,7 @@ We now define the colouring function $\delta\colon [1, a^3+5a^2+7a] \rightarrow 
 
 \subsubsection{Input specification}
 The input can be specified as described in section \ref{sec:spec}. Due to simplicity of the partition, only definition of the intervals will be applicable, but
-arithmetic filters, structural filters, and contradiction lemmas will not be applicable. 
+arithmetic filters, and structural filters will not be applicable. 
 
 \subsubsection{Input Processing}
 The prover verifies that for all $x \in P_i$ and $y \in P_j$, the resulting value $z = ax + y$ does not lie in any partition block assigned the same colour as $x$ and $y$. This ensures that no monochromatic solution to the equation $ax + y = z$ exists under the given colouring.
