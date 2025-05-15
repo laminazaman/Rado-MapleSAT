@@ -763,23 +763,34 @@ where the {\em Input Sets} is a tuple with \(m-1\) elements and the {\em Forbidd
 }  
 
 \subsubsection{Analyzer}
-Analyzes each case while maintaining a structured log of human-readable arguments that lead to contradictions. For a given colouring of the intervals, the prover explores all admissible combinations of intervals assigned to the variables in the equation (e.g., $x$, $y$, $z$) under the constraint that each comes from a distinct colour class. \CB{What? This should be the \emph{same} colour class.  Even the ``input sets'' you allude to above should not be disinct in general.}
+%Analyzes each case while maintaining a structured log of human-readable arguments that lead to contradictions. For a given colouring of the intervals, the prover explores all admissible combinations of intervals assigned to the variables in the equation (e.g., $x$, $y$, $z$) under the constraint that each comes from a distinct colour class. 
+%\CB{What? This should be the \emph{same} colour class.  Even the ``input sets'' you allude to above should not be disinct in general.}
+Within a given colouring, the prover systematically explores all admissible combinations of sets assigned to the variables in the equation, 
+where each variable is taken from the same colour class. For each such case, it symbolically verifies 
+that no solution exists satisfying the equation under the imposed divisibility, format, and value constraints. 
+If all such cases succeed, the prover confirms the absence of monochromatic solutions.
 
 \myitemize{11pt}{
-  \item For each assignment, \CB{What assignment?} the tool aggregates all associated symbolic constraints: interval bounds (e.g., \(x \in [1, a^3]\)), format constraints (e.g., \(x = i a^2 + j a\)), and arithmetic filters (e.g., \(y \nmid a\), \(z \mid a^2\)).
+  \item For each assignment of sets to the variables in the equation, 
+  %\CB{What assignment?} 
+  the tool aggregates all associated symbolic constraints: interval bounds (e. g., \(x \in [1, a^3]\)), format constraints (e. g., \(x = i a^2 + j a\)), and arithmetic filters (e.g., \(y \nmid a\), \(z \mid a^2\)).
 
-  \item It then encodes the target equation (e.g., \(a x + a y = (a+1) z\)) and all constraints into a SMT expression, along with assumptions (e.g., \(a \geq 7\), \(\texttt{prime}(a)\), \(\gcd(a, b) = 1\)).
-  The translation process covers the following core patterns in \SymPy: \CB{What is a ``core pattern''?}
+  \item It then encodes the target equation (e. g., \(a x + a y = (a+1) z\)) and all constraints into an SMT expression, along with assumptions (e.g., \(a \geq 7\), \(\texttt{prime}(a)\), \(\gcd(a, b) = 1\)).
+  The translation process supports a broad range of symbolic constructs in \SymPy, including integer inequalities, polynomial equalities, floor and ceiling operations, divisibility conditions, and logical connectives.
+  %The translation process covers the following core patterns in \SymPy: 
+  %\CB{What is a ``core pattern''?}
   
-  \myitemize{11pt}{
-    \item Atomic expressions (e.g., sympy.Integer(n)), Boolean connectives (e.g., sympy.And(expr)), arithmetic expressions (e.g., sympy.Add(a, b)), and relational expressions.
-    \item Modular arithmetic (e.g., sympy.Mod(a, b)) and divisibility constraints. Divisibility constraints like (`divides', \(d\), \(x\)) are 
-    converted into existential quantifier formulas \(\exists{k}\in\Z_{>0}, x = dk\). Similarly, the constraint (`not\_divides', \(d\), \(x\)) is converted  
-    into \(\forall{k}>0, x \neq dk\). 
-  }
-
-  \item The solver checks whether the symbolic system is satisfiable. If unsatisfiable, the system logs the outcome along with a contradiction explanation, often based on filters like excluded divisibility, parameter ranges, or format misalignment.
-  \CB{How are you able to get this information from \ZT?}
+  %\myitemize{11pt}{
+  %  \item Atomic expressions (e.g., sympy.Integer(n)), Boolean connectives (e.g., sympy.And(expr)), arithmetic expressions (e.g., sympy.Add(a, b)), and relational expressions.
+  %  \item Modular arithmetic (e.g., sympy.Mod(a, b)) and divisibility constraints. Divisibility constraints like (`divides', \(d\), \(x\)) are 
+  %  converted into existential quantifier formulas \(\exists{k}\in\Z_{>0}, x = dk\). Similarly, the constraint (`not\_divides', \(d\), \(x\)) is converted  
+  %  into \(\forall{k}>0, x \neq dk\). 
+  %}
+  \item The solver checks whether the symbolic system is satisfiable. 
+  If the formula is unsatisfiable, the system logs the outcome along with symbolic constraints 
+  leading to the contradiction. While detailed reasoning is not extracted from \ZT, the prover maintains a record of the constraint configuration for each case, allowing human verification of why a solution is impossible.
+  %If unsatisfiable, the system logs the outcome along with a contradiction explanation, often based on filters like excluded divisibility, parameter ranges, or format misalignment.
+  %\CB{How are you able to get this information from \ZT?}
 
   \item The contradiction analysis is symbolic and general—it verifies that under all parameter values satisfying the assumptions, the given assignment cannot yield a valid solution.
 
