@@ -814,62 +814,25 @@ If every such assignment leads to a contradiction, the tool concludes that the e
 \subsubsection*{Mini Symbolic Proof Example: Disjointness by Equation and Filters}
 \begin{example}\label{example:z3}
 We illustrate a symbolic case analyzed by AutoCase, where each variable in the equation \( a x_1 + a x_2 = (a+1) x_3 \) is assigned to distinct symbolic intervals with bounds, divisibility filters, and format expressions. The analyzer constructs the following constraint system:
-
-\begin{itemize}
-  \item \textbf{Global Assumptions}:
-  \[
-  a \in \mathbb{Z}_{>0}
-  \]
-
-  \item \textbf{Equation Constraint}:
-  \[
-  a x_1 + a x_2 = (a + 1) x_3
-  \]
-
-  \item \textbf{Bounds}:
-  \[
-  x_1, x_2, x_3 \in [1, a^2] \quad \Rightarrow \quad
-  \begin{cases}
-    x_1 \geq 1,\ x_1 \leq a^2 \\
-    x_2 \geq 1,\ x_2 \leq a^2 \\
-    x_3 \geq 1,\ x_3 \leq a^2
-  \end{cases}
-  \]
-
-  \item \textbf{Divisibility Filter} on \(x_1\):
-  \[
-  a \mid x_1 \quad \Rightarrow \quad x_1 = a \cdot k_1,\quad k_1 > 0
-  \]
-
-  \item \textbf{Non-divisibility Filter} on \(x_2\):
-  \[
-  a^2 \nmid x_2 \quad \Rightarrow \quad x_2 \neq a^2 \cdot k_2 \quad \text{for any } k_2 > 0
-  \]
-
-  \item \textbf{Format Expression for \(x_3\)}:
-  \[
-  x_3 = a(a+1)i + aj + k
-  \quad \text{with} \quad
-  \begin{cases}
-    0 \leq i < a^2 \\
-    0 \leq j \leq a \\
-    2\left\lfloor \frac{j}{2} \right\rfloor + 1 \leq k \leq a - 1
-  \end{cases}
-  \]
-
+\myitemize{11pt}{
+  \item \textbf{Global Assumptions}: \( a \in \mathbb{Z}_{>0} \)
+  \item \textbf{Equation Constraint}: \( a x_1 + a x_2 = (a + 1) x_3 \)
+  \item \textbf{Bounds}: \( x_1, x_2, x_3 \in [1, a^2] \quad \Rightarrow \quad x_i\geq 1, x_i\leq a^2\) for \(i\in\{1,2,3\}\)
+  \item \textbf{Divisibility Filter} on \(x_1\): \( a \mid x_1 \quad \Rightarrow \quad x_1 = a \cdot k_1,\quad k_1 > 0 \)
+  \item \textbf{Non-divisibility Filter} on \(x_2\): \( a^2 \nmid x_2 \quad \Rightarrow \quad x_2 \neq a^2 \cdot k_2 \quad \text{for any } k_2 > 0 \)
+  \item \textbf{Format Expression for \(x_3\)}: \[ x_3 = a(a+1)i + aj + k \quad \text{with} \quad 0 \leq i < a^2, 0 \leq j \leq a, 2\left\lfloor \frac{j}{2} \right\rfloor + 1 \leq k \leq a - 1 \]
   \item \textbf{Total Constraint Set} (to be passed to Z3):
   \[
   \begin{aligned}
     & a x_1 + a x_2 = (a+1) x_3 \\
     & x_1 = a \cdot k_1,\quad k_1 > 0 \\
-    & x_2 \neq a^2 \cdot k_2 \\
+    & \forall{k_2 > 0}, x_2 \neq a^2 \cdot k_2 \\
     & x_3 = a(a+1)i + aj + k \\
     & 0 \leq i < a^2,\quad 0 \leq j \leq a,\quad 2\left\lfloor \frac{j}{2} \right\rfloor + 1 \leq k \leq a - 1 \\
     & x_1, x_2, x_3 \in [1, a^2]
   \end{aligned}
   \]
-
-\end{itemize}
+  }
 
 \noindent
 The set of constraints in Z3 are given in Appendix \ref{appendix:z3}.
