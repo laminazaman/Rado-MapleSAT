@@ -724,22 +724,24 @@ Then, disjointness reduces to checking whether the conjunction of both interval 
     then we add \texttt{sp.Eq(z, format\_expr)} along with symbolic bounds on the variables \( i_j \).
     Format variable bounds (e.g., \( 0 \leq i < a^2 \)) are also added as symbolic constraints.
 
-    Consider the interval \( A \) defined by
+    For instance, consider two intervals \(A\) and \(B\):
+    \myitemize{11pt}{
+      \item Interval \(A\) is defined by the format: 
+      \[
+        z = a(a+1)i + aj + k \quad \text{where}\quad 0 \leq i < a^2, \quad 0 \leq j \leq a, \quad \text{and} \quad 2\lfloor j/2 \rfloor + 1 \leq k \leq a - 1,
+      \] with constraint \(z\not\equiv{0}\pmod{a}\).
+    
+      \item Interval \(B\) is defined by the format:
         \[
-        z = a(a+1)i + aj + k \quad \text{where}\quad 0 \leq i < a^2, \quad 0 \leq j \leq a, \quad \text{and} \quad 2\lfloor j/2 \rfloor + 1 \leq k \leq a - 1 .
-        \]
-        Meanwhile, \( B \) uses
-        \[
-        z = i(a^3 + a^2), \quad 1 \leq i \leq \lfloor (a - 1)/2 \rfloor .
-        \]
-        Assuming \( z \in A \cap B \), we obtain
-        \[
-        a(a+1)i + aj + k = i(a^3 + a^2) \Rightarrow z \equiv 0 \mod a^2 .
-        \]
-        \CB{This equation is not correct, as the same variable $i$ appears on both sides.  But also the equation isn't even used below.}
-        But from \( A \), we also have \( z \not\equiv 0 \mod a \), 
-        leading to contradiction since \( a^2 \mid z \Rightarrow a \mid z \).
-        Therefore, \( A \cap B = \varnothing \).
+        z = t(a^3 + a^2), \quad 1 \leq t \leq \lfloor (a - 1)/2 \rfloor.
+        \] implying \(z\equiv{0}\pmod{a^2}\).
+    }
+      Now, assume \( z \in A \cap B \). Then \(z\equiv{0}\pmod{a^2}\) which implies \(z\equiv{0}\pmod{a}\) 
+      contradicts the constraint from \(A\). Therefore, \(A\cap B=\emptyset\).  
+     %   \CB{This equation is not correct, as the same variable $i$ appears on both sides.  But also the equation isn't even used below.}
+     %   But from \( A \), we also have \( z \not\equiv 0 \mod a \), 
+     %   leading to contradiction since \( a^2 \mid z \Rightarrow a \mid z \).
+     %   Therefore, \( A \cap B = \varnothing \).
   
 }
 
