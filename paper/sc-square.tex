@@ -850,7 +850,10 @@ From these, we define the colouring function $\delta\colon [1, a^3+5a^2+7a] \rig
 %arithmetic filters, and structural filters will not be applicable. 
 
 \subsubsection{Input Processing}
-The prover verifies that for all $x, y$ belonging to the same colour-class \(P_i\), the resulting value $z = ax + y$ does not lie in \(P_i\), thereby ruling out monochromatic solutions to \(ax + y = z\). \CB{$P_i$ is not a colour class, please rewrite to be consistent with the above.}
+%The prover verifies that for all $x, y$ belonging to the same colour-class \(P_i\), the resulting value $z = ax + y$ does not lie in \(P_i\), thereby ruling out monochromatic solutions to \(ax + y = z\). 
+Within a colour-class, the prover considers all possible pairs \(x,y\) drawn from the sets in that class, and verifies that \(z=ax+y\) 
+does not belong to any set within the same colour-class.
+%\CB{$P_i$ is not a colour class, please rewrite to be consistent with the above.}
 
 Based on the symbolic colouring, the prover enumerates all valid combinations of variable assignments. Specifically, it generates $4^3 = 64$ cases for colour $0$, $2^3 = 8$ cases for colour $1$, and $1$ case for colour $2$, yielding a total of $73$ colour-cases. These cases correspond to the combinations of source intervals for $(x, y)$ and target intervals for $z$.
 
@@ -907,10 +910,11 @@ Since \(z\) is forced outside the monochromatic partitions, we conclude that no 
 \end{example} 
 The same type of analysis applies to all other colour cases, ensuring that the generated constraints exhaustively eliminate any monochromatic solution.
 
+\begin{comment}
 The verifier then systematically verifies whether \(z\) belongs to any of the forbidden sets for all generated cases.
 \CB{Isn't this what was just described above?  If not, why is an additional check needed?}
 If \(z\) remains outside these sets in every case, then the colouring successfully avoids monochromatic solutions to \(ax+y=z\), establishing the validity of the lower bound.
-
+\end{comment}
 
 We use \AC\ to symbolically verify the colourings used in the proofs of Theorem~\ref{th:lb-abb} and Theorem~\ref{th:lb-aaap1}.  In detail, \AC\ performs an exhaustive search verifying
 the provided colourings avoid monochromatic solutions for the equation under consideration (and thus prove a lower bound on the corresponding Rado number).
@@ -1016,6 +1020,7 @@ The implementation of AutoCase's exhaustive search algorithm is available in the
     \normalsize
     \end{center}
     \CB{Shouldn't the upper-left $4\times2$ block of the first table be coloured black, not red?}
+    \TA{The upper-left \(4\times 2\) corresponds to $R_1 = \set{v \in P_0: v\not\equiv 0\pmod{b}}$, the 8 elements not divisible by 3 in [1,12]}
     \end{example}
     
   Now, consider the colouring $\delta\colon [1, a^3+a^2+(2b+1)a] \rightarrow [0,1,2]$ defined as:
@@ -1070,7 +1075,9 @@ The implementation of AutoCase's exhaustive search algorithm is available in the
   \subsection{Proof of Theorem \ref{th:lb-aaap1} (lower bound for $R_3({\cal E}(3, 0; a, a, a+1))$)}
   
   \begin{observation}\label{obs:example-grids}
-  For odd positive integers $a\geq 5$, \CB{In the introduction you said $a\geq7$.} there exists a certificate (computed using a SAT solver) for ${R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1)$ of length $a^3(a+1)-1$ where certain repetitive patterns appear as blocks of coloured integers within the certificate. Consider the examples for ${R_3}({\cal E}(3, 0; 7, 7, 8))$.
+  For odd positive integers $a\geq 7$, 
+  %\CB{In the introduction you said $a\geq7$.} 
+  there exists a certificate (computed using a SAT solver) for ${R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1)$ of length $a^3(a+1)-1$ where certain repetitive patterns appear as blocks of coloured integers within the certificate. Consider the examples for ${R_3}({\cal E}(3, 0; 7, 7, 8))$.
   \begin{center}
   \scriptsize
   \begin{tabular}{cc}
