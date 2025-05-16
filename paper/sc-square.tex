@@ -1694,6 +1694,26 @@ s.add(x3 >= 1, x3 <= a**2)
 \end{verbatim}
 
 
+\section{Injectivity of format-strings in Theorem \ref{th:lb-aaap1}}
+\myitemize{11pt}{
+  \item \textbf{Injectivity of \(R_\ell\) and \(B_\ell\):} Let \(x = a(a+1)i + aj + k\) and \(x' = a(a+1)i' + aj' + k'\) 
+with \(0\leq i,i'\leq a^2-1\), \(0\leq j,j'\leq a\), and \(1\leq k,k'\leq a-1\). 
+Assume \(x = x'\). Then \[a(a+1)(i - i') + a(j - j') + (k - k') = 0,\]
+which implies \(k - k' \equiv 0 \pmod{a}\), or equivalently \(k \equiv k' \pmod{a}\). 
+Since \(1 \leq k, k' \leq a - 1\), this forces \(k = k'\).
+Substituting back into the original equation, we obtain:
+\[a(a+1)(i - i') + a(j - j') = 0 \quad \Rightarrow \quad (a+1)(i - i') + (j - j') = 0.\]
+Rewriting this, we get: \[j - j' = -(a+1)(i - i').\]
+Suppose now, for contradiction, that \((i,j) \ne (i',j')\). 
+Then \(i \ne i'\), and so \(|j - j'| = |(a+1)(i - i')|\). 
+But since \(j, j' \in [0, a]\), we have \(|j - j'| \leq a\), 
+while \(|(a+1)(i - i')| \geq a+1\) for any \(i \ne i'\). This yields a contradiction.
+Hence, we must have \(i = i'\) and therefore \(j = j'\). Combined with \(k = k'\), 
+we conclude that \((i, j, k) = (i', j', k')\), and so the format is injective.
+
+Therefore, the expression \(x = a(a+1)i + aj + k\) defines an injective map over the domains used for both \(R_\ell\) and \(B_\ell\).
+}
+
 \begin{comment}
 \begin{lemma}\label{lem:A_0}
   For a prime $a\geq 7$, the set $A_0(a)$ contains no solution to ${\cal E}(3,0; a,a,a+1)$.
