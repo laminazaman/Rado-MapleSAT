@@ -651,7 +651,7 @@ These inputs are defined using \texttt{SymPy} to facilitate symbolically:
     \[S_0 = \set{x \in [L, H]: \mathrm{lcm}(D)|x},\]
     and for any \(T\subseteq \mathit{ND}\), define:
     \[S_T = \set{x \in [L, H]: \mathrm{lcm}(D\cup T)|x}.\]
-    The set of elements \(x\) divisible by all in \(D\) and none in \(T\) is:
+    The set of elements \(x\) divisible by all in \(D\) and none in \(\mathit{ND}\) is:
     \[|S| = |S_0| - \sum_{T\subseteq \mathit{ND},T\neq\emptyset}(-1)^{|T|+1}|S_T| = 
       \sum_{T \subseteq \mathit{ND}} (-1)^{|T|}\left(
         \left\lfloor \frac{H}{\mathrm{lcm}(D \cup T)} \right\rfloor -
