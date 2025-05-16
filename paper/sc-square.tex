@@ -296,6 +296,18 @@ the operations supported by ConditionSets was too limited for our purposes.
 In \AC, operations on symbolic sets are performed by employing a combination of the Python symbolic computation
 library \SymPy~\cite{sympy} and the SMT (SAT modulo theories) constraint solver \ZT~\cite{deMoura2008}.
 
+Our work therefore fits into the ``SC-Square'' paradigm of combining satisfiability checking
+with symbolic computation~\cite{abraham2016,Bright2022}.  Over the past decade, the SC-Square
+community has combined the tools of satisfiability checking (e.g., SAT and SMT solvers)
+with the tools of symbolic computation (e.g., computer algebra systems and libraries) in order
+to make progress on problems benefiting from both the search and learning of SAT/SMT solvers
+and the mathematical sophistication of computer algebra.  As just a single example,
+computer algebra libraries are able to detect if two mathematical objects are isomorphic.
+Augmenting a SAT solver with isomorphism detection can dramatically improve
+its efficiency on mathematical problems like proving the nonexistence of an order ten projective
+plane~\cite{Bright2021} or enumerating various kinds of graphs up to isomorphism,
+something that can be done by SAT modulo symmetries~\cite{Kirchweger2023} or SAT+CAS~\cite{Li2024} solvers.
+
 \begin{comment}
 \AC\ constructs case-based set partitions and encodes colourings as symbolic constraint systems.
 For each colour case, it performs the following:
