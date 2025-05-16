@@ -645,18 +645,20 @@ These inputs are defined using \texttt{SymPy} to facilitate symbolically:
 \myitemize{11pt}{
   \item \textbf{Interval size with divisibility filters} 
     Let the interval be defined as \([L, H] = [\lceil \text{lo} \rceil, \lfloor \text{hi} \rfloor]\).
-    Let \(D\) and \(\mathit{ND}\) denote the set of required and excluded divisors, respectively.  
-    Then, the number of integers in \( [L, H] \) that are divisible by all elements of \( D \), and not divisible by any element of \( \mathit{ND} \), is given by
-    \[
-    \sum_{S \subseteq \mathit{ND}} (-1)^{|S|}
-    \left(
-    \left\lfloor \frac{H}{\mathrm{lcm}(D \cup S)} \right\rfloor
-    -
-    \left\lfloor \frac{L - 1}{\mathrm{lcm}(D \cup S)} \right\rfloor
-    \right) .
+    Let \(D\) and \(\mathit{ND}\) denote the sets of required and excluded divisors, respectively.  
+    Let \[S = \set{x \in [L, H]: \forall{d}\in D, d|x \text{ and } \forall{n}\in \mathit{ND}, n\not{|}x}.\]
+    Let \(S_0\) be defined as: %the set of integers \(x \in [L, H]\) such that \(\mathrm{lcm}(D)|x\), 
+    \[S_0 = \set{x \in [L, H]: \mathrm{lcm}(D)|x},\]
+    and for any \(T\subseteq \mathit{ND}\), define:
+    \[S_T = \set{x \in [L, H]: \mathrm{lcm}(D\cup T)|x}.\]
+    The set of elements \(x\) divisible by all in \(D\) and none in \(T\) is:
+    \[|S| = |S_0| - \sum_{T\subseteq \mathit{ND},T\neq\emptyset}(-1)^{|T|+1}|S_T| = 
+      \sum_{T \subseteq \mathit{ND}} (-1)^{|T|}\left(
+        \left\lfloor \frac{H}{\mathrm{lcm}(D \cup T)} \right\rfloor -
+        \left\lfloor \frac{L - 1}{\mathrm{lcm}(D \cup T)} \right\rfloor\right) .
     \]
     This formula uses inclusion-exclusion to subtract overlapping exclusions and counts values satisfying all required divisibility constraints.
-    \CB{The equation is just stated; explain how it was derived.}
+    %\CB{The equation is just stated; explain how it was derived.}
     \texttt{SymPy} contributes with \texttt{floor}, \texttt{ceiling}, and \texttt{lcm} to enforce and combine arithmetic conditions.
     Consider the interval \([1, b^2a]\) with \(D=\set{b}\) and \(\mathit{ND}=\set{\mathstrut\smash{b^2}}\). Then
     the size of the resulting set is \[
