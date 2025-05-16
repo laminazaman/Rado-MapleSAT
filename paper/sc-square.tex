@@ -672,7 +672,7 @@ These inputs are defined using \texttt{SymPy} to facilitate symbolically:
     Consider a symbolic interval defined by a format expression \(
     x = f(i_1, i_2, \dotsc, i_k)\)
     where \(i_j \in [l_j, h_j] \subset \mathbb{Z}
-    \). Then, the total size of the interval (i.e., the number of distinct tuples that generate elements of the set) is given by the nested sum
+    \). Then, assuming that \(f\) is injective over the specified domain, the total size of the interval (i.e., the number of distinct tuples that generate elements of the set) is given by the nested sum
     \[
     \left| \{ x = f(i_1, \dots, i_k) \mid l_j \leq i_j \leq h_j \} \right| =
     \sum_{i_1 = l_1}^{h_1} \sum_{i_2 = l_2}^{h_2} \cdots \sum_{i_k = l_k}^{h_k} 1 = \prod_{j=1}^{k} (h_j - l_j + 1).
