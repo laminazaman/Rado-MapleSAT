@@ -1696,7 +1696,7 @@ s.add(x3 >= 1, x3 <= a**2)
 
 \section{Injectivity of format-strings in Theorem \ref{th:lb-aaap1}}
 \myitemize{11pt}{
-  \item \textbf{Injectivity of \(R_\ell\) and \(B_\ell\):} Let \(x = a(a+1)i + aj + k\) and \(x' = a(a+1)i' + aj' + k'\) 
+  \item \textbf{Injectivity of \(R_\ell\) or \(B_\ell\):} Let \(x = a(a+1)i + aj + k\) and \(x' = a(a+1)i' + aj' + k'\) 
 with \(0\leq i,i'\leq a^2-1\), \(0\leq j,j'\leq a\), and \(1\leq k,k'\leq a-1\). 
 Assume \(x = x'\). Then \[a(a+1)(i - i') + a(j - j') + (k - k') = 0,\]
 which implies \(k - k' \equiv 0 \pmod{a}\), or equivalently \(k \equiv k' \pmod{a}\). 
@@ -1710,8 +1710,18 @@ But since \(j, j' \in [0, a]\), we have \(|j - j'| \leq a\),
 while \(|(a+1)(i - i')| \geq a+1\) for any \(i \ne i'\). This yields a contradiction.
 Hence, we must have \(i = i'\) and therefore \(j = j'\). Combined with \(k = k'\), 
 we conclude that \((i, j, k) = (i', j', k')\), and so the format is injective.
-
 Therefore, the expression \(x = a(a+1)i + aj + k\) defines an injective map over the domains used for both \(R_\ell\) and \(B_\ell\).
+
+  \item \textbf{Injectivity of \(R_{r}\) or \(B_{r}\):}
+  The \(R_{r1}\) format \(x=ia^4\) with \(i=1\) is trivially injective.
+  For \(B_{r1}\), let \(x = a^4+ia^2\) and \(x'=a^4+i'a^2\) with \(1\leq i,i'\leq a-1\).
+  Assume \(x=x'\). Then \((i-i')a^2=0 \implies i=i'\). Hence the format is injective.
+  Similarly, the format-strings for \(R_{r3}\) and \(B_{r3}\) are clearly injective.
+
+  Let \(x=ia^3+ja^2\) and \(x'=i'a^3+j'a^2\) with \(0\leq i,i' \leq a-1\), 
+  and \(0\leq j,j'\leq i-1\) or \(i+1\leq j,j'\leq a-1\). Assume \(x=x'\). Then
+  \[(i-i')a^3+(j-j')a^2=0 \implies (i-i')a+(j-j')=0 \implies i=i', j=j'\], a contradiction.
+  Therefore, the expression \(x = ia^3+ja^2\) defines an injective map over the domains used for both \(R_{r2}\) and \(B_{r2}\).
 }
 
 \begin{comment}
