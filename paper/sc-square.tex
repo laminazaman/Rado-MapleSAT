@@ -715,12 +715,8 @@ These inputs are defined using \texttt{SymPy} to facilitate symbolically:
     \item \textbf{Format-based symbolic summation} (\texttt{\_format\_based\_size}):
     Consider a symbolic set defined by a format expression \(
     x = f(i_1, i_2, \dotsc, i_k)\)
-%<<<<<<< HEAD
+
     where \(i_j \in [l_j, h_j]\). When $f$ is injective, the total size of the set is given by
-%=======
-%    where \(i_j \in [l_j, h_j] \subset \mathbb{Z}
-%    \). Then, assuming that \(f\) is injective over the specified domain, the total size of the interval (i.e., the number of distinct tuples that generate elements of the set) is given by the nested sum
-%>>>>>>> 75510e927e0fe96ecf06252d962a89e148572067
     \[
     \left| \{ x = f(i_1, \dots, i_k) \mid l_j \leq i_j \leq h_j \} \right| =
     \sum_{i_1 = l_1}^{h_1} \sum_{i_2 = l_2}^{h_2} \cdots \sum_{i_k = l_k}^{h_k} 1 = \prod_{j=1}^{k} (h_j - l_j + 1).
@@ -1693,7 +1689,7 @@ s.add(x2 >= 1, x2 <= a**2)
 s.add(x3 >= 1, x3 <= a**2)
 \end{verbatim}
 
-
+\begin{comment}
 \section{Injectivity of format-strings in Theorem \ref{th:lb-aaap1}}
 \myitemize{11pt}{
   \item \textbf{Injectivity of \(R_\ell\) or \(B_\ell\):} Let \(x = a(a+1)i + aj + k\) and \(x' = a(a+1)i' + aj' + k'\) 
@@ -1723,6 +1719,7 @@ Therefore, the expression \(x = a(a+1)i + aj + k\) defines an injective map over
   \[(i-i')a^3+(j-j')a^2=0 \implies (i-i')a+(j-j')=0 \implies i=i', j=j'\], a contradiction.
   Therefore, the expression \(x = ia^3+ja^2\) defines an injective map over the domains used for both \(R_{r2}\) and \(B_{r2}\).
 }
+\end{comment}
 
 \begin{comment}
 \begin{lemma}\label{lem:A_0}
