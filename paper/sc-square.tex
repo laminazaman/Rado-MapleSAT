@@ -273,7 +273,8 @@ verifiable and symbolic approach to combinatorial search, verification, and
 arithmetic partition problems using satisfiability solvers.
 \end{comment}
 
-The lower bounds are automatically verified using a symbolic analyzer and proof engine we developed, called 
+\subsubsection{A tool for automating case-based analysis}
+The lower bounds in Theorems \ref{th:lb-abb} and \ref{th:lb-aaap1} are automatically verified using a symbolic analyzer and proof engine we developed, called 
 \AC.\footnote{\href{https://github.com/laminazaman/RadoNumbers/tree/main/AutoCase}{github.com/laminazaman/RadoNumbers/tree/main/AutoCase}}
 The motivation has been to avoid errors in the intricate case-analysis which is often routine and repetitive.
 \AC\ constructs case-based set partitions and encodes colourings as symbolic constraint systems.
@@ -287,17 +288,34 @@ format expressions (e. g., \(x = a(a+1)i + aj + k\)), and arithmetic filters suc
 and non-divisibility (e. g., \(x \not\equiv{0}\pmod{a}\)).
 
 %\CB{This uses a lot of technical language, especially for the introduction, that the reader may not be able to appreciate (or worse confuse them).  I recommend just giving an example or examples of the kinds of symbolic set that you support.}
-\item Symbolically encodes the target equation and constraints using \texttt{SymPy} \footnote{\href{https://www.sympy.org/en/index.html}{https://www.sympy.org/en/index.html}} and 
-translates them into SMT (SAT modulo theories) constraints passed to the SMT solver \texttt{Z3} \footnote{\href{https://github.com/Z3Prover/z3}{https://github.com/Z3Prover/z3}}.
+\item Symbolically encodes the target equation and constraints using \texttt{SymPy}\footnote{\href{https://www.sympy.org/en/index.html}{https://www.sympy.org/en/index.html}} and 
+translates them into SMT (SAT modulo theories) constraints passed to the SMT solver\texttt{Z3} \footnote{\href{https://github.com/Z3Prover/z3}{https://github.com/Z3Prover/z3}}.
 %\CB{You aren't citing \SymPy\ or \ZT---their relevant descriptions must be cited.}
 }
 
 A case is rejected if the symbolic system is proven unsatisfiable under the given assumptions (e.g., \(a \geq 7\), \(a\) odd).
 If all colourings lead to contradiction, \AC\ certifies the symbolic non-existence of monochromatic solutions and thereby verifies the lower bound.
 
-We are not aware of any such tool for automated case-based proof analysis. We expect this work to bridge 
-experimental mathematics with symbolic computation and SAT-solving methodologies, providing a template for automating mathematical discovery 
+We are not aware of any such tool for automated case-based proof analysis. 
+AutoCase differs from general symbolic tools like \SymPy\ and 
+SageMath\footnote{\href{https://www.sagemath.org/}{https://www.sagemath.org/}} by focusing specifically 
+on symbolic case-based analysis in combinatorics, such as verifying Rado-type lower bounds. 
+While SymPy provides algebraic manipulation and simplification, and SageMath offers a broad 
+interface to symbolic and numerical tools, neither supports satisfiability-based contradiction 
+checks over structured symbolic partitions. Systems like Z3 can reason about logical constraints, 
+but \AC\ automates the translation of symbolic interval logic into satisfiability queries that Z3 can resolve.
+In contrast, formal proof assistants such as 
+Lean\footnote{\href{https://leanprover-community.github.io/}{https://leanprover-community.github.io/}}, 
+Coq\footnote{\href{https://rocq-prover.org/}{https://rocq-prover.org/}}, and 
+Isabelle\footnote{\href{https://isabelle.in.tum.de/}{https://isabelle.in.tum.de/}} 
+provide rigorously verified proofs but require manual intervention and are ill-suited 
+for automating repetitive symbolic case exploration. In this landscape, \AC\ fills a unique 
+niche by combining symbolic algebra, arithmetic partitioning, and SMT-based unsatisfiability 
+checking into an automated pipeline tailored for combinatorial proof generation.
+We expect this work to bridge experimental mathematics with symbolic computation and SAT-solving methodologies, providing a template for automating mathematical discovery 
 and proofs in additive number theory.
+
+
 
 \section{Computational Results}\label{sec:computational-results}
 
