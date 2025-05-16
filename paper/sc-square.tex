@@ -84,7 +84,7 @@
 %%
 %% The "title" command
 %\title{New Values and Bounds of 3-Colour Rado Numbers}
-\title{Symbolic Sets + SAT for Proving Bounds on Rado Numbers}
+\title{Symbolic Sets for Proving Bounds on Rado Numbers}
 
 %\tnotetext[1]{You can use this document as the template for preparing your publication. We recommend using the latest version of the ceurart style.}
 
@@ -120,7 +120,7 @@
   intersections of sets of the form $\{f(1),f(2),\dotsc,f(a)\}$
   where $a$ is a \emph{symbolic} variable and $f$ is a function
   possibly dependent on $a$.
-  No computer algebra system we are aware of had
+  No computer algebra system that we are aware of currently has
   sufficiently capable support for symbolic sets,
   leading us to develop
   a tool supporting symbolic sets using the Python symbolic computation
@@ -147,7 +147,8 @@ Symbolic Computation
 
 \section{Introduction}
 The study of Rado numbers \cite{rado1933} and colouring problems lies at the heart of Ramsey theory and additive combinatorics. 
-In this paper, we present several previously unknown values and bounds of Rado numbers as well as an automated framework for proving lower bounds on multicolor Rado numbers using symbolic partitioning and satisfiability checking.
+In this paper, we present a number of new values and bounds on Rado numbers,
+as well as an automated framework for proving lower bounds on Rado numbers using symbolic partitioning and satisfiability checking.
 
 \subsection{Combinatorial Context}
 For integers $a$, $b$, let $[a,b]$ denote the set of integers $\set{x: a\leq x\leq b}$. 
@@ -165,8 +166,8 @@ let $s=\sum_{i=1}^ma_i$. Then:
 exists a nonempty set $D\subseteq [1,m]$ such that $\sum_{d\in D}a_d=0$.
 \item The equation $\sum_{i=1}^ma_ix_i=c$ is regular if and only if one 
 of the following two conditions holds:
-$(a)$ ${c\over s}\in {\mathbb Z}^+$;
-$(b)$ ${c\over s}\in {\mathbb Z}^-$ and $\sum_{i=1}^ma_ix_i=0$ is regular.
+$(a)$ $c/s\in {\mathbb Z}^+$;
+$(b)$ $c/s\in {\mathbb Z}^-$ and $\sum_{i=1}^ma_ix_i=0$ is regular.
 }
 \end{theorem}
 
@@ -177,8 +178,8 @@ if $a_i=1$ for $1\leq i\leq m$ in the equation. For a given linear equation ${\c
 $n$, if it exists, from the definition of $k$-regularity demonstrating that the equation ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$ is $k$-regular.  Otherwise, we say that
 $R_k({\cal E}(m,c; a_1,a_2,\ldots,a_m))$ is infinite if there is a $k$-colouring of the positive integers with no monochromatic solution to ${\cal E}(m,c; a_1,a_2,\ldots,a_m)$.  
 Surprisingly, not much is known about the properties of Rado numbers for $k=3$.
-Schaal \cite{schaal1995} (1995) proved the first general result for $R_3(m,c)$ and showed that the 3-colour Rado numbers $R_3(3,c)$ are always finite and $R_3(3, c) = 13c+14$ for $c\geq 0$.
-Adhikari et al.~\cite{adhikari2015} (2015) proved the exact formulas for \(R_3(4,c)\) and \(R_3(5,c)\) with \(c\geq 0\).
+In 1995, Schaal~\cite{schaal1995} proved the first general result for $R_3(m,c)$ and showed that the 3-colour Rado numbers $R_3(3,c)$ are always finite and $R_3(3, c) = 13c+14$ for $c\geq 0$.
+In 2015, Adhikari et al.~\cite{adhikari2015} proved the exact formulas for \(R_3(4,c)\) and \(R_3(5,c)\) with \(c\geq 0\).
 \begin{comment}
 \begin{align*}
 R_3(4,c) &=
@@ -196,27 +197,22 @@ R_3(5,c) &=
 \end{cases}
 \end{align*}
 \end{comment}
-Chang et al.~\cite{chang2022} (2022) recently showed 
+In 2022, Chang et al.~\cite{chang2022} proved
 \myitemize{11pt}{
 \item $R_3({\cal E}(3, 0; 1, -1, a-2)) = a^3-a^2-a-1$ for $a\geq 3$ 
-(previously conjectured by Myers \cite{myers2015}).
-\item $R_3({\cal E}(3, 0, a, -a, (a-1))) = a^3+(a-1)^2$ for $a\geq 3$. 
-\item $R_3({\cal E}(3, 0;a, -a, b)) = a^3$ for $b\geq 1$, $a\geq b+2$, and $\gcd(a,b)=1$. 
+(previously conjectured by Myers \cite{myers2015}),
+\item $R_3({\cal E}(3, 0, a, -a, (a-1))) = a^3+(a-1)^2$ for $a\geq 3$, and
+\item $R_3({\cal E}(3, 0;a, -a, b)) = a^3$ for $b\geq 1$, $a\geq b+2$, and $\gcd(a,b)=1$.
 }
-Chang et al.~\cite{chang2022} also computed the following numerical results:
+They also determined exact values of the Rado numbers
 \myitemize{11pt}{
-    \item \( R_3({\cal E}(3, 0;a, -a, b)) \) for \( 1 \leq a, b \leq 15 \).
-    \item \( R_3({\cal E}(3, 0;a, a, b)) \) for \( 1 \leq a, b \leq 10 \).
-    \item \( R_3({\cal E}(3, 0;a, b, c)) \) for \( 1 \leq a, b, c \leq 6 \).
+    \item \( R_3({\cal E}(3, 0;a, -a, b)) \) for \( 1 \leq a, b \leq 15 \),
+    \item \( R_3({\cal E}(3, 0;a, a, b)) \) for \( 1 \leq a, b \leq 10 \),
+    \item \( R_3({\cal E}(3, 0;a, b, c)) \) for \( 1 \leq a, b, c \leq 6 \),
 }
-as well as the following general results:
-\begin{theorem}[Chang et al.~\cite{chang2022}]\label{th:chang2022}
-The following hold for a 3-term homogeneous linear equation:
-\myitemize{11pt}{
-\item $R_3({\cal E}(3, 0; 1, 1, a)) = \infty$ for $a\geq 4$.
-\item $R_3({\cal E}(3, 0; a, a, 1)) = \infty$ for $a\geq 2$.
-%\item $\dor({\cal E}(3, 0; a, a, b)) \leq 3$ unless $a=1, b=2$.
-}
+as well as the following theorem.
+\begin{theorem}\label{th:chang2022}
+$R_3({\cal E}(3, 0; 1, 1, a)) = \infty$ for $a\geq 4$ and $R_3({\cal E}(3, 0; a, a, 1)) = \infty$ for $a\geq 2$.
 \end{theorem}
 
 %In our paper, we make the following contributions: 
@@ -224,35 +220,36 @@ The following hold for a 3-term homogeneous linear equation:
 %\textbf{Our contributions}
 \subsection{Our contributions}
 In this paper, we have investigated values and bounds of Rado numbers for the equations ${\cal E}(3,0; a,a,b)$ and ${\cal E}(3,0; a,b,b)$.
-We have computed a number of previously unknown exact values using SAT solvers and have extended the results presented in Chang et al.~\cite{chang2022}:
+We have computed a number of previously unknown exact values using SAT solvers, extending the results presented by Chang et al.~\cite{chang2022}
+to the values of
 \myitemize{11pt}{
-\item $R_3({\cal E}(3,0;a,b,b))$ for $1\leq b\leq 15$ and $1\leq a\leq 30$.
+\item $R_3({\cal E}(3,0;a,b,b))$ for $1\leq b\leq 15$ and $1\leq a\leq 30$, and
 \item $R_3({\cal E}(3,0;a,a,b))$ for $1\leq a\leq 15$ and $1\leq b\leq 25$.
 }  
-Being guided by patterns generated by SAT solvers, we have proven the following lower bounds:
+Guided by the satisfying assignments generated the SAT solver in the process of computing these values, we proved the following
+two theorems.
 \begin{theorem}\label{th:lb-abb}
-  Given positive integers $a, b$ with $a > b\geq 3$ and $a^2+a+b > b^2+ba$, if $\gcd(a, b)=1$, then
+  For coprime positive integers $a$, $b$ with $a > b\geq 3$ and $a^2+a+b > b^2+ba$,
     \[
     {R_3}({\cal E}(3, 0; a, b, b)) \geq a^3 + a^2 + (2b+1)a + 1.
     \]
 \end{theorem}
 \begin{theorem}\label{th:lb-aaap1}
-    Given an odd positive integer $a \geq 7$, we have
+    For odd integers $a \geq 7$,
     \[
     {R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1).
     \]
 \end{theorem}
 %Based on computational data, we have formulated conjectures and have proven some general lower bounds.
-Based on computational data generated by SAT solvers and the above lower bounds, we formulate the following conjectures:
+Based on the computational data we generated and the above lower bounds, we propose the following conjectures.
   \begin{conjecture}\label{conj-abb}
-    Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a > b\geq 3$, if $\gcd(a, b)=1$, then
+    For coprime positive integers $a$, $b$ with $a > b\geq 3$ and $a^2+a+b > b^2+ba$,
     \[
     {R_3}({\cal E}(3, 0; a, b, b)) = a^3 + a^2 + (2b+1)a + 1.
     \]
     \end{conjecture}
   \begin{conjecture}\label{conj-aab-odd}
-      For positive integers $a$ and $b$, if $\gcd(a,b)=1$ and $a$ is odd, then
-      for $3\leq a<b\leq 2a-1$,
+      For coprime positive integers $a$, $b$, with $a$ odd, if\/ $3\leq a<b\leq 2a-1$ then
       \[
       R_3({\cal E}(3, 0; a, a, b)) = a^3b.
       \]
@@ -273,23 +270,46 @@ verifiable and symbolic approach to combinatorial search, verification, and
 arithmetic partition problems using satisfiability solvers.
 \end{comment}
 
-\subsubsection{A tool for automating case-based analysis}
-The lower bounds in Theorems \ref{th:lb-abb} and \ref{th:lb-aaap1} are automatically verified using a symbolic analyzer and proof engine we developed, called 
+%\subsubsection{A tool for automating case-based analysis}
+The lower bounds in Theorems \ref{th:lb-abb} and \ref{th:lb-aaap1} are automatically verified using a symbolic analyzer we developed called 
 \AC.\footnote{\href{https://github.com/laminazaman/RadoNumbers/tree/main/AutoCase}{github.com/laminazaman/RadoNumbers/tree/main/AutoCase}}
-The motivation has been to avoid errors in the intricate case-analysis which is often routine and repetitive.
+The motivation has been to avoid errors in the intricate case-based analysis which is often routine and repetitive.
+For example, in order to verify Theorem~\ref{th:lb-aaap1}, AutoCase takes as input
+three symbolically-defined subsets $R$, $G$, $B$ of the integers $[1,a^3(a+1)-1]$ (where $a\geq7$ is a symbolic odd integer).
+\AC\ verifies that the union of $R$, $G$, and $B$ is the set $[1,a^3(a+1)-1]$ and that $R$, $G$, $B$ are mutually disjoint---thereby
+confirming that $R$, $G$, $B$ form a 3-colouring of the positive integers less than $a^3(a+1)$.  Finally, \AC\ confirms
+that there are no monochromatic solutions of the equation $ax+ay=(a+1)z$, i.e., the set $\bigcup_{ax+ay=(a+1)z}\{(x,y,z)\}$
+is disjoint with $R^3$, $G^3$, and $B^3$.
+We stress that the sets defining the colouring are defined \emph{symbolically}, e.g., $\bigcup_{i,j,k}\{f(i,j,k)\}$
+where $f$ is a function (possibly depending on~$a$), the upper and lower bounds on the indices $i$, $j$, $k$
+may depend on $a$, and the elements of the set may be filtered by divisibility predicates such as specifying that
+all elements are divisible by $a$.
+
+Although it would be easy to perform the necessary
+set operations in a typical computer algebra system like Maple, Mathematica, and SageMath
+if $a$ was a known fixed integer, in our application $a$ is a symbolic variable,
+and we are aware of no computer algebra system supporting
+the operations on symbolic sets we require in this paper.  
+Maple and Mathematica seem to lack the ability to even express the set $[1,a]$ when $a$ is symbolic.
+SageMath does have support for a ``ConditionSet'' allowing sets like $[1,a]$ to be formulated, but
+the operations supported by ConditionSets was too limited for our purposes.
+In \AC, operations on symbolic sets are performed by employing a combination of the Python symbolic computation
+library \SymPy~\cite{sympy} and the SMT (SAT modulo theories) constraint solver \ZT~\cite{deMoura2008}.
+
+\begin{comment}
 \AC\ constructs case-based set partitions and encodes colourings as symbolic constraint systems.
 For each colour case, it performs the following:
 \myitemize{11pt}{
 \item Verifies the correctness of the partition. 
 \item Assigns each variable in the equation (e.g., $x$, $y$, $z$) to a symbolic interval belonging to a specified colour-class.
 %\CB{Clarify, it does not make sense to assign these to \emph{unique} colours.}
-\item Aggregates all structural constraints including interval bounds (e. g., \(1\leq x \leq a^3(a+1)-1\)), 
-format expressions (e. g., \(x = a(a+1)i + aj + k\)), and arithmetic filters such as divisibility 
-and non-divisibility (e. g., \(x \not\equiv{0}\pmod{a}\)).
+\item Aggregates all structural constraints including interval bounds (e.g., \(1\leq x \leq a^3(a+1)-1\)), 
+format expressions (e.g., \(x = a(a+1)i + aj + k\)), and arithmetic filters such as divisibility 
+and non-divisibility (e.g., \(x \not\equiv{0}\pmod{a}\)).
 
 %\CB{This uses a lot of technical language, especially for the introduction, that the reader may not be able to appreciate (or worse confuse them).  I recommend just giving an example or examples of the kinds of symbolic set that you support.}
 \item Symbolically encodes the target equation and constraints using \texttt{SymPy}\footnote{\href{https://www.sympy.org/en/index.html}{https://www.sympy.org/en/index.html}} and 
-translates them into SMT (SAT modulo theories) constraints passed to the SMT solver\texttt{Z3} \footnote{\href{https://github.com/Z3Prover/z3}{https://github.com/Z3Prover/z3}}.
+translates them into SMT (SAT modulo theories) constraints passed to the SMT solver \texttt{Z3}\footnote{\href{https://github.com/Z3Prover/z3}{https://github.com/Z3Prover/z3}}.
 %\CB{You aren't citing \SymPy\ or \ZT---their relevant descriptions must be cited.}
 }
 
@@ -314,35 +334,36 @@ niche by combining symbolic algebra, arithmetic partitioning, and SMT-based unsa
 checking into an automated pipeline tailored for combinatorial proof generation.
 We expect this work to bridge experimental mathematics with symbolic computation and SAT-solving methodologies, providing a template for automating mathematical discovery 
 and proofs in additive number theory.
-
+\end{comment}
 
 
 \section{Computational Results}\label{sec:computational-results}
 
-One of the key challenges in Ramsey theory on the integers is the scarcity of data, as generating individual data points is an exceptionally difficult task. However, modern computational tools, including SAT solvers, have significantly alleviated these computational challenges. During the last two decades, SAT solvers have been employed to compute Ramsey-type numbers at different scales and capacities. Some examples are the computation of the values and bounds of van der Waerden numbers (Kouril and Paul~\cite{kouril2006}, Herwig et al.~\cite{herwig2007}, Ahmed~\cite{ahmed2009, ahmed2010, ahmed2011, ahmed2013}, Ahmed et al.~\cite{aks2014}) and Schur numbers (Ahmed and Schaal~\cite{as2015}, Ahmed et al.~\cite{abrs2023a}).  A notable success of SAT solvers in this area of mathematics is the computation of the fifth Schur number by Heule~\cite{heule2018}. 
+One of the key challenges in Ramsey theory on the integers is the scarcity of data, as generating individual data points is an exceptionally difficult task. However, modern computational tools, including SAT solvers, have alleviated some of these computational challenges. During the last two decades, SAT solvers have been employed to compute Ramsey-type numbers at different scales and capacities. Some examples are the computation of the values and bounds of van der Waerden numbers (Kouril and Paul~\cite{kouril2006}, Herwig et al.~\cite{herwig2007}, Ahmed~\cite{ahmed2009, ahmed2010, ahmed2011, ahmed2013}, Ahmed et al.~\cite{aks2014}) and Schur numbers (Ahmed and Schaal~\cite{as2015}, Ahmed et al.~\cite{abrs2023a}).  A notable success of SAT solvers in this area of mathematics is the computation of the fifth Schur number by Heule~\cite{heule2018}. 
 
-Recently, Chang et al.~\cite{chang2022} applied SAT solvers to compute Rado numbers. Building on this progress, we have utilized SAT solvers to determine new exact values of Rado numbers and to uncover patterns in the colourings that avoid monochromatic solutions to the linear equation under investigation. Additionally, we employed symbolic computation to automate certain case-based analyses to automate the verification of our lower bounds. %, further enhancing the efficiency and precision of our study.
+Recently, Chang, De Loera, and Wesley~\cite{chang2022} applied SAT solvers to compute Rado numbers. Building on this progress, we used SAT solvers to determine new exact values of Rado numbers and to uncover patterns in the colourings that avoid monochromatic solutions to the linear equation under investigation. These patterns
+provide general lower bounds on Rado numbers and we employed methods from symbolic computation and satisfiability checking to automate the verification of these lower bounds. %, further enhancing the efficiency and precision of our study.
 
 \subsection{The satisfiability (SAT) problem}
 
 A {\em literal} is a Boolean variable (say $x$) or its negation (denoted $\bar x$). A {\em clause} is a logical disjunction of literals. A {\em formula} is in {\em Conjunctive Normal Form (CNF)} if it is a logical conjunction of clauses.
 
-A {\em truth assignment} is a mapping that maps each variable in its domain to true or false. A truth assignment {\em satisfies a clause} if it maps at least one of its literals to true; the assignment {\em satisfies a formula} if and only if it satisfies each of its clauses. A formula is called {\em satisfiable} if it is satisfied by at least one truth assignment; otherwise it is called {\em unsatisfiable}. The problem of recognizing satisfiable formulas is known as {\em the satisfiability problem}, or SAT for short.
+A {\em truth assignment} is a mapping of each variable in its domain to true or false.
+A truth assignment {\em satisfies a clause} if it maps at least one of its literals to true and the assignment {\em satisfies a formula} if it satisfies each of its clauses.
+A formula is called {\em satisfiable} if it is satisfied by at least one truth assignment and otherwise it is called {\em unsatisfiable}.
+The problem of recognizing satisfiable formulas is known as {\em the satisfiability problem}, or SAT for short.
 
 \subsection{Encoding Rado numbers as SAT problems}
 
-Given positive integers $n$ and $k$, let $F_n^k({\cal E})$ denote a formula that is 
-satisfiable if and only if there exists a $k$-colouring of $[1,n]$ avoiding monochromatic solutions of ${\cal E}$. Therefore, $F_n^k({\cal E})$ is satisfiable if  
-$R_k({\cal E})>n$ and unsatisfiable if $R_k({\cal E})\leq n$.
-\myitemize{11pt}{
-	\item \textbf{Variables:} Variables in $F_n^k({\cal E})$ are defined as $v_{i,j}$ for $0 \leq i \leq k-1$ and $1\leq j\leq n$, such that $v_{i,j}$ is true if and only if colour $i$ is assigned to integer $j$. There are $nk$ variables in the formula. 
-	\item \textbf{Clauses:} Clauses in $F_n^k({\cal E})$ ensure the following constraints:
-	\myitemize{11pt}{
-		\item {\em At least one colour is assigned to integer $j$:} For each integer $j\in [1,n]$, the clause \[(v_{0,j}\vee v_{1,j}\vee\dotsb\vee v_{k-1,j})\] ensures at least one colour $i\in [0,k-1]$ is assigned to $j$. 
-
-		\item {\em At most one colour is assigned to integer $j$:} For each integer $j\in [1,n]$, the clauses \[\bigwedge_{0\leq i_1 < i_2\leq k-1}(\bar{v}_{i_1,j} \vee \bar{v}_{i_2,j})\] ensure at most one colour $i\in [0,k-1]$ is assigned to $j$.
-
-		\item {\em There is no monochromatic solution to ${\cal E}$:} For each colour $i\in [0,k-1]$ and for each solution $(x_1,x_2,\ldots,x_m)$ to ${\cal E}$, the clause
+Given positive integers $n$ and $k$ and a linear equation $\cal E$, we now construct a formula in conjunctive normal form that is 
+satisfiable if and only if there exists a $k$-colouring of $[1,n]$ avoiding monochromatic solutions of ${\cal E}$.
+Therefore, if our formula is satisfiable then  
+$R_k({\cal E})>n$ and if our formula is unsatisfiable then $R_k({\cal E})\leq n$.
+\paragraph{Variables:} Variables are denoted by $v_{i,j}$ for $0 \leq i \leq k-1$ and $1\leq j\leq n$, such that $v_{i,j}$ is true if and only if colour $i$ is assigned to integer $j$. There are $nk$ variables in the formula. 
+	%\item \textbf{Clauses:} Clauses in $F_n^k({\cal E})$ ensure the following constraints:
+\paragraph{At least one colour is assigned to every integer:} For each integer $j\in [1,n]$, the clause \[(v_{0,j}\vee v_{1,j}\vee\dotsb\vee v_{k-1,j})\] ensures at least one colour $i\in [0,k-1]$ is assigned to $j$. 
+\paragraph{At most one colour is assigned to every integer:} For each integer $j\in [1,n]$, the clauses \[\bigwedge_{0\leq i_1 < i_2\leq k-1}(\bar{v}_{i_1,j} \vee \bar{v}_{i_2,j})\] ensure at most one colour $i\in [0,k-1]$ is assigned to $j$.
+\paragraph{There is no monochromatic solution to ${\cal E}$:} For each colour $i\in [0,k-1]$ and for each solution $(x_1,x_2,\ldots,x_m)$ to ${\cal E}$, the clause
 \[(\bar{v}_{i,x_1} \vee \bar{v}_{i,x_2} \vee \cdots \vee \bar{v}_{i,x_m})\] ensures
 the solution $(x_1,x_2,\dotsc,x_m)$ is not monochromatic in colour~$i$. Let ${\cal S}_{{\cal E}, n}$ denote the set of all solutions $(x_1,x_2,\ldots,x_m)$ in $[1,n]$ that satisfy the equation ${\cal E}$. There will be $k\cdot |{\cal S}_{{\cal E}, n}|$ such clauses. 
 We may estimate $|\mathcal{S}_{\mathcal{E}, n}|$ by summing over all possible values of \( (x_1, x_2, \dots, x_{m-1}) \) in the range \( [1, n] \) via
@@ -356,8 +377,7 @@ This gives $|\mathcal{S}_{\mathcal{E}, n}|\leq n^{m-1}$, since \( [\cdot] \leq 1
 %|\mathcal{S}_{\mathcal{E}, n}| = \mathcal{O}(n^{m-1}).
 %\]
 %\CB{I don't understand either one of your equations here. What is being summed and where does the upper bound come from?  Also, don't use eqnarray.}
-
-		\item {\em Breaking permutation symmetry of colours:}
+\paragraph{Breaking permutation symmetry of colours:}
 %
 %For \( 1 \leq j < k \), the clauses  
 %\[
@@ -385,8 +405,6 @@ $R_1({\cal E}(3,0;a,a,1))=2a$, and\/ $R_1({\cal E}(3,0;a,a,b))=\max(a,\lceil b/2
 %\CB{It is a shame we never discussed your symmetry breaking, as I'd estimate your search space is 50\% larger than it needs to be.
 %The clauses $v_{0,0}$ and $\bar v_{0,1}\lor\bar v_{2,2}$, $\bar v_{0,1}\lor\bar v_{0,2}\lor\bar v_{2,3}$, $\dotsc$, $\bigvee_{i=1}^{n-1}\bar v_{0,i}\lor\bar v_{2,n}$
 %where $n=R_1(\cal E)$ should remove all symmetry in your cases and we should add this to the final version of the paper.}
-	}
-}
 
 \subsection{Efficient generation of integer solutions}
 To efficiently generate all integer solutions $(x, y, z)$ within the interval \([1, n]\) for
@@ -424,8 +442,8 @@ These inequalities provide upper and lower bounds on \( k \), ensuring that both
 Once the feasible range for \( k \) is determined, we iterate over all valid values of \( k \) and 
 solve for \( x \) and \( y \) at each step, adding (\( x \), \( y \), \( i \)) to our list of solutions.
 %\CB{I thought you solve Equations~\eqref{eq1}, \eqref{eq2} and \eqref{eq3} separately.  So, you were solving them simultaneously all along? That doesn't make sense to me.  Please clarify.}
+\item Finally, we repeat these steps for the remaining two equations $a i = cz - by$ and $b i = cz - ax$.
 }
-Finally, we repeat these steps for the first two equations.
 %\CB{What happened to the other two equations?}
 
 \subsection{SAT solvers and computation resources}
@@ -433,12 +451,12 @@ For this work, we used the SAT solvers CaDiCaL~\cite{biere2018} and Kissat~\cite
 
 Once a Rado number was determined (or suspected to be known based on
 the patterns we observed), we transitioned to using a non-incremental solver and generated two instances:
-\(n - 1\), the last satisfiable instance, and \(n\), the first unsatisfiable instance.
-To achieve this, we generated clauses in DIMACS format, wrote them to a CNF file, and used the Kissat solver to process the file.
+one for \(n - 1\), the last satisfiable instance, and one for \(n\), the first unsatisfiable instance.
+We generated clauses in DIMACS format, wrote them to two CNF files, and used Kissat to solve both instances.
 For consistency, all instances were ultimately solved non-incrementally using Kissat.
 
-Altogether, the total CPU time used by Kissat on unsatisfiable instances (i.e., the instances that prove an upper bound) was around 251 hours.
-Satisfiable instances (i.e., the instances that prove a lower bound), however, only took around 53 hours as such instances tend to be computationally easier.
+Altogether, the total CPU time used by Kissat on unsatisfiable instances (i.e., the instances that prove an upper bound) was around 251 hours
+while satisfiable instances (i.e., the instances that prove a lower bound), only took around 53 hours.
 Our computations were performed on the Compute Canada cluster, \href{https://docs.alliancecan.ca/wiki/Cedar}{\texttt{Cedar}}, utilizing Intel E5-2683 v4 Broadwell processors running at 2.1 GHz.
 
 %\CB{Give the specifications of e.g., the CPUs used.}
@@ -451,31 +469,34 @@ Our computations were performed on the Compute Canada cluster, \href{https://doc
 \input{sections/computational_results_aab.tex}
 
 \subsection{Some new exact values of $R_3({\cal E}(3,0;a,b,b))$}
-We have computed $R_3({\cal E}(3,0;a,b,b))$ for $1\leq b\leq 15$ and $1\leq a\leq 30$.
+We have computed $R_3({\cal E}(3,0;a,b,b))$ for $1\leq b\leq 15$ and $1\leq a\leq 30$
+and given the results in Table~\ref{tab:a-ab}.
 By Rado's theorem \ref{th-rado}, all elements in Table~\ref{tab:a-ab} are finite.
-We have computed several previously unknown values presented as boldface entries in the table.
-Altogether, the total CPU time on unsatisfiable instances (the instances that prove an upper bound) was 21,790 seconds,
-and the total CPU time on satisfiable instances (the instances that prove a lower bound) was 13,516 seconds, 
+%The previously unknown values are presented as boldface entries in the table.
+Altogether, the total CPU time on unsatisfiable instances was 21,790 seconds,
+and the total CPU time on satisfiable instances was 13,516 seconds, 
 amounting to 9.81 total hours. A maximum of 4.3 GiB of memory was used across all instances.
-The underlined entries correspond to equations whose coefficients are not coprime. 
+%The underlined entries correspond to equations whose coefficients are not coprime. 
 
 \subsection{Some new exact values of $R_3({\cal E}(3,0;a,a,b))$}
-By Theorem \ref{th:chang2022}, $R_3({\cal E}(3, 0;a, a, 1))$ is infinite for $a\geq 2$ and $R_3({\cal E}(3, 0;1, 1, b))$ is infinite for $b\geq 4$. Also, by Lemma 3.1 in Chang et al.~\cite{chang2022}, $R_3({\cal E}(3, 0;a, a, b))$ is infinite
+By Theorem \ref{th:chang2022}, $R_3({\cal E}(3, 0;a, a, 1))$ is infinite for $a\geq 2$ and $R_3({\cal E}(3, 0;1, 1, b))$ is infinite for $b\geq 4$.
+Also, by Chang et al.~\cite[Lemma 3.1]{chang2022}, $R_3({\cal E}(3, 0;a, a, b))$ is infinite
 if $2a \leq a^2/b$ or $2a \leq \sqrt{ab}$.
 They provided the values of $R_3({\cal E}(3,0;a,a,b))$ for $1\leq a, b\leq 10$ and also for $3\leq a\leq 6$ and $11\leq b\leq 20$. 
-We have extended them for $1\leq a\leq 15$ and $1\leq b\leq 25$. 
-These numbers are reported in Table~\ref{tab:aab}.
+We have extended them for $1\leq a\leq 15$ and $1\leq b\leq 25$ and
+reported these numbers in Table~\ref{tab:aab}.
 The instances in this table proving upper bounds required a CPU time of 882,211 seconds to solve, while the instances proving lower bounds required 176,375 seconds to solve, 
 amounting to 294.05 total hours.  A maximum of 26.3 GiB of memory was used across all instances.
-Like before, the underlined entries correspond to equations whose coefficients are not coprime and the bold entries are new and determined by us.
+%Like before, the underlined entries correspond to equations whose coefficients are not coprime and the bold entries are new and determined by us.
 
 \subsection{Some new patterns for $R_3({\cal E}(3,0;a,b,b))$}
-The data on $R_3({\cal E}(3, 0; a, b, b))$ presented in Table~\ref{tab:a-ab} has inspired some general observations and a conjecture:
+The data on $R_3({\cal E}(3, 0; a, b, b))$ presented in Table~\ref{tab:a-ab} inspired us to make some general observations and a conjecture described below.
 
 \begin{observation}\label{obs:abb-lb}
-  Given positive integers \( a, b \) with \( a > b \geq 2 \) and \( g = \gcd(a, b) \), the Rado number satisfies \( R_3({\cal E}(3, 0; a, b, b)) = R_3({\cal E}(3, 0; a/g, b/g, b/g)) \), reflecting the natural scaling by the greatest common divisor.
-  In the special case where \( \gcd(a, b) = 1 \), computed data (Table~\ref{tab:a-ab}) reveal the following patterns:
+  Given positive integers $a$, $b$ with \( a > b \geq 2 \) and \( g = \gcd(a, b) \), the Rado number satisfies \( R_3({\cal E}(3, 0; a, b, b)) = R_3({\cal E}(3, 0; a/g, b/g, b/g)) \), reflecting the natural scaling by the greatest common divisor.
+  When $g=1$, the data in Table~\ref{tab:a-ab} reveals the following.
   \begin{center}
+  \begin{tabular}{cc}
   \begin{tabular}{|c|c|c|}
   \hline
   $b$ & Range of\/ $a$ & $R_3({\cal E}(3, 0; a, b, b))$ \\
@@ -494,6 +515,11 @@ The data on $R_3({\cal E}(3, 0; a, b, b))$ presented in Table~\ref{tab:a-ab} has
   \hline
   $8$ & $[13,30]$ & $a^3+a^2+17a+1$ \\
   \hline
+  \end{tabular} &
+  \begin{tabular}{|c|c|c|}
+  \hline
+  $b$ & Range of\/ $a$ & $R_3({\cal E}(3, 0; a, b, b))$ \\
+  \hline
   $9$ & $[14,30]$ & $a^3+a^2+19a+1$ \\
   \hline
   $10$ & $[17,30]$ & $a^3+a^2+21a+1$ \\
@@ -509,23 +535,26 @@ The data on $R_3({\cal E}(3, 0; a, b, b))$ presented in Table~\ref{tab:a-ab} has
   $15$ & $[26,30]$ & $a^3+a^2+31a+1$ \\
   \hline
   \end{tabular}
+  \end{tabular}
   \end{center}
 \end{observation}
 
-The formulas presented above were derived through numerical methods, specifically curve fitting. Our analysis began by identifying patterns within each column of data. Some numbers exhibited a constant difference, suggesting a linear relationship, while others showed a constant third difference, indicating a cubic relationship.
-
-To formulate the corresponding equations, we constructed systems of linear and cubic equations based on these observations. We then applied Gaussian--Jordan elimination to solve these systems, obtaining the best-fitting formulas that accurately describe the sequence.
+The formulas presented above were derived through curve fitting. Our analysis began by identifying patterns within each column of data. Some numbers exhibited a constant difference, suggesting a linear relationship, while others showed a constant third difference, indicating a cubic relationship.
+We constructed systems of linear and cubic equations based on these observations.
+We then applied Gaussian--Jordan elimination to solve these systems, obtaining the best-fitting formulas describing the sequence and
+ultimately arriving at the following conjecture.
 
 \begin{conjecture}%\label{conj-abb}
-Given positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a > b\geq 3$, if $\gcd(a, b)=1$, then
+For coprime positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a > b\geq 3$,
 ${R_3}({\cal E}(3, 0; a, b, b)) = a^3 + a^2 + (2b+1)a + 1$.
 \end{conjecture}
 
 \subsection{Some new patterns for $R_3({\cal E}(3,0;a,a,b))$}
-The data on $R_3({\cal E}(3, 0; a, a, b))$ presented in Table~\ref{tab:aab} has inspired the following conjecture and some general observations: 
+The data on $R_3({\cal E}(3, 0; a, a, b))$ presented in Table~\ref{tab:aab} has inspired the following conjecture and some general observations
+described below.
 
 \begin{conjecture}%\label{conj-aab-odd}
-For positive integers $a$ and $b$, if $\gcd(a,b)=1$ and $a$ is odd, then
+For coprime positive integers $a$ and $b$, if $a$ is odd, then
 for $3\leq a<b\leq 2a-1$,
 $R_3({\cal E}(3, 0; a, a, b)) = a^3b$.
 \end{conjecture}
@@ -533,11 +562,11 @@ $R_3({\cal E}(3, 0; a, a, b)) = a^3b$.
 \begin{observation}
 For odd positive integers \(7 \leq a \leq 15\), we have  
 \myitemize{11pt}{
-\item \(R_3(3,0; a, a, a-1) = R_3(3,0; a, a, a+2) = a^3(a+2).\)
-\item If \(\gcd(a,a+3)=1\), then \[R_3(3,0; a, a, a-2) = R_3(3,0; a, a, a+3) = a^3(a+3).\]
-\item \(R_3(3,0; a, a, \frac{a+1}{2}) = R_3(3,0; a, a, 2a-1) = a^3(2a-1).\)
-\item If \(\gcd(a,\frac{a+3}{2})=1\), then
-\[R_3(3,0; a, a, \tfrac{a+3}{2}) = R_3(3,0; a, a, 2a-4)=a^3(2a-4).\]
+\item \(R_3(3,0; a, a, a-1) = R_3(3,0; a, a, a+2) = a^3(a+2)\);
+\item if \(\gcd(a,a+3)=1\), then \(R_3(3,0; a, a, a-2) = R_3(3,0; a, a, a+3) = a^3(a+3)\);
+\item \(R_3(3,0; a, a, \frac{a+1}{2}) = R_3(3,0; a, a, 2a-1) = a^3(2a-1)\);
+\item if \(\gcd(a,\frac{a+3}{2})=1\), then
+\(R_3(3,0; a, a, \tfrac{a+3}{2}) = R_3(3,0; a, a, 2a-4)=a^3(2a-4)\).
 }
 \end{observation}
 
@@ -546,8 +575,8 @@ For coprime positive integers $a$ and $b$,
 \[
 {R_3}({\cal E}(3, 0; a, a, b)) =
 \begin{cases}
-a^3b/2, & \text{if $a\in\set{6,10,14}$ and $a<b\leq 2a-1$;} \\
-a^3b/4, & \text{if $a\in\set{12}$ and $a<b\leq 2a-1$.} \\
+a^3b/2 & \text{if $a\in\set{6,10,14}$ and $a<b\leq 2a-1$,} \\
+a^3b/4 & \text{if $a\in\set{12}$ and $a<b\leq 2a-1$.} \\
 \end{cases}
 \]
 A general characterization of the cases with even $a$ is not possible at the moment due to lack of further data. 
@@ -556,11 +585,12 @@ A general characterization of the cases with even $a$ is not possible at the mom
 \section{General Results}\label{sec:general-results}
 In Section~\ref{sec:computational-results}, we extended the known numerical values of Rado numbers corresponding to the equations ${\cal E}(3, 0; a, -a, b)$ and ${\cal E}(3, 0; a, b, b)$. We observed several previously unknown bounds for these numbers. In this section, we discuss and prove some of those bounds.
 
-Before proceeding, we note an important structural relationship between certain equations that helps in simplifying our analysis. Specifically, the equation ${\cal E}(3, 0; a, -a, b)$ can be transformed into ${\cal E}(3, 0; b, a, a)$ by permuting variables. This equivalence allows us to consider results for one of these equations as directly applicable to the other.
+Before proceeding, we note a structural relationship between certain equations that helps in simplifying our analysis.
+Specifically, the equation ${\cal E}(3, 0; a, -a, b)$ can be transformed into ${\cal E}(3, 0; b, a, a)$ by permuting variables. This equivalence allows us to consider results for one of these equations as directly applicable to the other.
 
-\begin{fact}\label{fact:equiv}
-Equations ${\cal E}(3, 0; a, -a, b)$ and ${\cal E}(3, 0; b, a, a)$ are equivalent.
-\end{fact}
+%\begin{fact}\label{fact:equiv}
+%Equations ${\cal E}(3, 0; a, -a, b)$ and ${\cal E}(3, 0; b, a, a)$ are equivalent.
+%\end{fact}
 
 %\CB{Why? This fact has no context.}
 
@@ -568,9 +598,9 @@ Equations ${\cal E}(3, 0; a, -a, b)$ and ${\cal E}(3, 0; b, a, a)$ are equivalen
 For positive integers $a$ and $b$, the Rado number $R_3({\cal E}(3, 0; a, -a, b))$ is %equal to
 \[
 \begin{cases}
-m^3-m^2-m-1, & \text{if $a=1$ \& $b=m-2$;}\\
-a^3+(a-1)^2, & \text{if $b=a-1\geq 2$;}\\
-a^3, & \text{if $a\geq b+2 \geq 3$ \& $\gcd(a,b)=1$.}\\
+m^3-m^2-m-1 & \text{if $a=1$ \& $b=m-2$,}\\
+a^3+(a-1)^2 & \text{if $b=a-1\geq 2$,}\\
+a^3 & \text{if $a\geq b+2 \geq 3$ and $\gcd(a,b)=1$.}\\
 \end{cases}
 \]
 \end{theorem}
@@ -579,7 +609,7 @@ a^3, & \text{if $a\geq b+2 \geq 3$ \& $\gcd(a,b)=1$.}\\
 For $a\geq 1$, 
 $$R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1.$$
 \begin{proof}
-By Fact \ref{fact:equiv}, we have $R_3({\cal E}(3, 0; a, 1, 1)) = R_3({\cal E}(3, 0; 1, -1, a))$. By Theorem \ref{th:chang.a-ab}, for $m\geq 3$, 
+By permuting variables we have $R_3({\cal E}(3, 0; a, 1, 1)) = R_3({\cal E}(3, 0; 1, -1, a))$. By Theorem \ref{th:chang.a-ab}, for $m\geq 3$, 
 $R_3({\cal E}(3, 0; 1, -1, m-2)) = m^3-m^2-m-1$. Replacing $a$ with $m-2$, we get
 for $a\geq 1$, \[R_3({\cal E}(3, 0; 1, -1, a)) = a^3+5a^2+7a+1.\]
 Hence, $R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1.$
@@ -607,33 +637,35 @@ We also prove a lower bound for a general case of Conjecture \ref{conj-aab-odd} 
 
 %\subsection{Automating case-based analysis}
 \subsection{Automating Case-Based Analysis with \texttt{SymPy} and \texttt{Z3}}
-Shallit \cite{shallit2021} suggested that traditional case-by-case analyses may be replaced by automated search algorithms to enhance both efficiency and correctness. In that direction, we employ an automated verification approach (using our tool \AC\footnote{\href{https://github.com/laminazaman/RadoNumbers/}{https://github.com/laminazaman/RadoNumbers/}}) to verify Theorems \ref{th:lb-abb} and \ref{th:lb-aaap1} symbolically. 
-Our main proof strategy relies on case-based analysis of variable configurations over intervals filtered through arithmetic and logical constraints as well as through format decompositions. This section describes how we automate this process by symbolically encoding the problem structure and constraint system using \texttt{SymPy} and performing satisfiability checks using \texttt{Z3}.
+Shallit \cite{shallit2021} proposed that traditional case-by-case analyses are better performed by automated search algorithms to enhance both efficiency and correctness. In that direction, we employ an automated verification approach (using our tool \AC) to verify the case-based proofs of Theorems~\ref{th:lb-abb} and~\ref{th:lb-aaap1}.
+Our proof strategy relies on case-based analysis of solving linear equations whose variables lie in symbolic sets filtered through arithmetic and logical constraints.
+This section describes how we automate this process by symbolically encoding the problem structure and constraint system using \texttt{SymPy} and performing satisfiability checking using the SMT solver \texttt{Z3}.
 
-Given a fixed linear Diophantine equation of the form \( \sum_{i=1}^{m-1}a_ix_i = a_{m}x_{m}\),
-we consider interval-based partitions of the domain such that each variable $x_i$ belongs to an interval $I_i$ described using a bound ranges, and possibly modular or divisibility constraints as well as some structured format expressions. 
+%Given a fixed linear Diophantine equation of the form \( \sum_{i=1}^{m-1}a_ix_i = a_{m}x_{m}\),
+%we consider interval-based partitions of the domain such that each variable $x_i$ belongs to an interval $I_i$ described using a bound ranges, and possibly modular or divisibility constraints as well as some structured format expressions. 
 
 \subsubsection{Input Specification}\label{sec:spec}
 
 The input to our automated system consists of:
 
 \myitemize{11pt}{
-    \item A symbolic linear equation, such as $ax + ay = (a+1)z$, where coefficients and assumptions on the coefficients (e.g., $a \geq 7$, $a$ odd) are symbolic.
-    \item A partition of the domain $[1, N]$ into named arithmetic intervals, each specified by:
+    \item A symbolic linear equation $\cal E$, such as $ax + ay = (a+1)z$, where coefficients and assumptions on the coefficients (e.g., $a \geq 7$, $a$ odd) are symbolic.
+    \item A symbolic $N$ corresponding to the lower bound on $R_k({\cal E})$, e.g., $N=a^3(a+1)-1$.
+    \item A partition of the domain $[1, N]$ into named symbolic sets, each specified by
     \myitemize{11pt}{
-        \item Symbolic bounds (e.g., $[a, a^4 + a^3 - a]$);
-        \item A format expression generating valid points (e.g., $a(a+1)i + aj + k$);
-        \item Optional divisibility filters (e.g., must be divisible by $a^2$ but not $a^3$).
+        \item symbolic bounds (e.g., $[a, a^4 + a^3 - a]$),
+        \item a format expression generating integers in the set (e.g., $a(a+1)i + aj + k$), and
+        \item optional divisibility filters (e.g., integers in the set must be divisible by $a^2$ but not $a^3$).
     }
-    \item A colouring of these intervals into a fixed number of color classes.
+    \item A $k$-colouring of $[1,N]$ defined in terms of the above symbolic sets.
 }
 These inputs are defined using \texttt{SymPy} to facilitate symbolically: 
 \myitemize{11pt}{
-  \item Building and manipulating (e.g., simplifying, expanding, combining, substituting symbolically) interval-bounds, format-expressions, and divisibility properties.
+  \item Building and manipulating (e.g., simplifying, expanding, combining, substituting symbolically) interval bounds, format expressions, and divisibility properties.
   \item Calculating size, disjointness, and covering conditions.
   The union \([1,N]=\bigcup_{i=1}^k S_i\) is considered a partition of $[1,N]$ if and only if 
   \(\bigcup_{i=1}^k S_i\) has size \(N\), the sets $S_i$ are pairwise disjoint, and \(\bigcup_{i=1}^k S_i \subseteq [1,N]\).
-  \item Simplifying and structurally transforming constraints before they are fed to Z3.
+  \item Simplifying and structurally transforming constraints before they are fed to \ZT.
 }
 
 %\texttt{SymPy} serves as the symbolic frontend of our pipeline—responsible for expressing and manipulating parameterized mathematical logic.
@@ -643,16 +675,16 @@ These inputs are defined using \texttt{SymPy} to facilitate symbolically:
 \SymPy\ plays a central role in enabling symbolic reasoning, algebraic manipulation, and structured enumeration in the symbolic size analysis pipeline. The key uses of \SymPy\ can be itemized as follows:
 
 \myitemize{11pt}{
-  \item \textbf{Interval size with divisibility filters} 
-    Let the interval be defined as \([L, H] = [\lceil \text{lo} \rceil, \lfloor \text{hi} \rfloor]\).
-    Let \(D\) and \(\mathit{ND}\) denote the sets of required and excluded divisors, respectively.  
-    Let \[S = \set{x \in [L, H]: \forall{d}\in D, d|x \text{ and } \forall{n}\in \mathit{ND}, n\not{|}x}.\]
-    Let \(S_0\) be defined as: %the set of integers \(x \in [L, H]\) such that \(\mathrm{lcm}(D)|x\), 
-    \[S_0 = \set{x \in [L, H]: \mathrm{lcm}(D)|x},\]
-    and for any \(T\subseteq \mathit{ND}\), define:
-    \[S_T = \set{x \in [L, H]: \mathrm{lcm}(D\cup T)|x}.\]
-    The set of elements \(x\) divisible by all in \(D\) and none in \(T\) is:
-    \[|S| = |S_0| - \sum_{T\subseteq \mathit{ND},T\neq\emptyset}(-1)^{|T|+1}|S_T| = 
+  \item \textbf{Size with divisibility filters} 
+    Let the underlying interval be defined as \([L, H] = [\lceil \text{lo} \rceil, \lfloor \text{hi} \rfloor]\).
+    Let \(D\) and \(\mathit{ND}\) denote the sets of required and excluded divisors, respectively, and 
+    consider \[S = \set{\,x \in [L, H]: \forall{d}\in D, d\mid x \text{ and } \forall{n}\in \mathit{ND}, n \nmid x\,}.\]
+    %Let \(S_0\) be defined as %the set of integers \(x \in [L, H]\) such that \(\mathrm{lcm}(D)|x\), 
+    %\[S_0 = \set{\,x \in [L, H]: \mathrm{lcm}(D)\mid x\,},\]
+    For \(T\subseteq \mathit{ND}\), define
+    \[S_T = \set{\,x \in [L, H]: \mathrm{lcm}(D\cup T)\mid x\,}.\]
+    The set of elements \(x\) divisible by all in \(D\) and none in \(T\) is
+    \[|S| = \sum_{T\subseteq \mathit{ND}}(-1)^{|T|}|S_T| = 
       \sum_{T \subseteq \mathit{ND}} (-1)^{|T|}\left(
         \left\lfloor \frac{H}{\mathrm{lcm}(D \cup T)} \right\rfloor -
         \left\lfloor \frac{L - 1}{\mathrm{lcm}(D \cup T)} \right\rfloor\right) .
@@ -660,7 +692,7 @@ These inputs are defined using \texttt{SymPy} to facilitate symbolically:
     This formula uses inclusion-exclusion to subtract overlapping exclusions and counts values satisfying all required divisibility constraints.
     %\CB{The equation is just stated; explain how it was derived.}
     \texttt{SymPy} contributes with \texttt{floor}, \texttt{ceiling}, and \texttt{lcm} to enforce and combine arithmetic conditions.
-    Consider the interval \([1, b^2a]\) with \(D=\set{b}\) and \(\mathit{ND}=\set{\mathstrut\smash{b^2}}\). Then
+    For example, consider the interval \([1, b^2a]\) with \(D=\set{b}\) and \(\mathit{ND}=\set{\mathstrut\smash{b^2}}\). Then
     the size of the resulting set is \[
     \left\lfloor \frac{b^2 a}{\mathrm{lcm}(b)} \right\rfloor -
     \left\lfloor \frac{b^2 a}{\mathrm{lcm}(b, b^2)} \right\rfloor =
@@ -669,65 +701,62 @@ These inputs are defined using \texttt{SymPy} to facilitate symbolically:
     \]    
 
     \item \textbf{Format-based symbolic summation} (\texttt{\_format\_based\_size}):
-    Consider a symbolic interval defined by a format expression \(
+    Consider a symbolic set defined by a format expression \(
     x = f(i_1, i_2, \dotsc, i_k)\)
-    where \(i_j \in [l_j, h_j] \subset \mathbb{Z}
-    \). Then, the total size of the interval (i.e., the number of distinct tuples that generate elements of the set) is given by the nested sum
+    where \(i_j \in [l_j, h_j]
+    \). When $f$ is injective the total size of the set is given by
     \[
     \left| \{ x = f(i_1, \dots, i_k) \mid l_j \leq i_j \leq h_j \} \right| =
     \sum_{i_1 = l_1}^{h_1} \sum_{i_2 = l_2}^{h_2} \cdots \sum_{i_k = l_k}^{h_k} 1 = \prod_{j=1}^{k} (h_j - l_j + 1).
     \]
-    Consider the format \(x = a i + j\) where \(0 \leq i < m\), \(1 \leq j \leq a\).  
-    Then the size is \(\sum_{i=0}^{m-1} \sum_{j=1}^{a} 1 = m a\). If some variables are symbolic (e.g., \( a \)), the size remains symbolic
+    For example, the format expression \(x = a i + j\) where \(0 \leq i < m\) and \(1 \leq j \leq a\) defines a set 
+    of size \(m a\). If some variables are symbolic (e.g., \( a \)), the size remains symbolic
     and can be simplified using algebraic rules. For example, \(\sum_{i=0}^{a} \sum_{j=1}^{i} 1 = a(a + 1)/2\).
 
 
     \item \textbf{Symbolic floor simplification} (\texttt{simplify\_floor\_by\_degree}):
-
-    Let \( a \) be a symbolic variable representing a positive integer, and consider a rational expression \( f(a) = {p(a)}/{q(a)} \), where \( p \) and \( q \) are polynomials in \( a \).
+    Let \( a \) be a symbolic variable representing a positive integer, and consider the rational expression \( f(a) = {p(a)}/{q(a)} \), where \( p \) and~\( q \) are polynomials in \( a \).
     We aim to simplify \(\left\lfloor {p(a)}/{q(a)} \right\rfloor\)
     which can often be simplified using the degrees of the numerator and denominator polynomials.
     
     Consider \(\deg(p) < \deg(q)\).
     When the degree of the numerator \( p(a) \) is strictly less than that of the denominator \( q(a) \), the value of the rational expression
     \({p(a)}/{q(a)}\) has magnitude less than 1 for all sufficiently large \( a \), and is dominated by the leading terms of \( p \) and \( q \).    
-    Its sign is determined by
-    \(
-    \sign( {p(a)}/{q(a)} ) = \sign( {\mathrm{LC}(p)}/{\mathrm{LC}(q)} )
-    \)
-    where \( \mathrm{LC}(\cdot) \) denotes the leading coefficient.
-    Therefore
+    Its sign for large enough $a$ is therefore determined by the sign of
+    \( \operatorname{LC}(p)/\operatorname{LC}(q)\)
+    where \( \operatorname{LC}(\cdot) \) denotes the leading coefficient, so
     \[
     \left\lfloor \frac{p(a)}{q(a)} \right\rfloor =
     \begin{cases}
     0 & \text{if } {\mathrm{LC}(p)}/{\mathrm{LC}(q)} > 0, \\
-    -1 & \text{if } {\mathrm{LC}(p)}/{\mathrm{LC}(q)} < 0.
+    -1 & \text{if } {\mathrm{LC}(p)}/{\mathrm{LC}(q)} < 0,
     \end{cases}
     \]
-    For example, \(\left\lfloor {1}/{a} \right\rfloor = 0\), \(\left\lfloor -{1}/{a} \right\rfloor = -1\),
-    \(\left\lfloor (a+1)/a \right\rfloor = 1\), \(\left\lfloor (a^2 + 1)/{a^3} \right\rfloor = 0\), and
-    \(\left\lfloor -(a + 5)/{a^2} \right\rfloor = -1\). 
-    This simplification is valid for symbolic variables where \( a \) ranges over sufficiently large integers;   
-    and is useful in symbolic interval logic and asymptotic reasoning, especially when evaluating the sizes of sets or bounding arithmetic expressions involving floor terms.
+    assuming that the bound on $a$ is large enough for this simplification to occur.
+    For example, \(\left\lfloor -{1}/{a} \right\rfloor = -1\) if $a\geq1$, \(\left\lfloor {1}/{a} \right\rfloor = 0\),
+    \(\left\lfloor (a+1)/a \right\rfloor = 1\), and \(\left\lfloor (a^2 + 1)/{a^3} \right\rfloor = 0\) if $a\geq2$, and
+    \(\left\lfloor -(a + 5)/{a^2} \right\rfloor = -1\) if $a\geq3$. 
+    %This simplification is valid for symbolic variables where \( a \) ranges over sufficiently large integers;   
+    %and is useful in symbolic interval logic and asymptotic reasoning, especially when evaluating the sizes of sets or bounding arithmetic expressions involving floor terms.
     
     \item \textbf{Unified symbolic simplification}:
-        Applies \texttt{simplify} and \texttt{expand} to normalize symbolic size expressions such as
-        $2a(a+1) + a(a^2 + 3a + 1) + 4a$ vs.\ $a^3 + 5a^2 + 7a$.
+        Applies \texttt{simplify} and \texttt{expand} to normalize symbolic size expressions such as converting
+        $2a(a+1) + a(a^2 + 3a + 1) + 4a$ to $a^3 + 5a^2 + 7a$.
         %\item Ensures correctness in symbolic comparisons and final simplifications.
     %}
 }
 
 \subsubsection{Symbolic Disjointness Checking using \SymPy\ and \ZT}
 
-\AC\ constructs a symbolic constraint system to determine whether two symbolic intervals are disjoint.
-The key idea is to introduce a symbolic integer variable \( z \) that hypothetically belongs to both intervals.
-Then, disjointness reduces to checking whether the conjunction of both interval constraints is satisfiable.
+\AC\ constructs a symbolic system of constraints to determine whether two symbolic sets are disjoint.
+The key idea is to introduce a symbolic integer variable \( z \) that hypothetically belongs to both sets.
+Then, disjointness reduces to checking whether the conjunction of the constraints defining both sets is unsatisfiable.
 \texttt{Z3} is used to test satisfiability.
 
 \myitemize{11pt}{
     \item \textbf{Domain constraints (bounds)}:
     For each interval, we require \( z \in [\texttt{lower}, \texttt{upper}] \), encoded via \texttt{Ge(z, lower)} and \texttt{Le(z, upper)}.
-    If intervals $A$ and $B$ are defined over \( [1, a^2 + 2a] \) and \( [a^2 + 3a + 1, a^3 + 5a^2 + 7a] \), respectively, then
+    If sets $A$ and $B$ are defined over \( [1, a^2 + 2a] \) and \( [a^2 + 3a + 1, a^3 + 5a^2 + 7a] \), respectively, then
         \[
         z \geq 1 \land z \leq a^2 + 2a \quad \text{and} \quad z \geq a^2 + 3a + 1 \land z \leq a^3 + 5a^2 + 7a .
         \]
@@ -737,32 +766,32 @@ Then, disjointness reduces to checking whether the conjunction of both interval 
     \item \textbf{Divisibility and non-divisibility constraints}:
     Divisibility constraints are encoded as \( d \mid z \) using \(\texttt{Mod}(z, d) == 0\), 
     and non-divisibility as \( d \nmid z \) using \(\texttt{Mod}(z, d) \neq 0\).  
-    Suppose interval $A$ contains all \( z \in [1, ab] \) such that \( b \mid z \), 
-    while interval $B$ contains those where \( b \nmid z \). 
+    Suppose set $A$ contains all \( z \in [1, ab] \) such that \( b \mid z \), 
+    while set $B$ contains those where \( b \nmid z \). 
     The constraint system \( z \equiv 0 \mod b \land z \not\equiv 0 \mod b \) 
-    is clearly unsatisfiable, so the intervals are disjoint.
+    is unsatisfiable, so the sets are disjoint.
 
     \item \textbf{Format expression constraints}:
     To avoid symbol collisions in format expressions, 
     all format variables are renamed using fresh symbols (e.g., \texttt{\_fmt\_i}).
-    If an interval is defined by a format expression \( z = f(i_1, \dots, i_k) \), 
-    then we add \texttt{sp.Eq(z, format\_expr)} along with symbolic bounds on the variables \( i_j \).
-    Format variable bounds (e.g., \( 0 \leq i < a^2 \)) are also added as symbolic constraints.
+    If a set is defined by a format expression \( z = f(i_1, \dots, i_k) \), 
+    then we add \texttt{sp.Eq(z, format\_expr)} along with symbolic bounds on the variables \( i_j \)
+    (e.g., \( 0 \leq i < a^2 \)).
 
     For instance, consider two intervals \(A\) and \(B\):
     \myitemize{11pt}{
-      \item Interval \(A\) is defined by the format: 
+      \item Set \(A\) is defined by
       \[
         z = a(a+1)i + aj + k \quad \text{where}\quad 0 \leq i < a^2, \quad 0 \leq j \leq a, \quad \text{and} \quad 2\lfloor j/2 \rfloor + 1 \leq k \leq a - 1,
       \] with constraint \(z\not\equiv{0}\pmod{a}\).
     
-      \item Interval \(B\) is defined by the format:
+      \item Set \(B\) is defined by
         \[
         z = t(a^3 + a^2), \quad 1 \leq t \leq \lfloor (a - 1)/2 \rfloor.
         \] implying \(z\equiv{0}\pmod{a^2}\).
     }
-      Now, assume \( z \in A \cap B \). Then \(z\equiv{0}\pmod{a^2}\) which implies \(z\equiv{0}\pmod{a}\) 
-      contradicts the constraint from \(A\). Therefore, \(A\cap B=\emptyset\).  
+      Now, assume \( z \in A \cap B \). Then \(z\equiv{0}\pmod{a^2}\) implies \(z\equiv{0}\pmod{a}\) 
+      which contradicts the constraint from \(A\). Therefore, \(A\cap B=\emptyset\).  
      %   \CB{This equation is not correct, as the same variable $i$ appears on both sides.  But also the equation isn't even used below.}
      %   But from \( A \), we also have \( z \not\equiv 0 \mod a \), 
      %   leading to contradiction since \( a^2 \mid z \Rightarrow a \mid z \).
@@ -774,33 +803,35 @@ Then, disjointness reduces to checking whether the conjunction of both interval 
 
 %%%%%%%%%%%%
 \subsubsection{Input processor}
-For a linear equation $\sum_{i=1}^{m-1}a_ix_i=a_mx_m$ and $t\geq 1$ intervals, the tool performs the following tasks:  
+For a linear equation $\sum_{i=1}^{m-1}a_ix_i=a_mx_m$ and $t\geq 1$ sets, the tool performs the following tasks:  
 \myitemize{11pt}{
 	\item Verifies the correctness of the partition by ensuring that each positive integer in 
 \([1,N]\) is assigned exactly one colour, based on the provided intervals, filtered sets, and colouring function. 
 	\item Generates all possible ways to assign the \(m-1\) left-hand-side (LHS) variables across \(t\) sets using Cartesian products.
-	\item Iterates over all variable assignments for a colour category. 
+	\AC\ iterates over every way to assign the LHS variables to the same colour class
+	and for every colour class
   %selecting feasible cases ensuring that denominators in the equation do not conflict with divisibility constraints in the assigned intervals. For example, for the equation \(ax+by=bz\), if \(\gcd(a,b)=1\), then for \(z\) to be an integer, \(x\) must be a multiple of \(b\). In that case, a set with elements that must not divide \(b\) is not a valid input set for \(x\). 
-  For all defined colour categories, it generates a structured mapping of cases for verification. For the linear equation \(\sum_{i=1}^{m-1}a_ix_i=a_mx_m\), the colour-case entry has the following format:
-\[
-\set{\text{Colour}: [ [\text{Input Sets}, \text{Forbidden Sets}], \dots ]}.
-\]
-where the {\em Input Sets} is a tuple with \(m-1\) elements and the {\em Forbidden Sets} is a list that \(x_m\) must avoid.
+  it generates a list of cases for verification.
+  %For the linear equation \(\sum_{i=1}^{m-1}a_ix_i=a_mx_m\), the colour-case entry has the following format:
+%\[
+%\set{\text{Colour}: [ [\text{Input Sets}, \text{Forbidden Sets}], \dots ]}.
+%\]
+%where the {\em Input Sets} is a tuple with \(m-1\) elements and the {\em Forbidden Sets} is a list that \(x_m\) must avoid.
 %	\item Analyzes each case while maintaining a structured log of human-readable arguments that lead to contradictions. If every case results in a contradiction, then the theorem is verified symbolically for all values under the assumptions.
 }  
 
 \subsubsection{Analyzer}
 %Analyzes each case while maintaining a structured log of human-readable arguments that lead to contradictions. For a given colouring of the intervals, the prover explores all admissible combinations of intervals assigned to the variables in the equation (e.g., $x$, $y$, $z$) under the constraint that each comes from a distinct colour class. 
 %\CB{What? This should be the \emph{same} colour class.  Even the ``input sets'' you allude to above should not be disinct in general.}
-Within a given colouring, the prover systematically explores all admissible combinations of sets assigned to the variables in the equation, 
-where each variable is taken from the same colour class. For each such case, it symbolically verifies 
+The prover systematically explores all combinations of sets assigned to the variables in the equation, 
+where each variable is taken from the same colour class. For each such case, it verifies 
 that no solution exists satisfying the equation under the imposed divisibility, format, and value constraints. 
-If all such cases succeed, the prover confirms the absence of monochromatic solutions.
+If all such cases succeed this confirms the absence of monochromatic solutions.
 
 \myitemize{11pt}{
   \item For each assignment of sets to the variables in the equation, 
   %\CB{What assignment?} 
-  the tool aggregates all associated symbolic constraints: interval bounds (e. g., \(x \in [1, a^3]\)), format constraints (e. g., \(x = i a^2 + j a\)), and arithmetic filters (e.g., \(y \nmid a\), \(z \mid a^2\)).
+  the tool aggregates all associated symbolic constraints: interval bounds (e.g., \(x \in [1, a^3]\)), format constraints (e. g., \(x = i a^2 + j a\)), and arithmetic filters (e.g., \(y \nmid a\), \(z \mid a^2\)).
 
   \item It then encodes the target equation (e. g., \(a x + a y = (a+1) z\)) and all constraints into an SMT expression, along with assumptions (e.g., \(a \geq 7\), \(\texttt{prime}(a)\), \(\gcd(a, b) = 1\)).
   The translation process supports a broad range of symbolic constructs in \SymPy, including integer inequalities, polynomial equalities, floor and ceiling operations, divisibility conditions, and logical connectives.
@@ -813,13 +844,16 @@ If all such cases succeed, the prover confirms the absence of monochromatic solu
   %  converted into existential quantifier formulas \(\exists{k}\in\Z_{>0}, x = dk\). Similarly, the constraint (`not\_divides', \(d\), \(x\)) is converted  
   %  into \(\forall{k}>0, x \neq dk\). 
   %}
-  \item The solver checks whether the symbolic system is satisfiable. 
-  If the formula is unsatisfiable, the system logs the outcome along with symbolic constraints 
-  leading to the contradiction. While detailed reasoning is not extracted from \ZT, the prover maintains a record of the constraint configuration for each case, allowing human verification of why a solution is impossible.
+  \item The solver checks that the symbolic system is unsatisfiable.
+  The contradiction analysis is exhaustive—it verifies that under all parameter values satisfying the assumptions, the given assignment cannot yield a valid solution.
+  
+  % CB: I don't understand this.  If \ZT\ says unsatisfiable how do you know why a solution is impossible?  Removing this comment for now.
+  %If the formula is unsatisfiable, the system logs the outcome along with symbolic constraints 
+  %leading to the contradiction. While detailed reasoning is not extracted from \ZT, the prover maintains a record of the constraint configuration for each case, allowing human verification of why a solution is impossible.
   %If unsatisfiable, the system logs the outcome along with a contradiction explanation, often based on filters like excluded divisibility, parameter ranges, or format misalignment.
   %\CB{How are you able to get this information from \ZT?}
-
-  \item The contradiction analysis is symbolic and general—it verifies that under all parameter values satisfying the assumptions, the given assignment cannot yield a valid solution.
+  %
+  %\item The contradiction analysis is symbolic and general—it verifies that under all parameter values satisfying the assumptions, the given assignment cannot yield a valid solution.
 
 }
 If every such assignment leads to a contradiction, the tool concludes that the equation has no monochromatic solution in the constructed colouring, and thus the lower bound for the Rado number is symbolically proven.
@@ -855,8 +889,7 @@ A general technique to prove a lower bound is to construct a colouring avoiding 
 positive integers $[1,N]$ avoiding any monochromatic solution to equation ${\cal E}$ would be sufficient. As an example, Lemma \ref{lemma:a11:lb} provides a construction of a lower bound for $R_3({\cal E}(3, 0; a, 1, 1))$.
 
 \begin{lemma}\label{lemma:a11:lb}
-For $a\geq 1$, 
-$$R_3({\cal E}(3, 0; a, 1, 1)) \geq a^3+5a^2+7a+1.$$
+For $a\geq 1$, $R_3({\cal E}(3, 0; a, 1, 1)) \geq a^3+5a^2+7a+1$.
 \end{lemma}
 
 \subsubsection{Construction of the partition}
@@ -889,13 +922,13 @@ From these, we define the colouring function $\delta\colon [1, a^3+5a^2+7a] \rig
 
 \subsubsection{Input Processing}
 %The prover verifies that for all $x, y$ belonging to the same colour-class \(P_i\), the resulting value $z = ax + y$ does not lie in \(P_i\), thereby ruling out monochromatic solutions to \(ax + y = z\). 
-Within a colour-class, the prover considers all possible pairs \(x,y\) drawn from the sets in that class, and verifies that \(z=ax+y\) 
-does not belong to any set within the same colour-class.
+The prover considers all possible pairs $x$, $y$ drawn from the same colour class, and verifies that \(z=ax+y\) 
+cannot belong to any set in the same colour class.
 %\CB{$P_i$ is not a colour class, please rewrite to be consistent with the above.}
+%
+Based on the symbolic colouring provided by $\delta$, the prover enumerates all ways of assigning $x$, $y$, and $z$ to the same colour. Specifically, it generates $4^3 = 64$ cases for colour $0$, $2^3 = 8$ cases for colour $1$, and $1^3=1$ case for colour $2$, yielding a total of $73$ cases. These cases correspond to the combinations of source intervals for $(x, y)$ and target intervals for $z$.
 
-Based on the symbolic colouring, the prover enumerates all valid combinations of variable assignments. Specifically, it generates $4^3 = 64$ cases for colour $0$, $2^3 = 8$ cases for colour $1$, and $1$ case for colour $2$, yielding a total of $73$ colour-cases. These cases correspond to the combinations of source intervals for $(x, y)$ and target intervals for $z$.
-
-Each entry specifies the intervals used for $x$ and $y$, along with the possible target intervals for $z$ under that colour. These symbolic cases are then checked for potential monochromatic violations.
+%Each entry specifies the intervals used for $x$ and $y$, along with the possible target intervals for $z$ under that colour. These symbolic cases are then checked for potential monochromatic violations.
 
 
 \begin{comment}
@@ -927,8 +960,8 @@ The generated colour-cases are:
 
 \subsubsection{Analysis}
 \begin{example}\label{example:colour-0-constraints}
-Consider the first entry for \textbf{colour 0}: [(`P0', `P0'), [`P0', `P2', `P4', `P6']].
-We check a case where both \( x \in P_0 \) and \( y \in P_0 \).
+%Consider the first entry for \textbf{colour 0}: [(`P0', `P0'), [`P0', `P2', `P4', `P6']].
+We check the cases where \( x \in P_0 \) and \( y \in P_0 \).
 The computed \( z = ax + y \) must not belong to any of \( P_0, P_2, P_4, P_6 \).
 The reasons why \( z \) cannot belong to any of \( P_0, P_2, P_4, P_6 \) are as follows:
 
@@ -944,7 +977,7 @@ The reasons why \( z \) cannot belong to any of \( P_0, P_2, P_4, P_6 \) are as 
 
 	}
 }
-Since \(z\) is forced outside the monochromatic partitions, we conclude that no monochromatic solution exists in colour 0.
+Since \(z\) is forced outside the monochromatic partitions, we conclude that no monochromatic solution exists in colour 0 when \( x \in P_0 \) and \( y \in P_0 \).
 \end{example} 
 The same type of analysis applies to all other colour cases, ensuring that the generated constraints exhaustively eliminate any monochromatic solution.
 
@@ -956,25 +989,25 @@ If \(z\) remains outside these sets in every case, then the colouring successful
 
 We use \AC\ to symbolically verify the colourings used in the proofs of Theorem~\ref{th:lb-abb} and Theorem~\ref{th:lb-aaap1}.  In detail, \AC\ performs an exhaustive search verifying
 the provided colourings avoid monochromatic solutions for the equation under consideration (and thus prove a lower bound on the corresponding Rado number).
-Essentially, \AC\ automatically enumerates and checks all cases in the intricate case-based proofs that
+\AC\ automatically enumerates and checks all cases in the intricate case-based proofs that
 we provide for Theorem~\ref{th:lb-abb} and Theorem~\ref{th:lb-aaap1}.  
-The implementation of AutoCase's exhaustive search algorithm is available in the GitHub repository for \AC.
+The implementation of AutoCase is available in the GitHub repository for \AC.
 
 \subsection{Proof of Theorem \ref{th:lb-abb} (lower bound for $R_3({\cal E}(3, 0; a, b, b)))$}
 
 \subsubsection{Construction of the partition}
-  Since $\gcd(a,b)=1$, the variable $z$ to be an integer in the equation $ax+by=bz$, the variable $x$ must be a multiple of $b$. Consider the partition of $[1, a^3+a^2+(2b+1)a]$ using the following intervals:
+  Since $\gcd(a,b)=1$, the variable $z$ to be an integer in the equation $ax+by=bz$, the variable $x$ must be a multiple of $b$.
+  Consider the partition of $[1, a^3+a^2+(2b+1)a]$ using the intervals
   \begin{align*}
-  P_0 &= [1,ba] \\
+  P_0 &= [1,ba], \\
   P_1 &= [ba+1, b^2a], \\
   P_2 &= [b^2a+1, ba^2+ba], \\
-  P_3 &= [ba^2+ba+1, a^3+a^2+(b+1)a], \\
+  P_3 &= [ba^2+ba+1, a^3+a^2+(b+1)a], \text{ and} \\
   P_4 &= [a^3+a^2+(b+1)a+1, a^3+a^2+(2b+1)a].
   \end{align*}
-  
-  Clearly, $[1,a^3+a^2+(2b+1)a]=P_0\,\cup\,P_1\,\cup\,P_2\,\cup\,P_3\,\cup\,P_4$; and
+  Note that indeed $[1,a^3+a^2+(2b+1)a]=P_0\,\cup\,P_1\,\cup\,P_2\,\cup\,P_3\,\cup\,P_4$ and
   $P_i\cap P_j=\emptyset$ for $i\neq j$. Define the following sets to
-  filter the above sets for colouring in Dark Gray (0), Red (1), and Blue (2):
+  filter the above intervals for colouring in Dark Gray (0), Red (1), and Blue~(2):
   \begin{align*}
   R_1 &= \set{v \in P_0: v\not\equiv 0\pmod{b}} \\
   R_2 &= \set{v \in P_0\cup P_1: v\equiv 0\pmod{b^2}}\\
@@ -987,19 +1020,32 @@ The implementation of AutoCase's exhaustive search algorithm is available in the
   D_1 &= \set{v \in P_1\cup P_2: v\not\equiv 0\pmod{b}}\\
   D_2 &= P_3
   \end{align*}
-  
-  See Example~\ref{example:abb} for a demonstration of the above arrangement. 
+  Now, consider the colouring $\delta\colon [1, a^3+a^2+(2b+1)a] \rightarrow [0,1,2]$ defined by
+  \begin{align*}
+  \delta(i) &= 
+    \begin{cases}
+    0 & \text{if $i\in D_1 \cup D_2$,} \\ 
+    1 & \text{if $i\in R_1 \cup R_2 \cup R_3$,} \\
+    2 & \text{if $i\in B_1 \cup B_2$.} \\
+    \end{cases}
+  \end{align*}
+  Example~\ref{example:abb} provides a visual representation of this colouring.
   \begin{example}\label{example:abb}
-    Here is an example of the colouring used in Theorem~\ref{th:lb-abb} to prove that $R_3({\cal E}(3,0;4,3,3))\geq 109$:
+    Below is the colouring of $[1,108]$ used to prove that $R_3({\cal E}(3,0;4,3,3))\geq 109$.
     \begin{center}
     \small
-    \begin{tabular}{cccc}
+    \begin{tabular}{ccccc}
     \begin{tabular}{|c|c|c|}
     \hline
     \color{red} r1 & \color{red} r2 & \color{blue} b3 \\ \hline
     \color{red} r4 & \color{red} r5 & \color{blue} b6 \\ \hline
     \color{red} r7 & \color{red} r8 & \color{red} r9 \\ \hline
     \color{red} r10 & \color{red} r11 & \color{blue} b12 \\ \hline
+    \multicolumn{3}{|c|}{$P_0$} \\ \hline
+    \end{tabular}
+    &
+    \begin{tabular}{|c|c|c|}
+    \hline
     13 & 14 & \color{blue} b15 \\ \hline
     16 & 17 & \color{red} r18 \\ \hline
     19 & 20 & \color{blue} b21 \\ \hline
@@ -1008,7 +1054,7 @@ The implementation of AutoCase's exhaustive search algorithm is available in the
     28 & 29 & \color{blue} b30 \\ \hline
     31 & 32 & \color{blue} b33 \\ \hline
     34 & 35 & \color{red} r36 \\ \hline
-    \multicolumn{3}{|c|}{$P_0\cup P_1$} \\ \hline
+    \multicolumn{3}{|c|}{$P_1$} \\ \hline
     \end{tabular}
     &
     \begin{tabular}{|c|c|c|}
@@ -1064,16 +1110,6 @@ The implementation of AutoCase's exhaustive search algorithm is available in the
     %\CB{Shouldn't the upper-left $4\times2$ block of the first table be coloured black, not red? Edit: Sorry, I just noticed the first table was the union of two $P_i$.  Why not have one table for each $P_i$?}
     %\TA{Sure, one Table for each \(P_i\) would have been better. But, we leave it as is for now.}
     \end{example}
-    
-  Now, consider the colouring $\delta\colon [1, a^3+a^2+(2b+1)a] \rightarrow [0,1,2]$ defined as:
-  \begin{align*}
-  \delta(i) &= 
-    \begin{cases}
-    0 & \text{if $i\in D_1 \cup D_2$,} \\ 
-    1 & \text{if $i\in R_1 \cup R_2 \cup R_3$,} \\
-    2 & \text{if $i\in B_1 \cup B_2$.} \\
-    \end{cases}
-  \end{align*}
 
 \begin{comment}
 \begin{example}
@@ -1108,18 +1144,17 @@ The implementation of AutoCase's exhaustive search algorithm is available in the
 \end{comment}
 
 \begin{proof}[Proof of Theorem \ref{th:lb-abb}.]
-  The manual proof of the theorem is provided in Appendix \ref{pr:lb-abb}. The symbolic correctness of the partition and the verification of the cases can be found in the { \AC } repository.
+  A written proof of Theorem~\ref{th:lb-abb} is provided in Appendix \ref{pr:lb-abb}. The symbolic correctness of the partition and the verification of the cases can be found in the \AC\ repository.
 \end{proof}
-
-  
-  
   
   \subsection{Proof of Theorem \ref{th:lb-aaap1} (lower bound for $R_3({\cal E}(3, 0; a, a, a+1))$)}
   
   \begin{observation}\label{obs:example-grids}
   For odd positive integers $a\geq 7$, 
   %\CB{In the introduction you said $a\geq7$.} 
-  there exists a certificate (computed using a SAT solver) for ${R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1)$ of length $a^3(a+1)-1$ where certain repetitive patterns appear as blocks of coloured integers within the certificate. Consider the examples for ${R_3}({\cal E}(3, 0; 7, 7, 8))$.
+  there exists a certificate (computed using a SAT solver) for ${R_3}({\cal E}(3, 0; a, a, a+1)) \geq a^3(a+1)$ of length $a^3(a+1)-1$
+  where certain repetitive patterns appear as blocks of coloured integers of size $a(a+1)$.
+  Consider the examples for ${R_3}({\cal E}(3, 0; 7, 7, 8))$.
   \begin{center}
   \scriptsize
   \begin{tabular}{cc}
@@ -1200,7 +1235,11 @@ The implementation of AutoCase's exhaustive search algorithm is available in the
   \end{tabular}
   \normalsize
   \end{center}
-  For each of these Rado numbers, these patterns can be repeated by exactly copying the colours in the subsequent blocks of integers. We carefully choose colours to avoid monochromatic solutions for the integers that are divisible by \(a\) which in the above example is \(7\).   
+  The integers that are not divisible by\/ $a$ get coloured in a consistent way in each block, while
+  the integers that are divisible by\/ $a$ need to be carefully coloured in such a way (a different way in each block)
+  to avoid monochromatic solutions to the equation\/ $ax+ay=(a+1)z$.
+  %For each of these Rado numbers, these patterns can be repeated by exactly copying the colours in the subsequent blocks of integers.
+  %We carefully choose colours to avoid monochromatic solutions for the integers that are divisible by \(a\) which in the above example is \(7\).   
   \end{observation}
   
   \subsubsection{Construction of the partition}
@@ -1208,8 +1247,8 @@ The implementation of AutoCase's exhaustive search algorithm is available in the
   where $N = a^3(a+1)-1$ with $a\geq 7$ being an odd positive integer. 
   Consider, 
   \[[1,N+1] = \set{i\cdot a(a+1)+a\cdot j+k: 0\leq i\leq a^2-1, 0\leq j\leq a, 1\leq k \leq a}.\]
-Let \(S_{d}(n)\) and \(\overline{S_d}(n)\) denote \(\set{x \in [1,n]: d \mid x}\) and \(\set{x \in [1,n]: d \nmid x}\), respectively.
-We have the partition $[1,N] = S_a(N)\cup \bar{S_a}(n)$ with
+Let \(S_{d}(N)\) and \(\overline{S_d}(N)\) denote \(\set{x \in [1,N]: d \mid x}\) and \(\set{x \in [1,N]: d \nmid x}\), respectively.
+We have the partition $[1,N] = S_a(N)\cup \overline{S_a}(N)$ with
 \begin{align*}
 S_a(N) &= \set{i\cdot a(a+1)+a\cdot j+a: 0\leq i\leq a^2-1, 0\leq j\leq a} \setminus \set{N+1}\text{, and} \\
 \overline{S_a}(N) &= \set{i\cdot a(a+1)+a\cdot j+k: 0\leq i\leq a^2-1, 0\leq j\leq a, 1\leq k\leq a-1}.
@@ -1269,7 +1308,8 @@ Our colouring $\delta\colon [1, N] \rightarrow [0,1,2]$ will be defined by
   \end{comment}
 
   \begin{proof}[Proof of Theorem \ref{th:lb-aaap1}.]
-    The manual proof of the theorem is provided in Appendix \ref{pr:lb-aaap1}. The symbolic correctness of the partition and the verification of the cases can be found in the { \AC } repository.
+    A written proof of Theorem~\ref{th:lb-aaap1} is provided in Appendix \ref{pr:lb-aaap1}.
+    The symbolic correctness of the partition and the verification of the cases can be found in the \AC\ repository.
   \end{proof}
 
 
@@ -1375,7 +1415,7 @@ Our colouring $\delta\colon [1, N] \rightarrow [0,1,2]$ will be defined by
   
   \section{Conclusion}
   
-  In this work, we explored the computation of 3-colour Rado numbers for specific linear equations and established several new results. Our computational approach, utilizing SAT solvers, enabled us to extend the known values of \( R_3({\cal E}(3,0;a,b,b)) \) and \( R_3({\cal E}(3,0;a,a,b)) \), discovering previously unknown Rado numbers and formulating conjectures based on observed patterns. 
+  In this work, we explored the computation of 3-colour Rado numbers for specific 3-term linear equations and established several new results. Our computational approach, utilizing SAT solvers, enabled us to extend the known values of \( R_3({\cal E}(3,0;a,b,b)) \) and \( R_3({\cal E}(3,0;a,a,b)) \), discovering previously unknown Rado numbers and formulating conjectures based on observed patterns. 
   
   Through case analysis, automated reasoning, and symbolic computation, we proved general lower bounds, including \( R_3({\cal E}(3,0;a,b,b)) \geq a^3 + a^2 + (2b+1)a + 1 \) and \( R_3({\cal E}(3,0;a,a,a+1)) \geq a^3(a+1) \) for odd \( a \geq 7 \). Our results suggest a structured behavior of Rado numbers for these equations, providing insights into their growth and dependency on the coefficients.
   
@@ -1411,7 +1451,7 @@ so $R_1({\cal E}(3,0;a,a,b))=\max(a,\lceil b/2\rceil)$ when $b>1$ is odd.
 If $b=1$, then $\max(x,y,z)$ is minimized when $k=2$ and $x=y=1$ (note $x+y=k$ has no solutions in positive integers
 when $k=1$) and then $R_1({\cal E}(3,0;a,a,b))=\max(1,1,2a)=2a$.
 
-\section{Manual proof of Theorem \ref{th:lb-abb}}\label{pr:lb-abb}
+\section{Written proof of Theorem \ref{th:lb-abb}}\label{pr:lb-abb}
 Suppose there is a solution to $ax+by=bz$ monochromatic in colour $0$ (Dark Gray).
 Since \(\text{gcd}(a,b)=1\) and there is no multiple of $b$ in $D_1$, the variable $x$ must be in $D_2$. Taking $x=ba^2+ba+b$ and $y=\min(D_1)=ba+1$ as smallest possible values, we get $z = a^3+a^2+(b+1)a+1$, but $\delta(z)=1$ (Red) for $z \geq a^3+a^2+(b+1)a+1$, a contradiction.
 
@@ -1465,7 +1505,7 @@ Hence, $$R_3({\cal E}(3, 0; a, b, b)) \geq a^3+a^2+(2b+1)a+1$$
 if $a^2+a+b > b^2 + ba$. 
 %\end{comment}
 
-\section{Manual proof of Theorem \ref{th:lb-aaap1}}\label{pr:lb-aaap1}
+\section{Written proof of Theorem \ref{th:lb-aaap1}}\label{pr:lb-aaap1}
 \subsection{Integrality properties}
   
 \begin{lemma}\label{integrality}
