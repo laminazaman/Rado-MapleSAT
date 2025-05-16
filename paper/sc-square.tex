@@ -280,13 +280,18 @@ The motivation has been to avoid errors in the intricate case-analysis which is 
 For each colour case, it performs the following:
 \myitemize{11pt}{
 \item Verifies the correctness of the partition. 
-\item Assigns each variable in the equation (e.g., $x$, $y$, $z$) to a symbolic interval with a unique colour.
-\CB{Clarify, it does not make sense to assign these to \emph{unique} colours.}
-\item Aggregates all structural constraints including interval bounds, format expressions, and arithmetic filters such as divisibility and non-divisibility.
-\CB{This uses a lot of technical language, especially for the introduction, that the reader may not be able to appreciate (or worse confuse them).  I recommend just giving an example or examples of the kinds of symbolic set that you support.}
-\item Symbolically encodes the target equation and constraints using \texttt{SymPy} and translates them into SMT (SAT modulo theories) constraints passed to the SMT solver \texttt{Z3}.
-\CB{You aren't citing \SymPy\ or \ZT---their relevant descriptions must be cited.}
+\item Assigns each variable in the equation (e.g., $x$, $y$, $z$) to a symbolic interval belonging to a specified colour-class.
+%\CB{Clarify, it does not make sense to assign these to \emph{unique} colours.}
+\item Aggregates all structural constraints including interval bounds (e. g., \(1\leq x \leq a^3(a+1)-1\)), 
+format expressions (e. g., \(x = a(a+1)i + aj + k\)), and arithmetic filters such as divisibility 
+and non-divisibility (e. g., \(x \not\equiv{0}\pmod{a}\)).
+
+%\CB{This uses a lot of technical language, especially for the introduction, that the reader may not be able to appreciate (or worse confuse them).  I recommend just giving an example or examples of the kinds of symbolic set that you support.}
+\item Symbolically encodes the target equation and constraints using \texttt{SymPy} \footnote{\href{https://www.sympy.org/en/index.html}{https://www.sympy.org/en/index.html}} and 
+translates them into SMT (SAT modulo theories) constraints passed to the SMT solver \texttt{Z3} \footnote{\href{https://github.com/Z3Prover/z3}{https://github.com/Z3Prover/z3}}.
+%\CB{You aren't citing \SymPy\ or \ZT---their relevant descriptions must be cited.}
 }
+
 A case is rejected if the symbolic system is proven unsatisfiable under the given assumptions (e.g., \(a \geq 7\), \(a\) odd).
 If all colourings lead to contradiction, \AC\ certifies the symbolic non-existence of monochromatic solutions and thereby verifies the lower bound.
 
