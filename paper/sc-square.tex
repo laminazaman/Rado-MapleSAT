@@ -467,9 +467,10 @@ one for \(n - 1\), the last satisfiable instance, and one for \(n\), the first u
 We generated clauses in DIMACS format, wrote them to two CNF files, and used Kissat to solve both instances.
 For consistency, all instances were ultimately solved non-incrementally using Kissat.
 
-Altogether, the total CPU time used by Kissat on unsatisfiable instances (i.e., the instances that prove an upper bound) was around 251 hours
-while satisfiable instances (i.e., the instances that prove a lower bound), only took around 53 hours.
-Our computations were performed on the Compute Canada cluster, \href{https://docs.alliancecan.ca/wiki/Cedar}{\texttt{Cedar}}, utilizing Intel E5-2683 v4 Broadwell processors running at 2.1 GHz.
+Altogether, generating the SAT instances took around 11 hours,
+the total CPU time used to solve the unsatisfiable instances (i.e., the instances that prove an upper bound) was around 251 hours,
+and the total CPU time used on satisfiable instances (i.e., the instances that prove a lower bound) was around 53 hours.
+Our computations were performed on the Compute Canada cluster \href{https://docs.alliancecan.ca/wiki/Cedar}{\texttt{Cedar}}, utilizing Intel E5-2683 v4 Broadwell processors running at 2.1 GHz.
 
 %\CB{Give the specifications of e.g., the CPUs used.}
 %\CB{There are no details about how you determined the value of $n$ to use in your instances or the difference between SAT/UNSAT cases. My understanding was that PySAT was crucial for this because you called the solver incrementally until reaching UNSAT.}
