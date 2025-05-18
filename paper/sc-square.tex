@@ -676,7 +676,7 @@ These inputs are defined using \texttt{SymPy} to facilitate symbolically:
 \myitemize{11pt}{
   \item Building and manipulating (e.g., simplifying, expanding, combining, substituting symbolically) interval bounds, format expressions, and divisibility properties.
   \item Calculating size, disjointness, and covering conditions.
-  The union \([1,N]=\bigcup_{i=1}^k S_i\) is considered a partition of $[1,N]$ if and only if 
+  The union \(\bigcup_{i=1}^k S_i\) is considered a partition of $[1,N]$ if and only if 
   \(\bigcup_{i=1}^k S_i\) has size \(N\), the sets $S_i$ are pairwise disjoint, and \(\bigcup_{i=1}^k S_i \subseteq [1,N]\).
   \item Simplifying and structurally transforming constraints before they are fed to \ZT.
 }
@@ -790,20 +790,15 @@ Then, disjointness reduces to checking whether the conjunction of the constraint
     then we add \texttt{sp.Eq(z, format\_expr)} along with symbolic bounds on the variables \( i_j \)
     (e.g., \( 0 \leq i < a^2 \)).
 
-    For instance, consider two intervals \(A\) and \(B\):
-    \myitemize{11pt}{
-      \item Set \(A\) is defined by
+    For instance, consider the set \(A\) defined by
       \[
         z = a(a+1)i + aj + k \quad \text{where}\quad 0 \leq i < a^2, \quad 0 \leq j \leq a, \quad \text{and} \quad 2\lfloor j/2 \rfloor + 1 \leq k \leq a - 1,
-      \] with constraint \(z\not\equiv{0}\pmod{a}\).
-    
-      \item Set \(B\) is defined by
+      \] with constraint \(z\not\equiv{0}\pmod{a}\).  Also, let the set \(B\) be defined by
         \[
         z = t(a^3 + a^2), \quad 1 \leq t \leq \lfloor (a - 1)/2 \rfloor.
-        \] implying \(z\equiv{0}\pmod{a^2}\).
-    }
-      Now, assume \( z \in A \cap B \). Then \(z\equiv{0}\pmod{a^2}\) implies \(z\equiv{0}\pmod{a}\) 
-      which contradicts the constraint from \(A\). Therefore, \(A\cap B=\emptyset\).  
+        \]
+      Now, assume \( z \in A \cap B \). Then $z\in B$ implies \(z\equiv{0}\pmod{a}\), 
+      and this contradicts the constraint from \(A\). Therefore, \(A\cap B=\emptyset\).  
      %   \CB{This equation is not correct, as the same variable $i$ appears on both sides.  But also the equation isn't even used below.}
      %   But from \( A \), we also have \( z \not\equiv 0 \mod a \), 
      %   leading to contradiction since \( a^2 \mid z \Rightarrow a \mid z \).
