@@ -715,7 +715,7 @@ These inputs are defined using \texttt{SymPy} to facilitate symbolically:
     \left\lfloor \frac{b^2 a}{b^2} \right\rfloor = ba - a = a(b - 1) .
     \]    
 
-    \item \textbf{Format-based symbolic summation} (\texttt{\_format\_based\_size}):
+    \item \textbf{Format-based symbolic summation}: %(\texttt{\_format\_based\_size}):
     Consider a symbolic set defined by a format expression \(
     x = f(i_1, i_2, \dotsc, i_k)\)
     where \(i_j \in [l_j, h_j]\). When $f$ is injective, the total size of the set is given by
@@ -728,7 +728,7 @@ These inputs are defined using \texttt{SymPy} to facilitate symbolically:
     and can be simplified using algebraic rules. For example, \(\sum_{i=0}^{a} \sum_{j=1}^{i} 1 = a(a + 1)/2\).
 
 
-    \item \textbf{Symbolic floor simplification} (\texttt{simplify\_floor\_by\_degree}):
+    \item \textbf{Symbolic floor simplification}: %(\texttt{simplify\_floor\_by\_degree}):
     Let \( a \) be a symbolic variable representing a positive integer, and consider the rational expression \( f(a) = {p(a)}/{q(a)} \), where \( p \) and~\( q \) are polynomials in \( a \).
     We aim to simplify \(\left\lfloor {p(a)}/{q(a)} \right\rfloor\)
     which can often be simplified using the degrees of the numerator and denominator polynomials.
