@@ -1,0 +1,18 @@
+Reviewer 1:
+
+- Page 8, Subsection 3.1: I would suggest adding a high-level overview of the structure of the proof and what follows in the rest of Section 3 -- i.e., that you manually construct the coloring and individual cases, that subsections 3.1.1-3.1.5 explain how are the equation, the coloring, and the cases encoded and symbolically manipulated, and that Z3 is finally used for each case to determine that there is no monochromatic coloring for the particular case. (While these steps are probably obvious to those familiar with the field, as someone from outside I had to go back and forth between different subsections of Section 3 a lot to make sense of what is actually happening.)
+- Page 9: I assume the "\texttt"-typeset parentheses contain the names of the SymPy functions (or maybe functions in your implementation?). I would recommend explicitly clarifying what they are.
+
+Reviewer 2:
+
+What happens in Theorem 1.3 if a,b are not coprime?  I think you just divide through by the common factor, but it would be good to state it here (it's buried in Observation 2.1, I think).
+While much of 2.1, 2.2 will be very familiar, the "breaking symmetry" could be better motivated.
+For those of us interested in SAT itself, a description of the biggest SAT instances solver/UNSAT (in terms of #clauses, #Variables) would be interesting. Are these near the threshold?
+What is AutoCase itself written in? Do we deduce Python?
+
+Reviewer 3:
+
+In my opinion, the Conclusion section does not add anything to the discussion here. They have already mentioned everything said in the short conclusion in their Introduction. I would suggest either mentioning more concrete future goals or getting rid of this section altogether.
+It would be nice for the readers if they answer the following questions in some outlook section:
+1) Have they tried Rado k>=4 numbers? or is it infeasible due to the Diophantine equation underneath or the ordering of the colors they need to address with SAT, etc.?
+2) Why they have not tried any cases with c=/=0?
