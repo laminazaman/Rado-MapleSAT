@@ -690,7 +690,7 @@ These inputs are defined using \texttt{SymPy} to facilitate symbolically:
 \SymPy\ plays a central role in enabling symbolic reasoning, algebraic manipulation, and structured enumeration in the symbolic size analysis pipeline. The key uses of \SymPy\ can be itemized as follows:
 
 \myitemize{11pt}{
-  \item \textbf{Size with divisibility filters} 
+  \item \textbf{Size with divisibility filters}:
     Let the underlying interval be defined as \([L, H]\). %= [\lceil \text{lo} \rceil, \lfloor \text{hi} \rfloor]\).
     Let \(D\) and \(\mathit{ND}\) denote the sets of required and excluded divisors, respectively, and 
     consider \[S = \set{\,x \in [L, H]: \forall{d}\in D, d\mid x \text{ and } \forall{n}\in \mathit{ND}, n \nmid x\,}.\]
