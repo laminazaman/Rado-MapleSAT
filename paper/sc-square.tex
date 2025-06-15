@@ -721,7 +721,7 @@ These inputs are defined using \texttt{SymPy} to facilitate symbolically:
     where \(i_j \in [l_j, h_j]\). When $f$ is injective, the total size of the set is given by
     \[
     \left| \{ x = f(i_1, \dots, i_k) \mid l_j \leq i_j \leq h_j \} \right| =
-    \sum_{i_1 = l_1}^{h_1} \sum_{i_2 = l_2}^{h_2} \cdots \sum_{i_k = l_k}^{h_k} 1 = \prod_{j=1}^{k} (h_j - l_j + 1).
+    \sum_{i_1 = l_1}^{h_1} \sum_{i_2 = l_2}^{h_2} \cdots \sum_{i_k = l_k}^{h_k} 1. % = \prod_{j=1}^{k} (h_j - l_j + 1).
     \]
     For example, the format expression \(x = a i + j\) where \(0 \leq i < m\) and \(1 \leq j \leq a\) defines a set 
     of size \(m a\). If some variables are symbolic (e.g., \( a \)), the size remains symbolic
