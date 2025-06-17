@@ -13,3 +13,21 @@ python tables/abb-new.py
 - Total UNSAT Time: 21789.98 sec
 - Total Time: 9.81 hours
 - Maximum Memory: 4469 MB
+
+Total
+- SAT: 176375.19 + 13516.30 = 189891.49 sec = 52.7476361111 hrs
+- UNSAT: 882211.21 + 21789.98 = 904001.19 sec = 251.111441667 hrs
+
+15x + 15y = 8z
+
+UNSAT: 97875
+Time: 211780.11 seconds = 2d 10h 49m 40s 
+Memory: 21404 MB
+Variables: 293625
+Clauses: 255884401
+
+SAT: 97874
+Time: 3630.04 seconds = 1h 30s 
+Memory: 17263 MB
+Variables: 293622
+Clauses: 255806097
