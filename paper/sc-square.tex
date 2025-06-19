@@ -474,6 +474,8 @@ the patterns we observed), we transitioned to using a non-incremental solver and
 one for \(n - 1\), the last satisfiable instance, and one for \(n\), the first unsatisfiable instance.
 We generated clauses in DIMACS format, wrote them to two CNF files, and used Kissat to solve both instances.
 To be consistent in our timings, all instances were ultimately solved non-incrementally using Kissat.
+Our largest instance, the unsatisfiable instance showing $R_3({\cal E}(3,0;15,15,8))=97875$,
+contained 293,625 variables and 255,884,401 clauses.
 
 Altogether, generating the SAT instances took around 11 hours,
 the total CPU time used to solve the unsatisfiable instances (i.e., the instances that prove an upper bound) was around 251 hours,

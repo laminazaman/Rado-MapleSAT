@@ -4,7 +4,7 @@ Reviewer 1:
 
 Reviewer 2:
 
-For those of us interested in SAT itself, a description of the biggest SAT instances solver/UNSAT (in terms of #clauses, #Variables) would be interesting. Are these near the threshold?
+Done
 
 Reviewer 3:
 
