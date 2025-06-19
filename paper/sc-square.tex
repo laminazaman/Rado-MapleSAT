@@ -572,6 +572,41 @@ For coprime positive integers $a$ and $b$ with $a^2+a+b > b^2+ba$ and $a > b\geq
 ${R_3}({\cal E}(3, 0; a, b, b)) = a^3 + a^2 + (2b+1)a + 1$.
 \end{conjecture}
 
+%\CB{The purpose of this paragraph is unclear to me.  Corollary~\ref{cor:r3a11} does not seem to be mentioned anywhere else %in the paper at all.}
+Before proceeding, we note %a structural relationship between certain equations that helps in simplifying our analysis.
+%Specifically, 
+the equation ${\cal E}(3, 0; a, -a, b)$ can be transformed into ${\cal E}(3, 0; b, a, a)$ by permuting variables. This equivalence %allows us to consider results for one of these equations as directly applicable to the other.
+along with a theorem of Chang, De Loera, and Wesley~\cite{chang2022} provides a closed-form
+expression for $R_3({\cal E}(3, 0; a, 1, 1))$.
+
+%\begin{fact}\label{fact:equiv}
+%Equations ${\cal E}(3, 0; a, -a, b)$ and ${\cal E}(3, 0; b, a, a)$ are equivalent.
+%\end{fact}
+
+%\CB{Why? This fact has no context.}
+
+%\begin{theorem}[Chang et al.~\cite{chang2022}] \label{th:chang.a-ab}
+%For positive integers $a$ and $b$, the Rado number $R_3({\cal E}(3, 0; a, -a, b))$ is %equal to
+%\[
+%\begin{cases}
+%m^3-m^2-m-1 & \text{if\/ $a=1$ and\/ $b=m-2$,}\\
+%a^3+(a-1)^2 & \text{if\/ $b=a-1\geq 2$,}\\
+%a^3 & \text{if\/ $a\geq b+2 \geq 3$ and\/ $\gcd(a,b)=1$.}\\
+%\end{cases}
+%\]
+%\end{theorem}
+
+\begin{fact}\label{cor:r3a11}
+For $a\geq 1$, 
+$R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1$.
+\begin{proof}
+By permuting variables we have $R_3({\cal E}(3, 0; a, 1, 1)) = R_3({\cal E}(3, 0; 1, -1, a))$. By~\cite[Thm~1.2]{chang2022}, for $m\geq 3$, 
+$R_3({\cal E}(3, 0; 1, -1, m-2)) = m^3-m^2-m-1$. Replacing $a$ with $m-2$, we get
+for $a\geq 1$, $R_3({\cal E}(3, 0; 1, -1, a)) = a^3+5a^2+7a+1$.
+Hence, $R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1.$
+\end{proof}
+\end{fact}
+
 \subsection{Some new patterns for $R_3({\cal E}(3,0;a,a,b))$}
 The data on $R_3({\cal E}(3, 0; a, a, b))$ presented in Table~\ref{tab:aab} has inspired the following conjecture and some general observations
 described below.
@@ -607,41 +642,6 @@ A general characterization of the cases with even $a$ is not possible at the mom
 
 \section{General Results}\label{sec:general-results}
 In Section~\ref{sec:computational-results}, we extended the known numerical values of Rado numbers corresponding to the equations ${\cal E}(3, 0; a, a, b)$ and ${\cal E}(3, 0; a, b, b)$. We observed several previously unknown bounds for these numbers. In this section, we discuss and prove some of those bounds.
-
-%\CB{The purpose of this paragraph is unclear to me.  Corollary~\ref{cor:r3a11} does not seem to be mentioned anywhere else %in the paper at all.}
-Before proceeding, we note %a structural relationship between certain equations that helps in simplifying our analysis.
-%Specifically, 
-the equation ${\cal E}(3, 0; a, -a, b)$ can be transformed into ${\cal E}(3, 0; b, a, a)$ by permuting variables. This equivalence %allows us to consider results for one of these equations as directly applicable to the other.
-along with a theorem of Chang, De Loera, and Wesley~\cite{chang2022} provides a closed-form
-expression for $R_3({\cal E}(3, 0; a, 1, 1))$.
-
-%\begin{fact}\label{fact:equiv}
-%Equations ${\cal E}(3, 0; a, -a, b)$ and ${\cal E}(3, 0; b, a, a)$ are equivalent.
-%\end{fact}
-
-%\CB{Why? This fact has no context.}
-
-%\begin{theorem}[Chang et al.~\cite{chang2022}] \label{th:chang.a-ab}
-%For positive integers $a$ and $b$, the Rado number $R_3({\cal E}(3, 0; a, -a, b))$ is %equal to
-%\[
-%\begin{cases}
-%m^3-m^2-m-1 & \text{if\/ $a=1$ and\/ $b=m-2$,}\\
-%a^3+(a-1)^2 & \text{if\/ $b=a-1\geq 2$,}\\
-%a^3 & \text{if\/ $a\geq b+2 \geq 3$ and\/ $\gcd(a,b)=1$.}\\
-%\end{cases}
-%\]
-%\end{theorem}
-
-\begin{fact}\label{cor:r3a11}
-For $a\geq 1$, 
-$R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1$.
-\begin{proof}
-By permuting variables we have $R_3({\cal E}(3, 0; a, 1, 1)) = R_3({\cal E}(3, 0; 1, -1, a))$. By~\cite[Thm~1.2]{chang2022}, for $m\geq 3$, 
-$R_3({\cal E}(3, 0; 1, -1, m-2)) = m^3-m^2-m-1$. Replacing $a$ with $m-2$, we get
-for $a\geq 1$, $R_3({\cal E}(3, 0; 1, -1, a)) = a^3+5a^2+7a+1$.
-Hence, $R_3({\cal E}(3, 0; a, 1, 1)) = a^3+5a^2+7a+1.$
-\end{proof}
-\end{fact}
 
 \begin{comment}
 %\noindent
