@@ -402,8 +402,13 @@ This gives $|\mathcal{S}_{\mathcal{E}, n}|\leq n^{m-1}$, since \( [\cdot] \leq 1
 %in particular that the first position is assigned colour~0.
 %However, it does not enforce a strict order on the first occurrences of each colour.
 %
-To ensure that colour~0 appears in the first position, we add the unit clause $v_{0,1}$.
-To ensure that colour~1 appears before colour~2 in a 3-colouring, we
+So far, no distinction has been made amongst the~$k$ colours.  This artificially increases the size
+of the search space by a factor of $k!$, the number of permutations on $k$ colours.
+To avoid having the SAT solver explore all $3!$ colour permutations on $\{0,1,2\}$ during solving,
+we ensure that colours are introduced in ascending order, i.e., colour~$0$ appears before colour~$1$
+and colour~$1$ appears before colour~$2$.
+To ensure that colour~$0$ appears in the first position, we add the unit clause $v_{0,1}$.
+To ensure that colour~$1$ appears before colour~$2$, we
 %For the case $k=3$, and for integers $2\leq j\leq R_1({\cal E})$, we add
 add the clause $(\bigvee_{i=1}^{j-1}\bar v_{0,i})\lor\bar v_{2,j}$
 for $j=2$, $\dotsc$, $R_1(\cal E)$.  These say that

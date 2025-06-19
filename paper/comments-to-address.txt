@@ -4,7 +4,6 @@ Reviewer 1:
 
 Reviewer 2:
 
-While much of 2.1, 2.2 will be very familiar, the "breaking symmetry" could be better motivated.
 For those of us interested in SAT itself, a description of the biggest SAT instances solver/UNSAT (in terms of #clauses, #Variables) would be interesting. Are these near the threshold?
 
 Reviewer 3:
