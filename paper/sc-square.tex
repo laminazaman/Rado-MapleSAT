@@ -932,8 +932,8 @@ A general technique to prove a lower bound is to construct a colouring avoiding 
 positive integers $[1,N]$ avoiding any monochromatic solution to equation ${\cal E}$ would be sufficient.
 As an example, Proposition~\ref{prop:r3a11} states $R_3({\cal E}(3, 0; a, 1, 1))=a^3+5a^2+7a+1$.
 Although we already showed this proposition is a consequence of a theorem of
-Chang, De Loera, and Wesley~\cite{chang2022}, as an example we now show how the lower bound
-in Proposition~\ref{prop:r3a11} can be proven using \AC.
+Chang, De Loera, and Wesley~\cite{chang2022}, as an example we now show how a form of Proposition~\ref{prop:r3a11}
+(with the equality replaced by a lower bound) can be proven using \AC.
 
 %\begin{lemma}\label{lemma:a11:lb}
 %For $a\geq 1$, $R_3({\cal E}(3, 0; a, 1, 1)) \geq a^3+5a^2+7a+1$.
@@ -1027,18 +1027,19 @@ The reasons why \( z \) cannot belong to any of \( P_0, P_2, P_4, P_6 \) are as 
 Since \(z\) is forced outside the monochromatic partitions, we conclude that no monochromatic solution exists in colour 0 when \( x \in P_0 \) and \( y \in P_0 \).
 \end{example} 
 The same type of analysis applies to all other colour cases, ensuring that the generated constraints exhaustively eliminate any monochromatic solution.
+As a result, \AC\ has shown that $R_3({\cal E}(3, 0; a, 1, 1))\geq a^3+5a^2+7a+1$ for all $a\geq1$.
 
 \begin{comment}
 The verifier then systematically verifies whether \(z\) belongs to any of the forbidden sets for all generated cases.
 \CB{Isn't this what was just described above?  If not, why is an additional check needed?}
 If \(z\) remains outside these sets in every case, then the colouring successfully avoids monochromatic solutions to \(ax+y=z\), establishing the validity of the lower bound.
-\end{comment}
 
 We use \AC\ to symbolically verify the colourings used in the proofs of Theorem~\ref{th:lb-abb} and Theorem~\ref{th:lb-aaap1}.  In detail, \AC\ performs an exhaustive search verifying
 the provided colourings avoid monochromatic solutions for the equation under consideration (and thus prove a lower bound on the corresponding Rado number).
 \AC\ automatically enumerates and checks all cases in the intricate case-based proofs that
 we provide for Theorem~\ref{th:lb-abb} and Theorem~\ref{th:lb-aaap1}.  
 The implementation of AutoCase is available in the GitHub repository for \AC.
+\end{comment}
 
 \subsection{Proof of Theorem \ref{th:lb-abb} (lower bound for $R_3({\cal E}(3, 0; a, b, b)))$}\label{sec:thm1proof}
 
