@@ -910,7 +910,7 @@ We illustrate a symbolic case analyzed by AutoCase, where each variable in the e
   \item \textbf{Bounds}: \( x_1, x_2, x_3 \in [1, a^2] \quad \Rightarrow \quad x_i\geq 1, x_i\leq a^2\) for\/ \(i\in\{1,2,3\}\)
   \item \textbf{Divisibility Filter} on \(x_1\): \( a \mid x_1 \quad \Rightarrow \quad x_1 = a \cdot k_1,\quad k_1 > 0 \)
   \item \textbf{Non-divisibility Filter} on \(x_2\): \( a^2 \nmid x_2 \quad \Rightarrow \quad x_2 \neq a^2 \cdot k_2 \; \text{ for all }\; k_2 > 0 \)
-  \item \textbf{Format Expression for \(x_3\)}: \[ x_3 = a(a+1)i + aj + k \quad \text{with} \quad 0 \leq i < a^2, 0 \leq j \leq a, \text{ and }\; 2\lfloor {j}/{2} \rfloor + 1 \leq k \leq a - 1 \]
+  \item \textbf{Format Expression} for \(x_3\): \[ x_3 = a(a+1)i + aj + k \quad \text{with} \quad 0 \leq i < a^2, 0 \leq j \leq a, \text{ and }\; 2\lfloor {j}/{2} \rfloor + 1 \leq k \leq a - 1 \]
   \item \textbf{Total Constraint Set} (passed to \ZT):
   \[
   \begin{aligned}
@@ -923,7 +923,7 @@ We illustrate a symbolic case analyzed by AutoCase, where each variable in the e
   \end{aligned}
   \]
   }
-The set of constraints in \ZT\ are given in Appendix \ref{appendix:z3}.
+The set of constraints in \ZT\ are given in Appendix \ref{appendix:z3}\@.
 If \ZT\ determines that this system is unsatisfiable for all admissible values of \(a\), then this configuration leads to a contradiction—contributing to the overall proof that the equation has no monochromatic solution in the constructed colouring.
 \end{example}
  
