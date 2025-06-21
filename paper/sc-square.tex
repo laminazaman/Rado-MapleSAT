@@ -148,7 +148,7 @@ The study of Rado numbers \cite{rado1933} and colouring problems lies at the hea
 In this paper, we present a number of new values and bounds on Rado numbers,
 as well as an automated framework for proving lower bounds on Rado numbers using symbolic partitioning and satisfiability checking.
 
-\subsection{Combinatorial Context}
+\subsection{Combinatorial context}
 For integers $a$, $b$, let $[a,b]$ denote the set of integers $\set{x: a\leq x\leq b}$. 
 For a positive integer $k\geq 2$, a system of linear equations is \emph{$k$-regular}
 if there exists a positive integer $n$ such that for every $k$-colouring of 
@@ -669,7 +669,7 @@ We also prove a lower bound for a general case of Conjecture \ref{conj-aab-odd} 
 \end{comment}
 
 %\subsection{Automating case-based analysis}
-\subsection{Automating Case-Based Analysis with \texttt{SymPy} and \texttt{Z3}}\label{sec:autocase}
+\subsection{Automating case-based analysis with \texttt{SymPy} and \texttt{Z3}}\label{sec:autocase}
 Shallit \cite{shallit2021} proposed that traditional case-by-case analyses are better performed by automated search algorithms to enhance both efficiency and correctness. In that direction, we employ an automated verification approach (using our tool \AC) to verify the case-based proofs of Theorems~\ref{th:lb-abb} and~\ref{th:lb-aaap1}.
 Our proof strategy relies on case-based analysis of solving linear equations whose variables lie in symbolic sets filtered through arithmetic and logical constraints.
 This section describes how we automate this process by symbolically encoding the problem structure and constraint system using \texttt{SymPy} and performing satisfiability checking using the SMT solver \texttt{Z3}.
@@ -691,7 +691,7 @@ thereby proving a lower bound of $N+1$ on the Rado number for that linear equati
 %Given a fixed linear Diophantine equation of the form \( \sum_{i=1}^{m-1}a_ix_i = a_{m}x_{m}\),
 %we consider interval-based partitions of the domain such that each variable $x_i$ belongs to an interval $I_i$ described using a bound ranges, and possibly modular or divisibility constraints as well as some structured format expressions. 
 
-\subsubsection{Input Specification}\label{sec:spec}
+\subsubsection{Input specification}\label{sec:spec}
 
 The input to our automated system consists of:
 
@@ -717,7 +717,7 @@ These inputs are defined using \texttt{SymPy} to facilitate symbolically:
 
 %\texttt{SymPy} serves as the symbolic frontend of our pipeline—responsible for expressing and manipulating parameterized mathematical logic.
 %%%%%%%%%%%%
-\subsubsection{Symbolic Size Computation using \texttt{SymPy}}\label{sec:symbolicsize}
+\subsubsection{Symbolic size computation using \texttt{SymPy}}\label{sec:symbolicsize}
 
 \SymPy\ plays a central role in enabling symbolic reasoning, algebraic manipulation, and structured enumeration in the symbolic size analysis pipeline. The key uses of \SymPy\ can be itemized as follows:
 
@@ -792,7 +792,7 @@ These inputs are defined using \texttt{SymPy} to facilitate symbolically:
     %}
 }
 
-\subsubsection{Symbolic Disjointness Checking using \SymPy\ and \ZT}\label{sec:symbolicdisjoint}
+\subsubsection{Symbolic disjointness checking using \SymPy\ and \ZT}\label{sec:symbolicdisjoint}
 
 \AC\ constructs a symbolic system of constraints to determine whether two symbolic sets are disjoint.
 The key idea is to introduce a symbolic integer variable \( z \) that hypothetically belongs to both sets.
@@ -844,7 +844,7 @@ Then, disjointness reduces to checking whether the conjunction of the constraint
 
 %%%%%%%%%%%%
 %\subsubsection{Input processor}
-\subsubsection{Monochromatic Solution Analysis using \ZT}\label{sec:analyzer}
+\subsubsection{Monochromatic solution analysis using \ZT}\label{sec:analyzer}
 For a linear equation $\sum_{i=1}^{m-1}a_ix_i=a_mx_m$ and $t\geq 1$ sets (each given a colour class), the tool now %performs the following tasks:  
 %\myitemize{11pt}{
 %	\item Verifies the correctness of the partition by ensuring that each positive integer in 
@@ -927,7 +927,7 @@ The set of constraints in \ZT\ are given in Appendix \ref{appendix:z3}.
 If \ZT\ determines that this system is unsatisfiable for all admissible values of \(a\), then this configuration leads to a contradiction—contributing to the overall proof that the equation has no monochromatic solution in the constructed colouring.
 \end{example}
  
-\subsection{Proving with \AC: An Example}\label{sec:ac-example}
+\subsection{Proving with \AC: An example}\label{sec:ac-example}
 A general technique to prove a lower bound is to construct a colouring avoiding forbidden patterns. Specifically, to show $R_k({\cal E})\geq N+1$, constructing a $k$-colouring of the
 positive integers $[1,N]$ avoiding any monochromatic solution to equation ${\cal E}$ would be sufficient.
 As an example, Proposition~\ref{prop:r3a11} states $R_3({\cal E}(3, 0; a, 1, 1))=a^3+5a^2+7a+1$.
@@ -967,7 +967,7 @@ From these, we define the colouring function $\delta\colon [1, a^3+5a^2+7a] \rig
 %The input can be specified as described in section \ref{sec:spec}. Due to simplicity of the partition, only definition of the intervals will be applicable, but
 %arithmetic filters, and structural filters will not be applicable. 
 
-\subsubsection{Input Processing}
+\subsubsection{Input processing}
 %The prover verifies that for all $x, y$ belonging to the same colour-class \(P_i\), the resulting value $z = ax + y$ does not lie in \(P_i\), thereby ruling out monochromatic solutions to \(ax + y = z\). 
 The prover considers all possible pairs $x$, $y$ drawn from the same colour class, and verifies that \(z=ax+y\) 
 cannot belong to any set in the same colour class.
@@ -1005,7 +1005,7 @@ The generated colour-cases are:
 \end{verbatim}
 \end{comment}
 
-\subsubsection{Analysis}
+\subsubsection{Monochromaticity analysis}
 \begin{example}\label{example:colour-0-constraints}
 %Consider the first entry for \textbf{colour 0}: [(`P0', `P0'), [`P0', `P2', `P4', `P6']].
 We check the cases where \( x \in P_0 \) and \( y \in P_0 \).
