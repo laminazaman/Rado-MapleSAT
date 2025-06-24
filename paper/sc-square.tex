@@ -1466,8 +1466,9 @@ Our colouring $\delta\colon [1, N] \rightarrow [0,1,2]$ will be defined by
   In this work, we explored the computation of 3-colour Rado numbers for specific 3-term linear equations and established several new results. Our computational approach, utilizing SAT solvers, enabled us to extend the known values of \( R_3({\cal E}(3,0;a,b,b)) \) and \( R_3({\cal E}(3,0;a,a,b)) \), discovering previously unknown Rado numbers and formulating conjectures based on observed patterns. 
   
   Through case analysis, automated reasoning, and symbolic computation, we proved general lower bounds, including \( R_3({\cal E}(3,0;a,b,b)) \geq a^3 + a^2 + (2b+1)a + 1 \) and \( R_3({\cal E}(3,0;a,a,a+1)) \geq a^3(a+1) \) for odd \( a \geq 7 \). Our results suggest a structured behaviour of Rado numbers for these equations, providing insights into their growth and dependency on the coefficients.
-  
-  Future work involves extending these results to larger values, refining our conjectures, and leveraging more advanced combinatorial optimization techniques to prove exact values. %Additionally, the automation of case-based proofs may further be enhanced for checking the theorems symbolically.
+
+  We did not attempt Rado numbers for \(k \geq 4\) due to computational infeasibility from the rapid growth in the SAT instances and we focused on linear equations with constant term to be zero because our methods, proofs, and framework were optimized for 
+  these equations. We leave these cases for future work as they may require developing and leveraging more advanced combinatorial optimization techniques for both computational and theoretical results. 
   
   % CB comment: For consistency and convenience, you shouldn't be manually adding references: use BibTeX.
       
