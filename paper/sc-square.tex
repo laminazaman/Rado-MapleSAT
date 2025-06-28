@@ -1461,16 +1461,16 @@ Our colouring $\delta\colon [1, N] \rightarrow [0,1,2]$ will be defined by
   $$
 \end{comment}
   
-  \section{Conclusion}
+\section{Conclusion}
   
-  In this work, we explored the computation of 3-colour Rado numbers for specific 3-term linear equations and established several new results. Our computational approach, utilizing SAT solvers, enabled us to extend the known values of \( R_3({\cal E}(3,0;a,b,b)) \) and \( R_3({\cal E}(3,0;a,a,b)) \), discovering previously unknown Rado numbers and formulating conjectures based on observed patterns. 
-  
-  Through case analysis, automated reasoning, and symbolic computation, we proved general lower bounds, including \( R_3({\cal E}(3,0;a,b,b)) \geq a^3 + a^2 + (2b+1)a + 1 \) and \( R_3({\cal E}(3,0;a,a,a+1)) \geq a^3(a+1) \) for odd \( a \geq 7 \). Our results suggest a structured behaviour of Rado numbers for these equations, providing insights into their growth and dependency on the coefficients.
+In this work, we explored the computation of 3-colour Rado numbers for certain 3-term linear equations. Our SAT-based approach enabled us to extend the known values of \( R_3({\cal E}(3,0;a,b,b)) \) and \( R_3({\cal E}(3,0;a,a,b)) \), computing previously unknown Rado numbers and formulating new conjectures based on observed patterns. 
+We proved the lower bounds \( R_3({\cal E}(3,0;a,b,b)) \geq a^3 + a^2 + (2b+1)a + 1 \) and \( R_3({\cal E}(3,0;a,a,a+1)) \geq a^3(a+1) \) for certain ranges of $a$ and $b$. The case-based proofs were automatically verified using a combination of symbolic computation and SMT solvers in a tool we call \AC.
+%Our results suggest a structured behaviour of Rado numbers for these equations, providing insights into their growth and dependency on the coefficients.
 
-  We did not attempt Rado numbers for \(k \geq 4\) due to computational infeasibility from the rapid growth in the SAT instances and we focused on linear equations with constant term to be zero because our methods, proofs, and framework were optimized for 
-  these equations. We leave these cases for future work as they may require developing and leveraging more advanced combinatorial optimization techniques for both computational and theoretical results. 
+We did not attempt to compute Rado numbers involving more than three colours due to the rapid growth in the SAT instances, and for simplicity we focused on linear equations with a constant term of zero.  In principle, our methods should be applicable to nonhomogeneous linear equations and to Rado numbers involving four or more colours, though they may require more computational resources or more advanced combinatorial optimization techniques.
+We leave such cases for future work. %as they may require developing and leveraging more advanced combinatorial optimization techniques for both computational and theoretical results. 
   
-  % CB comment: For consistency and convenience, you shouldn't be manually adding references: use BibTeX.
+% CB comment: For consistency and convenience, you shouldn't be manually adding references: use BibTeX.
       
 %\bibliographystyle{elsarticle-num-names}
 \bibliography{references}
