@@ -1,0 +1,425 @@
+\begin{frame}{\textbf{Encoding the problem:} The Satisfiability (SAT) problem}
+    \begin{itemize}[label=\textbullet, itemsep=0.35em, left=1em]
+        \item A {\em literal} is a Boolean variable (say $x$) or its negation (denoted $\bar x$). 
+        \item A {\em clause} is a logical disjunction of literals. Example: \((x_1\vee x_2\vee \bar{x}_3)\).
+        \item A {\em formula} is in {\em Conjunctive Normal Form (CNF)} if it is a logical conjunction of clauses.
+        Example: \(F = (x_1\vee x_2)\wedge(x_1\vee\bar{x}_2)\wedge(\bar{x}_1\vee x_2)\).
+        \item A {\em truth assignment} is a mapping of each variable in its domain to true or false.
+        Example: \(f: \{x_1,x_2\}\rightarrow\{true, false\}\)
+        \item A truth assignment {\em satisfies a clause} if it maps at least one of its literals to true. 
+        A truth assignment {\em satisfies a formula} if it satisfies each of its clauses. Example: The truth assignment
+        \((x_1\mapsto true, x_2\mapsto true)\) satisfies the formula \(F\) above.
+        \item A formula is called {\em satisfiable} if it is satisfied by at least one truth assignment and otherwise it is called {\em unsatisfiable}.
+        \item The problem of recognizing satisfiable formulas is known as {\em the satisfiability problem}, or SAT for short.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{\textbf{Encoding the problem:} SAT formula and variables}
+    \begin{itemize}
+        \item \textbf{The formula:} Given positive integers $n$ and $k$ and a linear equation $\cal E$, we now construct a formula in CNF that is 
+    satisfiable if and only if there exists a $k$-colouring of $[1,n]$ avoiding monochromatic solutions of ${\cal E}$. Therefore,
+        \begin{itemize}
+            \item If our formula is satisfiable then $R_k({\cal E})>n$.
+            \item If our formula is unsatisfiable then $R_k({\cal E})\leq n$.
+        \end{itemize}
+        \item \textbf{Variables:} Variables are denoted by $v_{i,j}$ for $0 \leq i \leq k-1$ and $1\leq j\leq n$, such that $v_{i,j}$ is true if and only if colour $i$ is assigned to integer $j$. There are $nk$ variables in the formula.     
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{\textbf{Encoding the problem:} SAT clauses for Rado}
+    \begin{itemize}[label=\textbullet, itemsep=0.25em, left=1em]    
+            %\item \textbf{Clauses:} Clauses in $F_n^k({\cal E})$ ensure the following constraints:
+        \item \textbf{At least one colour is assigned to every integer:} For each integer $j\in [1,n]$, the clause \[(v_{0,j}\vee v_{1,j}\vee\dotsb\vee v_{k-1,j})\] ensures at least one colour $i\in [0,k-1]$ is assigned to $j$. 
+        \item \textbf{At most one colour is assigned to every integer:} For each integer $j\in [1,n]$, the clauses \[\bigwedge_{0\leq i_1 < i_2\leq k-1}(\bar{v}_{i_1,j} \vee \bar{v}_{i_2,j})\] ensure at most one colour $i\in [0,k-1]$ is assigned to $j$.
+        \item \textbf{There is no monochromatic solution to ${\cal E}$:} For each colour $i\in [0,k-1]$ and for each solution $(x_1,x_2,\ldots,x_m)$ to ${\cal E}$, the clause
+        \[(\bar{v}_{i,x_1} \vee \bar{v}_{i,x_2} \vee \cdots \vee \bar{v}_{i,x_m})\] ensures
+        the solution $(x_1,x_2,\dotsc,x_m)$ is not monochromatic in colour~$i$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{\textbf{Encoding the problem:} Symmetry breaking clauses}
+    \begin{itemize}[label=\textbullet, itemsep=0.35em, left=1em]
+        \item To avoid unnecessary exploration of all $3!$ permutations for $\{0,1,2\}$, colours are forced to appear in ascending order:
+        \begin{itemize}
+            \item Colour 0 must appear first: add the unit clause $v_{0,1}$.
+            \item To ensure colour 1 appears before colour 2, add the clause $(\bigvee_{i=1}^{j-1}\bar v_{0,i}) \lor \bar v_{2,j}$ for $j=2, \dotsc, R_1(\mathcal{E})$.
+        \end{itemize}
+        \item These constraints ensure the first nonzero colour is 1, minimizing redundant permutations.
+        \item The value of $R_1(\mathcal{E})$ for cases in this paper can be calculated by hand:
+        \begin{itemize}[label=$\diamond$, itemsep=0.35em, left=1em]
+            \item If $a$ and $b$ are positive coprime integers, then $R_1({\cal E}(3,0;a,b,b)) = \max(a+1, b)$.
+            \item $R_1({\cal E}(3,0;a,a,1)) = 2a$.
+            \item $R_1({\cal E}(3,0;a,a,b)) = \max(a, \lceil b/2 \rceil)$ for $b > 1$.
+        \end{itemize}
+
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Efficient Generation of Integer Solutions}
+    \begin{itemize}
+        \item To efficiently generate all integer solutions $(x, y, z)$ in $[1, n]$ for $ax + by = cz$, we iterate $i$ from $1$ to $n$ and consider three linear Diophantine equations:
+        \begin{align*}
+            a x &= c z - b y \quad & \text{where } x = i, \\
+            b y &= c z - a x \quad & \text{where } y = i, \\
+            c z &= a x + b y \quad & \text{where } z = i.
+        \end{align*}
+        \item For each equation, we independently find all integer solutions.
+        \item This approach ensures that all valid triples $(x, y, z)$ within $[1, n]$ are efficiently enumerated.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Algorithmic Steps for Generating Solutions}
+    \begin{itemize}
+        \item \textbf{Step 1: Solve a linear Diophantine equation.}
+            \begin{itemize}\small
+                \item Fix $z = i$ and solve $a x + b y = c i$ for integers $x, y$ using the Extended Euclidean Algorithm.
+                \item The general solution: $x = x_0 + \dfrac{b k}{\gcd(a, b)}$, $y = y_0 - \dfrac{a k}{\gcd(a, b)}$ for $k \in \mathbb{Z}$.
+            \end{itemize}
+        \item \textbf{Step 2: Restrict solutions to $[1, n]$.}
+            \begin{itemize}\small
+                \item Impose $1 \leq x \leq n$ and $1 \leq y \leq n$ to get bounds on $k$.
+            \end{itemize}
+        \item \textbf{Step 3: Iterate over valid $k$.}
+            \begin{itemize}\small
+                \item For each valid $k$, compute $x$ and $y$ and record $(x, y, i)$.
+            \end{itemize}
+        \item Repeat these steps for all three equations by cycling which variable is fixed.
+    \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{\textbf{Computational results:} SAT Solvers and Resources}
+    \begin{itemize}[label=\textbullet, itemsep=0.5em, left=1em]
+        \item Used CaDiCaL (Biere 2018) (via PySAT (SAT 2018)) for incremental SAT solving and Kissat (Biere 2021) for non-incremental runs.
+        \item Approach: For each $n$, incrementally checked satisfiability until the first unsatisfiable instance, which determines the Rado number.
+        \item The largest instance solved (showing $R_3(\mathcal{E}(3,0;15,15,8)) = 97875$) contained 293{,}625 variables and 255,884,401 clauses, requiring 58.8 hours to solve.
+        \item Total SAT instance generation time: $\sim$11 hours.
+        \item Total CPU time for unsatisfiable instances: $\sim$251 hours; for satisfiable instances: $\sim$53 hours.
+        \item Computations performed on Compute Canada’s Cedar cluster (Intel E5-2683 v4 Broadwell, 2.1 GHz).
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{\textbf{Computational results:} New values for \(\mathcal{E}(3, 0; a, b, b)\)}
+    \begin{center}
+        \includegraphics[width=0.7\textwidth]{images/abb.png}
+    \end{center}
+    % Optional caption or description
+\end{frame}
+
+\begin{frame}{\textbf{Computational results:} New values for \(\mathcal{E}(3, 0; a, a, b)\)}
+    \begin{center}
+        \includegraphics[width=0.7\textwidth]{images/aab.png}
+    \end{center}
+        % Optional caption or description
+\end{frame}
+
+        \begin{frame}{Patterns in $R_3({\cal E}(3,0;a,b,b))$}
+            \begin{itemize}
+                \item Analysis of computed $R_3({\cal E}(3,0;a,b,b))$ reveals explicit formulas for each $b$.
+                \item \textbf{Observation:} For coprime $a$ and $b$, the Rado number takes the form $a^3 + a^2 + c_1 a + 1$.
+            \end{itemize}
+            \vspace{0.6em}
+            \small
+            \begin{itemize}[label=\textbullet, itemsep=0.5em, left=2em]
+                \item $b=2$, \quad $a\in[7,30]$: \quad $a^3+a^2+5a+1$
+                \item $b=3$, \quad $a\in[4,30]$: \quad $a^3+a^2+7a+1$
+                \item $b=4$, \quad $a\in[7,30]$: \quad $a^3+a^2+9a+1$
+                \item $b=5$, \quad $a\in[7,30]$: \quad $a^3+a^2+11a+1$
+                \item $b=6$, \quad $a\in[11,30]$: \quad $a^3+a^2+13a+1$
+                \item $b=7$, \quad $a\in[11,30]$: \quad $a^3+a^2+15a+1$
+                \item $b=8$, \quad $a\in[13,30]$: \quad $a^3+a^2+17a+1$
+            \end{itemize}
+        \end{frame}
+        
+
+\begin{frame}{Pattern Discovery and Conjecture}
+    \begin{itemize}[label=\textbullet, itemsep=0.5em, left=1em]
+        \item The table patterns were uncovered via curve fitting and analyzing differences in the sequences.
+        \item Constant differences suggested linearity, while constant third differences indicated cubic dependence.
+        \item Systems of equations were constructed and solved using Gaussian–Jordan elimination to fit the formulas.
+        \item \textbf{Conjecture:} For coprime $a$, $b$ with $a^2+a+b > b^2+ba$ and $a > b \geq 3$,
+            \[
+            R_3({\cal E}(3, 0; a, b, b)) = a^3 + a^2 + (2b+1)a + 1
+            \]
+        \end{itemize}
+\end{frame}
+
+% filepath: c:\GitHub\RadoNums\sc-square-presentation\sc-square.tex
+\begin{frame}{New Patterns for $R_3({\cal E}(3,0;a,a,b))$}
+    \framesubtitle{Conjecture and Observations}
+
+    The data on $R_3({\cal E}(3, 0; a, a, b))$ has inspired the following conjecture:
+
+    \textbf{conjecture:}
+        For coprime positive integers $a$ and $b$, if $a$ is odd, then for $3 \leq a < b \leq 2a-1$,
+        \[
+        R_3({\cal E}(3, 0; a, a, b)) = a^3b.
+        \]
+
+    \vspace{0.5cm}
+
+    \textbf{General Observations:}
+    \begin{itemize}[label=\textbullet, itemsep=0.5em, left=1em]
+        \item The conjecture holds for small values of $a$ and $b$ based on computational data.
+        \item The structure of $R_3({\cal E}(3, 0; a, a, b))$ suggests a cubic dependency on $a$ and $b$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Automating Case-Based Analysis}
+    \framesubtitle{Using \texttt{SymPy} and \texttt{Z3}}
+
+    Shallit (2021) proposed that traditional case-by-case analyses are better performed by automated search algorithms to enhance both efficiency and correctness. In this direction, we employ an automated verification approach using our tool AutoCase to verify case-based proofs.
+
+    \begin{itemize}
+        \item \textbf{Tool Overview:}
+        \begin{itemize}
+            \item Symbolically encode the problem structure and constraints using \texttt{SymPy}.
+            \item Perform satisfiability checking using the SMT solver \texttt{Z3}.
+        \end{itemize}
+        \item \textbf{Input to AutoCase:}
+        \begin{itemize}
+            \item Linear equation to be analyzed.
+            \item Colouring of integers $[1, N]$ specified by symbolic sets.
+        \end{itemize}
+        \item \textbf{Verification Steps:}
+        \begin{itemize}
+            \item Ensure the symbolic sets form a valid partition of $[1, N]$.
+            \item Verify no monochromatic solutions exist for the given equation.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Input Specification}
+    \framesubtitle{Symbolic Encoding of the Problem}
+    \begin{itemize}[label=\textbullet, itemsep=0.5em, left=1em]
+        \item A symbolic linear equation $\cal E$, such as $ax + ay = (a+1)z$, where coefficients and assumptions (e.g., $a \geq 7$, $a$ odd) are symbolic.
+        \item A symbolic $N$ corresponding to the lower bound on $R_k({\cal E})$, e.g., $N = a^3(a+1)-1$.
+        \item A partition of the domain $[1, N]$ into named symbolic sets, each specified by:
+        \begin{itemize}[label=-, itemsep=0.5em, left=1em]
+            \item Symbolic bounds (e.g., $[a, a^4 + a^3 - a]$),
+            \item A format expression generating integers in the set (e.g., $a(a+1)i + aj + k$),
+            \item Optional divisibility filters (e.g., integers in the set must be divisible by $a^2$ but not $a^3$).
+        \end{itemize}
+        \item A $k$-colouring of $[1, N]$ defined in terms of the above symbolic sets.
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Symbolic Size Computation: Divisibility Filters}
+    \framesubtitle{Using \texttt{SymPy}}
+
+    \textbf{Problem:} Compute the size of a set \( S \) defined by:
+    \[
+    S = \{x \in [L, H] : \forall d \in D, d \mid x \text{ and } \forall n \in \mathit{ND}, n \nmid x\}.
+    \]
+
+    \textbf{Solution:} Use inclusion-exclusion:
+    \[
+    |S| = \sum_{T \subseteq \mathit{ND}} (-1)^{|T|} \left(
+    \left\lfloor \frac{H}{\mathrm{lcm}(D \cup T)} \right\rfloor -
+    \left\lfloor \frac{L - 1}{\mathrm{lcm}(D \cup T)} \right\rfloor
+    \right).
+    \]
+
+    \textbf{Example:}
+    For \( [1, b^2a] \), \( D = \{b\} \), \( \mathit{ND} = \{b^2\} \):
+    \[
+    |S| = ba - a = a(b - 1).
+    \]
+\end{frame}
+
+\begin{frame}{Symbolic Summation: Format Expressions}
+    \framesubtitle{Using \texttt{SymPy}}
+
+    \textbf{Problem:} Compute the size of a set defined by a format:
+    \[
+    x = f(i_1, i_2, \dotsc, i_k), \quad i_j \in [l_j, h_j].
+    \]
+
+    \textbf{Solution:} Use symbolic summation:
+    \[
+    |S| = \sum_{i_1 = l_1}^{h_1} \sum_{i_2 = l_2}^{h_2} \cdots \sum_{i_k = l_k}^{h_k} 1.
+    \]
+
+    \textbf{Example:}
+    For \( x = a i + j \), \( 0 \leq i < m \), \( 1 \leq j \leq a \):
+    \[
+    |S| = m a.
+    \]
+    If \( a \) is symbolic, simplify using algebraic rules:
+    \[
+    \sum_{i=0}^{a} \sum_{j=1}^{i} 1 = \frac{a(a + 1)}{2}.
+    \]
+\end{frame}
+
+\begin{frame}{Symbolic Floor Simplification}
+    \framesubtitle{Using Polynomial Degrees}
+
+    \textbf{Problem:} Simplify \( \left\lfloor \frac{p(a)}{q(a)} \right\rfloor \), where \( p(a) \) and \( q(a) \) are polynomials.
+
+    \textbf{Key Idea:}
+    - If \( \deg(p) < \deg(q) \), then:
+      \[
+      \left\lfloor \frac{p(a)}{q(a)} \right\rfloor = 0 \quad \text{for large } a.
+      \]
+
+    \textbf{Examples:}
+    \begin{itemize}
+        \item \( \left\lfloor \frac{1}{a} \right\rfloor = 0 \), \( \left\lfloor \frac{-1}{a} \right\rfloor = -1 \).
+        \item \( \left\lfloor \frac{a + 1}{a} \right\rfloor = 1 \), \( \left\lfloor \frac{a^2 + 1}{a^3} \right\rfloor = 0 \).
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Unified Symbolic Simplification}
+    \framesubtitle{Using \texttt{SymPy}}
+
+    \textbf{Goal:} Normalize symbolic size expressions.
+
+    \textbf{Example:}
+    Simplify:
+    \[
+    2a(a+1) + a(a^2 + 3a + 1) + 4a
+    \]
+    Result:
+    \[
+    a^3 + 5a^2 + 7a.
+    \]
+
+    \textbf{Tools:}
+    - \texttt{simplify}
+    - \texttt{expand}
+\end{frame}
+
+
+\begin{frame}{Symbolic Disjointness Checking}
+    \framesubtitle{Using SymPy\ and Z3}
+
+    \textbf{Key Idea:}
+    - Introduce a symbolic variable \( z \) that hypothetically belongs to both sets.
+    - Disjointness reduces to checking if the conjunction of constraints is unsatisfiable.
+
+    \textbf{Steps:}
+    \begin{itemize}[label=\textbullet, itemsep=0.5em]
+        \item \textbf{Domain Constraints:} \(
+        z \in [\texttt{lower}, \texttt{upper}] \quad \text{for each set.}
+        \)
+        Example: If \( A = [1, a^2 + 2a] \) and \( B = [a^2 + 3a + 1, a^3 + 5a^2 + 7a] \), then:
+        \[
+        z \geq 1 \land z \leq a^2 + 2a \quad \text{and} \quad z \geq a^2 + 3a + 1 \land z \leq a^3 + 5a^2 + 7a.
+        \]
+        These bounds are incompatible, so \( A \cap B = \emptyset \).
+
+        \item \textbf{Divisibility Constraints:}
+        - \( d \mid z \): \( \texttt{Mod}(z, d) == 0 \).
+        - \( d \nmid z \): \( \texttt{Mod}(z, d) \neq 0 \).
+
+        \item \textbf{Format Expression Constraints:}
+        - Avoid symbol collisions by renaming variables.
+        - Example: \( z = a(a+1)i + aj + k \), with bounds on \( i, j, k \).
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Example: Disjointness Checking}
+    \framesubtitle{Using SymPy\ and Z3}
+
+    \textbf{Problem:} Check if sets \( A \) and \( B \) are disjoint.
+
+    \textbf{Set Definitions:}
+    \begin{itemize}[label=\textbullet, itemsep=0.5em]
+        \item \( A: z = a(a+1)i + aj + k \), where:
+        \[
+        0 \leq i < a^2, \quad 0 \leq j \leq a, \quad 2\lfloor j/2 \rfloor + 1 \leq k \leq a - 1.
+        \]
+        \item \( B: z = t(a^3 + a^2), \quad 1 \leq t \leq \lfloor (a - 1)/2 \rfloor. \)
+    \end{itemize}
+
+    \textbf{Analysis:}
+    - Assume \( z \in A \cap B \).
+    - From \( B \), \( z \equiv 0 \pmod{a} \).
+    - From \( A \), \( z \not\equiv 0 \pmod{a} \).
+
+    \textbf{Conclusion:} Contradiction implies \( A \cap B = \emptyset \).
+\end{frame}
+
+
+
+\begin{frame}{Proving with AutoCase: An Example}
+    \framesubtitle{Lower Bound for $R_3({\cal E}(3, 0; a, 1, 1))$}
+
+    \textbf{Goal:} Show $R_3({\cal E}(3, 0; a, 1, 1)) \geq a^3 + 5a^2 + 7a + 1$.
+
+    \textbf{Partition:}
+    Divide $[1, a^3 + 5a^2 + 7a]$ into intervals:
+    \[
+    \begin{aligned}
+        P_0 &= [1, a], \quad P_1 = [a+1, a^2 + 2a], \\
+        P_2 &= [a^2 + 2a + 1, a^2 + 3a], \\
+        P_3 &= [a^2 + 3a + 1, a^3 + 4a^2 + 4a], \\
+        P_4 &= [a^3 + 4a^2 + 4a + 1, a^3 + 4a^2 + 5a], \\
+        P_5 &= [a^3 + 4a^2 + 5a + 1, a^3 + 5a^2 + 6a], \\
+        P_6 &= [a^3 + 5a^2 + 6a + 1, a^3 + 5a^2 + 7a].
+    \end{aligned}
+    \]
+
+    \textbf{Colouring Function:}
+    \[
+    \delta(i) =
+    \begin{cases}
+        0 & \text{if } i \in P_0 \cup P_2 \cup P_4 \cup P_6, \\
+        1 & \text{if } i \in P_1 \cup P_5, \\
+        2 & \text{if } i \in P_3.
+    \end{cases}
+    \]
+\end{frame}
+
+\begin{frame}{Monochromaticity Analysis}
+    \framesubtitle{Example for Colour 0}
+
+    \textbf{Case:} \( x, y \in P_0 \), \( z = ax + y \).
+
+    \textbf{Bounds for \( z \):}
+    \begin{itemize}[label=\textbullet]
+        \item \textbf{Lower Bound:} \( z \geq a(1) + 1 = a + 1 \).
+        \item \textbf{Upper Bound:} \( z \leq a(a) + a = a^2 + a \).
+    \end{itemize}
+
+    \textbf{Check Forbidden Partitions:}
+    \begin{itemize}[label=\textbullet]
+        \item \( P_0 = [1, a] \): \( z \geq a + 1 \), so \( z \notin P_0 \).
+        \item \( P_2 = [a^2 + 2a + 1, a^2 + 3a] \): \( z \leq a^2 + a < \min(P_2) \), so \( z \notin P_2 \).
+        \item \( P_4 = [a^3 + 4a^2 + 4a + 1, a^3 + 4a^2 + 5a] \): \( z \ll \min(P_4) \), so \( z \notin P_4 \).
+        \item \( P_6 = [a^3 + 5a^2 + 6a + 1, a^3 + 5a^2 + 7a] \): \( z \ll \min(P_6) \), so \( z \notin P_6 \).
+    \end{itemize}
+
+    \textbf{Conclusion:} No monochromatic solution exists for Colour 0.
+\end{frame}
+
+\begin{frame}{Proof of Theorem}
+    \framesubtitle{Lower Bound for $R_3({\cal E}(3, 0; a, b, b))$}
+
+    \textbf{Partition:}
+    Divide $[1, a^3 + a^2 + (2b+1)a]$ into intervals:
+    \[
+    \begin{aligned}
+        P_0 &= [1, ba], \quad P_1 = [ba+1, b^2a], \quad P_2 = [b^2a+1, ba^2+ba], \\
+        P_3 &= [ba^2+ba+1, a^3+a^2+(b+1)a], \quad P_4 = [a^3+a^2+(b+1)a+1, a^3+a^2+(2b+1)a].
+    \end{aligned}
+    \]
+
+    \textbf{Colouring Function:}
+    \[
+    \delta(i) =
+    \begin{cases}
+        0 & \text{if } i \in D_1 \cup D_2, \\
+        1 & \text{if } i \in R_1 \cup R_2 \cup R_3, \\
+        2 & \text{if } i \in B_1 \cup B_2.
+    \end{cases}
+    \]
+
+    \textbf{Conclusion:} Using AutoCase, we verify that no monochromatic solution exists, proving:
+    \[
+    R_3({\cal E}(3, 0; a, b, b)) \geq a^3 + a^2 + (2b+1)a + 1.
+    \]
+\end{frame}
