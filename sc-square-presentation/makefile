@@ -3,7 +3,7 @@ TEX=main.tex
 
 all: $(PDF)
 
-$(PDF): $(TEX) slides/*.tex refs.bib
+$(PDF): $(TEX) slides/*.tex
 	pdflatex -shell-escape main.tex
 	bibtex main || true
 	pdflatex -shell-escape main.tex
