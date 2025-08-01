@@ -22,13 +22,13 @@
             \item If our formula is unsatisfiable then $R_3({\cal E})\leq n$.
         \end{itemize}
         \vfill
-        \textbf{Variables:} Variables are denoted by $v_{i,j}$ for $0 \leq i < 3$ and $1\leq j\leq n$, such that $v_{i,j}$ is true if and only if colour $i$ is assigned to integer $j$. There are $3n$ variables in the formula.     
+        \textbf{Variables:} Variables are denoted by $v_{0,j}$, $v_{1,j}$, and $v_{2,j}$ with $1\leq j\leq n$ and the meaning that $v_{i,j}$ is true if and only if colour $i$ is assigned to integer $j$. There are $3n$ variables in the formula.     
 \end{frame}
 
 \begin{frame}{SAT Clauses for Rado}
     \begin{itemize}[label=\textbullet, itemsep=0.25em, left=1em]    
             %\item \textbf{Clauses:} Clauses in $F_n^k({\cal E})$ ensure the following constraints:
-        \item \textbf{At least one colour is assigned to every integer:} For each integer $j\in [1,n]$, the clause \[(v_{0,j}\vee v_{1,j}\vee\dotsb\vee v_{k-1,j})\] ensures at least one colour $i\in\{0,1,2\}$ is assigned to $j$. 
+        \item \textbf{At least one colour is assigned to every integer:} For each integer $j\in [1,n]$, the clause \[(v_{0,j}\vee v_{1,j}\vee v_{2,j})\] ensures at least one colour is assigned to $j$. 
         \item \textbf{At most one colour is assigned to every integer:} For each integer $j\in [1,n]$, the clauses \[\bigwedge_{0\leq i_1 < i_2<3}(\bar{v}_{i_1,j} \vee \bar{v}_{i_2,j})\] ensure at most one colour $i\in\{0,1,2\}$ is assigned to $j$.
         \item \textbf{There is no monochromatic solution to ${\cal E}$:} For each colour $i\in \{0,1,2\}$ and for each solution $(x_1,x_2,\ldots,x_m)$ to ${\cal E}$, the clause
         \[(\bar{v}_{i,x_1} \vee \bar{v}_{i,x_2} \vee \cdots \vee \bar{v}_{i,x_m})\] ensures
@@ -117,7 +117,7 @@
         \begin{frame}{Patterns in $R_3(ax+by=bz)$}
             \begin{itemize}
                 \item Analysis of computed $R_3(ax+by=bz)$ reveals explicit formulas for each $b$.
-                \item \textbf{Observation:} For coprime $a$ and $b$, the Rado number takes the form $a^3 + a^2 + c_1 a + 1$.
+                \item \textbf{Observation:} For coprime $a$ and $b$, the Rado number often takes the form $a^3 + a^2 + (2b+1) a + 1$.
             \end{itemize}
             \vspace{0.6em}
             \small
@@ -483,7 +483,7 @@ $\{(x,y,z):ax+y=z\}$ is disjoint with $R^3$, $B^3$, and $G^3$.
 
 \begin{frame}{Proving with AutoCase}
     AutoCase takes as input the symbolic sets $R$, $G$, and $B$
-    and verify that the colouring meets all the required properties.
+    and verifies that the colouring meets all the required properties.
     %Using a combination
     %of \texttt{SymPy} and the theorem prover \texttt{Z3} it checks that
     %the colouring meets all the required properties.
