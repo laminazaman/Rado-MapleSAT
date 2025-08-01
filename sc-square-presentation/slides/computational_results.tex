@@ -18,8 +18,8 @@
    \textbf{The formula:} Given positive integers $n$ and a linear equation $\cal E$, we construct a formula in CNF that is 
     satisfiable if and only if there exists a $3$-colouring of $[1,n]$ avoiding monochromatic solutions of ${\cal E}$. Therefore,
         \begin{itemize}
-            \item If our formula is satisfiable then $R_3({\cal E})>n$.
-            \item If our formula is unsatisfiable then $R_3({\cal E})\leq n$.
+            \item if our formula is satisfiable then $R_3({\cal E})>n$; and
+            \item if our formula is unsatisfiable then $R_3({\cal E})\leq n$.
         \end{itemize}
         \vfill
         \textbf{Variables:} Variables are denoted by $v_{0,j}$, $v_{1,j}$, and $v_{2,j}$ with $1\leq j\leq n$ and the meaning that $v_{i,j}$ is true if and only if colour $i$ is assigned to integer $j$. There are $3n$ variables in the formula.     
@@ -28,11 +28,11 @@
 \begin{frame}{SAT Clauses for Rado}
     \begin{itemize}[label=\textbullet, itemsep=0.25em, left=1em]    
             %\item \textbf{Clauses:} Clauses in $F_n^k({\cal E})$ ensure the following constraints:
-        \item \textbf{At least one colour is assigned to every integer:} For each integer $j\in [1,n]$, the clause \[(v_{0,j}\vee v_{1,j}\vee v_{2,j})\] ensures at least one colour is assigned to $j$. 
-        \item \textbf{At most one colour is assigned to every integer:} For each integer $j\in [1,n]$, the clauses \[\bigwedge_{0\leq i_1 < i_2<3}(\bar{v}_{i_1,j} \vee \bar{v}_{i_2,j})\] ensure at most one colour $i\in\{0,1,2\}$ is assigned to $j$.
-        \item \textbf{There is no monochromatic solution to ${\cal E}$:} For each colour $i\in \{0,1,2\}$ and for each solution $(x_1,x_2,\ldots,x_m)$ to ${\cal E}$, the clause
-        \[(\bar{v}_{i,x_1} \vee \bar{v}_{i,x_2} \vee \cdots \vee \bar{v}_{i,x_m})\] ensures
-        the solution $(x_1,x_2,\dotsc,x_m)$ is not monochromatic in colour~$i$.
+        \item \textbf{At least one colour is assigned to every integer:} For each integer $j\in [1,n]$, the clause \[v_{0,j}\vee v_{1,j}\vee v_{2,j}\] ensures at least one colour is assigned to $j$. 
+        \item \textbf{At most one colour is assigned to every integer:} For each integer $j\in [1,n]$, the clauses \[\bigwedge_{0\leq i_1 < i_2<3}(\lnot v_{i_1,j} \vee \lnot v_{i_2,j})\] ensure at most one colour $i\in\{0,1,2\}$ is assigned to $j$.
+        \item \textbf{There is no monochromatic solution to ${\cal E}$:} For each colour $i\in \{0,1,2\}$ and for each solution $(x,y,z)$ to ${\cal E}$, the clause
+        \[\lnot v_{i,x} \vee \lnot v_{i,y} \vee \lnot v_{i,z}\] ensures
+        the solution $(x,y,z)$ is not monochromatic in colour~$i$.
     \end{itemize}
 \end{frame}
 
@@ -62,7 +62,7 @@
             b y &= c z - a x \quad & \text{where } y = i, \\
             c z &= a x + b y \quad & \text{where } z = i.
         \end{align*}
-        \item For each equation, we independently find all integer solutions.
+        \item For each equation, we independently find all integer solutions using the extended Euclidean algorithm.
         \item This approach ensures that all valid triples $(x, y, z)$ within $[1, n]$ are efficiently enumerated.
     \end{itemize}
 \end{frame}
@@ -137,7 +137,7 @@
     \begin{itemize}[label=\textbullet, itemsep=0.5em, left=1em]
         \item The table patterns were uncovered via curve fitting and analyzing differences in the sequences.
         \item Constant differences suggested linearity, while constant third differences indicated cubic dependence.
-        \item Systems of equations were constructed and solved using Gaussian–Jordan elimination to fit the formulas.
+        %\item Systems of equations were constructed and solved using Gaussian–Jordan elimination to fit the formulas.
         \item \textbf{Conjecture:} For coprime $a$, $b$ with $a^2+a+b > b^2+ba$ and $a > b \geq 3$, and ${\cal E}$ representing $ax+by=bz$,
             \[
             R_3({\cal E}) = a^3 + a^2 + (2b+1)a + 1
@@ -171,12 +171,23 @@
 \begin{frame}{Automating Case-Based Analysis}
     %\framesubtitle{Using \texttt{SymPy} and \texttt{Z3}}
 
-    Shallit (2021) proposed that traditional case-by-case analyses are better performed by automated search algorithms to enhance both efficiency and correctness. In this direction, we employ an automated verification approach using our tool AutoCase to verify case-based proofs.
+    The proofs of our theorems involve a large number of tedious proof by cases.
+    Shallit (2021) proposed that such case-by-case analyses are better performed by automated search algorithms to enhance both efficiency and correctness.
+    %In this direction, we employ an automated verification approach using our tool AutoCase to verify case-based proofs.
 
 \vfill
+    In this direction, we employ an automated verification approach using our tool AutoCase to verify case-based proofs.
+    To check the proofs the tool needs support for operations on \emph{symbolic sets}
+    of the form $[1,n]$ where $n$ is a \emph{symbolic} integer.
+    
+\vfill    
+    
+    Note that typical computer algebra systems like Maple or Mathematica seem to lack the ability to even express the set $[1,n]$
+    when $n$ is symbolic, let alone do operations like union and intersection on such sets.
 
-AutoCase symbolically encodes the problem structure and constraints using the computer algebra library \texttt{SymPy},
-then uses satisfiability checking with the SMT solver \texttt{Z3}.
+
+%AutoCase symbolically encodes the problem structure and constraints using the computer algebra library \texttt{SymPy},
+%then uses satisfiability checking with the SMT solver \texttt{Z3}.
 
 %    \begin{itemize}
 %        \item \textbf{Tool Overview:}

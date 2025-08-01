@@ -74,20 +74,4 @@ $[1,27]$ without introducing a monochromatic solution to $\cal E$.
         %The proofs of these theorems involve a large number of tedious proof by cases.
 \end{frame}
 
-\begin{frame}{Automated Proof Checking}
-    
-    The proofs of our theorems involve a large number of tedious proof by cases, so   
-    we automate checking correctness of these proofs by using a tool with support for operations on \emph{symbolic sets}
-    of the form $[1,n]$ where $n$ is a \emph{symbolic} integer.
-    
-\vfill    
-    
-    Note that typical computer algebra systems like Maple or Mathematica seem to lack the ability to even express the set $[1,n]$
-    when $n$ is symbolic, let alone do operations like union and intersection on such sets.
 
-%    \begin{itemize}[label=\textbullet, itemsep=0.5em, left=1em]
-%        \item AutoCase uses \texttt{SymPy} to symbolically represent and manipulate sets and arithmetic expressions involving parameters.
-%        \item AutoCase uses \texttt{Z3-solver} to automate checking the satisfiability of symbolic constraints and verify the correctness of proofs
-%        \item No existing CAS we know provides this capability for symbolic sets, motivating our development.
-%    \end{itemize}
-\end{frame}
