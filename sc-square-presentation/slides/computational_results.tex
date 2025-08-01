@@ -18,8 +18,8 @@
    \textbf{The formula:} Given positive integers $n$ and a linear equation $\cal E$, we construct a formula in CNF that is 
     satisfiable if and only if there exists a $3$-colouring of $[1,n]$ avoiding monochromatic solutions of ${\cal E}$. Therefore,
         \begin{itemize}
-            \item if our formula is satisfiable then $R_3({\cal E})>n$; and
-            \item if our formula is unsatisfiable then $R_3({\cal E})\leq n$.
+            \item if the formula for $[1,n-1]$ is satisfiable then $R_3({\cal E})\geq n$; and
+            \item if the formula for $[1,n]$ is unsatisfiable then $R_3({\cal E})\leq n$.
         \end{itemize}
         \vfill
         \textbf{Variables:} Variables are denoted by $v_{0,j}$, $v_{1,j}$, and $v_{2,j}$ with $1\leq j\leq n$ and the meaning that $v_{i,j}$ is true if and only if colour $i$ is assigned to integer $j$. There are $3n$ variables in the formula.     
@@ -54,18 +54,18 @@
 %    \end{itemize}
 %\end{frame}
 
-\begin{frame}{Efficient Generation of Integer Solutions}
-    \begin{itemize}
-        \item To efficiently generate all integer solutions $(x, y, z)$ in $[1, n]$ for $ax + by = cz$, we iterate $i$ from $1$ to $n$ and consider three linear Diophantine equations:
-        \begin{align*}
-            a x &= c z - b y \quad & \text{where } x = i, \\
-            b y &= c z - a x \quad & \text{where } y = i, \\
-            c z &= a x + b y \quad & \text{where } z = i.
-        \end{align*}
-        \item For each equation, we independently find all integer solutions using the extended Euclidean algorithm.
-        \item This approach ensures that all valid triples $(x, y, z)$ within $[1, n]$ are efficiently enumerated.
-    \end{itemize}
-\end{frame}
+%\begin{frame}{Efficient Generation of Integer Solutions}
+%    \begin{itemize}
+%        \item To efficiently generate all integer solutions $(x, y, z)$ in $[1, n]$ for $ax + by = cz$, we iterate $i$ from $1$ to $n$ and consider three linear Diophantine equations:
+%        \begin{align*}
+%            a x &= c z - b y \quad & \text{where } x = i, \\
+%            b y &= c z - a x \quad & \text{where } y = i, \\
+%            c z &= a x + b y \quad & \text{where } z = i.
+%        \end{align*}
+%        \item For each equation, we independently find all integer solutions using the extended Euclidean algorithm.
+%        \item This approach ensures that all valid triples $(x, y, z)$ within $[1, n]$ are efficiently enumerated.
+%    \end{itemize}
+%\end{frame}
 
 %\begin{frame}{Algorithmic Steps for Generating Solutions}
 %    \begin{itemize}
@@ -88,17 +88,6 @@
 
 
 
-\begin{frame}{SAT Solvers and Resources}
-    \begin{itemize}[label=\textbullet, itemsep=0.5em, left=1em]
-        \item Used CaDiCaL (Biere 2018) (via PySAT (SAT 2018)) for incremental SAT solving and Kissat (Biere 2021) for non-incremental runs.
-        \item Approach: For each $n$, incrementally checked satisfiability until the first unsatisfiable instance, which determines the Rado number.
-        \item The largest instance solved (showing $R_3(15x+15y=8z) = 97875$) contained 293{,}625 variables and 255,884,401 clauses, requiring 58.8 hours to solve.
-        \item Total SAT instance generation time: $\sim$11 hours.
-        \item Total CPU time for unsatisfiable instances: $\sim$251 hours; for satisfiable instances: $\sim$53 hours.
-        %\item Computations performed on Compute Canada’s Cedar cluster (Intel E5-2683 v4 Broadwell, 2.1 GHz).
-    \end{itemize}
-\end{frame}
-
 
 \begin{frame}{New Values for \(R_3(ax+by=bz)\)}
     \begin{center}
@@ -112,6 +101,17 @@
         \includegraphics[width=0.7\textwidth]{images/aab.png}
     \end{center}
         % Optional caption or description
+\end{frame}
+
+\begin{frame}{SAT Solvers and Resources}
+    \begin{itemize}[label=\textbullet, itemsep=0.5em, left=1em]
+        \item Used CaDiCaL (Biere 2018) (via PySAT (SAT 2018)) for incremental SAT solving and Kissat (Biere 2021) for non-incremental runs.
+        \item Approach: For each $n$, incrementally checked satisfiability until the first unsatisfiable instance, which determines the Rado number.
+        \item The largest instance solved (showing $R_3(15x+15y=8z) = 97875$) contained 293{,}625 variables and 255,884,401 clauses, requiring 58.8 hours to solve.
+        \item Total SAT instance generation time: $\sim$11 hours.
+        \item Total CPU time for unsatisfiable instances: $\sim$251 hours; for satisfiable instances: $\sim$53 hours.
+        %\item Computations performed on Compute Canada’s Cedar cluster (Intel E5-2683 v4 Broadwell, 2.1 GHz).
+    \end{itemize}
 \end{frame}
 
         \begin{frame}{Patterns in $R_3(ax+by=bz)$}
@@ -140,7 +140,7 @@
         %\item Systems of equations were constructed and solved using Gaussian–Jordan elimination to fit the formulas.
         \item \textbf{Conjecture:} For coprime $a$, $b$ with $a^2+a+b > b^2+ba$ and $a > b \geq 3$, and ${\cal E}$ representing $ax+by=bz$,
             \[
-            R_3({\cal E}) = a^3 + a^2 + (2b+1)a + 1
+            R_3({\cal E}) = a^3 + a^2 + (2b+1)a + 1 .
             \]
         We prove the \textbf{lower bound} in this conjecture (replace $=$ by $\geq$).
         \end{itemize}
@@ -444,7 +444,7 @@
 \begin{frame}{Proof Strategy}
     \textbf{Theorem:} For coprime $a$, $b$ with $a^2+a+b > b^2+ba$ and $a > b \geq 3$, and ${\cal E}$ representing $ax+by=bz$,
             \[
-            R_3({\cal E}) \geq a^3 + a^2 + (2b+1)a + 1
+            R_3({\cal E}) \geq a^3 + a^2 + (2b+1)a + 1 .
             \]
 
     \textbf{Proof Strategy:} Find a colouring of the set
