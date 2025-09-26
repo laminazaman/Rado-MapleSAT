@@ -3,13 +3,10 @@
 from pysat.solvers import Solver
 
 k = 2 # colours
-n = 2 # start
+n = 1 # start
 
 # eqn: ax + by = cz
-
-a = int(input())
-b = int(input())
-c = int(input())
+a, b, c = 1, 1, 1
     
 def toWord(model):
     return "".join(["1" if x > 0 else "0" for x in model])
@@ -29,9 +26,9 @@ with Solver() as s:
         result = s.solve()
 
         if result:
-            print("R > %d" % (n), s.get_model())
+            print("R > %d\n" % (n), s.get_model())
         else:
-            print("R = %d" % (n))
+            print("R = %d\n" % (n))
             break
 
         n += 1
