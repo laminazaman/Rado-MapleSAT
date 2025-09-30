@@ -5,7 +5,6 @@ seminars (3)
 
 recreate proofs
 - check if pairs exist in set
-- FindPolynomials
 
 maple
 - access server
@@ -13,4 +12,5 @@ maple
 - run code
 
 done
-- example2.py
+- example1.py, example2.py
+- FindPolynomials (slow)
