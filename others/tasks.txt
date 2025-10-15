@@ -1,16 +1,15 @@
 To-Do:
 
-report
+report (10 pgs)
 seminars (3)
 
-recreate proofs
+find_polynomials.py
+- combine SymPy + Z3
+
+example3.py
+- take Jack's polynomials as input file
 - check if pairs exist in set
 
-maple
-- access server
-- access maple
-- run code
-
 done
-- example1.py, example2.py
-- FindPolynomials (slow)
+- simplify -> expand
+- bounded_integer_polynomial() (test.py)
