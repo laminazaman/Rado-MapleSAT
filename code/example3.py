@@ -68,7 +68,6 @@ def solve_equation():
     for x in S:
         for y in S:
             z, rem = sp.div(a*x + b*y, c)
-            print(x, y, z)
             if rem == 0 and sp.expand(z) in S:
                 solutions.add((x, y, z))
 
@@ -95,5 +94,5 @@ with Cadical153(use_timer = True) as s:
                 s.add_clause(optional_clause(i, j, p))
 
     # track results
-    result = s.solve()
+    result = s.nof_clauses()
     print(result)

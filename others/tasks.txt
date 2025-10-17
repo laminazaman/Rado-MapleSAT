@@ -4,9 +4,13 @@ report (10 pgs)
 seminars (3)
 
 find_polynomials.py
-- bounded_integer_polynomial()
-    - Z3 -> SymPy
+- Z3 -> SymPy
 
 example3.py
-- take polynomials (S) as input file
-    - approx. 30 mins
+- test on other files
+
+driver
+- output logs
+- number of clauses
+- generation + solving times
+- dimacs (?)
