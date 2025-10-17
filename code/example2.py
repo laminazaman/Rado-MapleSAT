@@ -57,11 +57,19 @@ def optional_clause(i, j, pos):
 def solve_equation():
     solutions = set()
 
+    """
     for x in S:
         for y in S:
             for z in S:
-                if sp.simplify(a*x + b*y - c*z) == 0:
+                if sp.expand(a*x + b*y - c*z) == 0:
                     solutions.add((x, y, z))
+    """
+
+    for x in S:
+        for y in S:
+            z, rem = sp.div(a*x + b*y, c)
+            if rem == 0 and sp.expand(z) in S:
+                solutions.add((x, y, z))
 
     return solutions
 

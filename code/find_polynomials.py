@@ -69,7 +69,7 @@ def find_polynomials(S0, G0, max):
             for q in S:
                 quo, rem = sp.div(p - q, a - 1)
                 quo = sp.expand(quo)
-                if bounded_integer_polynomial(quo) and rem == 0:
+                if rem == 0 and bounded_integer_polynomial(quo):
                     G.add(quo)
 
         for p in S:

@@ -4,10 +4,9 @@ report (10 pgs)
 seminars (3)
 
 find_polynomials.py
-- simplify -> expand
 - bounded_integer_polynomial()
     - Z3 -> SymPy
 
 example3.py
 - take polynomials (S) as input file
-    - check if pairs exist in set
+    - approx. 30 mins

@@ -67,10 +67,10 @@ def solve_equation():
 
     for x in S:
         for y in S:
-            for z in S:
-                print(x, y, z)
-                if sp.simplify(a*x + b*y - c*z) == 0:
-                    solutions.add((x, y, z))
+            z, rem = sp.div(a*x + b*y, c)
+            print(x, y, z)
+            if rem == 0 and sp.expand(z) in S:
+                solutions.add((x, y, z))
 
     return solutions
 
