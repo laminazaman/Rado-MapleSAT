@@ -1,6 +1,4 @@
 # a(x − y) = (a − 1)z
-# SymPy: 250, Z3: 910
-# max = 1, |S| = ?, time = ?
 
 import sympy as sp
 from z3 import *
@@ -14,47 +12,15 @@ upper = a**3 + (a - 1)**2
 S0 = {1, a - 1, a, a + 1, a**2 - 1, a**2, a**2 + 1, a**3, a**3 + (a - 1)**2}
 G0 = {1, a - 1, a, (a - 1)**2, a**2}
 
-"""
-def is_polynomial_nonnegative(expr):
-    roots = sp.solve(expr, a)
-    roots = [r.evalf() for r in roots if r.is_real]
-    roots = [-sp.oo] + roots + [sp.oo]
-
-    for i in range(len(roots) - 1):
-        left = roots[i]
-        right = roots[i + 1]
-
-        if left == -sp.oo and right != sp.oo:
-            mid = right - 1
-        elif left != -sp.oo and right == sp.oo:
-            mid = left + 1
-        elif left == -sp.oo and right == sp.oo:
-            mid = a0
-        else:
-            mid = (left + right) / 2
-
-        if right > a0:
-            if expr.subs(a, mid) < 0:
-                return False
-            
-    return True
-
 def bounded_integer_polynomial(r):
-    lower_polynomial = sp.expand(r - lower)
-    upper_polynomial = sp.expand(upper - r)
+    r_z3 = eval(str(r), {'a': Int('a')})
+    lower_z3 = eval(str(lower), {'a': Int('a')})
+    upper_z3 = eval(str(upper), {'a': Int('a')})
 
-    if not is_polynomial_nonnegative(lower_polynomial):
-        return False
-    if not is_polynomial_nonnegative(upper_polynomial):
-        return False
-    
-    return True
-"""
-
-def bounded_integer_polynomial(r):
     s = Solver()
-    cond = Exists(a, And(a >= a0, Or(r < lower, r > upper)))
+    cond = Int('a') >= a0, Or(r_z3 < lower_z3, r_z3 > upper_z3)
     s.add(cond)
+
     return s.check() != sat
 
 def find_polynomials(S0, G0, max):
@@ -101,4 +67,4 @@ def find_polynomials(S0, G0, max):
     print(len(S))
     return S, C
 
-print(find_polynomials(S0, G0, 1))
+print(find_polynomials(S0, G0, 3))

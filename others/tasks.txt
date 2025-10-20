@@ -3,14 +3,17 @@ To-Do:
 report (10 pgs)
 seminars (3)
 
-find_polynomials.py
-- Z3 -> SymPy
-
-example3.py
-- test on other files
+test
+- find_polynomials.py
+    - max = 1, |S| = 156
+    - max = 3, |S| = ?
+- theorem1.2.3.py
+- Connection closed by 206.12.124.3 port 22
 
 driver
-- output logs
-- number of clauses
-- generation + solving times
-- dimacs (?)
+- filenames
+- S0, G0, S, C, times
+- result, number of clauses, times (generation + solving)
+
+done
+- SymPy -> Z3

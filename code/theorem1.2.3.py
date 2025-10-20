@@ -6,7 +6,8 @@ k = 3 # number of colours
 
 # equation
 a = sp.symbols('a', integer = True, positive = True)
-a, b, c = a, -a, a - 1
+b = sp.symbols('b', integer = True, positive = True)
+a, b, c = a, -a, b
 
 def read_polynomials(file):
     S = {}
@@ -17,7 +18,7 @@ def read_polynomials(file):
     f.close()
     return S
 
-S = read_polynomials('diagPolynomials.txt')
+S = read_polynomials('trianglePolynomials.txt')
 
 # return mapped variable (integer from [1, k * n])
 # col = colour of variable, pos = position of variable
@@ -94,5 +95,6 @@ with Cadical153(use_timer = True) as s:
                 s.add_clause(optional_clause(i, j, p))
 
     # track results
-    result = s.nof_clauses()
+    result = s.solve()
     print(result)
+    print(s.nof_clauses())
