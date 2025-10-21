@@ -9,6 +9,7 @@ a = sp.symbols('a', integer = True, positive = True)
 b = sp.symbols('b', integer = True, positive = True)
 a, b, c = a, -a, b
 
+# read polynomials from file into set S
 def read_polynomials(file):
     S = {}
     f = open(file, 'r')
@@ -18,7 +19,7 @@ def read_polynomials(file):
     f.close()
     return S
 
-S = read_polynomials('trianglePolynomials.txt')
+S = read_polynomials('PolynomialsReadableFormat/trianglePolynomials.txt')
 
 # return mapped variable (integer from [1, k * n])
 # col = colour of variable, pos = position of variable

@@ -3,17 +3,14 @@ To-Do:
 report (10 pgs)
 seminars (3)
 
-test
-- find_polynomials.py
-    - max = 1, |S| = 156
-    - max = 3, |S| = ?
-- theorem1.2.3.py
-- Connection closed by 206.12.124.3 port 22
+find_polynomials.py
+- max = 1, |S| = 156
+- max = 3, |S| = ? (test)
 
-driver
-- filenames
-- S0, G0, S, C, times
-- result, number of clauses, times (generation + solving)
+theorem1.2.3.py
+- optimize (negative clauses, symmetry breaking, etc.)
+
+Connection closed by 206.12.124.3 port 22
 
 done
 - SymPy -> Z3

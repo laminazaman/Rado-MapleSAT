@@ -65,6 +65,7 @@ def find_polynomials(S0, G0, max):
 
     S = S.union(temp)
     print(len(S))
+    print(len(C))
     return S, C
 
-print(find_polynomials(S0, G0, 3))
+print(find_polynomials(S0, G0, 1))
