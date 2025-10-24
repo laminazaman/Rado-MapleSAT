@@ -11,6 +11,3 @@ theorem1.2.3.py
 - optimize (negative clauses, symmetry breaking, etc.)
 
 Connection closed by 206.12.124.3 port 22
-
-done
-- SymPy -> Z3
