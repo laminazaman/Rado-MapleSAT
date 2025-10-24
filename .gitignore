@@ -1,4 +1,6 @@
-
+*.nav
+*.snm
+*.toc
 *.aux
 *.log
 *.out
@@ -11,18 +13,11 @@
 *.xmpi
 *.xmpdata
 paper/main.pdf
-paper/main.pdf
-paper/main.pdf
 *.pyc
-presentation/rado_numbers.nav
-presentation/rado_numbers.snm
-presentation/rado_numbers.toc
 cadical
 kissat
 myenv
 paper/acda_main.pdf
-paper/acda_main.bbl
-paper/acda_main.blg
 code/AutoCase 1.0/test2.py
 code/AutoCase 1.0/tmp.txt
 .DS_Store
