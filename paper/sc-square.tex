@@ -467,7 +467,7 @@ solve for \( x \) and \( y \) at each step, adding (\( x \), \( y \), \( i \)) t
 %\CB{What happened to the other two equations?}
 
 \subsection{SAT solvers and computation resources}
-For this work, we used the SAT solvers CaDiCaL~\cite{biere2018} and Kissat~\cite{biere2021}. Initially, we used CaDiCaL integrated with PySAT~\cite{imms-sat18} due to its incremental solving capabilities which enable the solver to reuse learned information across instances. Our approach starts with a counter \(n = 1\). For each \(n\), we add the corresponding clauses to the solver. If the instance is satisfiable, we increment \(n\) and continue incrementally. This process repeats until we encounter the first unsatisfiable instance, at which point the corresponding \(n\) is identified as the Rado number.
+For this work, we used the SAT solvers CaDiCaL~\cite{biere2024cadical} and Kissat~\cite{biere2024kissat}. Initially, we used CaDiCaL integrated with PySAT~\cite{imms-sat18} due to its incremental solving capabilities which enable the solver to reuse learned information across instances. Our approach starts with a counter \(n = 1\). For each \(n\), we add the corresponding clauses to the solver. If the instance is satisfiable, we increment \(n\) and continue incrementally. This process repeats until we encounter the first unsatisfiable instance, at which point the corresponding \(n\) is identified as the Rado number.
 
 Once a Rado number was determined (or suspected to be known based on
 the patterns we observed), we transitioned to using a non-incremental solver and generated two instances:
