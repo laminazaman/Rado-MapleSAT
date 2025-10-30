@@ -1,13 +1,19 @@
 import sympy as sp
 from z3 import *
+import sys
 
 a = sp.symbols('a', integer = True)
-a0 = 16
+a0 = int(sys.argv[1])
 
-lower = 1
-upper = a**3 + (a - 1)**2
+lower = sp.sympify(sys.argv[2], locals = {'a': a})
+upper = sp.sympify(sys.argv[3], locals = {'a': a})
 
-max = 1
+max = int(sys.argv[4])
+
+S0_file = sys.argv[5]
+G0_file = sys.argv[6]
+S_file = sys.argv[7]
+C_file = sys.argv[8]
 
 def read_polynomials(file):
     S = set()
@@ -18,8 +24,8 @@ def read_polynomials(file):
     f.close()
     return S
 
-S0 = read_polynomials('S0_a.-a.a-1.txt')
-G0 = read_polynomials('G0_a.-a.a-1.txt')
+S0 = read_polynomials(S0_file)
+G0 = read_polynomials(G0_file)
 
 def bounded_integer_polynomial(r):
     r_z3 = eval(str(r), {'a': Int('a')})
@@ -76,12 +82,12 @@ def find_polynomials(S0, G0, max):
 
 S, C = find_polynomials(S0, G0, max)
 
-f = open('S_a.-a.a-1.txt', 'w')
+f = open(S_file, 'w')
 for s in S:
     f.write(str(s) + '\n')
 f.close()
 
-f = open('C_a.-a.a-1.txt', 'w')
+f = open(C_file, 'w')
 for c in C:
     f.write(str(c) + '\n')
 f.close()

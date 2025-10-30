@@ -1,17 +1,21 @@
 from pysat.solvers import Cadical153
-import math
 import sympy as sp
+
+import math
+import sys
 import time
 
-k = 3 # number of colours
+k = int(sys.argv[1]) # number of colours
 
 # equation
 a = sp.symbols('a', integer = True, positive = True)
-a, b, c = a, -a, a - 1
+a = sp.sympify(sys.argv[2], locals = {'a': a})
+b = sp.sympify(sys.argv[3], locals = {'a': a})
+c = sp.sympify(sys.argv[2], locals = {'a': a})
 
 # input/output files
-S_file = "S_a.-a.a-1.txt"
-log_file = "log_a.-a.a-1.txt"
+S_file = sys.argv[5]
+log_file = sys.argv[6]
 
 # read polynomials from file into set S
 def read_polynomials(file):
@@ -25,45 +29,32 @@ def read_polynomials(file):
 
 S = read_polynomials(S_file)
 
-# return mapped variable (integer from [1, k * n])
+# return mapped variable (integer from [1, k * len(S)])
 # col = colour of variable, pos = position of variable
 def mapped_variable(col, pos):
-    return (S[pos] - 1) * k + col
+    return (pos - 1) * k + col
 
-# return colour of variable (integer from [1, k])
-# var = mapped variable
-def variable_colour(var):
-    if var % k == 0:
-        return k
-    else:
-        return var % k
-
-# return position of variable (integer from [1, n])
-# var = mapped variable
-def variable_position(var):
-    return math.ceil(var / k)
-
-# one position can be any of the given colours
-def positive_clause(pos):
+# one polynomial (p) can be any of the given colours
+def positive_clause(p):
     clause = []
     for i in range(1, k + 1):
-        clause.append(mapped_variable(i, pos))
+        clause.append(mapped_variable(i, S[p]))
     return clause
 
-# three specified positions don't form a monochromatic solution
+# three specified polynomials don't form a monochromatic solution
 def negative_clause(col, x, y, z):
     clause = []
-    clause.append(mapped_variable(col, x))
-    clause.append(mapped_variable(col, y))
-    clause.append(mapped_variable(col, z))
+    clause.append(mapped_variable(col, S[x]))
+    clause.append(mapped_variable(col, S[y]))
+    clause.append(mapped_variable(col, S[z]))
     clause = [-i for i in clause]
     return clause
 
-# one position is assigned at most one colour
-def optional_clause(i, j, pos):
+# one polynomial is assigned at most one colour
+def optional_clause(i, j, p):
     clause = []
-    clause.append(mapped_variable(i, pos))
-    clause.append(mapped_variable(j, pos))
+    clause.append(mapped_variable(i, S[p]))
+    clause.append(mapped_variable(j, S[p]))
     clause = [-i for i in clause]
     return clause
 

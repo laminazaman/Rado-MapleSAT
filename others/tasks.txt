@@ -3,11 +3,21 @@ To-Do:
 report (10 pgs)
 seminars (3)
 
-find_polynomials.py
-- max = 1, |S| = 156
-- max = 3, |S| = ? (test)
+polynomials
+- remove upper, get false unsat
+- noticed polynomials are out of order
+- created a script to compare s.txt to diag.txt
 
-theorem1.2.3.py
-- optimize (negative clauses, symmetry breaking, etc.)
+driver
+- created a driver for diag thms
+- how to find s0, g0 for other thms
+- still need to include bounded conds
+- parameterization leads to a false unsat
+    - see: hardcoded.txt, not_hardcoded.txt
 
-Connection closed by 206.12.124.3 port 22
+fir
+- initially named cedar
+- test 3 thms
+
+symmetry breaking
+- question about line 260 from rado solver
