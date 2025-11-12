@@ -3,21 +3,23 @@ To-Do:
 report (10 pgs)
 seminars (3)
 
-polynomials
-- remove upper, get false unsat
-- noticed polynomials are out of order
-- created a script to compare s.txt to diag.txt
-
 driver
-- created a driver for diag thms
-- how to find s0, g0 for other thms
-- still need to include bounded conds
-- parameterization leads to a false unsat
-    - see: hardcoded.txt, not_hardcoded.txt
-
-fir
-- initially named cedar
-- test 3 thms
+- parameterize
+- fir
 
 symmetry breaking
 - question about line 260 from rado solver
+
+Triangle: ax - ay = bz, a >= b + 2
+
+S0 = {1, a, a^2, a^3}
+G0 = {1, a, a^2}
+Max = 2
+Replace: a - 1 w/ b
+Keep: z = aq (last loop)
+
+GenSchur: x - y = az
+
+S0 = {1, 2, a - 1, a, a + 1, a^2 - 1, a^2, a^2 + 1, a^3 - a^2 - a - 1}
+G0 = {1, a - 1, a, a + 1, a^2} 
+Replace: a - 1 w/ a, z = aq w/ q

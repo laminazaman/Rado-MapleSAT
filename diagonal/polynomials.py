@@ -3,17 +3,17 @@ from z3 import *
 import sys
 
 a = sp.symbols('a', integer = True)
-a0 = int(sys.argv[1])
+a0 = 16
 
-lower = sp.sympify(sys.argv[2], locals = {'a': a})
-upper = sp.sympify(sys.argv[3], locals = {'a': a})
+lower = 1
+upper = a**3 + (a - 1)**2
 
-max = int(sys.argv[4])
+max = 1
 
-S0_file = sys.argv[5]
-G0_file = sys.argv[6]
-S_file = sys.argv[7]
-C_file = sys.argv[8]
+S0_file = "S0.txt"
+G0_file = "G0.txt"
+S_file = "S.txt"
+C_file = "C.txt"
 
 def read_polynomials(file):
     S = set()

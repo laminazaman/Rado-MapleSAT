@@ -1,21 +1,16 @@
 from pysat.solvers import Cadical153
 import sympy as sp
-
-import math
-import sys
 import time
 
-k = int(sys.argv[1]) # number of colours
+k = 3 # number of colours
 
 # equation
 a = sp.symbols('a', integer = True, positive = True)
-a = sp.sympify(sys.argv[2], locals = {'a': a})
-b = sp.sympify(sys.argv[3], locals = {'a': a})
-c = sp.sympify(sys.argv[2], locals = {'a': a})
+b, c = -a, a - 1
 
 # input/output files
-S_file = sys.argv[5]
-log_file = sys.argv[6]
+S_file = "S.txt"
+log_file = "log.txt"
 
 # read polynomials from file into set S
 def read_polynomials(file):
