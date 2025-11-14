@@ -6,7 +6,7 @@ a = sp.symbols('a', integer = True)
 a0 = 16
 
 lower = 1
-upper = a**3 + (a - 1)**2
+upper = a**3 + a**2 - 2*a + 1
 
 max = 1
 

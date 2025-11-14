@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/project/6064751/zamanl/triangle/polynomials.py", line 84, in <module>
+    S, C = find_polynomials(S0, G0, max)
+  File "/project/6064751/zamanl/triangle/polynomials.py", line 53, in find_polynomials
+    if rem == 0 and bounded_integer_polynomial(quo):
+  File "/project/6064751/zamanl/triangle/polynomials.py", line 37, in bounded_integer_polynomial
+    cond = Int('a') >= a0, Or(r_z3 < lower_z3, r_z3 > upper_z3)
+  File "/project/6064751/zamanl/z3env/lib/python3.10/site-packages/z3/z3.py", line 2763, in __ge__
+    a, b = _coerce_exprs(self, other)
+  File "/project/6064751/zamanl/z3env/lib/python3.10/site-packages/z3/z3.py", line 1281, in _coerce_exprs
+    b = s.cast(b)
+  File "/project/6064751/zamanl/z3env/lib/python3.10/site-packages/z3/z3.py", line 2458, in cast
+    return IntVal(val, self.ctx)
+  File "/project/6064751/zamanl/z3env/lib/python3.10/site-packages/z3/z3.py", line 3301, in IntVal
+    return IntNumRef(Z3_mk_numeral(ctx.ref(), _to_int_str(val), IntSort(ctx).ast), ctx)
+  File "/project/6064751/zamanl/z3env/lib/python3.10/site-packages/z3/z3core.py", line 2400, in Z3_mk_numeral
+    _elems.Check(a0)
+  File "/project/6064751/zamanl/z3env/lib/python3.10/site-packages/z3/z3core.py", line 1583, in Check
+    raise self.Exception(self.get_error_message(ctx, err))
+z3.z3types.Z3Exception: b'parser error'
+Traceback (most recent call last):
+  File "/project/6064751/zamanl/triangle/solve.py", line 1, in <module>
+    from pysat.solvers import Cadical153
+ModuleNotFoundError: No module named 'pysat'

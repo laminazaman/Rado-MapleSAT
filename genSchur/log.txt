@@ -1,0 +1,4 @@
+Result: False
+Generation time: 0.00 seconds
+Solving time: 0.00 seconds
+Number of clauses: 8
