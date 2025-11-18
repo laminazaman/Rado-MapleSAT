@@ -1,10 +1,8 @@
 import sympy as sp
 from z3 import *
-import sys
 
 a = sp.symbols('a', integer = True)
 c = sp.symbols('c', integer = True)
-a0 = c + 2
 
 lower = 1
 upper = a**3
@@ -20,7 +18,7 @@ def read_polynomials(file):
     S = set()
     f = open(file, 'r')
     for line in f:
-        poly = sp.sympify(line.strip(), locals = {'a': a})
+        poly = sp.sympify(line.strip(), locals = {'a': a, 'c': c})
         S.add(poly)
     f.close()
     return S
@@ -29,12 +27,12 @@ S0 = read_polynomials(S0_file)
 G0 = read_polynomials(G0_file)
 
 def bounded_integer_polynomial(r):
-    r_z3 = eval(str(r), {'a': Int('a')})
-    lower_z3 = eval(str(lower), {'a': Int('a')})
-    upper_z3 = eval(str(upper), {'a': Int('a')})
+    r_z3 = eval(str(r), {'a': Int('a'), 'c': Int('c')})
+    lower_z3 = eval(str(lower), {'a': Int('a'), 'c': Int('c')})
+    upper_z3 = eval(str(upper), {'a': Int('a'), 'c': Int('c')})
 
     s = Solver()
-    cond = Int('a') >= a0, Or(r_z3 < lower_z3, r_z3 > upper_z3)
+    cond = Int('a') >= Int('c') + 2, Or(r_z3 < lower_z3, r_z3 > upper_z3)
     s.add(cond)
 
     return s.check() != sat

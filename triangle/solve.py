@@ -18,7 +18,7 @@ def read_polynomials(file):
     S = {}
     f = open(file, 'r')
     for i, line in enumerate(f, start = 1):
-        poly = sp.sympify(line.strip(), locals = {'a': a})
+        poly = sp.sympify(line.strip(), locals = {'a': a, 'c': c})
         S[poly] = i
     f.close()
     return S

@@ -1,12 +1,13 @@
 To-Do:
 
+driver
 report (10 pgs)
 seminars (3)
 
-driver
-- parameterize
+genSchur
+- a -> m - 2
+- false sat
+- compare polynomials (S.txt, genSchurPolynomials.txt)
 
-done
-- ran diagonal and genSchur (with modifications f/m Jack)
-- no negative clauses for genSchur
-- parser error (and pysat error) when running triangle on fir
+triangle
+- not generating polynomials

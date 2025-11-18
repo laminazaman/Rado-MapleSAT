@@ -5,8 +5,10 @@ import time
 k = 3 # number of colours
 
 # equation
-a = sp.symbols('a', integer = True, positive = True)
-a, b, c = 1, -1, a
+m = sp.symbols('m', integer = True, positive = True)
+a = 1
+b = -1
+c = m - 2
 
 # input/output files
 S_file = "S.txt"
@@ -17,7 +19,7 @@ def read_polynomials(file):
     S = {}
     f = open(file, 'r')
     for i, line in enumerate(f, start = 1):
-        poly = sp.sympify(line.strip(), locals = {'a': a})
+        poly = sp.sympify(line.strip(), locals = {'m': m})
         S[poly] = i
     f.close()
     return S

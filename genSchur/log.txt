@@ -1,4 +1,4 @@
-Result: False
-Generation time: 0.00 seconds
+Result: True
+Generation time: 6.06 seconds
 Solving time: 0.00 seconds
-Number of clauses: 8
+Number of clauses: 3752

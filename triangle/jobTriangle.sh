@@ -9,7 +9,7 @@
 
 module load python/3.10
 module load scipy-stack
-source z3env/bin/activate
+source z3pysat/bin/activate
 
 cd triangle
 python polynomials.py

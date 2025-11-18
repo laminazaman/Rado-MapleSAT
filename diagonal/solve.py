@@ -6,7 +6,8 @@ k = 3 # number of colours
 
 # equation
 a = sp.symbols('a', integer = True, positive = True)
-b, c = -a, a - 1
+b = -a
+c = a - 1
 
 # input/output files
 S_file = "S.txt"

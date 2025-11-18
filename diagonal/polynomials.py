@@ -1,9 +1,7 @@
 import sympy as sp
 from z3 import *
-import sys
 
 a = sp.symbols('a', integer = True)
-a0 = 16
 
 lower = 1
 upper = a**3 + a**2 - 2*a + 1
@@ -33,7 +31,7 @@ def bounded_integer_polynomial(r):
     upper_z3 = eval(str(upper), {'a': Int('a')})
 
     s = Solver()
-    cond = Int('a') >= a0, Or(r_z3 < lower_z3, r_z3 > upper_z3)
+    cond = Int('a') >= 16, Or(r_z3 < lower_z3, r_z3 > upper_z3)
     s.add(cond)
 
     return s.check() != sat

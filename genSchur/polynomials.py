@@ -1,14 +1,12 @@
 import sympy as sp
 from z3 import *
-import sys
 
-a = sp.symbols('a', integer = True)
-a0 = 1
+m = sp.symbols('m', integer = True)
 
 lower = 1
-upper = a**3 - a**2 - a - 1
+upper = m**3 - m**2 - m - 1
 
-max = 1
+max = 3
 
 S0_file = "S0.txt"
 G0_file = "G0.txt"
@@ -19,7 +17,7 @@ def read_polynomials(file):
     S = set()
     f = open(file, 'r')
     for line in f:
-        poly = sp.sympify(line.strip(), locals = {'a': a})
+        poly = sp.sympify(line.strip(), locals = {'m': m})
         S.add(poly)
     f.close()
     return S
@@ -28,12 +26,12 @@ S0 = read_polynomials(S0_file)
 G0 = read_polynomials(G0_file)
 
 def bounded_integer_polynomial(r):
-    r_z3 = eval(str(r), {'a': Int('a')})
-    lower_z3 = eval(str(lower), {'a': Int('a')})
-    upper_z3 = eval(str(upper), {'a': Int('a')})
+    r_z3 = eval(str(r), {'m': Int('m')})
+    lower_z3 = eval(str(lower), {'m': Int('m')})
+    upper_z3 = eval(str(upper), {'m': Int('m')})
 
     s = Solver()
-    cond = Int('a') >= a0, Or(r_z3 < lower_z3, r_z3 > upper_z3)
+    cond = Int('m') >= 3, Or(r_z3 < lower_z3, r_z3 > upper_z3)
     s.add(cond)
 
     return s.check() != sat
@@ -47,17 +45,17 @@ def find_polynomials(S0, G0, max):
 
         for p in S:
             for q in S:
-                quo, rem = sp.div(p - q, a)
+                quo, rem = sp.div(p - q, m)
                 quo = sp.expand(quo)
                 if rem == 0 and bounded_integer_polynomial(quo):
                     G.add(quo)
 
         for p in S:
             for q in G:
-                r = sp.expand(p + a * q)
+                r = sp.expand(p + m * q)
                 if bounded_integer_polynomial(r):
                     temp.add(r)
-                r = sp.expand(p - a * q)
+                r = sp.expand(p - m * q)
                 if bounded_integer_polynomial(r):
                     temp.add(r)
 
@@ -69,7 +67,7 @@ def find_polynomials(S0, G0, max):
     for p in S:
         for q in S:
             x = sp.expand(p)
-            y = sp.expand(p - a * q)
+            y = sp.expand(p - m * q)
             z = sp.expand(q)
             if bounded_integer_polynomial(x) and bounded_integer_polynomial(y) and bounded_integer_polynomial(z):
                 temp.add(x)
