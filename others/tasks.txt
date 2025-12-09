@@ -2,12 +2,8 @@ To-Do:
 
 driver
 report (10 pgs)
-seminars (3)
+seminars
 
-genSchur
-- a -> m - 2
-- false sat
-- compare polynomials (S.txt, genSchurPolynomials.txt)
-
-triangle
-- not generating polynomials
+thms
+- genSchur (sat, max = 3)
+- triangle (sat, max = 2; cc, max = 3)

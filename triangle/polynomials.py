@@ -1,13 +1,13 @@
 import sympy as sp
 from z3 import *
 
-a = sp.symbols('a', integer = True)
-c = sp.symbols('c', integer = True)
+a = sp.symbols('a', integer = True, positive = True)
+c = sp.symbols('c', integer = True, positive = True)
 
 lower = 1
 upper = a**3
 
-max = 2
+max = 3
 
 S0_file = "S0.txt"
 G0_file = "G0.txt"
@@ -32,7 +32,8 @@ def bounded_integer_polynomial(r):
     upper_z3 = eval(str(upper), {'a': Int('a'), 'c': Int('c')})
 
     s = Solver()
-    cond = Int('a') >= Int('c') + 2, Or(r_z3 < lower_z3, r_z3 > upper_z3)
+    
+    cond = Int('c') >= 1, Int('a') >= Int('c') + 2, Or(r_z3 < lower_z3, r_z3 > upper_z3)
     s.add(cond)
 
     return s.check() != sat
@@ -47,9 +48,9 @@ def find_polynomials(S0, G0, max):
         for p in S:
             for q in S:
                 quo, rem = sp.div(p - q, c)
-                quo = sp.expand(quo)
-                if rem == 0 and bounded_integer_polynomial(quo):
-                    G.add(quo)
+                r = sp.expand(quo)
+                if rem == 0 and bounded_integer_polynomial(r):
+                    G.add(r)
 
         for p in S:
             for q in G:
