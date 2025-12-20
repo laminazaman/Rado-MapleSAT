@@ -1,12 +1,13 @@
 import sympy as sp
 from z3 import *
+import time
 
 m = sp.symbols('m', integer = True)
 
 lower = 1
 upper = m**3 - m**2 - m - 1
 
-max = 3
+max = 1
 
 S0_file = "S0.txt"
 G0_file = "G0.txt"
@@ -45,17 +46,17 @@ def find_polynomials(S0, G0, max):
 
         for p in S:
             for q in S:
-                quo, rem = sp.div(p - q, m)
+                quo, rem = sp.div(p - q, m - 2)
                 quo = sp.expand(quo)
                 if rem == 0 and bounded_integer_polynomial(quo):
                     G.add(quo)
 
         for p in S:
             for q in G:
-                r = sp.expand(p + m * q)
+                r = sp.expand(p + (m - 2) * q)
                 if bounded_integer_polynomial(r):
                     temp.add(r)
-                r = sp.expand(p - m * q)
+                r = sp.expand(p - (m - 2) * q)
                 if bounded_integer_polynomial(r):
                     temp.add(r)
 
@@ -67,7 +68,7 @@ def find_polynomials(S0, G0, max):
     for p in S:
         for q in S:
             x = sp.expand(p)
-            y = sp.expand(p - m * q)
+            y = sp.expand(p - (m - 2) * q)
             z = sp.expand(q)
             if bounded_integer_polynomial(x) and bounded_integer_polynomial(y) and bounded_integer_polynomial(z):
                 temp.add(x)
@@ -78,7 +79,10 @@ def find_polynomials(S0, G0, max):
     S = S.union(temp)
     return S, C
 
+start = time.time()
 S, C = find_polynomials(S0, G0, max)
+end = time.time()
+print(f"Time: {end - start} seconds")
 
 f = open(S_file, 'w')
 for s in S:

@@ -1,5 +1,6 @@
 import sympy as sp
 from z3 import *
+import time
 
 a = sp.symbols('a', integer = True, positive = True)
 c = sp.symbols('c', integer = True, positive = True)
@@ -7,7 +8,7 @@ c = sp.symbols('c', integer = True, positive = True)
 lower = 1
 upper = a**3
 
-max = 3
+max = 1
 
 S0_file = "S0.txt"
 G0_file = "G0.txt"
@@ -27,16 +28,24 @@ S0 = read_polynomials(S0_file)
 G0 = read_polynomials(G0_file)
 
 def bounded_integer_polynomial(r):
-    r_z3 = eval(str(r), {'a': Int('a'), 'c': Int('c')})
-    lower_z3 = eval(str(lower), {'a': Int('a'), 'c': Int('c')})
-    upper_z3 = eval(str(upper), {'a': Int('a'), 'c': Int('c')})
+    A = Int('a')
+    C = Int('c')
+
+    x = Int('x')
+    y = Int('y')
+
+    R = eval(str(r), {'a': A, 'c': C})
+    Lower = eval(str(lower), {'a': A, 'c': C})
+    Upper = eval(str(upper), {'a': A, 'c': C})
 
     s = Solver()
-    
-    cond = Int('c') >= 1, Int('a') >= Int('c') + 2, Or(r_z3 < lower_z3, r_z3 > upper_z3)
-    s.add(cond)
 
-    return s.check() != sat
+    s.add(And(R >= Lower, R <= Upper))
+    s.add(C >= 1)
+    s.add(A >= C + 2)
+    s.add(A * x + C * y == 1)
+
+    return s.check() == sat
 
 def find_polynomials(S0, G0, max):
     S = S0
@@ -80,7 +89,10 @@ def find_polynomials(S0, G0, max):
     S = S.union(temp)
     return S, C
 
+start = time.time()
 S, C = find_polynomials(S0, G0, max)
+end = time.time()
+print(f"Time: {end - start} seconds")
 
 f = open(S_file, 'w')
 for s in S:

@@ -1,9 +1,4 @@
 To-Do:
 
 driver
-report (10 pgs)
-seminars
-
-thms
-- genSchur (sat, max = 3)
-- triangle (sat, max = 2; cc, max = 3)
+triangle (max = 3, gcd)

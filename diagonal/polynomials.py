@@ -1,5 +1,6 @@
 import sympy as sp
 from z3 import *
+import time
 
 a = sp.symbols('a', integer = True)
 
@@ -78,7 +79,10 @@ def find_polynomials(S0, G0, max):
     S = S.union(temp)
     return S, C
 
+start = time.time()
 S, C = find_polynomials(S0, G0, max)
+end = time.time()
+print(f"Time: {end - start} seconds")
 
 f = open(S_file, 'w')
 for s in S:
