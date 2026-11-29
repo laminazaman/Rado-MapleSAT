@@ -14,18 +14,9 @@ a = int(sys.argv[1])
 b = int(sys.argv[2])
 c = int(sys.argv[3])
 
-# fix colours for 2, 3, 4, ...
-fixed = []
-n_fixed = len(fixed)
-s = ".".join(map(str, fixed))
-
 # filenames
-if n_fixed == 0:
-    log_name = f"cadical_log/log/log_{a}.{b}.{c}_{n_fixed}.txt"
-    sat_name = f"cadical_log/sat/sat_{a}.{b}.{c}_{n_fixed}.txt"
-else:
-    log_name = f"cadical_log/log/log_{a}.{b}.{c}_{n_fixed}_{s}.txt"
-    sat_name = f"cadical_log/sat/sat_{a}.{b}.{c}_{n_fixed}_{s}.txt"
+log_name = f"logs/cadical/log/log_{a}.{b}.{c}.txt"
+sat_name = f"logs/cadical/sat/sat_{a}.{b}.{c}.txt"
 
 start_time = time.time()
 number_colouring = "None"
@@ -263,10 +254,6 @@ with Cadical153(use_timer = True) as s:
     else:
         nr1 = 30 
 
-    # generate fixed colours for variable constraints
-    for i in range(n_fixed):
-        s.add_clause([mapped_variable(fixed[i], i + 2)])
-
     while True:
 
         # generate positive clauses
@@ -320,10 +307,6 @@ f.close()
 f = open(log_name, "w")
 f.write("%d %d %d\n" % (a, b, c))
 f.write("S %d\n" % (start))
-f.write("F %d\n" % (n_fixed))
-
-for i in range(n_fixed):
-    f.write("%d\n" % (fixed[i]))
 
 f.write("U %d\n" % (n))
 f.write("T %.2f\n" % (end_time - start_time))

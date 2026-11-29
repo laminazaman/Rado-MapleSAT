@@ -167,7 +167,7 @@ def solve_equation(n):
 def write_clause(clause, file):
     file.write(" ".join(map(str, clause)) + " 0\n")
 
-cnf_file = open(f"logs/cnf_files/clauses_{result}_{a}.{b}.{c}.cnf", "w")
+cnf_file = open(f"logs/clauses/cnf_files/clauses_{result}_{a}.{b}.{c}.cnf", "w")
 
 if result == 0:
     cnf_file.write("p cnf 0 0\n")
@@ -194,7 +194,8 @@ start_time = time.time()
 sb_clauses = integer_1_is_colour_1()
 
 n = 1
-while solve_equation(n) == [] and n < result:
+# while solve_equation(n) == [] and n < result:
+while not solve_equation(n) and n < result:
     n += 1
     sb_clauses += [colour_3_cannot_appear_before_colours_1_2(n)]
     
@@ -239,6 +240,6 @@ cnf_file.close()
 # end timer
 end_time = time.time()
 
-time_file = open(f"logs/generation_time/time_{result}_{a}.{b}.{c}.txt", "w")
+time_file = open(f"logs/clauses/generation_time/time_{result}_{a}.{b}.{c}.txt", "w")
 time_file.write("%.2f\n" % (end_time - start_time))
 time_file.close()

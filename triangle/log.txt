@@ -1,4 +1,0 @@
-Result: True
-Generation time: 8.20 seconds
-Solving time: 0.00 seconds
-Number of clauses: 1365

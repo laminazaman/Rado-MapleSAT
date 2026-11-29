@@ -14,8 +14,6 @@
 *.xmpdata
 paper/main.pdf
 *.pyc
-cadical
-kissat
 myenv
 paper/acda_main.pdf
 code/AutoCase 1.0/test2.py
@@ -24,3 +22,9 @@ code/AutoCase 1.0/tmp.txt
 jobs
 paper/sc-square.pdf
 others/tasks.txt
+solvers/*/build/
+kissat_mab/build/
+logs/clauses/cnf_files/clauses_18633_11.11.14.cnf
+logs/clauses/cnf_files/clauses_18634_11.11.14.cnf
+logs/clauses/cnf_files/clauses_8499_10.10.17.cnf
+logs/clauses/cnf_files/clauses_8500_10.10.17.cnf

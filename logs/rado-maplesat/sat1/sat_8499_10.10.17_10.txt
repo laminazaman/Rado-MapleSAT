@@ -1,0 +1,31 @@
+============================[ Problem Statistics ]=============================
+|                                                                             |
+|  Number of variables:         25497                                         |
+|  Number of clauses:         6118073                                         |
+|  Parse time:                   0.37 s                                       |
+|  Eliminated clauses:           0.19 Mb                                      |
+|  Simplification time:         35.46 s                                       |
+|                                                                             |
+LBD Based Clause Deletion : 1
+Rapid Deletion : 1
+Almost Conflict : 1
+Anti Exploration : 1
+============================[ Search Statistics ]==============================
+| Conflicts |          ORIGINAL         |          LEARNT          | Progress |
+|           |    Vars  Clauses Literals |    Limit  Clauses Lit/Cl |          |
+===============================================================================
+|       100 |   16995  6092062 24344201 |     2000      100     60 |  0.016 % |
+|       250 |   16995  6092062 24344201 |     2000      250     33 |  0.016 % |
+|       475 |   16995  6092062 24344201 |     2000      475     24 |  0.016 % |
+|       812 |   16995  6092062 24344201 |     2000      812     20 |  0.016 % |
+|      1318 |   16995  6092062 24344201 |     2000     1318     17 |  0.016 % |
+===============================================================================
+restarts              : 10
+conflicts             : 1475           (41 /sec)
+decisions             : 2968           (0.00 % random) (82 /sec)
+propagations          : 225462         (6235 /sec)
+conflict literals     : 24840          (24.30 % deleted)
+actual reward         : 0.063502
+CPU time              : 36.1613 s
+
+SATISFIABLE

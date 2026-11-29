@@ -1,0 +1,40 @@
+problem 
+- SAT + ML 
+- VSIDS (variable branching heuristic)
+- improve rado number generation time
+
+solution
+- data 
+- multi-armed bandit 
+    - online, reinforcement
+    - modify weights to include context
+    - lymphosat
+- evaluate
+- claude
+
+steps
+1. repo + driver (2) + solver.cc
+2. run experiments
+3. present - dec 8
+4. papers (2) - dec 15 + 18
+
+context
+- coefficient residue
+- solution-free intervals
+- negative clause participation
+    - for some pos i
+- valuation class
+    - coeff prime factors (i.e. p)
+    - # times p divides i
+
+sat iff avoids monochromatic solns
+
+4x + 4y = 3z
+4(x + y) = 3z
+so: z must be a multiple of 4
+
+if 4 does not divide z: intervals
+if 4 divides z but 16 does not divide z: col 1
+if 16 divides z: col 2
+
+code: maplesat/core/Solver.cc - cancelUntil

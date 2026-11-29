@@ -1,4 +1,0 @@
-To-Do:
-
-driver
-triangle (max = 3, gcd)

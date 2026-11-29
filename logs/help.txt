@@ -1,0 +1,14 @@
+cadical: incremental
+- log: unsat
+- sat: sat
+
+clauses: nonincremental + python
+- cnf_files: sat + unsat
+- generation_time: sat + unsat
+
+kissat: nonincremental
+- log1-3: unsat
+- sat2-3: sat
+- log4 + sat4: symmetry breaking
+
+maplesat: nonincremental
