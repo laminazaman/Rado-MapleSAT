@@ -1,0 +1,39 @@
+============================[ Problem Statistics ]=============================
+|                                                                             |
+|  Number of variables:         16845                                         |
+|  Number of clauses:         2126734                                         |
+|  Parse time:                   0.14 s                                       |
+|  Eliminated clauses:           0.13 Mb                                      |
+|  Simplification time:          8.10 s                                       |
+|                                                                             |
+LBD Based Clause Deletion : 1
+Rapid Deletion : 1
+Almost Conflict : 1
+Anti Exploration : 1
+============================[ Search Statistics ]==============================
+| Conflicts |          ORIGINAL         |          LEARNT          | Progress |
+|           |    Vars  Clauses Literals |    Limit  Clauses Lit/Cl |          |
+===============================================================================
+|       100 |   11226  2109800  8423086 |     2000      100     35 |  0.030 % |
+|       250 |   11226  2109800  8423086 |     2000      250     23 |  0.030 % |
+|       475 |   11226  2109800  8423086 |     2000      475     19 |  0.030 % |
+|       812 |   11226  2109800  8423086 |     2000      812     17 |  0.030 % |
+|      1318 |   11226  2109800  8423086 |     2000     1318     16 |  0.030 % |
+|      2077 |   11226  2109800  8423086 |     2500     1073     12 |  0.030 % |
+|      3216 |   11226  2109800  8423086 |     2500     2212     12 |  0.030 % |
+|      4924 |   11226  2109800  8423086 |     3000     2650     12 |  0.030 % |
+===============================================================================
+c rado-diag: layer  #vars  #reward-samples  mean-reward
+c rado-diag:     0  15444           472510     0.074147
+c rado-diag:     1   1287           248867     0.135934
+c rado-diag:     2    105            53316     0.251509
+c rado-diag:     3      9             5511     0.338223
+restarts              : 29
+conflicts             : 5227           (615 /sec)
+decisions             : 9227           (0.00 % random) (1085 /sec)
+propagations          : 519488         (61095 /sec)
+conflict literals     : 70728          (30.43 % deleted)
+actual reward         : 0.107841
+CPU time              : 8.50293 s
+
+SATISFIABLE
