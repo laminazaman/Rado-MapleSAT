@@ -1,8 +1,6 @@
 steps
-1. driver + solver.cc + phase
-2. run experiments + claude
-3. present - dec 8
-4. papers (2) - dec 15 + 18
+0. sft + reward + rlhf + dpo
+1. solver.cc
 
 context
 - coefficient residue
@@ -17,16 +15,13 @@ sat iff avoids monochromatic solns
 
 4x + 4y = 3z
 4(x + y) = 3z
-so: z must be a multiple of 4
+so: 4 | z
 
-if 4 does not divide z: intervals
-if 4 divides z but 16 does not divide z: col 1
-if 16 divides z: col 2
+if 16 | z: col 2
+elif 4 | z: col 1
+else: intervals
 
-code: maplesat/core/Solver.cc - cancelUntil
+code: maplesat/core/Solver.cc - options, newVar, cancelUntil
 cd simp
-make MROOT=.. rs
-
-cd core && make MROOT=.. clean
-cd ../simp && make MROOT=.. clean
+make MROOT=.. clean
 make MROOT=.. rs

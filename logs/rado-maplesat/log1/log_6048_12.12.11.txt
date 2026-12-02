@@ -4,7 +4,7 @@
 |  Number of clauses:         2122096                                         |
 |  Parse time:                   0.14 s                                       |
 |  Eliminated clauses:           0.15 Mb                                      |
-|  Simplification time:          8.79 s                                       |
+|  Simplification time:          8.43 s                                       |
 |                                                                             |
 LBD Based Clause Deletion : 1
 Rapid Deletion : 1
@@ -34,11 +34,11 @@ Anti Exploration : 1
 |    295371 |   11105  2102385  8396257 |    23500    21571     12 |  0.028 % |
 ===============================================================================
 restarts              : 998
-conflicts             : 407199         (14328 /sec)
-decisions             : 480047         (0.00 % random) (16892 /sec)
-propagations          : 41245263       (1451321 /sec)
+conflicts             : 407199         (14753 /sec)
+decisions             : 480047         (0.00 % random) (17392 /sec)
+propagations          : 41245263       (1494316 /sec)
 conflict literals     : 5750851        (35.97 % deleted)
 actual reward         : 0.102772
-CPU time              : 28.4191 s
+CPU time              : 27.6014 s
 
 UNSATISFIABLE

@@ -2,9 +2,9 @@
 |                                                                             |
 |  Number of variables:         18141                                         |
 |  Number of clauses:         2113779                                         |
-|  Parse time:                   0.14 s                                       |
+|  Parse time:                   0.17 s                                       |
 |  Eliminated clauses:           0.15 Mb                                      |
-|  Simplification time:          8.95 s                                       |
+|  Simplification time:          8.45 s                                       |
 |                                                                             |
 LBD Based Clause Deletion : 1
 Rapid Deletion : 1
@@ -29,11 +29,11 @@ Anti Exploration : 1
 |     38719 |   11086  2094960  8366004 |     8500     5901     12 |  0.022 % |
 ===============================================================================
 restarts              : 173
-conflicts             : 55746          (5006 /sec)
-decisions             : 68237          (0.00 % random) (6127 /sec)
-propagations          : 4972725        (446521 /sec)
+conflicts             : 55746          (5238 /sec)
+decisions             : 68237          (0.00 % random) (6411 /sec)
+propagations          : 4972725        (467229 /sec)
 conflict literals     : 823351         (31.36 % deleted)
 actual reward         : 0.114152
-CPU time              : 11.1366 s
+CPU time              : 10.643 s
 
 SATISFIABLE

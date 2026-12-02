@@ -54,7 +54,7 @@ run_generate_clauses() {
 
 }
 
-solve_cnf() {
+run_maplesat() {
 
     sat_file="logs/clauses/cnf_files/clauses_$(( $1 - 1 ))_${2}.${3}.${4}.cnf"
     log_file="logs/clauses/cnf_files/clauses_${1}_${2}.${3}.${4}.cnf"
@@ -65,12 +65,25 @@ solve_cnf() {
     fi
 
     flags="-rado-a=$a -rado-b=$b -rado-c=$c"
-    sat_flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-diag -rado-phase"
-    log_flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-diag -rado-init=0.05"
 
     echo "Running MapleSAT..."
     solvers/rado-maplesat/simp/maplesat_static $flags "$sat_file" > "logs/rado-maplesat/sat1/sat_$(( $1 - 1 ))_${2}.${3}.${4}.txt"
     solvers/rado-maplesat/simp/maplesat_static $flags "$log_file" > "logs/rado-maplesat/log1/log_${1}_${2}.${3}.${4}.txt"
+
+}
+
+run_rado_maplesat() {
+
+    sat_file="logs/clauses/cnf_files/clauses_$(( $1 - 1 ))_${2}.${3}.${4}.cnf"
+    log_file="logs/clauses/cnf_files/clauses_${1}_${2}.${3}.${4}.cnf"
+
+    if [[ ! -f "$sat_file" || ! -f "$log_file" ]]; then
+        echo "CNF file does not exist."
+        exit 1
+    fi
+
+    sat_flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-diag -rado-phase"
+    log_flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-diag -rado-init=0.05"
 
     echo "Running Rado-MapleSAT..."
     solvers/rado-maplesat/simp/maplesat_static $sat_flags "$sat_file" > "logs/rado-maplesat/sat2/sat_$(( $1 - 1 ))_${2}.${3}.${4}.txt"
@@ -88,17 +101,16 @@ mode=$5
 
 if [ $# -ne 5 ]; then
     echo "Usage: $0 <result> <a> <b> <c>"
-    echo "Modes: generate | solve | both"
+    echo "Modes: generate | maplesat | rado-maplesat"
     exit 1
 fi
 
 if [ "$mode" = "generate" ]; then
     run_generate_clauses "$result" "$a" "$b" "$c"
-elif [ "$mode" = "solve" ]; then
-    solve_cnf "$result" "$a" "$b" "$c"
-elif [ "$mode" = "both" ]; then
-    run_generate_clauses "$result" "$a" "$b" "$c"
-    solve_cnf "$result" "$a" "$b" "$c"
+elif [ "$mode" = "maplesat" ]; then
+    run_maplesat "$result" "$a" "$b" "$c"
+elif [ "$mode" = "rado-maplesat" ]; then
+    run_rado_maplesat "$result" "$a" "$b" "$c"
 else
     echo ""
 fi

@@ -55,10 +55,11 @@ static DoubleOption  opt_garbage_frac      (_cat, "gc-frac",     "The fraction o
 static DoubleOption  opt_reward_multiplier (_cat, "reward-multiplier", "Reward multiplier", 0.9, DoubleRange(0, true, 1, true));
 #endif
 
-// ---------------- Rado structure (ax + by = cz) ----------------
-// Variable layout: by default assumes the interleaved encoding var(i,j) = k*(j-1) + i + 1 in DIMACS
-// (internal index k*(j-1) + i). Set -rado-n=<n> to use the colour-major layout i*n + j instead.
-static IntOption    opt_rado_a     (_cat, "rado-a",      "coefficient a in ax+by=cz (0 = Rado guidance off)", 0, IntRange(0, INT32_MAX));
+// var(i, j) = k * (j - 1) + i + 1
+// internal index: k * (j - 1) + i
+// colour-major layout: i * n + j
+
+static IntOption    opt_rado_a     (_cat, "rado-a",      "coefficient a in ax + by = cz (0 = Rado guidance off)", 0, IntRange(0, INT32_MAX));
 static IntOption    opt_rado_b     (_cat, "rado-b",      "coefficient b", 0, IntRange(0, INT32_MAX));
 static IntOption    opt_rado_c     (_cat, "rado-c",      "coefficient c", 0, IntRange(0, INT32_MAX));
 static IntOption    opt_rado_k     (_cat, "rado-k",      "number of colours", 3, IntRange(2, 16));
@@ -66,15 +67,16 @@ static IntOption    opt_rado_n     (_cat, "rado-n",      "n for colour-major lay
 static IntOption    opt_rado_lmax  (_cat, "rado-lmax",   "cap on divisibility layer", 3, IntRange(1, 16));
 static DoubleOption opt_rado_lambda(_cat, "rado-lambda", "multiplicative reward weight per layer (0 = off)", 0.0, DoubleRange(0, true, HUGE_VAL, false));
 static DoubleOption opt_rado_init  (_cat, "rado-init",   "initial activity per layer (0 = off)", 0.0, DoubleRange(0, true, HUGE_VAL, false));
-static BoolOption   opt_rado_phase (_cat, "rado-phase",  "initial phase: colour = min(layer, k-1)", false);
-static BoolOption   opt_rado_diag  (_cat, "rado-diag",   "print mean LRB reward per layer at the end", false);
+static BoolOption   opt_rado_phase (_cat, "rado-phase",  "initial phase: colour = min(layer, k - 1)", false);
+static BoolOption   opt_rado_diag  (_cat, "rado-diag",   "print mean LRB reward per layer", false);
 
+// g = gcd(a, b, c)
 static inline int rado_gcd(int x, int y) { while (y) { int t = x % y; x = y; y = t; } return x; }
 
-// Forced divisors. After dividing by g = gcd(a,b,c), in every solution x is a multiple of
-// gcd(b,c), y of gcd(a,c), z of gcd(a,b). For E(a,b,b) this gives b | x; for E(a,a,b), a | z
-// (the argument at the start of Section 3.3.1 of the paper).
+// x is a multiple of gcd(b, c), y is a multiple of gcd(a, c), z is a multiple of gcd(a, b)
+// for E(a, b, b), b | x; for E(a, a, b), a | z 
 static int rado_hub[3]; static int rado_nhub = -1;
+
 static void rado_init_hubs() {
     rado_nhub = 0;
     int a = opt_rado_a, b = opt_rado_b, c = opt_rado_c;
@@ -98,7 +100,7 @@ static int rado_layer_of_var(int v, int* colour) {
     if (rado_nhub == 0) return -1;
     int k = opt_rado_k, pos;
     if (opt_rado_n > 0) {
-        if (v >= k * (int)opt_rado_n) return -1;
+        if (v >= k * (int) opt_rado_n) return -1;
         *colour = v / opt_rado_n; pos = v % opt_rado_n + 1;
     } else {
         *colour = v % k; pos = v / k + 1;
@@ -224,12 +226,12 @@ Var Solver::newVar(bool sign, bool dvar)
     {
         int col; int l = rado_layer_of_var(v, &col);
         if (l >= 0) {
-            // Prior as initial activity: hubs (high layer) are decided first until LRB has data.
+            // prior as initial activity
+            // high-layers decided first
             if (opt_rado_init > 0.0) activity[v] += opt_rado_init * (1 + l);
-            // Phase: layer 0 -> colour 0, layer 1 -> colour 1, layer >= 2 -> colour 2.
-            // Consistent with the colour symmetry breaking (position 1 is colour 0, and the first
-            // multiple of D, which has layer 1, gets colour 1 before any layer-2 position).
-            // MiniSat convention: polarity true = assign the negative literal.
+
+            // phase: layer 0 -> colour 0, layer 1 -> colour 1, layer >= 2 -> colour 2.
+            // polarity true = assign the negative literal
             if (opt_rado_phase) {
                 int want = l < opt_rado_k - 1 ? l : opt_rado_k - 1;
                 polarity[v] = (col != want);
@@ -1069,19 +1071,21 @@ lbool Solver::solve_()
 
     cancelUntil(0);
 
+    // does LRB already discover the structure
+    // mean reward per layer
     if (opt_rado_diag) {
-        // Does plain LRB already "discover" the divisibility structure? Mean observed reward per layer.
         double sum[17] = {0}; double cnt[17] = {0}; int nv[17] = {0};
         for (int v = 0; v < nVars(); v++) {
             int col; int l = rado_layer_of_var(v, &col);
             if (l < 0) continue;
             sum[l] += total_actual_rewards[v]; cnt[l] += total_actual_count[v]; nv[l]++;
         }
-        printf("c rado-diag: layer  #vars  #reward-samples  mean-reward\n");
+        printf("c rado-diag: layer  vars  reward-samples  mean-reward\n");
         for (int l = 0; l <= opt_rado_lmax; l++)
             if (nv[l] > 0)
                 printf("c rado-diag: %5d %6d %16.0f %12.6f\n", l, nv[l], cnt[l], cnt[l] > 0 ? sum[l] / cnt[l] : 0.0);
     }
+
     return status;
 }
 
