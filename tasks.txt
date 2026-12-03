@@ -1,6 +1,5 @@
 steps
-0. sft + reward + rlhf + dpo
-1. solver.cc
+1. sft
 
 context
 - coefficient residue
@@ -25,3 +24,7 @@ code: maplesat/core/Solver.cc - options, newVar, cancelUntil
 cd simp
 make MROOT=.. clean
 make MROOT=.. rs
+
+lambda - multiplies LRB rewards for high-layer variables
+init - gives high-layer variables a head-start score, so they're decided first
+phase - initialize the colour for each position

@@ -28,20 +28,20 @@ ensure_directories() {
         mkdir logs/rado-maplesat
     fi
 
-    if [ ! -d "logs/rado-maplesat/log1" ]; then
-        mkdir logs/rado-maplesat/log1
+    if [ ! -d "logs/rado-maplesat/maplesat" ]; then
+        mkdir logs/rado-maplesat/maplesat
     fi
 
-    if [ ! -d "logs/rado-maplesat/sat1" ]; then
-        mkdir logs/rado-maplesat/sat1
+    if [ ! -d "logs/rado-maplesat/lambda" ]; then
+        mkdir logs/rado-maplesat/lambda
     fi
 
-    if [ ! -d "logs/rado-maplesat/log2" ]; then
-        mkdir logs/rado-maplesat/log2
+    if [ ! -d "logs/rado-maplesat/init" ]; then
+        mkdir logs/rado-maplesat/init
     fi
 
-    if [ ! -d "logs/rado-maplesat/sat2" ]; then
-        mkdir logs/rado-maplesat/sat2
+    if [ ! -d "logs/rado-maplesat/phase" ]; then
+        mkdir logs/rado-maplesat/phase
     fi
 
 }
@@ -54,7 +54,7 @@ run_generate_clauses() {
 
 }
 
-run_maplesat() {
+solve_cnf() {
 
     sat_file="logs/clauses/cnf_files/clauses_$(( $1 - 1 ))_${2}.${3}.${4}.cnf"
     log_file="logs/clauses/cnf_files/clauses_${1}_${2}.${3}.${4}.cnf"
@@ -64,30 +64,19 @@ run_maplesat() {
         exit 1
     fi
 
-    flags="-rado-a=$a -rado-b=$b -rado-c=$c"
-
-    echo "Running MapleSAT..."
-    solvers/rado-maplesat/simp/maplesat_static $flags "$sat_file" > "logs/rado-maplesat/sat1/sat_$(( $1 - 1 ))_${2}.${3}.${4}.txt"
-    solvers/rado-maplesat/simp/maplesat_static $flags "$log_file" > "logs/rado-maplesat/log1/log_${1}_${2}.${3}.${4}.txt"
-
-}
-
-run_rado_maplesat() {
-
-    sat_file="logs/clauses/cnf_files/clauses_$(( $1 - 1 ))_${2}.${3}.${4}.cnf"
-    log_file="logs/clauses/cnf_files/clauses_${1}_${2}.${3}.${4}.cnf"
-
-    if [[ ! -f "$sat_file" || ! -f "$log_file" ]]; then
-        echo "CNF file does not exist."
-        exit 1
+    if [ "$mode" = "maplesat" ]; then
+        flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-d=$d -rado-diag"
+    elif [ "$mode" = "lambda" ]; then
+        flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-d=$d -rado-diag -rado-lambda=1.0"
+    elif [ "$mode" = "init" ]; then
+        flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-d=$d -rado-diag -rado-init=0.05"
+    else
+        flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-d=$d -rado-diag -rado-phase"
     fi
-
-    sat_flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-diag -rado-phase"
-    log_flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-diag -rado-init=0.05"
 
     echo "Running Rado-MapleSAT..."
-    solvers/rado-maplesat/simp/maplesat_static $sat_flags "$sat_file" > "logs/rado-maplesat/sat2/sat_$(( $1 - 1 ))_${2}.${3}.${4}.txt"
-    solvers/rado-maplesat/simp/maplesat_static $log_flags "$log_file" > "logs/rado-maplesat/log2/log_${1}_${2}.${3}.${4}.txt"
+    solvers/rado-maplesat/simp/maplesat_static $flags "$sat_file" > "logs/rado-maplesat/${mode}/sat_$(( $1 - 1 ))_${2}.${3}.${4}.txt"
+    solvers/rado-maplesat/simp/maplesat_static $flags "$log_file" > "logs/rado-maplesat/${mode}/log_${1}_${2}.${3}.${4}.txt"
 
 }
 
@@ -98,21 +87,18 @@ a=$2
 b=$3
 c=$4
 mode=$5
+d=$6
 
-if [ $# -ne 5 ]; then
-    echo "Usage: $0 <result> <a> <b> <c>"
-    echo "Modes: generate | maplesat | rado-maplesat"
+if [ $# -ne 6 ]; then
+    echo "Usage: $0 <result> <a> <b> <c> <mode> <d>"
+    echo "Modes: generate | maplesat | lambda | init | phase"
     exit 1
 fi
 
 if [ "$mode" = "generate" ]; then
     run_generate_clauses "$result" "$a" "$b" "$c"
-elif [ "$mode" = "maplesat" ]; then
-    run_maplesat "$result" "$a" "$b" "$c"
-elif [ "$mode" = "rado-maplesat" ]; then
-    run_rado_maplesat "$result" "$a" "$b" "$c"
 else
-    echo ""
+    solve_cnf "$result" "$a" "$b" "$c" "$mode" "$d"
 fi
 
 echo "Complete."
