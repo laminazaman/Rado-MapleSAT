@@ -19,6 +19,7 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
 **************************************************************************************************/
 
 #include <math.h>
+#include <string>
 
 #include "mtl/Sort.h"
 #include "core/Solver.h"
@@ -58,18 +59,27 @@ static DoubleOption  opt_reward_multiplier (_cat, "reward-multiplier", "Reward m
 static IntOption    opt_rado_a     (_cat, "rado-a",      "coefficient a in ax + by = cz (0 = Rado guidance off)", 0, IntRange(0, INT32_MAX));
 static IntOption    opt_rado_b     (_cat, "rado-b",      "coefficient b", 0, IntRange(0, INT32_MAX));
 static IntOption    opt_rado_c     (_cat, "rado-c",      "coefficient c", 0, IntRange(0, INT32_MAX));
+static IntOption    opt_rado_n     (_cat, "rado-n",      "result", 1, IntRange(1, INT32_MAX));
 static IntOption    opt_rado_d     (_cat, "rado-d",      "divisor", 1, IntRange(1, INT32_MAX));
 
-static DoubleOption opt_rado_lambda(_cat, "rado-lambda", "multiplicative reward weight per layer (0 = off)", 0.0, DoubleRange(0, true, HUGE_VAL, false));
-static DoubleOption opt_rado_init  (_cat, "rado-init",   "initial activity per layer (0 = off)", 0.0, DoubleRange(0, true, HUGE_VAL, false));
-static BoolOption   opt_rado_phase (_cat, "rado-phase",  "initial phase: colour = min(layer, k - 1)", false);
-static IntOption    opt_rado_cap  (_cat, "rado-cap",   "cap on divisibility layer", 3, IntRange(1, 16));
-static BoolOption   opt_rado_diag  (_cat, "rado-diag",   "print mean LRB reward per layer", false);
+static DoubleOption opt_rado_lambda    (_cat, "rado-lambda",    "multiplicative reward weight per layer (0 = off)", 0.0, DoubleRange(0, true, HUGE_VAL, false));
+static DoubleOption opt_rado_init      (_cat, "rado-init",      "initial activity per layer (0 = off)", 0.0, DoubleRange(0, true, HUGE_VAL, false));
+static BoolOption   opt_rado_phase     (_cat, "rado-phase",     "initial phase: colour = min(layer, k - 1)", false);
+static BoolOption   opt_rado_neighbour (_cat, "rado-neighbour", "multiples of D: avoid the colour of previous position", false);
+
+static IntOption    opt_rado_cap    (_cat, "rado-cap",   "cap on divisibility layer", 3, IntRange(1, 16));
+static BoolOption   opt_rado_diag   (_cat, "rado-diag",  "print mean LRB reward per layer", false);
+static IntOption    opt_rado_trace  (_cat, "rado-trace", "print first N decisions (0 = off)", 0, IntRange(0, INT32_MAX));
+
+static int rado_trace_count = 0;
+static std::string rado_trace;
+static int rado_trace_last_conflict = 0;
 
 // D ^ layer | pos (max = cap)
 // layers 0, 1 are solution-free
 static int rado_layer(int v, int* colour) {
     int D = opt_rado_d;
+    if (D <= 1) return 0;
     *colour = v % 3; 
     int pos = v / 3 + 1;
     int layer = 0;
@@ -187,7 +197,8 @@ Var Solver::newVar(bool sign, bool dvar)
     conflicted.push(0);
     rado.push(rado_reward(v));
     {
-        int col; int layer = rado_layer(v, &col);
+        int col;
+        int layer = rado_layer(v, &col);
         if (layer >= 0) {
             // initial activity
             if (opt_rado_init > 0.0) activity[v] += opt_rado_init * layer;
@@ -367,7 +378,32 @@ Lit Solver::pickBranchLit()
             next = order_heap.removeMin();
         }
     
-    return next == var_Undef ? lit_Undef : mkLit(next, rnd_pol ? drand(random_seed) < 0.5 : polarity[next]);
+    if (next != var_Undef && opt_rado_neighbour && !rnd_pol) {
+        int col; int l = rado_layer(next, &col);
+        if (l >= 1) { 
+            Var prev = next - 3;
+            if (prev >= 0 && value(prev) == l_True) {
+                return mkLit(next, true); 
+            }
+        }
+    }
+
+    // return next == var_Undef ? lit_Undef : mkLit(next, rnd_pol ? drand(random_seed) < 0.5 : polarity[next]);
+    Lit out = next == var_Undef ? lit_Undef : mkLit(next, rnd_pol ? drand(random_seed) < 0.5 : polarity[next]);
+
+    if (next != var_Undef && rado_trace_count < opt_rado_trace + opt_rado_n) {
+        rado_trace_count++;
+        if (conflicts != rado_trace_last_conflict) { 
+            rado_trace += "| ";
+            rado_trace_last_conflict = conflicts;
+        }
+        char temp[32];
+        snprintf(temp, sizeof temp, sign(out) ? "%d-!%d " : "%d-%d ",
+                next / 3 + 1, next % 3); 
+        rado_trace += temp;
+    }
+
+    return out;
 }
 
 /*_________________________________________________________________________________________________
@@ -1047,6 +1083,8 @@ lbool Solver::solve_()
             if (nv[l] > 0)
                 printf("c rado-diag: %5d %6d %16.0f %12.6f\n", l, nv[l], cnt[l], cnt[l] > 0 ? sum[l] / cnt[l] : 0.0);
     }
+
+    printf("c rado-trace: %s\n", rado_trace.c_str());
 
     return status;
 }

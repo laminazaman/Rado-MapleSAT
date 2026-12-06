@@ -1,0 +1,31 @@
+============================[ Problem Statistics ]=============================
+|                                                                             |
+|  Number of variables:           372                                         |
+|  Number of clauses:            7540                                         |
+|  Parse time:                   0.00 s                                       |
+|  Eliminated clauses:           0.00 Mb                                      |
+|  Simplification time:          0.00 s                                       |
+|                                                                             |
+LBD Based Clause Deletion : 1
+Rapid Deletion : 1
+Almost Conflict : 1
+Anti Exploration : 1
+============================[ Search Statistics ]==============================
+| Conflicts |          ORIGINAL         |          LEARNT          | Progress |
+|           |    Vars  Clauses Literals |    Limit  Clauses Lit/Cl |          |
+===============================================================================
+===============================================================================
+c rado-diag: layer  vars  reward-samples  mean-reward
+c rado-diag:     0    300              334     0.113623
+c rado-diag:     1     60              118     0.327825
+c rado-diag:     2     12               11     0.618182
+c rado-trace: 75-!1 75-!2 25-!1 25-!2 50-!1 50-!2 100-!0 100-!1 10-!1 35-!1 | 85-!1 | 85-1 | 21-!2 | 21-2 55-1 51-!0 51-!2 | 45-2 | 61-!2 33-!2 | 105-1 73-2 60-!2 63-2 115-!1 | 69-!2 73-2 63-2 93-!2 92-!2 46-!0 88-0 87-!2 86-!0 84-!0 76-!0 74-!0 37-!2 36-!0 6-!0 66-0 9-!2 64-!0 119-!2 8-!2 54-!0 121-!0 116-!0 114-!2 111-!0 16-!0 
+restarts              : 1
+conflicts             : 10             (1936 /sec)
+decisions             : 52             (0.00 % random) (10070 /sec)
+propagations          : 408            (79009 /sec)
+conflict literals     : 77             (14.44 % deleted)
+actual reward         : 0.180202
+CPU time              : 0.005164 s
+
+SATISFIABLE

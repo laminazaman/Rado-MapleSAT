@@ -40,8 +40,16 @@ ensure_directories() {
         mkdir logs/rado-maplesat/init
     fi
 
-    if [ ! -d "logs/rado-maplesat/phase" ]; then
-        mkdir logs/rado-maplesat/phase
+    if [ ! -d "logs/rado-maplesat/phase-init" ]; then
+        mkdir logs/rado-maplesat/phase-init
+    fi
+
+    if [ ! -d "logs/rado-maplesat/phase-reward" ]; then
+        mkdir logs/rado-maplesat/phase-reward
+    fi
+
+    if [ ! -d "logs/rado-maplesat/neighbour" ]; then
+        mkdir logs/rado-maplesat/neighbour
     fi
 
 }
@@ -65,13 +73,17 @@ solve_cnf() {
     fi
 
     if [ "$mode" = "maplesat" ]; then
-        flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-d=$d -rado-diag"
+        flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-n=$result -rado-d=$d -rado-diag -rado-trace=1000"
     elif [ "$mode" = "lambda" ]; then
-        flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-d=$d -rado-diag -rado-lambda=1.0"
+        flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-n=$result -rado-d=$d -rado-diag -rado-trace=1000 -rado-lambda=1.0"
     elif [ "$mode" = "init" ]; then
-        flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-d=$d -rado-diag -rado-init=0.05"
+        flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-n=$result -rado-d=$d -rado-diag -rado-trace=1000 -rado-init=0.05"
+    elif [ "$mode" = "phase-init" ]; then
+        flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-n=$result -rado-d=$d -rado-diag -rado-trace=1000 -rado-phase-init"
+    elif [ "$mode" = "phase-reward" ]; then
+        flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-n=$result -rado-d=$d -rado-diag -rado-trace=1000 -rado-phase-reward"
     else
-        flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-d=$d -rado-diag -rado-phase"
+        flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-n=$result -rado-d=$d -rado-diag -rado-trace=1000 -rado-neighbour"
     fi
 
     echo "Running Rado-MapleSAT..."
@@ -91,7 +103,7 @@ d=$6
 
 if [ $# -ne 6 ]; then
     echo "Usage: $0 <result> <a> <b> <c> <mode> <d>"
-    echo "Modes: generate | maplesat | lambda | init | phase"
+    echo "Modes: generate | maplesat | lambda | init | phase-init | phase-reward | neighbour"
     exit 1
 fi
 

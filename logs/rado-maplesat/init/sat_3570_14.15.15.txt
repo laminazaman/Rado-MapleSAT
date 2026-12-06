@@ -1,0 +1,33 @@
+============================[ Problem Statistics ]=============================
+|                                                                             |
+|  Number of variables:         10710                                         |
+|  Number of clauses:         1364213                                         |
+|  Parse time:                   0.08 s                                       |
+|  Eliminated clauses:           0.08 Mb                                      |
+|  Simplification time:          2.96 s                                       |
+|                                                                             |
+LBD Based Clause Deletion : 1
+Rapid Deletion : 1
+Almost Conflict : 1
+Anti Exploration : 1
+============================[ Search Statistics ]==============================
+| Conflicts |          ORIGINAL         |          LEARNT          | Progress |
+|           |    Vars  Clauses Literals |    Limit  Clauses Lit/Cl |          |
+===============================================================================
+|       100 |    7136  1352996  5395576 |     2000      100     10 |  0.047 % |
+|       250 |    7136  1352996  5395576 |     2000      250      9 |  0.047 % |
+===============================================================================
+c rado-diag: layer  vars  reward-samples  mean-reward
+c rado-diag:     0   9996           135909     0.011231
+c rado-diag:     1    669             5673     0.170064
+c rado-diag:     2     42              831     0.395593
+c rado-diag:     3      3               29     0.730584
+restarts              : 3
+conflicts             : 363            (118 /sec)
+decisions             : 9476           (0.00 % random) (3091 /sec)
+propagations          : 136599         (44560 /sec)
+conflict literals     : 3286           (14.09 % deleted)
+actual reward         : 0.019946
+CPU time              : 3.06547 s
+
+SATISFIABLE

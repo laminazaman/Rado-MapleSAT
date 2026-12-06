@@ -1,0 +1,32 @@
+============================[ Problem Statistics ]=============================
+|                                                                             |
+|  Number of variables:            90                                         |
+|  Number of clauses:             611                                         |
+|  Parse time:                   0.00 s                                       |
+|  Eliminated clauses:           0.00 Mb                                      |
+|  Simplification time:          0.00 s                                       |
+|                                                                             |
+LBD Based Clause Deletion : 1
+Rapid Deletion : 1
+Almost Conflict : 1
+Anti Exploration : 1
+============================[ Search Statistics ]==============================
+| Conflicts |          ORIGINAL         |          LEARNT          | Progress |
+|           |    Vars  Clauses Literals |    Limit  Clauses Lit/Cl |          |
+===============================================================================
+===============================================================================
+c rado-diag: layer  vars  reward-samples  mean-reward
+c rado-diag:     0     60              451     0.305842
+c rado-diag:     1     21              215     0.576866
+c rado-diag:     2      6               59     0.804358
+c rado-diag:     3      3                3     0.701885
+c rado-trace: 27-!1 27-!2 18-!2 9-!1 18-!1 | 18-1 6-!2 | 24-2 | 19-!2 9-1 | 9-!1 5-2 21-!1 | 3-!1 21-1 19-2 15-!1 9-1 15-!2 | 9-!1 | 13-1 25-1 18-!2 | 9-1 19-!2 18-!1 | 19-2 | 18-1 | 18-!1 21-!1 12-1 18-2 | 18-!2 | 7-1 | 18-2 | 15-1 6-1 11-!2 | 4-!2 
+restarts              : 1
+conflicts             : 32             (27374 /sec)
+decisions             : 40             (0.00 % random) (34217 /sec)
+propagations          : 557            (476476 /sec)
+conflict literals     : 146            (32.72 % deleted)
+actual reward         : 0.427917
+CPU time              : 0.001169 s
+
+SATISFIABLE

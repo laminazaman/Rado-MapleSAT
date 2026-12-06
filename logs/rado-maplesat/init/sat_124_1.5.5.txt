@@ -1,0 +1,31 @@
+============================[ Problem Statistics ]=============================
+|                                                                             |
+|  Number of variables:           372                                         |
+|  Number of clauses:            8425                                         |
+|  Parse time:                   0.00 s                                       |
+|  Eliminated clauses:           0.00 Mb                                      |
+|  Simplification time:          0.00 s                                       |
+|                                                                             |
+LBD Based Clause Deletion : 1
+Rapid Deletion : 1
+Almost Conflict : 1
+Anti Exploration : 1
+============================[ Search Statistics ]==============================
+| Conflicts |          ORIGINAL         |          LEARNT          | Progress |
+|           |    Vars  Clauses Literals |    Limit  Clauses Lit/Cl |          |
+===============================================================================
+===============================================================================
+c rado-diag: layer  vars  reward-samples  mean-reward
+c rado-diag:     0    300              412     0.129512
+c rado-diag:     1     60              144     0.342201
+c rado-diag:     2     12               17     0.535747
+c rado-trace: 75-!1 75-!2 25-!1 25-!2 50-!0 50-!1 100-!0 | 30-1 120-1 | 6-!2 16-!1 | 120-!1 | 30-1 | 20-!1 | 20-1 30-!1 | 100-0 56-!2 10-1 70-1 60-!1 | 18-0 | 26-0 28-2 29-!2 54-!2 43-2 84-!0 83-!2 82-!2 81-!0 79-!2 38-2 118-!2 33-2 32-!0 111-!0 117-!2 58-!0 57-2 52-!2 109-!0 104-!0 124-!2 116-!2 53-!2 91-!2 27-!2 
+restarts              : 1
+conflicts             : 13             (2016 /sec)
+decisions             : 49             (0.00 % random) (7599 /sec)
+propagations          : 548            (84988 /sec)
+conflict literals     : 93             (22.50 % deleted)
+actual reward         : 0.195015
+CPU time              : 0.006448 s
+
+SATISFIABLE

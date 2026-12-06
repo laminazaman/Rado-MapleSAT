@@ -1,0 +1,41 @@
+============================[ Problem Statistics ]=============================
+|                                                                             |
+|  Number of variables:         10335                                         |
+|  Number of clauses:         1382769                                         |
+|  Parse time:                   0.08 s                                       |
+|  Eliminated clauses:           0.08 Mb                                      |
+|  Simplification time:          3.69 s                                       |
+|                                                                             |
+LBD Based Clause Deletion : 1
+Rapid Deletion : 1
+Almost Conflict : 1
+Anti Exploration : 1
+============================[ Search Statistics ]==============================
+| Conflicts |          ORIGINAL         |          LEARNT          | Progress |
+|           |    Vars  Clauses Literals |    Limit  Clauses Lit/Cl |          |
+===============================================================================
+|       100 |    6887  1372121  5477780 |     2000      100     35 |  0.039 % |
+|       250 |    6887  1372121  5477780 |     2000      250     23 |  0.039 % |
+|       475 |    6887  1372121  5477780 |     2000      475     19 |  0.039 % |
+|       812 |    6887  1372121  5477780 |     2000      812     16 |  0.039 % |
+|      1318 |    6887  1372121  5477780 |     2000     1318     15 |  0.039 % |
+|      2077 |    6887  1372121  5477780 |     2500     1074     11 |  0.039 % |
+|      3216 |    6887  1372121  5477780 |     2500     2213     11 |  0.039 % |
+|      4924 |    6887  1372121  5477780 |     3000     2653     10 |  0.039 % |
+|      7486 |    6887  1372121  5477780 |     4000     1921      9 |  0.039 % |
+|     11330 |    6887  1372121  5477780 |     4500     3748      9 |  0.039 % |
+===============================================================================
+c rado-diag: layer  vars  reward-samples  mean-reward
+c rado-diag:     0   8268          1053799     0.060847
+c rado-diag:     1   1656           774416     0.107691
+c rado-diag:     2    330           257994     0.178588
+c rado-diag:     3     81            73666     0.235792
+restarts              : 56
+conflicts             : 12678          (2829 /sec)
+decisions             : 14895          (0.00 % random) (3324 /sec)
+propagations          : 1329204        (296643 /sec)
+conflict literals     : 140878         (36.57 % deleted)
+actual reward         : 0.097673
+CPU time              : 4.48081 s
+
+UNSATISFIABLE
