@@ -1,0 +1,31 @@
+============================[ Problem Statistics ]=============================
+|                                                                             |
+|  Number of variables:           189                                         |
+|  Number of clauses:            2669                                         |
+|  Parse time:                   0.00 s                                       |
+|  Eliminated clauses:           0.00 Mb                                      |
+|  Simplification time:          0.00 s                                       |
+|                                                                             |
+LBD Based Clause Deletion : 1
+Rapid Deletion : 1
+Almost Conflict : 1
+Anti Exploration : 1
+============================[ Search Statistics ]==============================
+| Conflicts |          ORIGINAL         |          LEARNT          | Progress |
+|           |    Vars  Clauses Literals |    Limit  Clauses Lit/Cl |          |
+===============================================================================
+===============================================================================
+c rado-diag: layer  vars  reward-samples  mean-reward
+c rado-diag:     0    144             1038     0.221708
+c rado-diag:     1     36              431     0.438444
+c rado-diag:     2      9              127     0.715212
+c rado-trace: 2-!0 63-!2 63-!1 62-!2 62-!0 61-!2 61-!0 60-!2 60-!1 59-!2 59-!0 58-!0 | 40-!0 48-1 20-2 | 32-1 | 40-!1 | 32-!1 | 12-2 40-0 | 32-1 | 49-!2 | 49-2 | 40-0 45-!2 | 48-1 | 12-!2 49-!2 49-!1 56-2 40-!1 16-2 12-1 40-!0 32-!1 | 40-!0 | 12-!1 | 12-!1 | 4-2 | 4-!2 16-2 | 12-1 | 16-2 | 48-0 | 4-2 48-!0 | 16-1 | 48-0 32-0 | 20-2 | 48-!0 32-!0 12-2 4-!2 8-!2 51-!2 51-0 | 52-!0 | 52-0 | 29-!1 51-!0 5-!1 17-1 45-!1 35-1 37-1 22-!1 15-1 46-!1 42-!0 26-!1 18-!0 
+restarts              : 1
+conflicts             : 45             (17268 /sec)
+decisions             : 73             (0.00 % random) (28012 /sec)
+propagations          : 1101           (422487 /sec)
+conflict literals     : 429            (14.20 % deleted)
+actual reward         : 0.319508
+CPU time              : 0.002606 s
+
+SATISFIABLE

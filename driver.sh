@@ -81,7 +81,7 @@ solve_cnf() {
     elif [ "$mode" = "phase-init" ]; then
         flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-n=$result -rado-d=$d -rado-diag -rado-trace=1000 -rado-phase-init"
     elif [ "$mode" = "phase-reward" ]; then
-        flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-n=$result -rado-d=$d -rado-diag -rado-trace=1000 -rado-phase-reward"
+        flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-n=$result -rado-d=$d -rado-diag -rado-trace=1000 -rado-phase-reward=0.1"
     else
         flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-n=$result -rado-d=$d -rado-diag -rado-trace=1000 -rado-neighbour"
     fi

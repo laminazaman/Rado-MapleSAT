@@ -1,0 +1,32 @@
+============================[ Problem Statistics ]=============================
+|                                                                             |
+|  Number of variables:            93                                         |
+|  Number of clauses:             644                                         |
+|  Parse time:                   0.00 s                                       |
+|  Eliminated clauses:           0.00 Mb                                      |
+|  Simplification time:          0.00 s                                       |
+|                                                                             |
+LBD Based Clause Deletion : 1
+Rapid Deletion : 1
+Almost Conflict : 1
+Anti Exploration : 1
+============================[ Search Statistics ]==============================
+| Conflicts |          ORIGINAL         |          LEARNT          | Progress |
+|           |    Vars  Clauses Literals |    Limit  Clauses Lit/Cl |          |
+===============================================================================
+===============================================================================
+c rado-diag: layer  vars  reward-samples  mean-reward
+c rado-diag:     0     63             1053     0.302860
+c rado-diag:     1     21              493     0.567287
+c rado-diag:     2      6              146     0.820806
+c rado-diag:     3      3              102     0.628431
+c rado-trace: 2-!0 31-!2 31-!1 30-!2 30-!1 29-!2 29-!1 28-!2 28-!1 27-!2 27-!1 | 18-1 9-!1 | 9-1 18-!1 | 18-1 3-2 21-2 | 21-!2 | 27-1 15-!2 15-!1 | 15-!2 | 3-!2 15-!1 | 15-!2 9-!1 15-1 9-!2 3-!2 | 6-2 | 9-1 | 9-!1 18-!1 5-1 | 15-2 | 25-1 | 9-2 | 6-2 15-!2 5-!1 | 6-2 15-!2 | 6-2 5-1 | 3-2 | 18-1 15-2 5-1 | 9-1 15-2 18-!1 | 6-2 | 15-!2 18-!1 3-2 | 6-2 | 21-2 | 15-1 | 6-!2 21-!2 3-!2 | 21-2 3-!2 | 6-2 18-1 | 3-!2 | 15-2 9-!1 6-!2 | 3-2 18-1 | 18-1 3-!2 | 6-!2 | 9-1 | 6-2 3-2 9-!1 | 5-!2 21-2 | 9-!1 27-1 9-!2 | 9-2 | 15-!2 6-!2 15-!1 | 5-2 18-!2 9-2 | 7-2 9-!2 | 7-2 
+restarts              : 1
+conflicts             : 84             (63636 /sec)
+decisions             : 94             (0.00 % random) (71212 /sec)
+propagations          : 1328           (1006061 /sec)
+conflict literals     : 443            (20.32 % deleted)
+actual reward         : 0.436188
+CPU time              : 0.00132 s
+
+UNSATISFIABLE

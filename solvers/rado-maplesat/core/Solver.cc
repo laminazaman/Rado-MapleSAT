@@ -62,10 +62,11 @@ static IntOption    opt_rado_c     (_cat, "rado-c",      "coefficient c", 0, Int
 static IntOption    opt_rado_n     (_cat, "rado-n",      "result", 1, IntRange(1, INT32_MAX));
 static IntOption    opt_rado_d     (_cat, "rado-d",      "divisor", 1, IntRange(1, INT32_MAX));
 
-static DoubleOption opt_rado_lambda    (_cat, "rado-lambda",    "multiplicative reward weight per layer (0 = off)", 0.0, DoubleRange(0, true, HUGE_VAL, false));
-static DoubleOption opt_rado_init      (_cat, "rado-init",      "initial activity per layer (0 = off)", 0.0, DoubleRange(0, true, HUGE_VAL, false));
-static BoolOption   opt_rado_phase     (_cat, "rado-phase",     "initial phase: colour = min(layer, k - 1)", false);
-static BoolOption   opt_rado_neighbour (_cat, "rado-neighbour", "multiples of D: avoid the colour of previous position", false);
+static DoubleOption opt_rado_lambda       (_cat, "rado-lambda",    "multiplicative reward weight per layer (0 = off)", 0.0, DoubleRange(0, true, HUGE_VAL, false));
+static DoubleOption opt_rado_init         (_cat, "rado-init",      "initial activity per layer (0 = off)", 0.0, DoubleRange(0, true, HUGE_VAL, false));
+static BoolOption   opt_rado_phase        (_cat, "rado-phase",     "initial phase: colour = min(layer, k - 1)", false);
+static DoubleOption opt_rado_phase_reward (_cat, "rado-phase-reward", "reward boost for colours that disagree with the layer colouring (0 = off)", 0.0, DoubleRange(0, true, HUGE_VAL, false));
+static BoolOption   opt_rado_neighbour    (_cat, "rado-neighbour", "multiples of D: avoid the colour of previous position", false);
 
 static IntOption    opt_rado_cap    (_cat, "rado-cap",   "cap on divisibility layer", 3, IntRange(1, 16));
 static BoolOption   opt_rado_diag   (_cat, "rado-diag",  "print mean LRB reward per layer", false);
@@ -316,6 +317,14 @@ void Solver::cancelUntil(int level) {
                 double adjusted_reward = reward;
 #endif 
                 adjusted_reward *= rado[x];
+
+                if (opt_rado_phase_reward > 0.0) {
+                    int col; int l = rado_layer(x, &col);
+                    int want = l < 2 ? l : 2;                 
+                    if (col != want)             
+                        adjusted_reward *= 1.0 + opt_rado_phase_reward;  
+                }
+
                 double old_activity = activity[x];
                 activity[x] = step_size * adjusted_reward + ((1 - step_size) * old_activity);
                 if (order_heap.inHeap(x)) {
