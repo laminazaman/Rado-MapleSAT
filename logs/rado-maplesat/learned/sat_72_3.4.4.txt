@@ -1,0 +1,33 @@
+============================[ Problem Statistics ]=============================
+|                                                                             |
+c rado: loaded 73 hints from logs/hints/hint_73_3.4.4.txt
+|  Number of variables:           216                                         |
+|  Number of clauses:            2486                                         |
+|  Parse time:                   0.00 s                                       |
+|  Eliminated clauses:           0.00 Mb                                      |
+|  Simplification time:          0.00 s                                       |
+|                                                                             |
+LBD Based Clause Deletion : 1
+Rapid Deletion : 1
+Almost Conflict : 1
+Anti Exploration : 1
+============================[ Search Statistics ]==============================
+| Conflicts |          ORIGINAL         |          LEARNT          | Progress |
+|           |    Vars  Clauses Literals |    Limit  Clauses Lit/Cl |          |
+===============================================================================
+===============================================================================
+c rado-diag: layer  vars  reward-samples  mean-reward
+c rado-diag:     0    162              380     0.146394
+c rado-diag:     1     42              143     0.445294
+c rado-diag:     2      9               36     0.536195
+c rado-diag:     3      3                6     0.772727
+c rado-trace: 2-0 72-1 71-!2 71-!1 70-!2 70-!1 69-!2 69-!1 68-!2 68-1 67-!2 67-!1 66-!2 66-!1 65-!2 65-!1 64-!2 64-1 63-!2 63-!1 62-!2 62-!1 61-2 60-!2 60-1 59-2 58-2 | 4-2 | 12-!2 16-!2 | 13-2 | 16-2 | 16-2 | 16-!2 14-2 20-2 12-!1 12-!2 | 12-!2 
+restarts              : 1
+conflicts             : 14             (6393 /sec)
+decisions             : 40             (0.00 % random) (18265 /sec)
+propagations          : 438            (200000 /sec)
+conflict literals     : 174            (14.71 % deleted)
+actual reward         : 0.253533
+CPU time              : 0.00219 s
+
+SATISFIABLE

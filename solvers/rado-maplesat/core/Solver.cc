@@ -21,6 +21,9 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
 #include <math.h>
 #include <string>
 
+#include <vector>
+#include <cstdio>
+
 #include "mtl/Sort.h"
 #include "core/Solver.h"
 
@@ -63,14 +66,36 @@ static IntOption    opt_rado_n     (_cat, "rado-n",      "result", 1, IntRange(1
 static IntOption    opt_rado_d     (_cat, "rado-d",      "divisor", 1, IntRange(1, INT32_MAX));
 
 static DoubleOption opt_rado_lambda       (_cat, "rado-lambda",    "multiplicative reward weight per layer (0 = off)", 0.0, DoubleRange(0, true, HUGE_VAL, false));
-static DoubleOption opt_rado_init         (_cat, "rado-init",      "initial activity per layer (0 = off)", 0.0, DoubleRange(0, true, HUGE_VAL, false));
+// static DoubleOption opt_rado_init         (_cat, "rado-init",      "initial activity per layer (0 = off)", 0.0, DoubleRange(0, true, HUGE_VAL, false));
 static BoolOption   opt_rado_phase        (_cat, "rado-phase",     "initial phase: colour = min(layer, k - 1)", false);
 static DoubleOption opt_rado_phase_reward (_cat, "rado-phase-reward", "reward boost for colours that disagree with the layer colouring (0 = off)", 0.0, DoubleRange(0, true, HUGE_VAL, false));
-static BoolOption   opt_rado_neighbour    (_cat, "rado-neighbour", "multiples of D: avoid the colour of previous position", false);
+static StringOption opt_rado_phase_file   (_cat, "rado-phase-file", "learned phase: file with one colour per line (line p = position p, -1 = no hint)");
 
-static IntOption    opt_rado_cap    (_cat, "rado-cap",   "cap on divisibility layer", 3, IntRange(1, 16));
 static BoolOption   opt_rado_diag   (_cat, "rado-diag",  "print mean LRB reward per layer", false);
 static IntOption    opt_rado_trace  (_cat, "rado-trace", "print first N decisions (0 = off)", 0, IntRange(0, INT32_MAX));
+static IntOption    opt_rado_cap    (_cat, "rado-cap",   "cap on divisibility layer", 3, IntRange(1, 16));
+
+static std::vector<int> hint;
+static bool hint_loaded = false;
+
+// colour hint for position pos (1-based), or -1 if none
+static int rado_hint(int pos) {
+    if (!hint_loaded) {
+        hint_loaded = true;
+        const char* path = opt_rado_phase_file;
+        if (path) {
+            FILE* f = fopen(path, "r");
+            if (!f) fprintf(stderr, "c rado: cannot open %s\n", path);
+            else {
+                int c;
+                while (fscanf(f, "%d", &c) == 1) hint.push_back(c);
+                fclose(f);
+                printf("c rado: loaded %d hints from %s\n", (int)hint.size(), path);
+            }
+        }
+    }
+    return (pos >= 1 && pos <= (int)hint.size()) ? hint[pos - 1] : -1;
+}
 
 static int rado_trace_count = 0;
 static std::string rado_trace;
@@ -79,9 +104,9 @@ static int rado_trace_last_conflict = 0;
 // D ^ layer | pos (max = cap)
 // layers 0, 1 are solution-free
 static int rado_layer(int v, int* colour) {
+    *colour = v % 3; 
     int D = opt_rado_d;
     if (D <= 1) return 0;
-    *colour = v % 3; 
     int pos = v / 3 + 1;
     int layer = 0;
     while (layer < opt_rado_cap && pos % D == 0) { pos /= D; layer++; }
@@ -197,13 +222,11 @@ Var Solver::newVar(bool sign, bool dvar)
     picked.push(0);
     conflicted.push(0);
     rado.push(rado_reward(v));
-    {
+
+    if (opt_rado_d > 1) {
         int col;
         int layer = rado_layer(v, &col);
         if (layer >= 0) {
-            // initial activity
-            if (opt_rado_init > 0.0) activity[v] += opt_rado_init * layer;
-
             // phase: layer 0 -> colour 0, layer 1 -> colour 1, layer >= 2 -> colour 2
             // polarity true = assign the negative literal
             if (opt_rado_phase) {
@@ -211,7 +234,11 @@ Var Solver::newVar(bool sign, bool dvar)
                 polarity[v] = (col != want);
             }
         }
+        // learned phase: the hinted colour for this position is tried as true, the others as false
+        int h = rado_hint(v / 3 + 1);
+        if (h >= 0) polarity[v] = (col != h);
     }
+
 #if ALMOST_CONFLICT
     almost_conflicted.push(0);
 #endif
@@ -318,7 +345,7 @@ void Solver::cancelUntil(int level) {
 #endif 
                 adjusted_reward *= rado[x];
 
-                if (opt_rado_phase_reward > 0.0) {
+                if (opt_rado_phase_reward > 0.0 && opt_rado_d > 1) {
                     int col; int l = rado_layer(x, &col);
                     int want = l < 2 ? l : 2;                 
                     if (col != want)             
@@ -386,16 +413,6 @@ Lit Solver::pickBranchLit()
 #endif
             next = order_heap.removeMin();
         }
-    
-    if (next != var_Undef && opt_rado_neighbour && !rnd_pol) {
-        int col; int l = rado_layer(next, &col);
-        if (l >= 1) { 
-            Var prev = next - 3;
-            if (prev >= 0 && value(prev) == l_True) {
-                return mkLit(next, true); 
-            }
-        }
-    }
 
     // return next == var_Undef ? lit_Undef : mkLit(next, rnd_pol ? drand(random_seed) < 0.5 : polarity[next]);
     Lit out = next == var_Undef ? lit_Undef : mkLit(next, rnd_pol ? drand(random_seed) < 0.5 : polarity[next]);

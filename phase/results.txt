@@ -1,0 +1,65 @@
+python3 phase/train.py train --models 'logs/kissat/sat3/*'
+
+227 equations excluded; skipped colourings for 226 of them
+274 equations, 4459864 positions
+holding out by equation: 274 groups, 5 folds
+fold 1/5 done
+fold 2/5 done
+fold 3/5 done
+fold 4/5 done
+fold 5/5 done
+
+held-out accuracy vs the solver's colouring (mean over equations)
+positions              equations   learned      rule
+p < D^2 R1                   274     0.820     0.654
+p >= D^2 R1                  268     0.821     0.682
+
+overfitting check: train 0.844 vs held-out 0.820 (gap +0.023; a large gap means it memorises equations)
+
+saved phase/model.joblib
+
+python3 phase/train.py train --models 'logs/kissat/sat3/*' --group D --no-coeffs --out phase/model_D.joblib
+
+holding out by D: 15 groups, 5 folds
+fold 1/5 done
+fold 2/5 done
+fold 3/5 done
+fold 4/5 done
+fold 5/5 done
+
+held-out accuracy vs the solver's colouring (mean over equations)
+positions              equations   learned      rule
+p < D^2 R1                   274     0.733     0.654
+p >= D^2 R1                  268     0.770     0.682
+
+overfitting check: train 0.842 vs held-out 0.751 (gap +0.091; a large gap means it memorises equations)
+
+saved phase/model_D.joblib
+
+python3 phase/train.py train --models 'logs/kissat/sat3/*' --group D --no-coeffs --type logreg --out phase/model_logreg.joblib
+
+227 equations excluded; skipped colourings for 226 of them
+274 equations, 4459864 positions
+holding out by D: 15 groups, 5 folds
+
+fold 1/5 done
+fold 2/5 done
+fold 3/5 done
+fold 4/5 done
+fold 5/5 done
+
+held-out accuracy vs the solver's colouring (mean over equations)
+positions              equations   learned      rule
+p < D^2 R1                   274     0.669     0.654
+p >= D^2 R1                  268     0.714     0.682
+
+overfitting check: train 0.753 vs held-out 0.691 (gap +0.061; a large gap means it memorises equations)
+
+largest weights (logistic regression, standardised / one-hot features)
+        colour 0: log p +0.83, family = 1.0 +0.58, family = 0.0 -0.58, p%D = 0.0 -0.49, rule inside = 0.0 +0.42, rule inside = 1.0 -0.39
+        colour 1: p%D = 0.0 +0.68, p%D = 1.0 +0.41, layer = 1.0 +0.40, v_b = 1.0 +0.40, rule = 1.0 +0.40, rule inside = 1.0 +0.38
+        colour 2: log p -0.52, layer x band = 3.0 +0.44, p/n +0.36, R1 -0.36, log n +0.33, family = 0.0 +0.30
+
+saved phase/model_logreg.joblib
+
+python3 phase/train.py batch --model phase/model.joblib --commands logs/tables/learned.txt --outdir logs/hints

@@ -1,0 +1,33 @@
+============================[ Problem Statistics ]=============================
+|                                                                             |
+c rado: loaded 14 hints from logs/hints/hint_14_1.2.2.txt
+|  Number of variables:            42                                         |
+|  Number of clauses:             177                                         |
+|  Parse time:                   0.00 s                                       |
+|  Eliminated clauses:           0.00 Mb                                      |
+|  Simplification time:          0.00 s                                       |
+|                                                                             |
+LBD Based Clause Deletion : 1
+Rapid Deletion : 1
+Almost Conflict : 1
+Anti Exploration : 1
+============================[ Search Statistics ]==============================
+| Conflicts |          ORIGINAL         |          LEARNT          | Progress |
+|           |    Vars  Clauses Literals |    Limit  Clauses Lit/Cl |          |
+===============================================================================
+===============================================================================
+c rado-diag: layer  vars  reward-samples  mean-reward
+c rado-diag:     0     21               30     0.400794
+c rado-diag:     1     12               18     0.470238
+c rado-diag:     2      6               17     0.764706
+c rado-diag:     3      3               12     0.791667
+c rado-trace: 3-!0 14-2 13-2 12-!2 12-!0 | 6-!0 12-!0 | 8-!0 
+restarts              : 1
+conflicts             : 8              (10165 /sec)
+decisions             : 8              (0.00 % random) (10165 /sec)
+propagations          : 81             (102922 /sec)
+conflict literals     : 17             (29.17 % deleted)
+actual reward         : 0.558287
+CPU time              : 0.000787 s
+
+UNSATISFIABLE

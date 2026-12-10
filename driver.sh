@@ -24,20 +24,16 @@ ensure_directories() {
         mkdir logs/clauses/generation_time
     fi
 
+    if [ ! -d "logs/hints" ]; then
+        mkdir logs/hints
+    fi
+
     if [ ! -d "logs/rado-maplesat" ]; then
         mkdir logs/rado-maplesat
     fi
 
     if [ ! -d "logs/rado-maplesat/maplesat" ]; then
         mkdir logs/rado-maplesat/maplesat
-    fi
-
-    if [ ! -d "logs/rado-maplesat/lambda" ]; then
-        mkdir logs/rado-maplesat/lambda
-    fi
-
-    if [ ! -d "logs/rado-maplesat/init" ]; then
-        mkdir logs/rado-maplesat/init
     fi
 
     if [ ! -d "logs/rado-maplesat/phase-init" ]; then
@@ -48,8 +44,8 @@ ensure_directories() {
         mkdir logs/rado-maplesat/phase-reward
     fi
 
-    if [ ! -d "logs/rado-maplesat/neighbour" ]; then
-        mkdir logs/rado-maplesat/neighbour
+    if [ ! -d "logs/rado-maplesat/learned" ]; then
+        mkdir logs/rado-maplesat/learned
     fi
 
 }
@@ -72,18 +68,14 @@ solve_cnf() {
         exit 1
     fi
 
-    if [ "$mode" = "maplesat" ]; then
-        flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-n=$result -rado-d=$d -rado-diag -rado-trace=1000"
-    elif [ "$mode" = "lambda" ]; then
-        flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-n=$result -rado-d=$d -rado-diag -rado-trace=1000 -rado-lambda=1.0"
-    elif [ "$mode" = "init" ]; then
-        flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-n=$result -rado-d=$d -rado-diag -rado-trace=1000 -rado-init=0.05"
-    elif [ "$mode" = "phase-init" ]; then
+    if [ "$mode" = "phase-init" ]; then
         flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-n=$result -rado-d=$d -rado-diag -rado-trace=1000 -rado-phase"
     elif [ "$mode" = "phase-reward" ]; then
         flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-n=$result -rado-d=$d -rado-diag -rado-trace=1000 -rado-phase-reward=0.1"
+    elif [ "$mode" = "learned" ]; then
+        flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-n=$result -rado-d=$d -rado-diag -rado-trace=1000 -rado-phase-file=logs/hints/hint_${1}_${2}.${3}.${4}.txt"
     else
-        flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-n=$result -rado-d=$d -rado-diag -rado-trace=1000 -rado-neighbour"
+        flags="-rado-a=$a -rado-b=$b -rado-c=$c -rado-n=$result -rado-d=$d -rado-diag -rado-trace=1000"
     fi
 
     echo "Running Rado-MapleSAT..."
@@ -103,7 +95,7 @@ d=$6
 
 if [ $# -ne 6 ]; then
     echo "Usage: $0 <result> <a> <b> <c> <mode> <d>"
-    echo "Modes: generate | maplesat | lambda | init | phase-init | phase-reward | neighbour"
+    echo "Modes: generate | maplesat | phase-init | phase-reward | learned"
     exit 1
 fi
 

@@ -2,13 +2,17 @@ cadical: incremental
 - log: unsat
 - sat: sat
 
-clauses: nonincremental + python
+clauses: nonincremental
 - cnf_files: sat + unsat
 - generation_time: sat + unsat
 
-kissat: nonincremental
-- log1-3: unsat
-- sat2-3: sat
-- log4 + sat4: symmetry breaking
+hints: learned phase
 
-maplesat: nonincremental
+kissat: nonincremental
+- log1-4: unsat
+- sat2-4: sat
+
+learned: learned phase
+maplesat
+phase-init: initial phase
+phase-reward: online phase

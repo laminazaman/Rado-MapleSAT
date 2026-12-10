@@ -1,0 +1,33 @@
+============================[ Problem Statistics ]=============================
+|                                                                             |
+c rado: loaded 27 hints from logs/hints/hint_27_1.3.3.txt
+|  Number of variables:            81                                         |
+|  Number of clauses:             658                                         |
+|  Parse time:                   0.00 s                                       |
+|  Eliminated clauses:           0.00 Mb                                      |
+|  Simplification time:          0.00 s                                       |
+|                                                                             |
+LBD Based Clause Deletion : 1
+Rapid Deletion : 1
+Almost Conflict : 1
+Anti Exploration : 1
+============================[ Search Statistics ]==============================
+| Conflicts |          ORIGINAL         |          LEARNT          | Progress |
+|           |    Vars  Clauses Literals |    Limit  Clauses Lit/Cl |          |
+===============================================================================
+===============================================================================
+c rado-diag: layer  vars  reward-samples  mean-reward
+c rado-diag:     0     54              433     0.382827
+c rado-diag:     1     18              226     0.594269
+c rado-diag:     2      6               89     0.740079
+c rado-diag:     3      3               31     0.619816
+c rado-trace: 2-0 27-!2 27-!1 26-!2 26-!1 25-!2 25-!1 24-!2 24-1 | 21-!1 21-!2 10-1 | 15-1 | 10-!1 | 15-!1 | 10-!1 15-1 18-!1 | 18-1 21-!2 | 10-1 | 21-2 | 18-1 | 16-!1 | 10-!1 18-!1 | 12-0 | 12-!0 4-2 10-!1 9-!2 24-2 | 12-1 | 12-1 | 12-!1 | 9-1 12-0 4-!2 18-!1 6-2 | 18-!1 6-!2 | 3-2 | 18-1 12-!0 | 12-0 | 3-!2 8-!0 9-2 | 9-!2 18-!0 
+restarts              : 1
+conflicts             : 46             (40529 /sec)
+decisions             : 51             (0.00 % random) (44934 /sec)
+propagations          : 580            (511013 /sec)
+conflict literals     : 213            (28.28 % deleted)
+actual reward         : 0.494416
+CPU time              : 0.001135 s
+
+UNSATISFIABLE
