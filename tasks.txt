@@ -1,27 +1,11 @@
-context
-- coefficient residue
-- solution-free intervals
-- negative clause participation
-    - for some pos i
-- valuation class
-    - coeff prime factors (i.e. p)
-    - # times p divides i
-
-sat iff avoids monochromatic solns
-
-4x + 4y = 3z
-4(x + y) = 3z
-so: 4 | z
-
-if 16 | z: col 2
-elif 4 | z: col 1
-else: intervals
-
-code: maplesat/core/Solver.cc - options, newVar, cancelUntil
 cd solvers/rado-maplesat/simp
 make MROOT=.. clean
 make MROOT=.. rs
 
-lambda - multiplies LRB rewards for high-layer variables
-init - gives high-layer variables a head-start score, so they're decided first
-phase - initialize the colour for each position
+tasks
+- sft
+- claude
+- results
+    - cpu
+    - trace
+    - vsids
