@@ -26,3 +26,4 @@ solvers/*/build/
 kissat_mab/build/
 logs/clauses/cnf_files/
 tasks.txt
+diagonals.pdf
