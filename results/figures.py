@@ -5,9 +5,9 @@ Figures and trace metrics for the report.
 python3 figures.py [logs/rado-maplesat]
 
 writes
-  logs/results/cost.png        conflicts and search time vs MapleSAT, by coverage band (SAT / UNSAT)
-  logs/results/trace.png       LRB reward per layer, and how often each layer is branched on 
-  logs/results/trace.csv   one row per run: conflicts, CPU and search time, sweep length, bridge rate
+  results/cost.png        conflicts and search time vs MapleSAT, by coverage band (SAT / UNSAT)
+  results/trace.png       LRB reward per layer, and how often each layer is branched on 
+  results/trace.csv   one row per run: conflicts, CPU and search time, sweep length, bridge rate
 
 Search time = CPU time - parse time - simplification time. On these instances preprocessing
 (simplification) is about 97% of total CPU time, so total CPU time hides the search itself.
@@ -143,7 +143,7 @@ def fig_cost(runs):
     handles, labels = axes[0][0].get_legend_handles_labels()
     fig.legend(handles, labels, loc = "upper center", ncol = 3, frameon = False, fontsize = 11)
     fig.tight_layout(rect = (0, 0.04, 1, 0.95))
-    fig.savefig("logs/results/cost.png", dpi = 200)
+    fig.savefig("results/cost.png", dpi = 200)
 
 def layer(p, D):
     """layer of position p, with layers >= 2 merged (they share a colour)"""
@@ -204,14 +204,14 @@ def fig_trace(runs):
         ax.set_ylim(0, None)
         style(ax)
     fig.tight_layout()
-    fig.savefig("logs/results/trace.png", dpi = 200)
+    fig.savefig("results/trace.png", dpi = 200)
     return reward, rate(before), rate(after), len(rew[1])
 
 
 def main():
     runs = read_runs()
     print(f"{len(runs)} finished runs in {ROOT}")
-    with open("logs/results/trace.csv", "w", newline = "") as f:
+    with open("results/trace.csv", "w", newline = "") as f:
         w = csv.writer(f)
         w.writerow(["mode", "R", "a", "b", "c", "result", "D", "coverage", "conflicts", "cpu", "search",
                     "sweep_decisions", "bridge_rate"])
@@ -230,6 +230,6 @@ def main():
         rs = [r for k, r in runs.items() if k[0] == m and r["D"] > 1 and r["blocks"]]
         print(f"{NAMES[m]:<16} sweep {median([len(r['blocks'][0]) for r in rs]):>5} decisions   "
               f"bridge rate {median([v for v in (bridge_rate(r['blocks'], r['D']) for r in rs) if v]):.1f}x")
-    print("wrote logs/results/cost.png, logs/results/trace.png, logs/results/trace.csv")
+    print("wrote results/cost.png, results/trace.png, results/trace.csv")
 
 main()
