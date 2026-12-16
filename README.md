@@ -17,10 +17,8 @@ where `layer(p)` is the number of times the forced divisor `D` divides `p`.
 
 ```bash
 pip install numpy scikit-learn joblib matplotlib
-cd solvers/rado-maplesat/simp && make rs        # builds maplesat_static
+cd solvers/rado-maplesat/simp && make rs      # builds MapleSAT
 ```
-
-[Kissat](https://github.com/arminbiere/kissat) is needed only to generate training colourings.
 
 ## Running
 
@@ -51,4 +49,4 @@ python3 results/figures.py logs/rado-maplesat
 
 Writes `cost.png`, `trace.png` and `trace.csv` to `results/`.
 
-Note to self: add reports + navigation info + test.txt + setup.
+Note to self: add report pdfs + navigation info + test.txt.
