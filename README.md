@@ -13,6 +13,17 @@ where `layer(p)` is the number of times the forced divisor `D` divides `p`.
 | `phase-init` | Offline | Sets initial polarities based on the layer-colouring |
 | `learned` | Learned Offline | Sets initial polarities based on a learned-colouring |
 
+## Layout
+
+```
+code/                       Rado number generation scripts
+logs/                       maintain log files for each instance
+phase/                      classifier to learn colourings
+results/                    experimental results
+solvers/rado-maplesat/      MapleSAT with Rado-context (changes in core/Solver.cc)
+driver.sh                   driver script to generate CNF files and run Rado-MapleSAT
+```
+
 ## Setup
 
 ```bash
@@ -34,7 +45,7 @@ For `D = 1`, every mode runs as plain MapleSAT.
 
 ```bash
 python3 phase/phase.py train 'logs/kissat/sat/*'      # train on existing colourings
-python3 phase/phase.py batch [test.txt]
+python3 phase/phase.py batch [test.txt]      # test set: R, a, b, c per line
 ./driver.sh R a b c learned D
 ```
 
@@ -48,5 +59,3 @@ python3 results/figures.py logs/rado-maplesat
 ```
 
 Writes `cost.png`, `trace.png` and `trace.csv` to `results/`.
-
-Note to self: add report pdfs + navigation info + test.txt.
