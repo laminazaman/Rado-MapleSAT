@@ -28,7 +28,12 @@ driver.sh                   driver script to generate CNF files and run Rado-Map
 
 ```bash
 pip install numpy scikit-learn joblib matplotlib
-cd solvers/rado-maplesat/simp && make rs      # builds MapleSAT
+
+cd solvers/rado-maplesat/simp && make rs      # build MapleSAT
+
+cd solvers/rado-maplesat/simp           # rebuild MapleSAT
+make MROOT=.. clean
+make MROOT=.. rs
 ```
 
 ## Running
