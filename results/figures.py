@@ -2,7 +2,7 @@
 """
 Figures and trace metrics for the report.
 
-python3 figures.py [logs/rado-maplesat]
+python3 results/figures.py logs/rado-maplesat
 
 writes
   results/cost.png        conflicts and search time vs MapleSAT, by coverage band (SAT / UNSAT)
@@ -22,7 +22,7 @@ import matplotlib.pyplot as plt
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "logs/rado-maplesat"
 BASE = "maplesat"
 MODES = ["learned", "phase-init", "phase-reward"]                    # compared against BASE
-NAMES = {"learned": "Learned offline", "phase-init": "Offline", "phase-reward": "Online", "maplesat": "MapleSAT"}
+NAMES = {"learned": "Learned Offline", "phase-init": "Offline", "phase-reward": "Online", "maplesat": "MapleSAT"}
 COLOURS = {"learned": "#257de0", "phase-init": "#f47230", "phase-reward": "#00b894"}
 TEXT, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
 BANDS = [(0, .25, "<25%"), (.25, .6, "25–60%"), (.6, .999, "60–99%"), (.999, 2, "100%")]
@@ -103,7 +103,7 @@ def fig_cost(runs):
     """lollipops from the 1x line: geometric-mean ratio vs MapleSAT, per coverage band"""
     keys = {k[1:] for k in runs if k[0] == BASE}
     fig, axes = plt.subplots(2, 2, figsize = (11, 8), sharey = "row")
-    for row, (metric, label) in enumerate((("conflicts", "Conflicts"), ("search", "Search time"))):
+    for row, (metric, label) in enumerate((("conflicts", "Conflicts"), ("search", "Search Time"))):
         for col, res in enumerate(("SAT", "UNSAT")):
             ax = axes[row][col]
             counts = [0] * len(BANDS)
@@ -133,10 +133,10 @@ def fig_cost(runs):
             ax.axhline(1, color = TEXT, linewidth = 1, zorder = 3)
             ax.set_xticks(range(len(BANDS)), [f"{b[2]}\nn = {n}" for b, n in zip(BANDS, counts)])
             ax.set_xlim(-0.5, len(BANDS) - 0.5)
-            ax.set_title(f"{label}, {res} instances", loc = "left", fontsize = 12, color = TEXT)
+            ax.set_title(f"{label}, {res} Instances", loc = "left", fontsize = 12, color = TEXT)
             if row == 1: ax.set_xlabel("Coverage", color = TEXT)
             style(ax)
-        axes[row][0].set_ylabel(f"{label} relative to MapleSAT (geo. mean)", color = TEXT)
+        axes[row][0].set_ylabel(f"{label} Relative to MapleSAT (geo. mean)", color = TEXT)
         lo, hi = axes[row][0].get_ylim()
         axes[row][0].set_ylim(0, max(1.3, hi * 1.1))                  # linear, from 0; rows share y
         axes[row][0].yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:g}×"))
@@ -186,17 +186,17 @@ def fig_trace(runs):
             error_kw = dict(ecolor = MUTED, capsize = 4, linewidth = 1.2))
     for x, v, h in zip(range(3), reward, hi):
         ax1.text(x, h + 0.08, f"{v:.1f}×", ha = "center", fontsize = 10, color = TEXT)
-    ax1.set_title("LRB reward, relative to layer 0", loc = "left", fontsize = 12, color = TEXT)
-    ax1.set_ylabel("Mean reward (median over runs)", color = TEXT)
+    ax1.set_title("LRB Reward (Relative to Layer 0)", loc = "left", fontsize = 12, color = TEXT)
+    ax1.set_ylabel("Mean Reward", color = TEXT)
 
-    for i, (vals, lab, col) in enumerate(((rate(before), "Before first conflict", "#b3b3b3"),
-                                           (rate(after), "After first conflict", "#257de0"))):
+    for i, (vals, lab, col) in enumerate(((rate(before), "Before 1st Conflict", "#b3b3b3"),
+                                           (rate(after), "After 1st Conflict", "#257de0"))):
         xs = [l + (i - 0.5) * 0.36 for l in range(3)]
         ax2.bar(xs, vals, width = 0.34, color = col, label = lab, zorder = 2, edgecolor = "white", linewidth = 2)
         for x, v in zip(xs, vals):
             ax2.text(x, v + 0.1, f"{v:.1f}×", ha = "center", fontsize = 10, color = TEXT)
-    ax2.set_title("How often each layer is branched on", loc = "left", fontsize = 12, color = TEXT)
-    ax2.set_ylabel("Decisions per position (vs. chance)", color = TEXT)
+    ax2.set_title("How often is each layer branched on?", loc = "left", fontsize = 12, color = TEXT)
+    ax2.set_ylabel("Decisions Per Position", color = TEXT)
     ax2.legend(frameon = False, fontsize = 10, loc = "upper left")
     for ax in (ax1, ax2):
         ax.axhline(1, color = MUTED, linewidth = 1, linestyle = "--", zorder = 3)

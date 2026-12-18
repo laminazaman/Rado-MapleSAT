@@ -17,6 +17,7 @@ where `layer(p)` is the number of times the forced divisor `D` divides `p`.
 
 ```
 code/                       Rado number generation scripts
+datasets/                   training & test data
 logs/                       maintain log files for each instance
 phase/                      classifier to learn colourings
 results/                    experimental results
@@ -54,8 +55,10 @@ python3 phase/phase.py batch [test.txt]      # test set: R, a, b, c per line
 ./driver.sh R a b c learned D
 ```
 
-Equations with logs in `logs/rado-maplesat/phase-reward` are test equations and are never
-trained on.
+## Datasets
+
+Training Set: datasets/train.txt    -   training set for learned offline mode
+Test Set: datasets/test.txt         -   test set for all modes
 
 ## Figures
 
